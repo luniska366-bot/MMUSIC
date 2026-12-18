@@ -3,7 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MMusic — Стриминговая платформа</title>
+    <meta name="theme-color" content="#121212">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>MMusic</title>
+    <link id="manifest-link" rel="manifest">
+    <link id="icon-link" rel="icon">
+    <script>
+        (function() {
+            const svgIcon = `<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#121212"/><circle cx="256" cy="256" r="190" fill="#1DB954"/><text x="256" y="325" font-family="Arial, sans-serif" font-weight="900" font-size="220" fill="#121212" text-anchor="middle">M</text></svg>`;
+            const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+            document.getElementById('icon-link').href = iconUrl;
+
+            const manifest = {
+                name: "MMusic",
+                short_name: "MMusic",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#121212",
+                theme_color: "#121212",
+                icons: [
+                    { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            document.getElementById('manifest-link').href = URL.createObjectURL(blob);
+        })();
+    </script>
     <style>
         :root {
             --bg-main: #121212;
@@ -1216,6 +1244,12 @@
         a.href = url;
         a.download = "mmusic_backup.json";
         a.click();
+    }
+
+    if ('serviceWorker' in navigator) {
+        const swCode = `self.addEventListener('fetch', function(e) {});`;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
     }
 
     renderCharts();
