@@ -225,22 +225,22 @@
             vertical-align: middle;
         }
         .verified-badge.on-banner {
-            background: rgba(255, 248, 245, 0.18);
+            background: rgba(255, 248, 245, 0.16);
             color: #FFF8F5;
-            border: 1px solid rgba(255, 248, 245, 0.35);
+            border: 1px solid rgba(255, 248, 245, 0.32);
         }
 
-        /* Страница артиста с широким баннером */
+        /* Страница артиста с широким баннером (без белого блика) */
         .artist-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
         .circle-back-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--cherry-deep); color: #FFF8F5; border: none; font-size: 20px; cursor: pointer; }
 
         .artist-hero {
             position: relative;
-            min-height: 235px;
+            min-height: 245px;
             border-radius: 26px;
             overflow: hidden;
             margin-bottom: 14px;
-            background: linear-gradient(180deg, var(--cherry-rich) 0%, var(--cherry-dark) 100%);
+            background: var(--cherry-dark);
             box-shadow: 0 14px 32px rgba(59, 4, 11, 0.32);
             display: flex;
             flex-direction: column;
@@ -251,16 +251,16 @@
             position: absolute;
             inset: 0;
             background-size: cover;
-            background-position: center 25%;
-            opacity: 0.52;
-            transform: scale(1.02);
+            background-position: center 22%;
+            opacity: 0.62;
+            filter: saturate(0.9) contrast(1.06);
         }
 
         .artist-hero-scrim {
             position: relative;
             z-index: 2;
-            padding: 24px 20px 20px;
-            background: linear-gradient(180deg, rgba(59, 4, 11, 0.12) 0%, rgba(35, 9, 12, 0.88) 68%, rgba(20, 3, 6, 0.97) 100%);
+            padding: 32px 20px 20px;
+            background: linear-gradient(180deg, rgba(20, 3, 6, 0.22) 0%, rgba(35, 9, 12, 0.84) 58%, rgba(20, 3, 6, 0.98) 100%);
             color: #FFF8F5;
         }
 
@@ -279,7 +279,7 @@
             display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
         }
 
-        .listeners-meta { font-size: 13px; color: rgba(255, 248, 245, 0.85); margin-bottom: 14px; }
+        .listeners-meta { font-size: 13px; color: rgba(255, 248, 245, 0.88); margin-bottom: 14px; }
         .artist-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .artist-controls-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -562,8 +562,8 @@
 </nav>
 
 <script>
-    const KEY_TRACKS = 'mmusic_cherry_v4_tracks';
-    const KEY_ARTISTS = 'mmusic_cherry_v4_artists';
+    const KEY_TRACKS = 'mmusic_cherry_v5_tracks';
+    const KEY_ARTISTS = 'mmusic_cherry_v5_artists';
 
     const SHUFFLE_SVG = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -600,6 +600,33 @@
         } catch (err) {
             alert('Не хватило места в localStorage для картинок. Лучше используйте пути из репозитория GitHub.');
         }
+    }
+
+    function formatCompactCount(num = 0) {
+        const n = Math.max(0, Number(num) || 0);
+        if (n >= 1_000_000) {
+            const val = (n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace('.', ',');
+            return `${val.replace(/,0$/, '')}м`;
+        }
+        if (n >= 1_000) {
+            const val = (n / 1_000).toFixed(n >= 100_000 ? 0 : 1).replace('.', ',');
+            return `${val.replace(/,0$/, '')}к`;
+        }
+        return String(n);
+    }
+
+    function getArtistEffectiveListeners(artist) {
+        const ownStreams = tracks
+            .filter(t => t.artist.toLowerCase() === artist.name.toLowerCase())
+            .reduce((sum, t) => sum + (Number(t.streams) || 0), 0);
+        const monthly = Number(artist.monthlyListeners) || 0;
+        return monthly > 0 ? monthly : ownStreams;
+    }
+
+    function getArtistWorldRank(artist) {
+        const ranked = [...artists].sort((a, b) => getArtistEffectiveListeners(b) - getArtistEffectiveListeners(a));
+        const idx = ranked.findIndex(a => a.name.toLowerCase() === artist.name.toLowerCase());
+        return idx >= 0 ? `№ ${idx + 1}` : '№ 1';
     }
 
     function compressImageToDataUrl(file, maxSize = 720, quality = 0.78) {
@@ -683,8 +710,8 @@
                 bannerUrl: fallbackAvatar,
                 verified: true,
                 bio: 'Исполнитель платформы MMusic.',
-                worldRank: '',
                 monthlyListeners: 0,
+                followers: 0,
                 sinceYear: 2024,
                 catalogCount: 0,
                 editorialPlaylists: [],
@@ -702,6 +729,7 @@
             artists.push(found);
         } else {
             if (found.verified === undefined) found.verified = true;
+            if (found.followers === undefined) found.followers = 0;
             if (!found.bannerUrl) found.bannerUrl = found.avatarUrl || '';
             if (!found.playlists || !found.playlists.length) {
                 found.playlists = [
@@ -714,12 +742,8 @@
 
     function getPlaylistTracks(artist, playlist) {
         const own = tracks.filter(t => t.artist.toLowerCase() === artist.name.toLowerCase()).sort((a, b) => b.streams - a.streams);
-        if (playlist.isAuto) {
-            return playlist.id === 'radio' ? [...own].reverse() : own;
-        }
-        if (Array.isArray(playlist.trackIds) && playlist.trackIds.length) {
-            return tracks.filter(t => playlist.trackIds.includes(t.id));
-        }
+        if (playlist.isAuto) return playlist.id === 'radio' ? [...own].reverse() : own;
+        if (Array.isArray(playlist.trackIds) && playlist.trackIds.length) return tracks.filter(t => playlist.trackIds.includes(t.id));
         return own;
     }
 
@@ -868,10 +892,10 @@
     function renderArtistPage() {
         const artist = ensureArtist(activeArtistName);
         const artistTracks = tracks.filter(t => t.artist.toLowerCase() === artist.name.toLowerCase()).sort((a, b) => b.streams - a.streams);
-        const totalStreams = artistTracks.reduce((s, t) => s + t.streams, 0);
-        const listenersText = artist.monthlyListeners
-            ? `${Number(artist.monthlyListeners).toLocaleString()} слушателей за месяц`
-            : `${totalStreams.toLocaleString()} прослушиваний`;
+        const effectiveListeners = getArtistEffectiveListeners(artist);
+        const worldRank = getArtistWorldRank(artist);
+        const listenersText = `${effectiveListeners.toLocaleString()} слушателей за месяц`;
+        const followersText = `${formatCompactCount(artist.followers)} подписчиков`;
 
         const visibleTracks = showAllArtistTracks ? artistTracks : artistTracks.slice(0, 4);
 
@@ -955,7 +979,8 @@
                 </div>
                 <div class="about-card" onclick="openExpandedAbout()">
                     <div class="about-photo" style="${bannerImg ? `background-image:url('${escapeAttr(bannerImg)}')` : ''}">${bannerImg ? '' : escapeAttr(artist.name[0].toUpperCase())}</div>
-                    ${artist.worldRank ? `<div class="about-rank-big">${escapeAttr(artist.worldRank)}</div><div style="font-size:12px;opacity:.8">в мире</div>` : ''}
+                    <div class="about-rank-big">${escapeAttr(worldRank)}</div>
+                    <div style="font-size:12px;opacity:.8">в мире (авторасчёт)</div>
                     <div class="about-listeners-big">${listenersText}</div>
                     <p style="font-size:13px;opacity:.9;line-height:1.45">${escapeAttr(artist.bio)}</p>
                 </div>
@@ -1004,7 +1029,7 @@
                             ${artist.verified ? '<span class="verified-badge on-banner">✓ Подтверждён</span>' : ''}
                         </div>
                     </div>
-                    <div class="listeners-meta">${listenersText}</div>
+                    <div class="listeners-meta">${listenersText} • ${followersText}</div>
                     <div class="artist-controls">
                         <div class="artist-controls-left">
                             <button class="follow-btn ${artist.followed ? 'active' : ''}" onclick="toggleFollow()">${artist.followed ? 'Подписки' : 'Подписаться'}</button>
@@ -1027,6 +1052,7 @@
     function toggleFollow() {
         const a = ensureArtist(activeArtistName);
         a.followed = !a.followed;
+        a.followers = Math.max(0, (Number(a.followers) || 0) + (a.followed ? 1 : -1));
         saveData();
         renderArtistPage();
     }
@@ -1034,6 +1060,8 @@
     function openExpandedAbout() {
         const a = ensureArtist(activeArtistName);
         const bannerImg = a.bannerUrl || a.avatarUrl || '';
+        const effectiveListeners = getArtistEffectiveListeners(a);
+        const worldRank = getArtistWorldRank(a);
         const sheet = document.getElementById('modal-sheet');
         sheet.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -1044,8 +1072,9 @@
                 <button class="icon-btn" onclick="closeModal()">✕</button>
             </div>
             <div class="about-photo" style="${bannerImg ? `background-image:url('${escapeAttr(bannerImg)}')` : ''}">${bannerImg ? '' : escapeAttr(a.name[0].toUpperCase())}</div>
-            ${a.worldRank ? `<div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--cherry-deep)">${escapeAttr(a.worldRank)} <span style="font-size:12px;color:var(--text-muted)">в мире</span></div>` : ''}
-            <div style="font-size:18px;font-weight:800;margin:6px 0">${Number(a.monthlyListeners || 0).toLocaleString()} слушателей за месяц</div>
+            <div style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--cherry-deep)">${escapeAttr(worldRank)} <span style="font-size:12px;color:var(--text-muted)">в мире</span></div>
+            <div style="font-size:18px;font-weight:800;margin:6px 0">${effectiveListeners.toLocaleString()} слушателей за месяц</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px">${formatCompactCount(a.followers)} подписчиков</div>
             <p style="font-size:13px;line-height:1.5;color:var(--text-dark)">${escapeAttr(a.bio)}</p>
             <div class="form-card" style="margin-top:14px;background:var(--bg-cream)">
                 <div style="font-weight:700;color:var(--cherry-deep)">Информация об исполнителе</div>
@@ -1071,8 +1100,8 @@
                     <input type="checkbox" id="ed-verified" ${a.verified ? 'checked' : ''} style="width:auto">
                     <label for="ed-verified" style="margin:0">Значок подтверждения артиста</label>
                 </div>
-                <div class="form-group"><label>Место в мире (например: № 41)</label><input id="ed-rank" value="${escapeAttr(a.worldRank || '')}"></div>
-                <div class="form-group"><label>Слушателей за месяц</label><input type="number" id="ed-listeners" value="${a.monthlyListeners || 0}"></div>
+                <div class="form-group"><label>Слушателей за месяц (место в мире считается само)</label><input type="number" id="ed-listeners" value="${a.monthlyListeners || 0}"></div>
+                <div class="form-group"><label>Подписчиков (в профиле сократится до 23к / 13м)</label><input type="number" id="ed-followers" value="${a.followers || 0}"></div>
                 <div class="form-group"><label>Биография</label><textarea id="ed-bio" rows="3">${escapeAttr(a.bio || '')}</textarea></div>
                 <div class="form-group"><label>Год старта</label><input type="number" id="ed-year" value="${a.sinceYear || 2024}"></div>
                 <div class="form-group"><label>Плейлисты (через запятую)</label><input id="ed-pl" value="${escapeAttr((a.editorialPlaylists || []).join(', '))}"></div>
@@ -1089,8 +1118,8 @@
         a.avatarUrl = document.getElementById('ed-avatar').value.trim();
         a.bannerUrl = document.getElementById('ed-banner').value.trim();
         a.verified = document.getElementById('ed-verified').checked;
-        a.worldRank = document.getElementById('ed-rank').value.trim();
-        a.monthlyListeners = parseInt(document.getElementById('ed-listeners').value) || 0;
+        a.monthlyListeners = Math.max(0, parseInt(document.getElementById('ed-listeners').value) || 0);
+        a.followers = Math.max(0, parseInt(document.getElementById('ed-followers').value) || 0);
         a.bio = document.getElementById('ed-bio').value.trim();
         a.sinceYear = parseInt(document.getElementById('ed-year').value) || 2024;
         a.editorialPlaylists = document.getElementById('ed-pl').value.split(',').map(s => s.trim()).filter(Boolean);
