@@ -6,32 +6,9 @@
     <meta name="theme-color" content="#121212">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>MMusic</title>
     <link rel="manifest" href="manifest.json">
-    <link id="icon-link" rel="icon">
-    <script>
-        (function() {
-            const svgIcon = `<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#121212"/><circle cx="256" cy="256" r="190" fill="#1DB954"/><text x="256" y="325" font-family="Arial, sans-serif" font-weight="900" font-size="220" fill="#121212" text-anchor="middle">M</text></svg>`;
-            const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
-            document.getElementById('icon-link').href = iconUrl;
-
-            const manifest = {
-                name: "MMusic",
-                short_name: "MMusic",
-                start_url: window.location.href,
-                display: "standalone",
-                background_color: "#121212",
-                theme_color: "#121212",
-                icons: [
-                    { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-                    { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-                ]
-            };
-            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-            document.getElementById('manifest-link').href = URL.createObjectURL(blob);
-        })();
-    </script>
+    <link rel="icon" href="icon.png">
     <style>
         :root {
             --bg-main: #121212;
@@ -96,9 +73,9 @@
             background: #282828;
             color: #fff;
             border: 1px solid #3e3e3e;
-            padding: 6px 12px;
+            padding: 6px 10px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
         }
@@ -120,6 +97,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .empty-state {
+            background: var(--bg-elevated);
+            border: 1px dashed #3a3a3a;
+            border-radius: 14px;
+            padding: 32px 20px;
+            text-align: center;
+            color: var(--text-sub);
+            margin-bottom: 24px;
+        }
+
+        .empty-state p {
+            margin-bottom: 14px;
+            font-size: 14px;
         }
 
         .artists-grid {
@@ -263,6 +255,16 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        .local-tag {
+            display: inline-block;
+            font-size: 10px;
+            background: #2f2f2f;
+            color: #ccc;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
         }
 
         .track-right {
@@ -440,6 +442,25 @@
             cursor: pointer;
             margin-bottom: 16px;
             display: inline-block;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .btn-secondary {
+            background: #282828;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 11px 18px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
         }
 
         .stats-grid {
@@ -676,7 +697,8 @@
 <header>
     <div class="logo" onclick="goHome()">🎧 <span>M</span>Music</div>
     <div class="header-actions">
-        <button class="btn-small" onclick="exportData()">💾 Экспорт базы</button>
+        <button class="btn-small" onclick="clearAllCache()">🧹 Очистить кэш</button>
+        <button class="btn-small" onclick="exportData()">💾 Экспорт</button>
     </div>
 </header>
 
@@ -713,33 +735,43 @@
         <div class="form-card">
             <div class="form-group">
                 <label>Название трека *</label>
-                <input type="text" id="new-title" placeholder="Например: Happy Things">
+                <input type="text" id="new-title" placeholder="Название песни">
             </div>
 
             <div class="form-group">
                 <label>Имя артиста *</label>
-                <input type="text" id="new-artist" placeholder="Например: Elysia">
+                <input type="text" id="new-artist" placeholder="Исполнитель">
             </div>
 
             <div class="form-group">
                 <label>Альбом / Сингл</label>
-                <input type="text" id="new-album" placeholder="Например: Magistia OST">
+                <input type="text" id="new-album" placeholder="Например: Single">
             </div>
 
             <div class="form-group">
-                <label>Аудиофайл (имя файла на GitHub или прямая ссылка MP3/WAV)</label>
-                <input type="text" id="new-audio" placeholder="Например: happy.mp3">
-                <span class="hint">Если оставить пустым — сыграет встроенный синтезатор.</span>
+                <label>Онлайн-аудио (имя файла на GitHub или прямая ссылка MP3)</label>
+                <input type="text" id="new-audio" placeholder="Например: track01.mp3">
+                <span class="hint">Оставь пустым, если трек будет подключаться с телефона пользователя.</span>
             </div>
 
             <div class="form-group">
-                <label>Обложка трека (имя картинки на GitHub или URL)</label>
-                <input type="text" id="new-cover" placeholder="Например: cover1.jpg">
+                <label>Или выбери аудиофайл прямо с телефона (не грузится в сеть)</label>
+                <input type="file" id="new-local-audio" accept="audio/*">
+            </div>
+
+            <div class="form-group">
+                <label>Обложка (имя картинки на GitHub или ссылка)</label>
+                <input type="text" id="new-cover" placeholder="Например: cover01.jpg">
+            </div>
+
+            <div class="form-group">
+                <label>Или выбери обложку из галереи телефона</label>
+                <input type="file" id="new-local-cover" accept="image/*">
             </div>
 
             <div class="form-group">
                 <label>Стартовое число прослушиваний</label>
-                <input type="number" id="new-streams" value="100">
+                <input type="number" id="new-streams" value="1">
             </div>
 
             <div class="form-group">
@@ -748,8 +780,8 @@
             </div>
 
             <div class="form-group">
-                <label>Текст песни или описание трека</label>
-                <textarea id="new-lyrics" rows="3" placeholder="Слова песни или история создания..."></textarea>
+                <label>Текст песни или описание</label>
+                <textarea id="new-lyrics" rows="3" placeholder="Слова песни или заметка..."></textarea>
             </div>
 
             <button class="btn-primary" onclick="addNewTrack()">Опубликовать на платформу</button>
@@ -758,6 +790,7 @@
 </div>
 
 <audio id="real-audio"></audio>
+<input type="file" id="quick-local-picker" accept="audio/*" style="display: none;">
 
 <div class="player-bar">
     <div class="progress-container">
@@ -770,7 +803,7 @@
             <div class="player-cover-mini" id="player-cover">🎵</div>
             <div class="track-info">
                 <div class="track-title" id="player-title">Выбери трек</div>
-                <div class="track-artist-link" id="player-artist">Нажми на песню в чарте</div>
+                <div class="track-artist-link" id="player-artist">Нажми на песню</div>
             </div>
         </div>
         <button class="play-btn" id="play-pause-btn" onclick="togglePlay()">▶</button>
@@ -789,88 +822,54 @@
 </nav>
 
 <script>
-    const STORAGE_KEY_TRACKS = 'mmusic_v2_tracks';
-    const STORAGE_KEY_ARTISTS = 'mmusic_v2_artists';
+    const STORAGE_KEY_TRACKS = 'mmusic_clean_tracks';
+    const STORAGE_KEY_ARTISTS = 'mmusic_clean_artists';
 
-    const defaultTracks = [
-        {
-            id: 1,
-            title: "Happy Things",
-            artist: "Elysia",
-            album: "Magistia OST",
-            streams: 1540,
-            audioUrl: "",
-            coverUrl: "",
-            color: "linear-gradient(135deg, #ff758c, #ff7eb3)",
-            emoji: "✨",
-            freq: 523.25,
-            lyrics: "Инструментальная тема из саундтрека Magistia.\nЛёгкая и светлая композиция."
-        },
-        {
-            id: 2,
-            title: "Mask",
-            artist: "Mart Cherry",
-            album: "Singles",
-            streams: 1320,
-            audioUrl: "",
-            coverUrl: "",
-            color: "linear-gradient(135deg, #667eea, #764ba2)",
-            emoji: "🎭",
-            freq: 440.00,
-            lyrics: "Сингл о скрытых эмоциях и поиске настоящего себя."
-        },
-        {
-            id: 3,
-            title: "Sparky",
-            artist: "Lilith Nova",
-            album: "Neon Rebel",
-            streams: 990,
-            audioUrl: "",
-            coverUrl: "",
-            color: "linear-gradient(135deg, #f6d365, #fda085)",
-            emoji: "⚡",
-            freq: 587.33,
-            lyrics: "Энергичный трек с ярким битом и дерзким характером."
-        }
-    ];
+    let tracks = JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKS)) || [];
+    let artists = JSON.parse(localStorage.getItem(STORAGE_KEY_ARTISTS)) || [];
 
-    const defaultArtists = [
-        {
-            name: "Elysia",
-            awards: ["🏆 Песня года", "✨ Лучший саундтрек"],
-            bio: "Главная звезда саундтрека Magistia. Известна атмосферным звучанием и мелодичными темами.",
-            avatarUrl: "",
-            color: "#ff758c"
-        },
-        {
-            name: "Mart Cherry",
-            awards: ["💿 Платиновый сингл"],
-            bio: "Яркий исполнитель с проникновенным вокалом и запоминающимися припевами.",
-            avatarUrl: "",
-            color: "#667eea"
-        },
-        {
-            name: "Lilith Nova",
-            awards: ["🔥 Прорыв года"],
-            bio: "Дерзкий инди-поп и электронные ритмы.",
-            avatarUrl: "",
-            color: "#fda085"
-        }
-    ];
-
-    let tracks = JSON.parse(localStorage.getItem(STORAGE_KEY_TRACKS)) || defaultTracks;
-    let artists = JSON.parse(localStorage.getItem(STORAGE_KEY_ARTISTS)) || defaultArtists;
+    // Временные ссылки на локальные файлы в текущей сессии
+    const sessionLocalAudio = {};
+    const sessionLocalCover = {};
 
     function saveData() {
         localStorage.setItem(STORAGE_KEY_TRACKS, JSON.stringify(tracks));
         localStorage.setItem(STORAGE_KEY_ARTISTS, JSON.stringify(artists));
     }
 
+    function clearAllCache() {
+        if (!confirm('Точно удалить все сохранённые треки и артистов из памяти телефона?')) return;
+        localStorage.removeItem(STORAGE_KEY_TRACKS);
+        localStorage.removeItem(STORAGE_KEY_ARTISTS);
+        localStorage.removeItem('mmusic_v2_tracks');
+        localStorage.removeItem('mmusic_v2_artists');
+        tracks = [];
+        artists = [];
+        currentTrack = null;
+        audioEl.pause();
+        goHome();
+    }
+
     const audioEl = document.getElementById('real-audio');
     let currentTrack = null;
     let isPlaying = false;
-    let audioCtx = null;
-    let synthInterval = null;
+    let pendingLocalTrackId = null;
+
+    document.getElementById('quick-local-picker').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file && pendingLocalTrackId) {
+            const url = URL.createObjectURL(file);
+            sessionLocalAudio[pendingLocalTrackId] = url;
+            playTrack(pendingLocalTrackId);
+            pendingLocalTrackId = null;
+        }
+        e.target.value = '';
+    });
+
+    function triggerLocalFileForTrack(trackId) {
+        pendingLocalTrackId = trackId;
+        document.getElementById('quick-local-picker').click();
+    }
 
     function showView(viewName) {
         document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
@@ -888,26 +887,44 @@
         showView('home');
     }
 
+    function getCoverUrl(track) {
+        return sessionLocalCover[track.id] || track.coverUrl || '';
+    }
+
     function renderCharts() {
         const list = document.getElementById('chart-list');
         list.innerHTML = '';
+
+        if (tracks.length === 0) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <p>На платформе пока нет ни одного трека.</p>
+                    <button class="btn-primary" onclick="showView('add')">➕ Добавить первый трек</button>
+                </div>
+            `;
+            return;
+        }
+
         const sorted = [...tracks].sort((a, b) => b.streams - a.streams);
 
         sorted.forEach((track, idx) => {
             const isActive = currentTrack && currentTrack.id === track.id;
-            const coverStyle = track.coverUrl
-                ? `background-image: url('${track.coverUrl}');`
-                : `background: ${track.color};`;
+            const cUrl = getCoverUrl(track);
+            const coverStyle = cUrl ? `background-image: url('${cUrl}');` : `background: ${track.color};`;
+            const isLocalOnly = !track.audioUrl;
 
             const div = document.createElement('div');
             div.className = `track-item ${isActive ? 'active' : ''}`;
             div.innerHTML = `
                 <div class="track-rank">${idx + 1}</div>
                 <div class="track-cover" style="${coverStyle}" onclick="playTrack(${track.id})">
-                    ${track.coverUrl ? '' : track.emoji}
+                    ${cUrl ? '' : track.emoji}
                 </div>
                 <div class="track-info" onclick="playTrack(${track.id})">
-                    <div class="track-title">${track.title}</div>
+                    <div class="track-title">
+                        ${track.title}
+                        ${isLocalOnly ? '<span class="local-tag">📂 с устройства</span>' : ''}
+                    </div>
                     <div class="track-artist-link">${track.artist} • ${track.album}</div>
                 </div>
                 <div class="track-right">
@@ -926,6 +943,11 @@
         const grid = document.getElementById('artists-grid');
         grid.innerHTML = '';
 
+        if (artists.length === 0) {
+            grid.innerHTML = `<p style="color:#777; font-size:13px;">Артисты появятся автоматически после добавления первого трека.</p>`;
+            return;
+        }
+
         artists.forEach(artist => {
             const totalStreams = tracks
                 .filter(t => t.artist.toLowerCase() === artist.name.toLowerCase())
@@ -941,7 +963,7 @@
 
             card.innerHTML = `
                 <div class="artist-avatar" style="${avatarStyle}">
-                    ${artist.avatarUrl ? '' : artist.name[0]}
+                    ${artist.avatarUrl ? '' : artist.name[0].toUpperCase()}
                 </div>
                 <div class="artist-name">${artist.name}</div>
                 <div style="font-size: 12px; color: var(--text-sub);">${totalStreams.toLocaleString()} стримов</div>
@@ -972,11 +994,12 @@
         const awardsHtml = (artist.awards || []).map(aw => `<span class="award-pill">${aw}</span>`).join('');
 
         const tracksHtml = artistTracks.map((t, i) => {
-            const cStyle = t.coverUrl ? `background-image: url('${t.coverUrl}');` : `background: ${t.color};`;
+            const cUrl = getCoverUrl(t);
+            const cStyle = cUrl ? `background-image: url('${cUrl}');` : `background: ${t.color};`;
             return `
                 <div class="track-item">
                     <div class="track-rank">${i + 1}</div>
-                    <div class="track-cover" style="${cStyle}" onclick="playTrack(${t.id})">${t.coverUrl ? '' : t.emoji}</div>
+                    <div class="track-cover" style="${cStyle}" onclick="playTrack(${t.id})">${cUrl ? '' : t.emoji}</div>
                     <div class="track-info" onclick="playTrack(${t.id})">
                         <div class="track-title">${t.title}</div>
                         <div class="track-artist-link">${t.album}</div>
@@ -994,7 +1017,7 @@
 
         document.getElementById('artist-page-content').innerHTML = `
             <div class="artist-hero">
-                <div class="artist-hero-avatar" style="${avatarStyle}">${artist.avatarUrl ? '' : artist.name[0]}</div>
+                <div class="artist-hero-avatar" style="${avatarStyle}">${artist.avatarUrl ? '' : artist.name[0].toUpperCase()}</div>
                 <div class="verified-tag">✔ Подтверждённый артист</div>
                 <div class="artist-hero-name">${artist.name}</div>
                 <div class="artist-hero-stats">${totalStreams.toLocaleString()} прослушиваний за всё время</div>
@@ -1015,19 +1038,19 @@
         const sorted = [...tracks].sort((a, b) => b.streams - a.streams);
         const rank = sorted.findIndex(t => t.id === track.id) + 1;
 
-        const coverStyle = track.coverUrl
-            ? `background-image: url('${track.coverUrl}');`
-            : `background: ${track.color};`;
+        const cUrl = getCoverUrl(track);
+        const coverStyle = cUrl ? `background-image: url('${cUrl}');` : `background: ${track.color};`;
 
         document.getElementById('track-page-content').innerHTML = `
             <div class="track-hero">
-                <div class="track-hero-cover" style="${coverStyle}">${track.coverUrl ? '' : track.emoji}</div>
+                <div class="track-hero-cover" style="${coverStyle}">${cUrl ? '' : track.emoji}</div>
                 <div class="track-hero-title">${track.title}</div>
                 <div class="track-hero-artist" onclick="openArtistPage('${track.artist.replace(/'/g, "\\'")}')">
                     ${track.artist} →
                 </div>
-                <div>
+                <div class="hero-buttons">
                     <button class="btn-primary" onclick="playTrack(${track.id}); openTrackPage(${track.id});">▶ Включить (+1 стрим)</button>
+                    <button class="btn-secondary" onclick="triggerLocalFileForTrack(${track.id})">📂 Выбрать аудиофайл с телефона</button>
                 </div>
 
                 <div class="stats-grid">
@@ -1064,6 +1087,16 @@
         const track = tracks.find(t => t.id === id);
         if (!track) return;
 
+        const audioSource = sessionLocalAudio[track.id] || track.audioUrl;
+
+        // Если онлайн-ссылки нет и локальный файл ещё не выбран — предлагаем выбрать с телефона
+        if (!audioSource) {
+            if (confirm(`У трека «${track.title}» нет онлайн-файла. Выбрать MP3/WAV из памяти телефона?`)) {
+                triggerLocalFileForTrack(track.id);
+            }
+            return;
+        }
+
         track.streams += 1;
         saveData();
         currentTrack = track;
@@ -1072,8 +1105,9 @@
         document.getElementById('player-title').innerText = track.title;
         document.getElementById('player-artist').innerText = `${track.artist} • ${track.streams.toLocaleString()} стримов`;
         const miniCover = document.getElementById('player-cover');
-        if (track.coverUrl) {
-            miniCover.style.backgroundImage = `url('${track.coverUrl}')`;
+        const cUrl = getCoverUrl(track);
+        if (cUrl) {
+            miniCover.style.backgroundImage = `url('${cUrl}')`;
             miniCover.innerText = '';
         } else {
             miniCover.style.backgroundImage = 'none';
@@ -1082,16 +1116,10 @@
         }
         document.getElementById('play-pause-btn').innerText = '⏸';
 
-        stopAllAudio();
-
-        if (track.audioUrl) {
-            audioEl.src = track.audioUrl;
-            audioEl.play().catch(() => {
-                alert('Не удалось загрузить аудиофайл. Проверь имя файла или ссылку!');
-            });
-        } else {
-            startSynth(track.freq || 440);
-        }
+        audioEl.src = audioSource;
+        audioEl.play().catch(() => {
+            alert('Не удалось воспроизвести файл. Попробуй выбрать его заново с устройства.');
+        });
 
         renderCharts();
         renderArtists();
@@ -1104,19 +1132,8 @@
         }
         isPlaying = !isPlaying;
         document.getElementById('play-pause-btn').innerText = isPlaying ? '⏸' : '▶';
-
-        if (currentTrack.audioUrl) {
-            if (isPlaying) audioEl.play();
-            else audioEl.pause();
-        } else {
-            if (isPlaying) startSynth(currentTrack.freq || 440);
-            else stopSynth();
-        }
-    }
-
-    function stopAllAudio() {
-        audioEl.pause();
-        stopSynth();
+        if (isPlaying) audioEl.play();
+        else audioEl.pause();
     }
 
     audioEl.addEventListener('timeupdate', () => {
@@ -1128,7 +1145,7 @@
     });
 
     function seekAudio(val) {
-        if (currentTrack && currentTrack.audioUrl && audioEl.duration) {
+        if (currentTrack && audioEl.duration) {
             audioEl.currentTime = (val / 100) * audioEl.duration;
         }
     }
@@ -1137,34 +1154,6 @@
         const m = Math.floor(sec / 60);
         const s = Math.floor(sec % 60);
         return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
-
-    function startSynth(baseFreq) {
-        stopSynth();
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const notes = [baseFreq, baseFreq * 1.25, baseFreq * 1.5, baseFreq * 1.25];
-        let step = 0;
-
-        const playNote = () => {
-            if (!isPlaying) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.4);
-            step++;
-        };
-        playNote();
-        synthInterval = setInterval(playNote, 450);
-    }
-
-    function stopSynth() {
-        if (synthInterval) clearInterval(synthInterval);
     }
 
     function addNewTrack() {
@@ -1176,6 +1165,9 @@
         const streams = parseInt(document.getElementById('new-streams').value) || 1;
         const award = document.getElementById('new-award').value.trim();
         const lyrics = document.getElementById('new-lyrics').value.trim();
+
+        const localAudioFile = document.getElementById('new-local-audio').files[0];
+        const localCoverFile = document.getElementById('new-local-cover').files[0];
 
         if (!title || !artist) {
             alert('Укажи название трека и имя артиста!');
@@ -1189,8 +1181,17 @@
             "linear-gradient(135deg, #a18cd1, #fbc2eb)"
         ];
 
+        const newId = Date.now();
+
+        if (localAudioFile) {
+            sessionLocalAudio[newId] = URL.createObjectURL(localAudioFile);
+        }
+        if (localCoverFile) {
+            sessionLocalCover[newId] = URL.createObjectURL(localCoverFile);
+        }
+
         tracks.push({
-            id: Date.now(),
+            id: newId,
             title,
             artist,
             album,
@@ -1199,7 +1200,6 @@
             coverUrl,
             color: gradients[Math.floor(Math.random() * gradients.length)],
             emoji: "🎵",
-            freq: 493.88,
             lyrics
         });
 
@@ -1207,7 +1207,7 @@
         if (!existingArtist) {
             artists.push({
                 name: artist,
-                awards: award ? [award] : ["🆕 Новый артист"],
+                awards: award ? [award] : [],
                 bio: `Исполнитель релиза «${title}».`,
                 avatarUrl: coverUrl || "",
                 color: "#1DB954"
@@ -1223,6 +1223,8 @@
         document.getElementById('new-album').value = '';
         document.getElementById('new-audio').value = '';
         document.getElementById('new-cover').value = '';
+        document.getElementById('new-local-audio').value = '';
+        document.getElementById('new-local-cover').value = '';
         document.getElementById('new-award').value = '';
         document.getElementById('new-lyrics').value = '';
 
@@ -1244,12 +1246,6 @@
         a.href = url;
         a.download = "mmusic_backup.json";
         a.click();
-    }
-
-    if ('serviceWorker' in navigator) {
-        const swCode = `self.addEventListener('fetch', function(e) {});`;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
     }
 
     renderCharts();
