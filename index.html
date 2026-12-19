@@ -362,7 +362,7 @@
 
     <div class="drawer-footer">
         <div class="drawer-version">MMusic v0.6.3</div>
-        <div class="drawer-version-sub">Редактирование треков, привязка аудио из assets/audio/, релизы и промо.</div>
+        <div class="drawer-version-sub">Авто-нормализация ссылок GitHub, обработчик ошибок аудио, релизы и промо.</div>
     </div>
 </aside>
 
@@ -408,9 +408,9 @@
         <div class="note-card">
             <div class="note-title">Обновление MMusic v0.6.3</div>
             <ul class="note-list">
-                <li><strong>Редактирование трека:</strong> название, артист, релиз, тип, год, прослушивания, текст, обложка и аудио.</li>
-                <li><strong>Путь в GitHub для аудио:</strong> <code>assets/audio/имя-файла.mp3</code>.</li>
-                <li><strong>Карточка релиза:</strong> правка, порядок треков, прикрепление, удаление и промо.</li>
+                <li><strong>Авто-нормализация аудио:</strong> ссылки вида <code>github.com/.../blob/...</code> переводятся в <code>assets/audio/...</code>.</li>
+                <li><strong>Обработчик ошибок плеера:</strong> сбрасывает воспроизведение и подсказывает, если путь не подошёл.</li>
+                <li><strong>Редактирование трека и релиза:</strong> обложки, порядок треков и промо.</li>
             </ul>
         </div>
     </div>
@@ -511,7 +511,7 @@
                 </select>
             </div>
             <div class="form-group"><label>Год релиза</label><input type="number" id="new-year" value="2026"></div>
-            <div class="form-group"><label>Онлайн-аудио (путь на GitHub или URL)</label><input type="text" id="new-audio" placeholder="assets/audio/ost.mp3"><div class="form-hint">Папка в репозитории: <code>assets/audio/</code></div></div>
+            <div class="form-group"><label>Онлайн-аудио (путь на GitHub или URL)</label><input type="text" id="new-audio" placeholder="assets/audio/ost.mp3"><div class="form-hint">Папка в репозитории: <code>assets/audio/</code> (ссылки <code>/blob/</code> нормализуются автоматически)</div></div>
             <div class="form-group"><label>Или локальный аудиофайл с телефона</label><input type="file" id="new-local-audio" accept="audio/*"></div>
             <div class="form-group"><label>Обложка (путь на GitHub или URL)</label><input type="text" id="new-cover" placeholder="assets/covers/ost.jpg"></div>
             <div class="form-group"><label>Или обложка из галереи (сохранится сжатой)</label><input type="file" id="new-local-cover" accept="image/*"></div>
@@ -586,6 +586,20 @@
 
     const SHUFFLE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`;
     const VERIFIED_BADGE_SVG = `<svg class="badge-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#C80C1F" d="M12 1.2l2.5 2.4 3.4-.5 1.1 3.3 3.1 1.5-.8 3.3 1.7 3-2.5 2.4.5 3.4-3.3 1.1-1.5 3.1-3.3-.8-3 1.7-2.4-2.5-3.4.5-1.1-3.3-3.1-1.5.8-3.3-1.7-3 2.5-2.4-.5-3.4 3.3-1.1 1.5-3.1 3.3.8 3-1.7z"/><path d="M7.3 12.4l3 3 6.5-6.9" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    function normalizeAudioPath(raw) {
+        const val = (raw || '').trim();
+        if (!val) return '';
+        const blobMatch = val.match(/^https?:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[^/]+\/(.+)$/i);
+        if (blobMatch) {
+            return decodeURIComponent(blobMatch[1]).replace(/^\/+/, '');
+        }
+        const rawMatch = val.match(/^https?:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/(.+)$/i);
+        if (rawMatch && window.location.protocol.startsWith('http') && window.location.hostname.endsWith('github.io')) {
+            return decodeURIComponent(rawMatch[1]).replace(/^\/+/, '');
+        }
+        return val;
+    }
 
     function renderVerifiedBadge(artist, opts = {}) {
         if (!artist || !artist.verified) return '';
@@ -716,7 +730,7 @@
             const res = await fetch('data/catalog.json', { cache: 'no-store' });
             if (!res.ok) return;
             const data = await res.json();
-            if (Array.isArray(data.tracks)) tracks = data.tracks;
+            if (Array.isArray(data.tracks)) tracks = data.tracks.map(t => ({ ...t, audioUrl: normalizeAudioPath(t.audioUrl) }));
             if (Array.isArray(data.artists)) artists = data.artists;
             if (data.library) library = { ...library, ...data.library };
             if (Array.isArray(data.history)) historyLog = data.history;
@@ -731,7 +745,7 @@
         const file = e.target.files[0]; if (!file) return;
         try {
             const data = JSON.parse(await file.text());
-            if (Array.isArray(data.tracks)) tracks = data.tracks;
+            if (Array.isArray(data.tracks)) tracks = data.tracks.map(t => ({ ...t, audioUrl: normalizeAudioPath(t.audioUrl) }));
             if (Array.isArray(data.artists)) artists = data.artists;
             if (data.library) library = { ...library, ...data.library };
             if (Array.isArray(data.history)) historyLog = data.history;
@@ -1027,7 +1041,7 @@
                 <div class="form-group">
                     <label>Путь к аудио на GitHub / URL</label>
                     <input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}" placeholder="assets/audio/track.mp3">
-                    <div class="form-hint">Рекомендуемый путь: <code>assets/audio/имя-файла.mp3</code></div>
+                    <div class="form-hint">Рекомендуемый путь: <code>assets/audio/имя-файла.m4a</code> (ссылки <code>/blob/</code> нормализуются при сохранении)</div>
                 </div>
                 <div class="form-group"><label>Или выбрать аудиофайл с телефона (для сессии)</label><input type="file" id="tr-audio-file" accept="audio/*"></div>
                 <div class="form-group"><label>Обложка (URL или путь)</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}" placeholder="assets/covers/track.jpg"></div>
@@ -1047,7 +1061,7 @@
         t.releaseType = document.getElementById('tr-type').value;
         t.year = parseInt(document.getElementById('tr-year').value, 10) || t.year || 2026;
         t.streams = Math.max(0, parseInt(document.getElementById('tr-streams').value, 10) || 0);
-        t.audioUrl = (document.getElementById('tr-audio').value || '').trim();
+        t.audioUrl = normalizeAudioPath(document.getElementById('tr-audio').value);
         t.lyrics = document.getElementById('tr-lyrics').value.trim();
 
         const audioFile = document.getElementById('tr-audio-file').files[0];
@@ -1368,11 +1382,23 @@
     function triggerLocalFileForTrack(id) { pendingLocalTrackId = id; document.getElementById('quick-local-picker').click(); }
     function playTrack(id, queueIds = null, queueLabel = null) {
         const t = tracks.find(x => x.id === id); if (!t) return;
-        const src = sessionLocalAudio[t.id] || t.audioUrl;
+        const normalizedUrl = normalizeAudioPath(t.audioUrl);
+        if (normalizedUrl !== (t.audioUrl || '').trim()) { t.audioUrl = normalizedUrl; saveData(); }
+        const src = sessionLocalAudio[t.id] || normalizedUrl;
         if (!src) { if (confirm(`Для «${t.title}» нет аудио. Открыть редактор трека, чтобы указать assets/audio/... или файл?`)) openTrackEditor(t.id); return; }
         if (Array.isArray(queueIds) && queueIds.length) { activeQueueIds = queueIds; activeQueueLabel = queueLabel || 'Очередь'; }
         t.streams += 1; currentTrack = t; isPlaying = true; recordHistory(t);
-        audioEl.src = src; audioEl.play().catch(() => {});
+        document.getElementById('seek-bar').value = 0;
+        document.getElementById('time-current').textContent = '0:00';
+        document.getElementById('time-total').textContent = '0:00';
+        audioEl.src = src;
+        audioEl.load();
+        audioEl.play().catch(() => {
+            isPlaying = false;
+            document.getElementById('play-pause-btn').textContent = '▶';
+            document.getElementById('player-artist').textContent = 'Не удалось запустить аудио — проверь путь';
+            renderVinylShelf();
+        });
         document.getElementById('player-title').textContent = t.title;
         document.getElementById('player-artist').textContent = `${t.artist} • ${t.streams.toLocaleString()}`;
         document.getElementById('play-pause-btn').textContent = '⏸';
@@ -1381,7 +1407,7 @@
         renderVinylShelf(); renderCharts();
         if (document.getElementById('view-release').classList.contains('active')) renderReleasePage();
     }
-    function togglePlay() { if (!currentTrack) { if (tracks.length) playTrack(tracks[0].id); return; } isPlaying = !isPlaying; document.getElementById('play-pause-btn').textContent = isPlaying ? '⏸' : '▶'; isPlaying ? audioEl.play() : audioEl.pause(); renderVinylShelf(); }
+    function togglePlay() { if (!currentTrack) { if (tracks.length) playTrack(tracks[0].id); return; } isPlaying = !isPlaying; document.getElementById('play-pause-btn').textContent = isPlaying ? '⏸' : '▶'; isPlaying ? audioEl.play().catch(() => {}) : audioEl.pause(); renderVinylShelf(); }
     function nextTrack() {
         const q = getActiveQueueTracks(); if (!q.length) return;
         if (shuffleMode && q.length > 1) { const pool = q.filter(t => !currentTrack || t.id !== currentTrack.id); playTrack(pool[Math.floor(Math.random() * pool.length)].id); return; }
@@ -1393,18 +1419,27 @@
         const idx = currentTrack ? q.findIndex(t => t.id === currentTrack.id) : 1;
         playTrack(q[(idx - 1 + q.length) % q.length].id);
     }
-    audioEl.addEventListener('timeupdate', () => { if (!audioEl.duration) return; document.getElementById('seek-bar').value = (audioEl.currentTime / audioEl.duration) * 100; document.getElementById('time-current').textContent = fmt(audioEl.currentTime); document.getElementById('time-total').textContent = fmt(audioEl.duration); });
+    audioEl.addEventListener('loadedmetadata', () => { if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) document.getElementById('time-total').textContent = fmt(audioEl.duration); });
+    audioEl.addEventListener('timeupdate', () => { if (!Number.isFinite(audioEl.duration) || !audioEl.duration) return; document.getElementById('seek-bar').value = (audioEl.currentTime / audioEl.duration) * 100; document.getElementById('time-current').textContent = fmt(audioEl.currentTime); document.getElementById('time-total').textContent = fmt(audioEl.duration); });
+    audioEl.addEventListener('error', () => {
+        isPlaying = false;
+        document.getElementById('play-pause-btn').textContent = '▶';
+        document.getElementById('time-total').textContent = '0:00';
+        document.getElementById('player-artist').textContent = currentTrack ? `${currentTrack.artist} • ошибка аудио` : 'Ошибка загрузки аудио';
+        renderVinylShelf();
+    });
     audioEl.addEventListener('ended', () => { if (repeatMode === 'one' && currentTrack) { playTrack(currentTrack.id); return; } nextTrack(); });
-    function seekAudio(v) { if (currentTrack && audioEl.duration) audioEl.currentTime = (v / 100) * audioEl.duration; }
+    function seekAudio(v) { if (currentTrack && Number.isFinite(audioEl.duration) && audioEl.duration > 0) audioEl.currentTime = (v / 100) * audioEl.duration; }
     function fmt(s) { const m = Math.floor(s / 60), sec = Math.floor(s % 60); return `${m}:${sec < 10 ? '0' : ''}${sec}`; }
     async function addNewTrack() {
         const title = document.getElementById('new-title').value.trim(), artistName = document.getElementById('new-artist').value.trim();
         if (!title || !artistName) return alert('Укажите название трека и артиста.');
         const id = Date.now(), localAudio = document.getElementById('new-local-audio').files[0], localCover = document.getElementById('new-local-cover').files[0];
         let coverUrl = document.getElementById('new-cover').value.trim();
+        const audioUrl = normalizeAudioPath(document.getElementById('new-audio').value);
         if (localAudio) sessionLocalAudio[id] = URL.createObjectURL(localAudio);
         if (localCover) { try { coverUrl = await compressImageToDataUrl(localCover); sessionLocalCover[id] = coverUrl; } catch { sessionLocalCover[id] = URL.createObjectURL(localCover); } }
-        tracks.push({ id, title, artist: artistName, album: document.getElementById('new-album').value.trim() || 'Single', releaseType: document.getElementById('new-release-type').value, year: parseInt(document.getElementById('new-year').value) || 2026, audioUrl: document.getElementById('new-audio').value.trim(), coverUrl, streams: parseInt(document.getElementById('new-streams').value) || 1, lyrics: document.getElementById('new-lyrics').value.trim() });
+        tracks.push({ id, title, artist: artistName, album: document.getElementById('new-album').value.trim() || 'Single', releaseType: document.getElementById('new-release-type').value, year: parseInt(document.getElementById('new-year').value) || 2026, audioUrl, coverUrl, streams: parseInt(document.getElementById('new-streams').value) || 1, lyrics: document.getElementById('new-lyrics').value.trim() });
         ensureArtist(artistName, coverUrl || ''); saveData();
         ['new-title','new-artist','new-album','new-audio','new-cover','new-lyrics'].forEach(k => document.getElementById(k).value = '');
         goHome();
