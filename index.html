@@ -74,7 +74,6 @@
             padding-bottom: calc(204px + env(safe-area-inset-bottom));
         }
 
-        /* Экран загрузки v0.7 */
         .mmusic-splash {
             position: fixed;
             inset: 0;
@@ -138,7 +137,7 @@
         .btn-pill-outline { background: var(--bg-card); color: var(--text-dark); border: 1px solid var(--border-soft); padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
         .btn-pill-danger { background: rgba(200, 12, 31, 0.12); color: #C80C1F; border: 1px solid rgba(200, 12, 31, 0.35); padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
         .upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
-        .upload-status { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .upload-status { font-size: 11px; color: var(--text-muted); font-weight: 600; word-break: break-all; }
 
         .search-box { display: flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; }
         .search-box input { flex: 1; border: none; background: transparent; color: var(--text-dark); font-size: 14px; outline: none; }
@@ -382,7 +381,7 @@
 
     <div class="drawer-footer">
         <div class="drawer-version">MMusic v0.7</div>
-        <div class="drawer-version-sub">Прямая загрузка в GitHub assets/, анимация запуска и кадрирование фото.</div>
+        <div class="drawer-version-sub">Прямая загрузка в GitHub assets/ во всех редакторах и автосинк каталога.</div>
     </div>
 </aside>
 
@@ -428,10 +427,9 @@
         <div class="note-card">
             <div class="note-title">Обновление MMusic v0.7</div>
             <ul class="note-list">
-                <li><strong>Прямой аплоад в GitHub:</strong> отправка аудио и обложек в <code>assets/</code> из формы релиза.</li>
-                <li><strong>Анимация запуска:</strong> вишни, нотки и побуквенное появление логотипа раз за сессию.</li>
-                <li><strong>Кадрирование фото:</strong> выбор позиции аватара и баннера в редакторе артиста.</li>
-                <li><strong>Коллажи ручных плейлистов:</strong> сетка 2×2 из обложек треков при отсутствии своей обложки.</li>
+                <li><strong>GitHub Upload везде:</strong> загрузка аудио, обложек, аватаров и баннеров из любого редактора.</li>
+                <li><strong>Перенос base64:</strong> можно залить старую обложку из редактора релиза прямо в <code>assets/covers/</code>.</li>
+                <li><strong>Автосинк каталога:</strong> <code>data/catalog.json</code> обновляется после публикаций и правок.</li>
             </ul>
         </div>
     </div>
@@ -466,13 +464,13 @@
         <div class="form-card">
             <div style="font-family:var(--serif);font-size:17px;font-weight:700">GitHub Upload (прямо в assets/)</div>
             <div class="form-hint">Токен хранится только в <code>localStorage</code> этого браузера. Нужен Fine-grained PAT с правами Contents: Read &amp; write.</div>
-            <div class="form-group"><label>Owner (логин / аккаунт)</label><input type="text" id="gh-owner" placeholder="marchstarsen"></div>
-            <div class="form-group"><label>Repo (имя репозитория)</label><input type="text" id="gh-repo" placeholder="mmusic"></div>
+            <div class="form-group"><label>Owner (логин / аккаунт)</label><input type="text" id="gh-owner" placeholder="luniska366-bot"></div>
+            <div class="form-group"><label>Repo (имя репозитория)</label><input type="text" id="gh-repo" placeholder="MMUSIC"></div>
             <div class="form-group"><label>Branch (ветка)</label><input type="text" id="gh-branch" placeholder="main"></div>
             <div class="form-group"><label>GitHub Token</label><input type="password" id="gh-token" placeholder="github_pat_..."></div>
             <div class="form-group" style="flex-direction:row;align-items:center;gap:8px">
                 <input type="checkbox" id="gh-sync-catalog" style="width:auto">
-                <label for="gh-sync-catalog" style="margin:0">Автообновлять <code>data/catalog.json</code> при публикации релиза</label>
+                <label for="gh-sync-catalog" style="margin:0">Автообновлять <code>data/catalog.json</code> при публикациях и правках</label>
             </div>
             <div class="upload-row">
                 <button class="btn-cherry" onclick="saveGitHubConfig()">Сохранить GitHub</button>
@@ -554,7 +552,7 @@
                 <input type="text" id="new-audio" placeholder="assets/audio/ost.mp3">
                 <input type="file" id="new-local-audio" accept="audio/*">
                 <div class="upload-row">
-                    <button type="button" class="btn-pill-outline" onclick="uploadSelectedToGitHub('audio')">⬆ Загрузить аудио в assets/audio/</button>
+                    <button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('new-local-audio','new-audio','audio-upload-status','audio')">⬆ Загрузить аудио в assets/audio/</button>
                     <span class="upload-status" id="audio-upload-status"></span>
                 </div>
             </div>
@@ -563,7 +561,7 @@
                 <input type="text" id="new-cover" placeholder="assets/covers/ost.jpg">
                 <input type="file" id="new-local-cover" accept="image/*">
                 <div class="upload-row">
-                    <button type="button" class="btn-pill-outline" onclick="uploadSelectedToGitHub('cover')">⬆ Загрузить обложку в assets/covers/</button>
+                    <button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('new-local-cover','new-cover','cover-upload-status','cover')">⬆ Загрузить обложку в assets/covers/</button>
                     <span class="upload-status" id="cover-upload-status"></span>
                 </div>
             </div>
@@ -640,7 +638,7 @@
     const SHUFFLE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`;
     const VERIFIED_BADGE_SVG = `<svg class="badge-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#C80C1F" d="M12 1.2l2.5 2.4 3.4-.5 1.1 3.3 3.1 1.5-.8 3.3 1.7 3-2.5 2.4.5 3.4-3.3 1.1-1.5 3.1-3.3-.8-3 1.7-2.4-2.5-3.4.5-1.1-3.3-3.1-1.5.8-3.3-1.7-3 2.5-2.4-.5-3.4 3.3-1.1 1.5-3.1 3.3.8 3-1.7z"/><path d="M7.3 12.4l3 3 6.5-6.9" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-    let ghConfig = JSON.parse(localStorage.getItem(KEY_GH) || 'null') || { owner: '', repo: '', branch: 'main', token: '', syncCatalog: false };
+    let ghConfig = JSON.parse(localStorage.getItem(KEY_GH) || 'null') || { owner: 'luniska366-bot', repo: 'MMUSIC', branch: 'main', token: '', syncCatalog: true };
 
     function loadGitHubInputs() {
         const o = document.getElementById('gh-owner');
@@ -676,11 +674,21 @@
         }
         return btoa(bin);
     }
-    function slugFileName(name = 'file') {
+    function slugFileName(name = 'file', fallbackExt = '') {
         const parts = String(name).split('.');
-        const ext = parts.length > 1 ? '.' + parts.pop().toLowerCase().replace(/[^a-z0-9]/g, '') : '';
-        const base = parts.join('.').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'track';
+        let ext = parts.length > 1 ? '.' + parts.pop().toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+        if (!ext && fallbackExt) ext = fallbackExt;
+        const base = parts.join('.').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
         return `${Date.now()}-${base.slice(0, 32)}${ext}`;
+    }
+    function dataUrlToBytes(dataUrl) {
+        const m = String(dataUrl || '').match(/^data:([^;]+);base64,(.+)$/);
+        if (!m) return null;
+        const raw = atob(m[2]);
+        const bytes = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        const ext = m[1].includes('png') ? '.png' : m[1].includes('webp') ? '.webp' : '.jpg';
+        return { bytes, ext };
     }
     async function githubPutFile(repoPath, base64Content, message) {
         if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
@@ -707,32 +715,47 @@
         }
         return res.json();
     }
-    async function uploadSelectedToGitHub(kind) {
+    async function uploadInputToGitHub(fileInputId, targetInputId, statusId, kind) {
+        const fileInput = document.getElementById(fileInputId);
+        const targetInput = document.getElementById(targetInputId);
+        const statusEl = statusId ? document.getElementById(statusId) : null;
         const isAudio = kind === 'audio';
-        const fileInput = document.getElementById(isAudio ? 'new-local-audio' : 'new-local-cover');
-        const targetInput = document.getElementById(isAudio ? 'new-audio' : 'new-cover');
-        const statusEl = document.getElementById(isAudio ? 'audio-upload-status' : 'cover-upload-status');
-        const file = fileInput.files[0];
-        if (!file) return alert(isAudio ? 'Сначала выберите аудиофайл.' : 'Сначала выберите картинку.');
+        const folder = kind === 'audio' ? 'assets/audio' : kind === 'artist' ? 'assets/artists' : 'assets/covers';
+        const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+        const currentVal = (targetInput && targetInput.value || '').trim();
+
         try {
-            statusEl.textContent = 'Загрузка...';
-            let bytes;
-            if (!isAudio && file.size > 600_000) {
-                const compressed = await compressImageToDataUrl(file, 960, 0.82);
-                const raw = atob(compressed.split(',')[1]);
-                bytes = new Uint8Array(raw.length);
-                for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+            if (statusEl) statusEl.textContent = 'Загрузка...';
+            let bytes, fileName = `${kind}.jpg`, fallbackExt = '.jpg';
+
+            if (file) {
+                fileName = file.name;
+                if (!isAudio && file.size > 600_000) {
+                    const compressed = await compressImageToDataUrl(file, 960, 0.82);
+                    const parsed = dataUrlToBytes(compressed);
+                    bytes = parsed.bytes;
+                    fallbackExt = parsed.ext;
+                } else {
+                    bytes = new Uint8Array(await file.arrayBuffer());
+                }
+            } else if (!isAudio && currentVal.startsWith('data:image/')) {
+                const parsed = dataUrlToBytes(currentVal);
+                if (!parsed) throw new Error('Некорректный base64.');
+                bytes = parsed.bytes;
+                fallbackExt = parsed.ext;
             } else {
-                bytes = new Uint8Array(await file.arrayBuffer());
+                throw new Error(isAudio ? 'Сначала выберите аудиофайл.' : 'Сначала выберите картинку.');
             }
-            const folder = isAudio ? 'assets/audio' : 'assets/covers';
-            const repoPath = `${folder}/${slugFileName(file.name)}`;
+
+            const repoPath = `${folder}/${slugFileName(fileName, fallbackExt)}`;
             await githubPutFile(repoPath, bytesToBase64(bytes), `MMusic v0.7: upload ${repoPath}`);
-            targetInput.value = repoPath;
-            statusEl.textContent = `Готово: ${repoPath}`;
+            if (targetInput) targetInput.value = repoPath;
+            if (statusEl) statusEl.textContent = `Готово: ${repoPath}`;
+            return repoPath;
         } catch (e) {
-            statusEl.textContent = 'Ошибка';
+            if (statusEl) statusEl.textContent = 'Ошибка';
             alert(`Не удалось загрузить в GitHub: ${e.message}`);
+            return '';
         }
     }
     async function syncCatalogToGitHub() {
@@ -839,6 +862,7 @@
         uiPrefs.headerLogoUrl = url;
         localStorage.setItem(KEY_UI, JSON.stringify(uiPrefs));
         applyHeaderLogo();
+        await syncCatalogToGitHub();
         alert('Логотип шапки обновлён.');
     }
 
@@ -1141,10 +1165,10 @@
     function openCreateTrackInReleaseModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         collabState.releaseNew = []; collabOpenPicker.releaseNew = false;
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Новый трек в «${escapeAttr(rel.title)}»</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-hint" style="margin-bottom:12px">Артист: <strong>${escapeAttr(rel.artist)}</strong> • ${escapeAttr(rel.type)} • ${rel.year}</div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Название трека *</label><input id="rel-new-title" placeholder="Например: Intro / Track 2"></div><div id="rel-new-collab-host">${renderCollabPickerHtml('releaseNew')}</div><div class="form-group"><label>Путь к аудио на GitHub / URL</label><input id="rel-new-audio" placeholder="assets/audio/track.mp3"></div><div class="form-group"><label>Или локальный аудиофайл (для сессии)</label><input type="file" id="rel-new-local-audio" accept="audio/*"></div><div class="form-group"><label>Стартовые прослушивания</label><input type="number" id="rel-new-streams" value="1"></div><div class="form-group"><label>Своя обложка</label><input id="rel-new-cover" value="${escapeAttr(rel.cover || '')}" placeholder="assets/covers/track.jpg"></div><div class="form-group"><label>Текст / заметка</label><textarea id="rel-new-lyrics" rows="2"></textarea></div><button class="btn-cherry" onclick="saveNewTrackInRelease()">Добавить в релиз</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Новый трек в «${escapeAttr(rel.title)}»</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-hint" style="margin-bottom:12px">Артист: <strong>${escapeAttr(rel.artist)}</strong> • ${escapeAttr(rel.type)} • ${rel.year}</div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Название трека *</label><input id="rel-new-title" placeholder="Например: Intro / Track 2"></div><div id="rel-new-collab-host">${renderCollabPickerHtml('releaseNew')}</div><div class="form-group"><label>Аудио (путь на GitHub или URL)</label><input id="rel-new-audio" placeholder="assets/audio/track.mp3"><input type="file" id="rel-new-local-audio" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-new-local-audio','rel-new-audio','rel-new-audio-status','audio')">⬆ Загрузить аудио в assets/audio/</button><span class="upload-status" id="rel-new-audio-status"></span></div></div><div class="form-group"><label>Стартовые прослушивания</label><input type="number" id="rel-new-streams" value="1"></div><div class="form-group"><label>Своя обложка</label><input id="rel-new-cover" value="${escapeAttr(rel.cover || '')}" placeholder="assets/covers/track.jpg"><input type="file" id="rel-new-local-cover" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-new-local-cover','rel-new-cover','rel-new-cover-status','cover')">⬆ Загрузить обложку в assets/covers/</button><span class="upload-status" id="rel-new-cover-status"></span></div></div><div class="form-group"><label>Текст / заметка</label><textarea id="rel-new-lyrics" rows="2"></textarea></div><button class="btn-cherry" onclick="saveNewTrackInRelease()">Добавить в релиз</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
-    function saveNewTrackInRelease() {
+    async function saveNewTrackInRelease() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const title = (document.getElementById('rel-new-title').value || '').trim(); if (!title) return alert('Введите название трека.');
         const id = Date.now(), audioUrl = normalizeAudioPath(document.getElementById('rel-new-audio').value), localAudio = document.getElementById('rel-new-local-audio').files[0];
@@ -1156,13 +1180,14 @@
         const featuredArtists = [...collabState.releaseNew];
         tracks.push({ id, title, artist: rel.artist, featuredArtists, album: rel.title, releaseType: rel.type, year: rel.year, releaseOrder: maxOrder + 1, audioUrl, coverUrl, streams, lyrics });
         ensureArtist(rel.artist, coverUrl); featuredArtists.forEach(f => ensureArtist(f, ''));
-        saveData(); closeModal(); renderReleasePage(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
+        saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
     }
     function openReleaseEditor() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const commonFeats = rel.tracks.length && rel.tracks.every(t => JSON.stringify(getTrackFeats(t)) === JSON.stringify(getTrackFeats(rel.tracks[0]))) ? [...getTrackFeats(rel.tracks[0])] : [];
         collabState.releaseEdit = commonFeats; collabOpenPicker.releaseEdit = false;
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать релиз</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Название релиза</label><input id="rel-title" value="${escapeAttr(rel.title)}"></div><div class="form-group"><label>Артист</label><input id="rel-artist" value="${escapeAttr(rel.artist)}"></div><div id="rel-ed-collab-host">${renderCollabPickerHtml('releaseEdit', 'Коллаборация (feat.) для треков релиза')}</div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-feats" style="width:auto"><label for="rel-apply-feats" style="margin:0">Применить выбранные фиты ко всем трекам релиза</label></div><div class="form-group"><label>Тип релиза</label><select id="rel-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}</select></div><div class="form-group"><label>Год</label><input type="number" id="rel-year" value="${escapeAttr(rel.year || 2026)}"></div><div class="form-group"><label>Обложка (URL или путь)</label><input id="rel-cover" value="${escapeAttr(rel.cover || '')}"></div><div class="form-group"><label>Или загрузить обложку</label><input type="file" id="rel-cover-file" accept="image/*"></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-all" checked style="width:auto"><label for="rel-apply-all" style="margin:0">Применить обложку ко всем трекам релиза</label></div><button class="btn-cherry" onclick="saveReleaseEditor()">Сохранить изменения</button></div>`;
+        const isBase64 = String(rel.cover || '').startsWith('data:image/');
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать релиз</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Название релиза</label><input id="rel-title" value="${escapeAttr(rel.title)}"></div><div class="form-group"><label>Артист</label><input id="rel-artist" value="${escapeAttr(rel.artist)}"></div><div id="rel-ed-collab-host">${renderCollabPickerHtml('releaseEdit', 'Коллаборация (feat.) для треков релиза')}</div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-feats" style="width:auto"><label for="rel-apply-feats" style="margin:0">Применить выбранные фиты ко всем трекам релиза</label></div><div class="form-group"><label>Тип релиза</label><select id="rel-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}</select></div><div class="form-group"><label>Год</label><input type="number" id="rel-year" value="${escapeAttr(rel.year || 2026)}"></div><div class="form-group"><label>Обложка (URL или путь)</label><input id="rel-cover" value="${escapeAttr(rel.cover || '')}"><input type="file" id="rel-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-cover-file','rel-cover','rel-cover-status','cover')">⬆ Загрузить обложку в assets/covers/</button><span class="upload-status" id="rel-cover-status">${isBase64 ? 'Сейчас base64 — можно залить в GitHub' : ''}</span></div></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-all" checked style="width:auto"><label for="rel-apply-all" style="margin:0">Применить обложку ко всем трекам релиза</label></div><button class="btn-cherry" onclick="saveReleaseEditor()">Сохранить изменения</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveReleaseEditor() {
@@ -1191,16 +1216,16 @@
             activeReleaseKey = newKey;
         }
         ensureArtist(newArtist, newCover || ''); if (applyFeats) chosenFeats.forEach(f => ensureArtist(f, ''));
-        saveData(); closeModal(); renderReleasePage(); renderCharts(); renderArtistsGrid();
+        saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); renderArtistsGrid();
     }
-    function moveReleaseTrack(trackId, delta) {
+    async function moveReleaseTrack(trackId, delta) {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const ordered = [...rel.tracks].sort((a, b) => getReleaseTrackOrder(a) - getReleaseTrackOrder(b) || b.streams - a.streams);
         ordered.forEach((t, i) => { t.releaseOrder = i; });
         const idx = ordered.findIndex(t => t.id === trackId), targetIdx = idx + delta;
         if (idx < 0 || targetIdx < 0 || targetIdx >= ordered.length) return;
         const tmp = ordered[idx].releaseOrder; ordered[idx].releaseOrder = ordered[targetIdx].releaseOrder; ordered[targetIdx].releaseOrder = tmp;
-        saveData(); renderReleasePage();
+        saveData(); await syncCatalogToGitHub(); renderReleasePage();
     }
     function openAttachTrackModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
@@ -1208,13 +1233,13 @@
         document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">Прикрепить готовый трек</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>${candidates.length ? candidates.map(t => `<div class="release-row"><div style="flex:1;min-width:0"><div style="font-weight:700">${escapeAttr(t.title)}</div><div class="track-sub">${escapeAttr(t.artist)} • сейчас в: ${escapeAttr(t.album || 'Single')}</div></div><button class="btn-cherry" onclick="attachTrackToRelease(${t.id})">+</button></div>`).join('') : '<p style="color:var(--text-muted)">Все треки каталога уже в этом релизе.</p>'}`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
-    function attachTrackToRelease(trackId) {
+    async function attachTrackToRelease(trackId) {
         const rel = getAllReleasesMap().get(activeReleaseKey), t = tracks.find(x => x.id === trackId); if (!rel || !t) return;
         t.album = rel.title; t.artist = rel.artist; t.releaseType = rel.type; t.year = rel.year; t.releaseOrder = rel.tracks.length;
         if (!t.coverUrl && rel.cover) t.coverUrl = rel.cover;
-        saveData(); closeModal(); renderReleasePage(); renderCharts();
+        saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts();
     }
-    function deleteCurrentRelease() {
+    async function deleteCurrentRelease() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         if (!confirm(`Удалить релиз «${rel.title}» (${rel.tracks.length} трек(ов)) целиком?`)) return;
         const removeIds = new Set(rel.tracks.map(t => t.id));
@@ -1224,7 +1249,7 @@
         customPlaylists.forEach(pl => { pl.trackIds = pl.trackIds.filter(id => !removeIds.has(id)); });
         delete promos[rel.key];
         if (currentTrack && removeIds.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = 'Выберите композицию'; document.getElementById('player-artist').textContent = 'MMusic v0.7'; document.getElementById('play-pause-btn').textContent = '▶'; }
-        saveData(); goHome();
+        saveData(); await syncCatalogToGitHub(); goHome();
     }
     function openReleasePromoModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
@@ -1232,20 +1257,20 @@
         document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">📣 Реклама: ${escapeAttr(rel.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Формат кампании</label><select id="promo-campaign"><option value="Баннер на главной">Баннер на главной</option><option value="Продвижение в Топ-чарт">Продвижение в Топ-чарт</option><option value="Таргет по фан-базе">Таргет по фан-базе</option><option value="Большой релизный пуш">Большой релизный пуш</option></select></div><div class="form-group"><label>Буст прослушиваний на каждый трек</label><input type="number" id="promo-boost" value="${p.boostPerTrack || 1500}" min="0" step="100"></div><button class="btn-cherry" onclick="launchReleasePromo()">Запустить промо</button>${p.active ? `<button class="btn-pill-danger" onclick="stopReleasePromo()">Остановить кампанию (снять PROMO)</button>` : ''}</div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
-    function launchReleasePromo() {
+    async function launchReleasePromo() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const campaign = document.getElementById('promo-campaign').value, boost = Math.max(0, parseInt(document.getElementById('promo-boost').value, 10) || 0);
         rel.tracks.forEach(t => { t.streams = (Number(t.streams) || 0) + boost; });
         const prevBoost = (promos[rel.key] && promos[rel.key].totalBoost) || 0;
         promos[rel.key] = { active: true, campaign, boostPerTrack: boost, totalBoost: prevBoost + boost * rel.tracks.length, updatedAt: new Date().toLocaleDateString('ru-RU') };
-        saveData(); closeModal(); renderReleasePage(); renderCharts(); renderVinylShelf();
+        saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); renderVinylShelf();
     }
-    function stopReleasePromo() { if (!activeReleaseKey || !promos[activeReleaseKey]) return; promos[activeReleaseKey].active = false; saveData(); closeModal(); renderReleasePage(); renderCharts(); }
+    async function stopReleasePromo() { if (!activeReleaseKey || !promos[activeReleaseKey]) return; promos[activeReleaseKey].active = false; saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); }
 
     function openTrackEditor(id) {
         const t = tracks.find(x => x.id === id); if (!t) return;
         collabState.trackEdit = [...getTrackFeats(t)]; collabOpenPicker.trackEdit = false;
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать трек</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Название трека</label><input id="tr-title" value="${escapeAttr(t.title)}"></div><div class="form-group"><label>Артист</label><input id="tr-artist" value="${escapeAttr(t.artist)}"></div><div id="tr-collab-host">${renderCollabPickerHtml('trackEdit')}</div><div class="form-group"><label>Релиз (альбом / сингл / саундтрек)</label><input id="tr-album" value="${escapeAttr(t.album || 'Single')}"></div><div class="form-group"><label>Тип релиза</label><select id="tr-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${(t.releaseType || 'Сингл') === tp ? 'selected' : ''}>${tp}</option>`).join('')}</select></div><div class="form-group"><label>Год</label><input type="number" id="tr-year" value="${escapeAttr(t.year || 2026)}"></div><div class="form-group"><label>Прослушивания</label><input type="number" id="tr-streams" value="${escapeAttr(t.streams || 0)}"></div><div class="form-group"><label>Путь к аудио на GitHub / URL</label><input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}" placeholder="assets/audio/track.mp3"></div><div class="form-group"><label>Или выбрать аудиофайл с телефона (для сессии)</label><input type="file" id="tr-audio-file" accept="audio/*"></div><div class="form-group"><label>Обложка (URL или путь)</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}" placeholder="assets/covers/track.jpg"></div><div class="form-group"><label>Или загрузить обложку из галереи</label><input type="file" id="tr-cover-file" accept="image/*"></div><div class="form-group"><label>Текст / заметка</label><textarea id="tr-lyrics" rows="3">${escapeAttr(t.lyrics || '')}</textarea></div><button class="btn-cherry" onclick="saveTrackEditor(${t.id})">Сохранить трек</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать трек</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Название трека</label><input id="tr-title" value="${escapeAttr(t.title)}"></div><div class="form-group"><label>Артист</label><input id="tr-artist" value="${escapeAttr(t.artist)}"></div><div id="tr-collab-host">${renderCollabPickerHtml('trackEdit')}</div><div class="form-group"><label>Релиз (альбом / сингл / саундтрек)</label><input id="tr-album" value="${escapeAttr(t.album || 'Single')}"></div><div class="form-group"><label>Тип релиза</label><select id="tr-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${(t.releaseType || 'Сингл') === tp ? 'selected' : ''}>${tp}</option>`).join('')}</select></div><div class="form-group"><label>Год</label><input type="number" id="tr-year" value="${escapeAttr(t.year || 2026)}"></div><div class="form-group"><label>Прослушивания</label><input type="number" id="tr-streams" value="${escapeAttr(t.streams || 0)}"></div><div class="form-group"><label>Путь к аудио на GitHub / URL</label><input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}" placeholder="assets/audio/track.mp3"><input type="file" id="tr-audio-file" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-audio-file','tr-audio','tr-audio-status','audio')">⬆ Загрузить аудио в assets/audio/</button><span class="upload-status" id="tr-audio-status"></span></div></div><div class="form-group"><label>Обложка (URL или путь)</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}" placeholder="assets/covers/track.jpg"><input type="file" id="tr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-cover-file','tr-cover','tr-cover-status','cover')">⬆ Загрузить обложку в assets/covers/</button><span class="upload-status" id="tr-cover-status"></span></div></div><div class="form-group"><label>Текст / заметка</label><textarea id="tr-lyrics" rows="3">${escapeAttr(t.lyrics || '')}</textarea></div><button class="btn-cherry" onclick="saveTrackEditor(${t.id})">Сохранить трек</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveTrackEditor(id) {
@@ -1266,7 +1291,7 @@
         if (coverFile) { try { coverUrl = await compressImageToDataUrl(coverFile, 720, 0.78); sessionLocalCover[t.id] = coverUrl; } catch { sessionLocalCover[t.id] = URL.createObjectURL(coverFile); } }
         t.coverUrl = coverUrl;
         ensureArtist(t.artist, coverUrl || ''); t.featuredArtists.forEach(f => ensureArtist(f, ''));
-        saveData(); closeModal(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
+        saveData(); await syncCatalogToGitHub(); closeModal(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
         if (document.getElementById('view-track').classList.contains('active')) openTrackPage(t.id);
         if (document.getElementById('view-release').classList.contains('active')) renderReleasePage();
         if (document.getElementById('view-artist').classList.contains('active')) renderArtistPage();
@@ -1330,7 +1355,7 @@
     function createCustomPlaylist() { const title = (document.getElementById('new-playlist-title')?.value || '').trim(); if (!title) return alert('Введите название плейлиста.'); customPlaylists.unshift({ id: Date.now(), title, coverUrl: '', trackIds: [] }); saveData(); renderLibrary(); }
     function openCustomPlaylistCoverEditor(pid) {
         const pl = customPlaylists.find(p => p.id === pid); if (!pl) return;
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">Обложка: ${escapeAttr(pl.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>URL или путь (оставьте пустым для авто-коллажа)</label><input id="cpl-cover-url" value="${escapeAttr(pl.coverUrl || '')}"></div><div class="form-group"><label>Или загрузить с телефона</label><input type="file" id="cpl-cover-file" accept="image/*"></div><button class="btn-cherry" onclick="saveCustomPlaylistCover(${pid})">Сохранить</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">Обложка: ${escapeAttr(pl.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>URL или путь (оставьте пустым для авто-коллажа)</label><input id="cpl-cover-url" value="${escapeAttr(pl.coverUrl || '')}"></div><div class="form-group"><label>Или загрузить с телефона</label><input type="file" id="cpl-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('cpl-cover-file','cpl-cover-url','cpl-cover-status','cover')">⬆ Загрузить в assets/covers/</button><span class="upload-status" id="cpl-cover-status"></span></div></div><button class="btn-cherry" onclick="saveCustomPlaylistCover(${pid})">Сохранить</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveCustomPlaylistCover(pid) {
@@ -1338,7 +1363,7 @@
         let url = (document.getElementById('cpl-cover-url').value || '').trim();
         const file = document.getElementById('cpl-cover-file').files[0];
         if (file) { try { url = await compressImageToDataUrl(file, 480, 0.8); } catch {} }
-        pl.coverUrl = url; saveData(); closeModal(); renderLibrary();
+        pl.coverUrl = url; saveData(); await syncCatalogToGitHub(); closeModal(); renderLibrary();
     }
     function addTrackToCustomPlaylist(pid, tid) { const pl = customPlaylists.find(p => p.id === pid); if (!pl) return; if (!pl.trackIds.includes(tid)) pl.trackIds.push(tid); saveData(); closeModal(); if (document.getElementById('view-library').classList.contains('active')) renderLibrary(); }
     function removeTrackFromCustomPlaylist(pid, tid) { const pl = customPlaylists.find(p => p.id === pid); if (!pl) return; pl.trackIds = pl.trackIds.filter(id => id !== tid); saveData(); renderLibrary(); }
@@ -1391,13 +1416,13 @@
         const plCover = useCollage ? '' : getArtistPlaylistCover(artist, playlist);
         return `<div class="playlist-card" onclick="openPlaylistPage(${idx})"><div class="playlist-cover" style="${plCover ? `background-image:url('${escapeAttr(plCover)}')` : ''}">${collageHtml}<div class="playlist-cover-caption">${escapeAttr(playlist.title)}</div></div><div style="font-size:12px;color:var(--text-muted)">${escapeAttr(playlist.desc || '')}</div></div>`;
     }
-    function addConcert() {
+    async function addConcert() {
         const artist = ensureArtist(activeArtistName), title = document.getElementById('gig-title').value.trim();
         if (!title) return alert('Укажите название шоу.');
         artist.concerts.unshift({ id: Date.now(), title, venue: document.getElementById('gig-venue').value.trim(), date: document.getElementById('gig-date').value.trim() || '2026-12-31', kind: document.getElementById('gig-kind').value, status: document.getElementById('gig-status').value, award: document.getElementById('gig-award').value.trim(), setlist: document.getElementById('gig-setlist').value.trim() });
-        saveData(); renderArtistPage();
+        saveData(); await syncCatalogToGitHub(); renderArtistPage();
     }
-    function toggleConcertStatus(id) { const g = ensureArtist(activeArtistName).concerts.find(x => x.id === id); if (!g) return; g.status = g.status === 'upcoming' ? 'past' : 'upcoming'; saveData(); renderArtistPage(); }
+    async function toggleConcertStatus(id) { const g = ensureArtist(activeArtistName).concerts.find(x => x.id === id); if (!g) return; g.status = g.status === 'upcoming' ? 'past' : 'upcoming'; saveData(); await syncCatalogToGitHub(); renderArtistPage(); }
     function getPlaylistTracks(artist, playlist) {
         const own = tracks.filter(t => trackInvolvesArtist(t, artist.name)).sort((a, b) => b.streams - a.streams);
         if (playlist.isAuto) return playlist.id === 'radio' ? [...own].reverse() : own;
@@ -1488,13 +1513,13 @@
     }
     function openArtistEditor() {
         const a = ensureArtist(activeArtistName);
-        document.getElementById('modal-sheet').innerHTML = `<h3 style="font-family:var(--serif);color:var(--text-dark);margin-bottom:12px">Редактор профиля: ${escapeAttr(a.name)}</h3><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Аватар</label><input id="ed-avatar" value="${escapeAttr(a.avatarUrl || '')}"></div><div class="form-group"><label>Кадрирование аватара</label><select id="ed-avatar-pos">${renderPosOptions(a.avatarPosition || 'center 20%')}</select></div><div class="form-group"><label>Баннер</label><input id="ed-banner" value="${escapeAttr(a.bannerUrl || '')}"></div><div class="form-group"><label>Кадрирование баннера</label><select id="ed-banner-pos">${renderPosOptions(a.bannerPosition || 'center 22%')}</select></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="ed-verified" ${a.verified ? 'checked' : ''} style="width:auto"><label for="ed-verified" style="margin:0">Подтверждён</label></div><div class="form-group"><label>Своё лого для галочки (URL)</label><input id="ed-badge" value="${escapeAttr(a.badgeIconUrl || '')}"></div><div class="form-group"><label>Или загрузить лого галочки</label><input type="file" id="ed-badge-file" accept="image/*"></div><div class="form-group"><label>Слушателей за месяц</label><input type="number" id="ed-listeners" value="${a.monthlyListeners || 0}"></div><div class="form-group"><label>Подписчиков</label><input type="number" id="ed-followers" value="${a.followers || 0}"></div><div class="form-group"><label>Биография</label><textarea id="ed-bio" rows="3">${escapeAttr(a.bio || '')}</textarea></div><button class="btn-cherry" onclick="saveArtistEditor()">Сохранить</button><button type="button" class="btn-pill-outline" onclick="refreshArtistAutoPlaylists()">Обновить обложки плейлистов</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<h3 style="font-family:var(--serif);color:var(--text-dark);margin-bottom:12px">Редактор профиля: ${escapeAttr(a.name)}</h3><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Аватар</label><input id="ed-avatar" value="${escapeAttr(a.avatarUrl || '')}"><input type="file" id="ed-avatar-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('ed-avatar-file','ed-avatar','ed-avatar-status','artist')">⬆ Загрузить в assets/artists/</button><span class="upload-status" id="ed-avatar-status"></span></div></div><div class="form-group"><label>Кадрирование аватара</label><select id="ed-avatar-pos">${renderPosOptions(a.avatarPosition || 'center 20%')}</select></div><div class="form-group"><label>Баннер</label><input id="ed-banner" value="${escapeAttr(a.bannerUrl || '')}"><input type="file" id="ed-banner-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('ed-banner-file','ed-banner','ed-banner-status','artist')">⬆ Загрузить в assets/artists/</button><span class="upload-status" id="ed-banner-status"></span></div></div><div class="form-group"><label>Кадрирование баннера</label><select id="ed-banner-pos">${renderPosOptions(a.bannerPosition || 'center 22%')}</select></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="ed-verified" ${a.verified ? 'checked' : ''} style="width:auto"><label for="ed-verified" style="margin:0">Подтверждён</label></div><div class="form-group"><label>Своё лого для галочки (URL)</label><input id="ed-badge" value="${escapeAttr(a.badgeIconUrl || '')}"><input type="file" id="ed-badge-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('ed-badge-file','ed-badge','ed-badge-status','artist')">⬆ Загрузить в assets/artists/</button><span class="upload-status" id="ed-badge-status"></span></div></div><div class="form-group"><label>Слушателей за месяц</label><input type="number" id="ed-listeners" value="${a.monthlyListeners || 0}"></div><div class="form-group"><label>Подписчиков</label><input type="number" id="ed-followers" value="${a.followers || 0}"></div><div class="form-group"><label>Биография</label><textarea id="ed-bio" rows="3">${escapeAttr(a.bio || '')}</textarea></div><button class="btn-cherry" onclick="saveArtistEditor()">Сохранить</button><button type="button" class="btn-pill-outline" onclick="refreshArtistAutoPlaylists()">Обновить обложки плейлистов</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
-    function refreshArtistAutoPlaylists() {
+    async function refreshArtistAutoPlaylists() {
         const a = ensureArtist(activeArtistName);
         if (Array.isArray(a.playlists)) a.playlists.forEach(p => { if (p && p.isAuto) p.coverUrl = (a.avatarUrl || a.bannerUrl || '').trim(); });
-        saveData(); closeModal(); renderArtistPage();
+        saveData(); await syncCatalogToGitHub(); closeModal(); renderArtistPage();
     }
     async function saveArtistEditor() {
         const a = ensureArtist(activeArtistName);
@@ -1505,12 +1530,12 @@
         a.verified = document.getElementById('ed-verified').checked;
         let badgeUrl = document.getElementById('ed-badge').value.trim();
         const badgeFile = document.getElementById('ed-badge-file').files[0];
-        if (badgeFile) { try { badgeUrl = await compressImageToDataUrl(badgeFile, 128, 0.85); } catch {} }
+        if (badgeFile && !badgeUrl.startsWith('assets/')) { try { badgeUrl = await compressImageToDataUrl(badgeFile, 128, 0.85); } catch {} }
         a.badgeIconUrl = badgeUrl;
         a.monthlyListeners = Math.max(0, parseInt(document.getElementById('ed-listeners').value) || 0);
         a.followers = Math.max(0, parseInt(document.getElementById('ed-followers').value) || 0);
         a.bio = document.getElementById('ed-bio').value.trim();
-        saveData(); closeModal(); renderArtistPage(); renderArtistsGrid();
+        saveData(); await syncCatalogToGitHub(); closeModal(); renderArtistPage(); renderArtistsGrid();
     }
 
     function getActiveQueueTracks() {
