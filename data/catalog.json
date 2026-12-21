@@ -69,7 +69,7 @@
       "year": 2021,
       "audioUrl": "assets/audio/1797885635227-olivia-rodrigo---drivers-license.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 274569128,
+      "streams": 274569130,
       "lyrics": "",
       "peakRank": 1,
       "releaseOrder": 2,
@@ -127,9 +127,9 @@
       "releaseType": "Альбом",
       "year": 2021,
       "releaseOrder": 4,
-      "audioUrl": "",
+      "audioUrl": "assets/audio/1797885674982-olivia-rodrigo---deja-vu.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 195871422,
+      "streams": 195871423,
       "lyrics": "",
       "peakRank": 2,
       "featuredArtists": []
@@ -188,7 +188,7 @@
       "releaseType": "Альбом",
       "year": 2021,
       "releaseOrder": 8,
-      "audioUrl": "",
+      "audioUrl": "assets/audio/1797885703102-olivia-rodrigo---jealousy-jealou.mp3",
       "coverUrl": "assets/covers/sour.jpg",
       "streams": 57869142,
       "lyrics": "",
@@ -483,6 +483,33 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797878012946,
+      "title": "deja vu",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "21 дек., 23:41"
+    },
+    {
+      "trackId": 1797706045367,
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "21 дек., 23:41"
+    },
+    {
+      "trackId": 1797706045367,
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "21 дек., 23:40"
+    },
     {
       "trackId": 1797884841921,
       "title": "Magnetic",
