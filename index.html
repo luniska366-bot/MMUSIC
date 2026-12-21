@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>MMusic v0.6.5</title>
+    <title>MMusic v0.6.6</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
     <style>
@@ -281,8 +281,9 @@
         .about-rank-big { font-family: var(--serif); font-size: 28px; font-weight: 700; }
         .about-listeners-big { font-size: 22px; font-weight: 800; margin: 8px 0 2px; }
 
-        .similar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
-        .similar-card { text-align: center; cursor: pointer; }
+        .similar-shelf { display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 12px; scrollbar-width: none; }
+        .similar-shelf::-webkit-scrollbar { display: none; }
+        .similar-card { flex: 0 0 116px; text-align: center; cursor: pointer; }
         .similar-avatar { width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 8px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: #FFF8F5; font-family: var(--serif); font-size: 32px; }
 
         .page-view { display: none; }
@@ -360,7 +361,7 @@
 
     <div class="drawer-section-label">Разделы</div>
     <div class="drawer-nav">
-        <button class="drawer-item" onclick="openDrawerView('inbox')"><span>Входящие</span><span class="drawer-pill">v0.6.5</span></button>
+        <button class="drawer-item" onclick="openDrawerView('inbox')"><span>Входящие</span><span class="drawer-pill">v0.6.6</span></button>
         <button class="drawer-item" onclick="openDrawerView('notifications')"><span>Уведомления</span><span class="drawer-pill">4</span></button>
         <button class="drawer-item" onclick="openDrawerView('history')"><span>История прослушиваний</span><span class="drawer-pill" id="drawer-history-count">0</span></button>
         <button class="drawer-item" onclick="openDrawerView('charts')"><span>Чарты и тренды</span></button>
@@ -375,8 +376,8 @@
     </div>
 
     <div class="drawer-footer">
-        <div class="drawer-version">MMusic v0.6.5</div>
-        <div class="drawer-version-sub">Независимые коллаборации (feat.), поиск и создание артистов, кликабельные профили.</div>
+        <div class="drawer-version">MMusic v0.6.6</div>
+        <div class="drawer-version-sub">Фикс аватарок плейлистов артиста, горизонтальная полка похожих артистов, чистый текст рейтинга.</div>
     </div>
 </aside>
 
@@ -418,27 +419,27 @@
     </div>
 
     <div id="view-inbox" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Входящие</h2><span class="section-sub">Сводка v0.6.5</span></div>
+        <div class="section-header"><h2 class="editorial-heading">Входящие</h2><span class="section-sub">Сводка v0.6.6</span></div>
         <div class="note-card">
-            <div class="note-title">Обновление MMusic v0.6.5</div>
+            <div class="note-title">Обновление MMusic v0.6.6</div>
             <ul class="note-list">
-                <li><strong>Коллаборации (feat.):</strong> независимые фиты на каждый трек в добавлении, релизе и редакторах.</li>
-                <li><strong>Поиск + быстрое создание:</strong> кнопка <code>+</code> ищет среди готовых артистов или создаёт нового, если совпадений нет.</li>
-                <li><strong>Кликабельные профили:</strong> каждый участник фита открывает свой профиль.</li>
+                <li><strong>Фикс плейлистов артиста:</strong> авто-плейлисты теперь всегда подтягивают актуальную аватарку/баннер артиста, а не застревают на старой.</li>
+                <li><strong>Горизонтальная полка похожих артистов:</strong> прокрутка в рядок без растягивания страницы.</li>
+                <li><strong>Чистый рейтинг:</strong> убрано лишнее уточнение рядом с местом в мире.</li>
             </ul>
         </div>
     </div>
 
     <div id="view-notifications" class="page-view">
         <div class="section-header"><h2 class="editorial-heading">Уведомления</h2><span class="section-sub">Лента</span></div>
+        <div class="note-card"><div class="note-title">Аватарки в плейлистах обновлены</div><p style="font-size:13px;color:var(--text-muted)">Смена аватара артиста сразу отражается в его авто-плейлистах.</p></div>
         <div class="note-card"><div class="note-title">Гибкие коллаборации в альбомах</div><p style="font-size:13px;color:var(--text-muted)">Можно добавить фит на один трек в альбоме и оставить остальные сольными.</p></div>
         <div class="note-card"><div class="note-title">Промо релиза</div><p style="font-size:13px;color:var(--text-muted)">В карточке релиза доступна кнопка «📣 Продвигать».</p></div>
-        <div class="note-card"><div class="note-title">Умная очередь</div><p style="font-size:13px;color:var(--text-muted)">Плеер запоминает контекст запуска трека.</p></div>
         <div class="note-card"><div class="note-title">Обложки плейлистов</div><p style="font-size:13px;color:var(--text-muted)">Авто-коллаж или своя картинка.</p></div>
     </div>
 
     <div id="view-settings" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Настройки</h2><span class="section-sub">v0.6.5</span></div>
+        <div class="section-header"><h2 class="editorial-heading">Настройки</h2><span class="section-sub">v0.6.6</span></div>
         <div class="form-card" style="margin-bottom:12px">
             <div class="setting-row">
                 <div><div style="font-weight:700;font-size:15px">Тема оформления</div><div style="font-size:12px;color:var(--text-muted)" id="theme-status-label">Светлая тема</div></div>
@@ -459,7 +460,7 @@
     </div>
 
     <div id="view-charts" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Чарты и тренды</h2><span class="section-sub">v0.6.5</span></div>
+        <div class="section-header"><h2 class="editorial-heading">Чарты и тренды</h2><span class="section-sub">v0.6.6</span></div>
         <div class="chips-row">
             <button class="chip-btn active" id="chart-filter-all" onclick="setChartFilter('all')">Все треки</button>
             <button class="chip-btn" id="chart-filter-ost" onclick="setChartFilter('ost')">OST / Саундтреки</button>
@@ -555,7 +556,7 @@
             <div class="player-cover-mini" id="player-cover">🍷</div>
             <div class="track-info">
                 <div class="track-title" id="player-title">Выберите композицию</div>
-                <div class="track-sub" id="player-artist">MMusic v0.6.5</div>
+                <div class="track-sub" id="player-artist">MMusic v0.6.6</div>
             </div>
         </div>
         <div class="player-btns">
@@ -689,12 +690,7 @@
     const audioEl = document.getElementById('real-audio');
 
     /* --- COLLABORATIONS (FEATS) STATE & PICKER --- */
-    const collabState = {
-        newTrack: [],
-        releaseNew: [],
-        trackEdit: [],
-        releaseEdit: []
-    };
+    const collabState = { newTrack: [], releaseNew: [], trackEdit: [], releaseEdit: [] };
     const collabOpenPicker = {};
 
     function getTrackFeats(t) {
@@ -718,9 +714,7 @@
         return getTrackFeats(t).some(f => f.toLowerCase() === target);
     }
 
-    function jsStringLiteral(s = '') {
-        return JSON.stringify(String(s));
-    }
+    function jsStringLiteral(s = '') { return JSON.stringify(String(s)); }
 
     function renderArtistLink(name) {
         const clean = String(name || '').trim();
@@ -770,12 +764,7 @@
     }
 
     function refreshCollabHost(scopeKey) {
-        const hostMap = {
-            newTrack: 'new-collab-host',
-            releaseNew: 'rel-new-collab-host',
-            trackEdit: 'tr-collab-host',
-            releaseEdit: 'rel-ed-collab-host'
-        };
+        const hostMap = { newTrack: 'new-collab-host', releaseNew: 'rel-new-collab-host', trackEdit: 'tr-collab-host', releaseEdit: 'rel-ed-collab-host' };
         const host = document.getElementById(hostMap[scopeKey]);
         if (!host) return;
         const label = scopeKey === 'releaseEdit' ? 'Коллаборация (feat.) для треков релиза' : 'Коллаборация (feat.)';
@@ -786,71 +775,34 @@
         if (scopeKey === 'newTrack') return (document.getElementById('new-artist')?.value || '').trim();
         if (scopeKey === 'trackEdit') return (document.getElementById('tr-artist')?.value || '').trim();
         if (scopeKey === 'releaseEdit') return (document.getElementById('rel-artist')?.value || '').trim();
-        if (scopeKey === 'releaseNew') {
-            const rel = getAllReleasesMap().get(activeReleaseKey);
-            return rel ? rel.artist : '';
-        }
+        if (scopeKey === 'releaseNew') { const rel = getAllReleasesMap().get(activeReleaseKey); return rel ? rel.artist : ''; }
         return '';
     }
 
     function renderCollabResults(scopeKey) {
-        const box = document.getElementById(`collab-results-${scopeKey}`);
-        const inp = document.getElementById(`collab-search-${scopeKey}`);
+        const box = document.getElementById(`collab-results-${scopeKey}`), inp = document.getElementById(`collab-search-${scopeKey}`);
         if (!box || !inp) return;
-        const q = inp.value.trim();
-        const qLower = q.toLowerCase();
-        const mainLower = getMainArtistInputValue(scopeKey).toLowerCase();
+        const q = inp.value.trim(), qLower = q.toLowerCase(), mainLower = getMainArtistInputValue(scopeKey).toLowerCase();
         const selectedLower = new Set((collabState[scopeKey] || []).map(x => x.toLowerCase()));
-
-        const matches = artists.filter(a => {
-            const nLower = a.name.toLowerCase();
-            if (nLower === mainLower || selectedLower.has(nLower)) return false;
-            return !qLower || nLower.includes(qLower);
-        });
-
+        const matches = artists.filter(a => { const nLower = a.name.toLowerCase(); return nLower !== mainLower && !selectedLower.has(nLower) && (!qLower || nLower.includes(qLower)); });
         const exactExists = artists.some(a => a.name.toLowerCase() === qLower);
-        const rows = matches.map(a => `
-            <button type="button" class="collab-option" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(a.name))}, false)">
-                <span>${escapeAttr(a.name)}</span>
-                <span class="peak-pill">в базе</span>
-            </button>
-        `);
-
+        const rows = matches.map(a => `<button type="button" class="collab-option" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(a.name))}, false)"><span>${escapeAttr(a.name)}</span><span class="peak-pill">в базе</span></button>`);
         if (q && !exactExists && qLower !== mainLower) {
-            rows.push(`
-                <button type="button" class="collab-option create" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(q))}, true)">
-                    <span>+ Добавить нового артиста «${escapeAttr(q)}»</span>
-                    <span>новый</span>
-                </button>
-            `);
+            rows.push(`<button type="button" class="collab-option create" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(q))}, true)"><span>+ Добавить нового артиста «${escapeAttr(q)}»</span><span>новый</span></button>`);
         }
-
-        box.innerHTML = rows.length
-            ? rows.join('')
-            : `<div class="form-hint" style="padding:4px 6px">Введите имя, чтобы найти артиста или создать нового.</div>`;
+        box.innerHTML = rows.length ? rows.join('') : `<div class="form-hint" style="padding:4px 6px">Введите имя, чтобы найти артиста или создать нового.</div>`;
     }
 
     function selectCollabArtist(scopeKey, name, createIfMissing = false) {
-        const clean = String(name || '').trim();
-        if (!clean) return;
+        const clean = String(name || '').trim(); if (!clean) return;
         const mainLower = getMainArtistInputValue(scopeKey).toLowerCase();
         if (clean.toLowerCase() === mainLower) return alert('Главный артист уже указан.');
-        if (createIfMissing) {
-            ensureArtist(clean, '');
-            saveData();
-            renderArtistsGrid();
-        }
-        if (!collabState[scopeKey].some(x => x.toLowerCase() === clean.toLowerCase())) {
-            collabState[scopeKey].push(clean);
-        }
-        collabOpenPicker[scopeKey] = false;
-        refreshCollabHost(scopeKey);
+        if (createIfMissing) { ensureArtist(clean, ''); saveData(); renderArtistsGrid(); }
+        if (!collabState[scopeKey].some(x => x.toLowerCase() === clean.toLowerCase())) collabState[scopeKey].push(clean);
+        collabOpenPicker[scopeKey] = false; refreshCollabHost(scopeKey);
     }
 
-    function removeCollabArtist(scopeKey, idx) {
-        collabState[scopeKey].splice(idx, 1);
-        refreshCollabHost(scopeKey);
-    }
+    function removeCollabArtist(scopeKey, idx) { collabState[scopeKey].splice(idx, 1); refreshCollabHost(scopeKey); }
 
     function getReleaseTrackOrder(t) { return Number.isFinite(Number(t.releaseOrder)) ? Number(t.releaseOrder) : 999999; }
     function isReleasePromoted(key) { return Boolean(promos[key] && promos[key].active); }
@@ -892,16 +844,14 @@
         }).join('')}</div>` : `<div class="artist-card"><p style="color:var(--text-muted)">История пуста.</p></div>`;
     }
     function renderProfileStats() {
-        const wrap = document.getElementById('profile-stats-content');
-        if (!wrap) return;
+        const wrap = document.getElementById('profile-stats-content'); if (!wrap) return;
         const cTrack = {}, cArtist = {};
         historyLog.forEach(h => {
             cTrack[h.title] = (cTrack[h.title] || 0) + 1;
             const participants = [h.artist, ...(Array.isArray(h.featuredArtists) ? h.featuredArtists : [])].filter(Boolean);
             participants.forEach(p => { cArtist[p] = (cArtist[p] || 0) + 1; });
         });
-        const topTrack = Object.entries(cTrack).sort((a, b) => b[1] - a[1])[0];
-        const topArtist = Object.entries(cArtist).sort((a, b) => b[1] - a[1])[0];
+        const topTrack = Object.entries(cTrack).sort((a, b) => b[1] - a[1])[0], topArtist = Object.entries(cArtist).sort((a, b) => b[1] - a[1])[0];
         wrap.innerHTML = `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${sessionPlays}</div><div class="stat-lbl">За сессию</div></div><div class="stat-box"><div class="stat-num">${historyLog.length}</div><div class="stat-lbl">В истории</div></div><div class="stat-box"><div class="stat-num">${library.likedTracks.length}</div><div class="stat-lbl">Лайков</div></div></div><div class="note-card"><div class="note-title">Лидеры прослушиваний</div><p style="font-size:13px;color:var(--text-muted)">Топ-трек: <strong style="color:var(--text-dark)">${topTrack ? `${escapeAttr(topTrack[0])} (${topTrack[1]})` : 'Пока нет'}</strong></p><p style="font-size:13px;color:var(--text-muted);margin-top:4px">Топ-артист: <strong style="color:var(--text-dark)">${topArtist ? `${escapeAttr(topArtist[0])} (${topArtist[1]})` : 'Пока нет'}</strong></p></div>`;
     }
     function openDrawer() { updateHistoryBadge(); document.getElementById('drawer-backdrop').classList.add('open'); document.getElementById('side-drawer').classList.add('open'); }
@@ -982,7 +932,7 @@
     function exportData() {
         syncPeakRanks();
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: '0.6.5', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2)], { type: 'application/json' }));
+        a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: '0.6.6', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2)], { type: 'application/json' }));
         a.download = 'catalog.json'; a.click();
     }
     function setDockActive(tab) { document.querySelectorAll('.dock-item').forEach(el => el.classList.remove('active')); document.getElementById('dock-' + tab)?.classList.add('active'); }
@@ -1097,8 +1047,7 @@
 
     function openCreateTrackInReleaseModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
-        collabState.releaseNew = [];
-        collabOpenPicker.releaseNew = false;
+        collabState.releaseNew = []; collabOpenPicker.releaseNew = false;
         document.getElementById('modal-sheet').innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
                 <strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Новый трек в «${escapeAttr(rel.title)}»</strong>
@@ -1108,11 +1057,7 @@
             <div class="form-card" style="padding:0;border:none;background:transparent">
                 <div class="form-group"><label>Название трека *</label><input id="rel-new-title" placeholder="Например: Intro / Track 2"></div>
                 <div id="rel-new-collab-host">${renderCollabPickerHtml('releaseNew')}</div>
-                <div class="form-group">
-                    <label>Путь к аудио на GitHub / URL</label>
-                    <input id="rel-new-audio" placeholder="assets/audio/track.mp3">
-                    <div class="form-hint">Ссылки <code>/blob/</code> нормализуются автоматически</div>
-                </div>
+                <div class="form-group"><label>Путь к аудио на GitHub / URL</label><input id="rel-new-audio" placeholder="assets/audio/track.mp3"><div class="form-hint">Ссылки <code>/blob/</code> нормализуются автоматически</div></div>
                 <div class="form-group"><label>Или локальный аудиофайл (для сессии)</label><input type="file" id="rel-new-local-audio" accept="audio/*"></div>
                 <div class="form-group"><label>Стартовые прослушивания</label><input type="number" id="rel-new-streams" value="1"></div>
                 <div class="form-group"><label>Своя обложка (если не нужна общая от релиза)</label><input id="rel-new-cover" value="${escapeAttr(rel.cover || '')}" placeholder="assets/covers/track.jpg"></div>
@@ -1127,74 +1072,34 @@
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const title = (document.getElementById('rel-new-title').value || '').trim();
         if (!title) return alert('Введите название трека.');
-        const id = Date.now();
-        const audioUrl = normalizeAudioPath(document.getElementById('rel-new-audio').value);
-        const localAudio = document.getElementById('rel-new-local-audio').files[0];
+        const id = Date.now(), audioUrl = normalizeAudioPath(document.getElementById('rel-new-audio').value), localAudio = document.getElementById('rel-new-local-audio').files[0];
         if (localAudio) sessionLocalAudio[id] = URL.createObjectURL(localAudio);
         const coverUrl = (document.getElementById('rel-new-cover').value || '').trim() || rel.cover || '';
         const streams = Math.max(0, parseInt(document.getElementById('rel-new-streams').value, 10) || 1);
         const lyrics = (document.getElementById('rel-new-lyrics').value || '').trim();
         const maxOrder = rel.tracks.reduce((m, t) => Math.max(m, Number.isFinite(Number(t.releaseOrder)) ? Number(t.releaseOrder) : -1), -1);
         const featuredArtists = [...collabState.releaseNew];
-
-        tracks.push({
-            id,
-            title,
-            artist: rel.artist,
-            featuredArtists,
-            album: rel.title,
-            releaseType: rel.type,
-            year: rel.year,
-            releaseOrder: maxOrder + 1,
-            audioUrl,
-            coverUrl,
-            streams,
-            lyrics
-        });
-        ensureArtist(rel.artist, coverUrl);
-        featuredArtists.forEach(f => ensureArtist(f, ''));
-        saveData();
-        closeModal();
-        renderReleasePage();
-        renderCharts();
-        renderVinylShelf();
-        renderArtistsGrid();
+        tracks.push({ id, title, artist: rel.artist, featuredArtists, album: rel.title, releaseType: rel.type, year: rel.year, releaseOrder: maxOrder + 1, audioUrl, coverUrl, streams, lyrics });
+        ensureArtist(rel.artist, coverUrl); featuredArtists.forEach(f => ensureArtist(f, ''));
+        saveData(); closeModal(); renderReleasePage(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
     }
 
     function openReleaseEditor() {
-        const rel = getAllReleasesMap().get(activeReleaseKey);
-        if (!rel) return;
-        const commonFeats = rel.tracks.length && rel.tracks.every(t => JSON.stringify(getTrackFeats(t)) === JSON.stringify(getTrackFeats(rel.tracks[0])))
-            ? [...getTrackFeats(rel.tracks[0])]
-            : [];
-        collabState.releaseEdit = commonFeats;
-        collabOpenPicker.releaseEdit = false;
+        const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
+        const commonFeats = rel.tracks.length && rel.tracks.every(t => JSON.stringify(getTrackFeats(t)) === JSON.stringify(getTrackFeats(rel.tracks[0]))) ? [...getTrackFeats(rel.tracks[0])] : [];
+        collabState.releaseEdit = commonFeats; collabOpenPicker.releaseEdit = false;
         document.getElementById('modal-sheet').innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                <strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать релиз</strong>
-                <button class="icon-btn" onclick="closeModal()">✕</button>
-            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать релиз</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
             <div class="form-card" style="padding:0;border:none;background:transparent">
                 <div class="form-group"><label>Название релиза</label><input id="rel-title" value="${escapeAttr(rel.title)}"></div>
                 <div class="form-group"><label>Артист</label><input id="rel-artist" value="${escapeAttr(rel.artist)}"></div>
                 <div id="rel-ed-collab-host">${renderCollabPickerHtml('releaseEdit', 'Коллаборация (feat.) для треков релиза')}</div>
-                <div class="form-group" style="flex-direction:row;align-items:center;gap:8px">
-                    <input type="checkbox" id="rel-apply-feats" style="width:auto">
-                    <label for="rel-apply-feats" style="margin:0">Применить выбранные фиты ко всем трекам релиза</label>
-                </div>
-                <div class="form-group">
-                    <label>Тип релиза</label>
-                    <select id="rel-type">
-                        ${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}
-                    </select>
-                </div>
+                <div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-feats" style="width:auto"><label for="rel-apply-feats" style="margin:0">Применить выбранные фиты ко всем трекам релиза</label></div>
+                <div class="form-group"><label>Тип релиза</label><select id="rel-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}</select></div>
                 <div class="form-group"><label>Год</label><input type="number" id="rel-year" value="${escapeAttr(rel.year || 2026)}"></div>
                 <div class="form-group"><label>Обложка (URL или путь)</label><input id="rel-cover" value="${escapeAttr(rel.cover || '')}"></div>
                 <div class="form-group"><label>Или загрузить обложку</label><input type="file" id="rel-cover-file" accept="image/*"></div>
-                <div class="form-group" style="flex-direction:row;align-items:center;gap:8px">
-                    <input type="checkbox" id="rel-apply-all" checked style="width:auto">
-                    <label for="rel-apply-all" style="margin:0">Применить обложку ко всем трекам релиза</label>
-                </div>
+                <div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-all" checked style="width:auto"><label for="rel-apply-all" style="margin:0">Применить обложку ко всем трекам релиза</label></div>
                 <button class="btn-cherry" onclick="saveReleaseEditor()">Сохранить изменения</button>
             </div>
         `;
@@ -1202,8 +1107,7 @@
     }
 
     async function saveReleaseEditor() {
-        const rel = getAllReleasesMap().get(activeReleaseKey);
-        if (!rel) return;
+        const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const newTitle = (document.getElementById('rel-title').value || '').trim() || rel.title;
         const newArtist = (document.getElementById('rel-artist').value || '').trim() || rel.artist;
         const newType = document.getElementById('rel-type').value;
@@ -1233,8 +1137,7 @@
     }
 
     function moveReleaseTrack(trackId, delta) {
-        const rel = getAllReleasesMap().get(activeReleaseKey);
-        if (!rel) return;
+        const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const ordered = [...rel.tracks].sort((a, b) => getReleaseTrackOrder(a) - getReleaseTrackOrder(b) || b.streams - a.streams);
         ordered.forEach((t, i) => { t.releaseOrder = i; });
         const idx = ordered.findIndex(t => t.id === trackId), targetIdx = idx + delta;
@@ -1245,14 +1148,12 @@
 
     function openAttachTrackModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
-        const existing = new Set(rel.tracks.map(t => t.id));
-        const candidates = tracks.filter(t => !existing.has(t.id));
+        const existing = new Set(rel.tracks.map(t => t.id)), candidates = tracks.filter(t => !existing.has(t.id));
         document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">Прикрепить готовый трек</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>${candidates.length ? candidates.map(t => `<div class="release-row"><div style="flex:1;min-width:0"><div style="font-weight:700">${escapeAttr(t.title)}</div><div class="track-sub">${escapeAttr(t.artist)} • сейчас в: ${escapeAttr(t.album || 'Single')}</div></div><button class="btn-cherry" onclick="attachTrackToRelease(${t.id})">+</button></div>`).join('') : '<p style="color:var(--text-muted)">Все треки каталога уже в этом релизе.</p>'}`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     function attachTrackToRelease(trackId) {
-        const rel = getAllReleasesMap().get(activeReleaseKey), t = tracks.find(x => x.id === trackId);
-        if (!rel || !t) return;
+        const rel = getAllReleasesMap().get(activeReleaseKey), t = tracks.find(x => x.id === trackId); if (!rel || !t) return;
         t.album = rel.title; t.artist = rel.artist; t.releaseType = rel.type; t.year = rel.year; t.releaseOrder = rel.tracks.length;
         if (!t.coverUrl && rel.cover) t.coverUrl = rel.cover;
         saveData(); closeModal(); renderReleasePage(); renderCharts();
@@ -1266,7 +1167,7 @@
         library.savedAlbums = library.savedAlbums.filter(k => k !== rel.key);
         customPlaylists.forEach(pl => { pl.trackIds = pl.trackIds.filter(id => !removeIds.has(id)); });
         delete promos[rel.key];
-        if (currentTrack && removeIds.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = 'Выберите композицию'; document.getElementById('player-artist').textContent = 'MMusic v0.6.5'; document.getElementById('play-pause-btn').textContent = '▶'; }
+        if (currentTrack && removeIds.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = 'Выберите композицию'; document.getElementById('player-artist').textContent = 'MMusic v0.6.6'; document.getElementById('play-pause-btn').textContent = '▶'; }
         saveData(); goHome();
     }
     function openReleasePromoModal() {
@@ -1287,31 +1188,18 @@
 
     function openTrackEditor(id) {
         const t = tracks.find(x => x.id === id); if (!t) return;
-        collabState.trackEdit = [...getTrackFeats(t)];
-        collabOpenPicker.trackEdit = false;
+        collabState.trackEdit = [...getTrackFeats(t)]; collabOpenPicker.trackEdit = false;
         document.getElementById('modal-sheet').innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                <strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать трек</strong>
-                <button class="icon-btn" onclick="closeModal()">✕</button>
-            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">Редактировать трек</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
             <div class="form-card" style="padding:0;border:none;background:transparent">
                 <div class="form-group"><label>Название трека</label><input id="tr-title" value="${escapeAttr(t.title)}"></div>
                 <div class="form-group"><label>Артист</label><input id="tr-artist" value="${escapeAttr(t.artist)}"></div>
                 <div id="tr-collab-host">${renderCollabPickerHtml('trackEdit')}</div>
                 <div class="form-group"><label>Релиз (альбом / сингл / саундтрек)</label><input id="tr-album" value="${escapeAttr(t.album || 'Single')}"></div>
-                <div class="form-group">
-                    <label>Тип релиза</label>
-                    <select id="tr-type">
-                        ${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${(t.releaseType || 'Сингл') === tp ? 'selected' : ''}>${tp}</option>`).join('')}
-                    </select>
-                </div>
+                <div class="form-group"><label>Тип релиза</label><select id="tr-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${(t.releaseType || 'Сингл') === tp ? 'selected' : ''}>${tp}</option>`).join('')}</select></div>
                 <div class="form-group"><label>Год</label><input type="number" id="tr-year" value="${escapeAttr(t.year || 2026)}"></div>
                 <div class="form-group"><label>Прослушивания</label><input type="number" id="tr-streams" value="${escapeAttr(t.streams || 0)}"></div>
-                <div class="form-group">
-                    <label>Путь к аудио на GitHub / URL</label>
-                    <input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}" placeholder="assets/audio/track.mp3">
-                    <div class="form-hint">Рекомендуемый путь: <code>assets/audio/имя-файла.m4a</code> (ссылки <code>/blob/</code> нормализуются при сохранении)</div>
-                </div>
+                <div class="form-group"><label>Путь к аудио на GitHub / URL</label><input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}" placeholder="assets/audio/track.mp3"><div class="form-hint">Рекомендуемый путь: <code>assets/audio/имя-файла.m4a</code> (ссылки <code>/blob/</code> нормализуются при сохранении)</div></div>
                 <div class="form-group"><label>Или выбрать аудиофайл с телефона (для сессии)</label><input type="file" id="tr-audio-file" accept="audio/*"></div>
                 <div class="form-group"><label>Обложка (URL или путь)</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}" placeholder="assets/covers/track.jpg"></div>
                 <div class="form-group"><label>Или загрузить обложку из галереи</label><input type="file" id="tr-cover-file" accept="image/*"></div>
@@ -1333,22 +1221,14 @@
         t.streams = Math.max(0, parseInt(document.getElementById('tr-streams').value, 10) || 0);
         t.audioUrl = normalizeAudioPath(document.getElementById('tr-audio').value);
         t.lyrics = document.getElementById('tr-lyrics').value.trim();
-
         const audioFile = document.getElementById('tr-audio-file').files[0];
         if (audioFile) sessionLocalAudio[t.id] = URL.createObjectURL(audioFile);
-
         let coverUrl = (document.getElementById('tr-cover').value || '').trim();
         const coverFile = document.getElementById('tr-cover-file').files[0];
-        if (coverFile) {
-            try { coverUrl = await compressImageToDataUrl(coverFile, 720, 0.78); sessionLocalCover[t.id] = coverUrl; }
-            catch { sessionLocalCover[t.id] = URL.createObjectURL(coverFile); }
-        }
+        if (coverFile) { try { coverUrl = await compressImageToDataUrl(coverFile, 720, 0.78); sessionLocalCover[t.id] = coverUrl; } catch { sessionLocalCover[t.id] = URL.createObjectURL(coverFile); } }
         t.coverUrl = coverUrl;
-
-        ensureArtist(t.artist, coverUrl || '');
-        t.featuredArtists.forEach(f => ensureArtist(f, ''));
-        saveData(); closeModal();
-        renderCharts(); renderVinylShelf(); renderArtistsGrid();
+        ensureArtist(t.artist, coverUrl || ''); t.featuredArtists.forEach(f => ensureArtist(f, ''));
+        saveData(); closeModal(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
         if (document.getElementById('view-track').classList.contains('active')) openTrackPage(t.id);
         if (document.getElementById('view-release').classList.contains('active')) renderReleasePage();
         if (document.getElementById('view-artist').classList.contains('active')) renderArtistPage();
@@ -1462,6 +1342,10 @@
         if (!Array.isArray(found.concerts)) found.concerts = [];
         return found;
     }
+    function getArtistPlaylistCover(artist, playlist) {
+        if (playlist && playlist.isAuto) return (artist.avatarUrl || artist.bannerUrl || playlist.coverUrl || '').trim();
+        return (playlist && (playlist.coverUrl || artist.avatarUrl || artist.bannerUrl) || '').trim();
+    }
     function addConcert() {
         const artist = ensureArtist(activeArtistName), title = document.getElementById('gig-title').value.trim();
         if (!title) return alert('Укажите название шоу.');
@@ -1477,7 +1361,7 @@
     function openPlaylistPage(idx) {
         const artist = ensureArtist(activeArtistName), playlist = artist.playlists[idx]; if (!playlist) return;
         activePlaylistIdx = idx;
-        const list = getPlaylistTracks(artist, playlist), cover = playlist.coverUrl || artist.bannerUrl || artist.avatarUrl || '', isSaved = library.savedPlaylists.includes(`${artist.name}::${playlist.title}`);
+        const list = getPlaylistTracks(artist, playlist), cover = getArtistPlaylistCover(artist, playlist), isSaved = library.savedPlaylists.includes(`${artist.name}::${playlist.title}`);
         const ids = list.map(t => t.id), label = playlist.title;
         document.getElementById('playlist-page-content').innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover" style="${cover ? `background-image:url('${escapeAttr(cover)}')` : ''}"></div><div style="min-width:0;flex:1"><div style="font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Плейлист артиста</div><div style="font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1">${escapeAttr(playlist.title)}</div><div class="listeners-meta" style="margin:6px 0 0">${escapeAttr(playlist.desc || artist.name)} • ${list.length} треков</div></div></div><div class="artist-controls"><div class="artist-controls-left"><button class="shuffle-btn" onclick="playPlaylist(${idx}, true)">${SHUFFLE_SVG}</button><button class="follow-btn ${isSaved ? 'active' : ''}" onclick="toggleSavePlaylist(${escapeAttr(jsStringLiteral(artist.name))},${escapeAttr(jsStringLiteral(playlist.title))})">${isSaved ? 'В медиатеке' : 'Сохранить'}</button></div><button class="play-circle-lg" onclick="playPlaylist(${idx}, false)">▶</button></div></div><div class="track-list">${list.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div>`).join('')}</div>`;
         showView('playlist');
@@ -1502,8 +1386,7 @@
         const sorted = [...tracks].sort((a, b) => b.streams - a.streams), ids = sorted.map(x => x.id);
         sorted.slice(0, 8).forEach(t => {
             const c = getCover(t), spinning = currentTrack && currentTrack.id === t.id && isPlaying;
-            const feats = getTrackFeats(t);
-            const artistLine = feats.length ? `${t.artist} feat. ${feats.join(', ')}` : t.artist;
+            const feats = getTrackFeats(t), artistLine = feats.length ? `${t.artist} feat. ${feats.join(', ')}` : t.artist;
             const div = document.createElement('div'); div.className = `vinyl-card ${spinning ? 'spinning' : ''}`;
             div.onclick = () => playTrack(t.id, ids, 'Виниловая полка');
             div.innerHTML = `<div class="vinyl-disc"><div class="vinyl-label" style="${c ? `background-image:url('${escapeAttr(c)}')` : ''}">${c ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeAttr(t.title)}</div><div class="vinyl-artist">${escapeAttr(artistLine)}</div>`;
@@ -1569,11 +1452,11 @@
                 <div class="chips-row">${filters.map(f => `<button class="chip-btn ${activeReleaseFilter === f ? 'active' : ''}" onclick="activeReleaseFilter='${f}';renderArtistPage()">${f}</button>`).join('')}</div>
                 ${releases.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage('${escapeAttr(r.key)}','artist')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700;font-size:15px">${escapeAttr(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${escapeAttr(r.type)} • ${r.year} • ${r.tracks.length} тр.</div></div></div><button class="btn-pill-outline" onclick="toggleSaveAlbum('${escapeAttr(r.key)}')">${library.savedAlbums.includes(r.key) ? '✓' : '+'}</button></div>`).join('')}
                 <div class="section-header"><h3 class="editorial-heading">${escapeAttr(artist.name)}: плейлисты</h3></div>
-                <div class="h-scroll">${playlists.map((p, idx) => `<div class="playlist-card" onclick="openPlaylistPage(${idx})"><div class="playlist-cover" style="${(p.coverUrl || bannerImg) ? `background-image:url('${escapeAttr(p.coverUrl || bannerImg)}')` : ''}">${escapeAttr(p.title)}</div><div style="font-size:12px;color:var(--text-muted)">${escapeAttr(p.desc || '')}</div></div>`).join('')}</div>
+                <div class="h-scroll">${playlists.map((p, idx) => { const plCover = getArtistPlaylistCover(artist, p); return `<div class="playlist-card" onclick="openPlaylistPage(${idx})"><div class="playlist-cover" style="${plCover ? `background-image:url('${escapeAttr(plCover)}')` : ''}">${escapeAttr(p.title)}</div><div style="font-size:12px;color:var(--text-muted)">${escapeAttr(p.desc || '')}</div></div>`; }).join('')}</div>
                 <div class="section-header"><h3 class="editorial-heading">Об исполнителе</h3></div>
-                <div class="about-card" onclick="openExpandedAbout()"><div class="about-photo" style="${bannerImg ? `background-image:url('${escapeAttr(bannerImg)}')` : ''}">${bannerImg ? '' : escapeAttr(artist.name[0].toUpperCase())}</div><div class="about-rank-big">${escapeAttr(worldRank)}</div><div style="font-size:12px;opacity:.8">в мире (авторасчёт)</div><div class="about-listeners-big">${effectiveListeners.toLocaleString()} слушателей за месяц</div><p style="font-size:13px;opacity:.9">${escapeAttr(artist.bio)}</p></div>
+                <div class="about-card" onclick="openExpandedAbout()"><div class="about-photo" style="${bannerImg ? `background-image:url('${escapeAttr(bannerImg)}')` : ''}">${bannerImg ? '' : escapeAttr(artist.name[0].toUpperCase())}</div><div class="about-rank-big">${escapeAttr(worldRank)}</div><div style="font-size:12px;opacity:.8">в мире</div><div class="about-listeners-big">${effectiveListeners.toLocaleString()} слушателей за месяц</div><p style="font-size:13px;opacity:.9">${escapeAttr(artist.bio)}</p></div>
                 <div class="section-header"><h3 class="editorial-heading">Поклонникам также нравится</h3></div>
-                <div class="similar-grid">${similarArtists.map(s => `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${s.avatarUrl ? `background-image:url('${escapeAttr(s.avatarUrl)}')` : ''}">${s.avatarUrl ? '' : escapeAttr(s.name[0].toUpperCase())}</div><div style="font-size:13px;font-weight:700">${escapeAttr(s.name)}</div></div>`).join('')}</div>
+                <div class="similar-shelf">${similarArtists.map(s => `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${s.avatarUrl ? `background-image:url('${escapeAttr(s.avatarUrl)}')` : ''}">${s.avatarUrl ? '' : escapeAttr(s.name[0].toUpperCase())}</div><div style="font-size:13px;font-weight:700">${escapeAttr(s.name)}</div></div>`).join('')}</div>
             ` : activeArtistTab === 'concerts' ? `
                 <div class="concerts-summary"><div class="stat-box"><div class="stat-num">${allConcerts.length}</div><div class="stat-lbl">Всего шоу</div></div><div class="stat-box"><div class="stat-num">${upcomingCount}</div><div class="stat-lbl">Будущие</div></div><div class="stat-box"><div class="stat-num">${pastCount}</div><div class="stat-lbl">Прошедшие</div></div></div>
                 <div class="chips-row">${['Все', 'Будущие', 'Прошедшие'].map(f => `<button class="chip-btn ${activeConcertFilter === f ? 'active' : ''}" onclick="activeConcertFilter='${f}';renderArtistPage()">${f}</button>`).join('')}</div>
@@ -1606,8 +1489,13 @@
     }
     async function saveArtistEditor() {
         const a = ensureArtist(activeArtistName);
-        a.avatarUrl = document.getElementById('ed-avatar').value.trim();
-        a.bannerUrl = document.getElementById('ed-banner').value.trim();
+        const newAvatar = document.getElementById('ed-avatar').value.trim();
+        const newBanner = document.getElementById('ed-banner').value.trim();
+        a.avatarUrl = newAvatar;
+        a.bannerUrl = newBanner;
+        if (Array.isArray(a.playlists)) {
+            a.playlists.forEach(p => { if (p && p.isAuto) p.coverUrl = newAvatar || newBanner || ''; });
+        }
         a.verified = document.getElementById('ed-verified').checked;
         let badgeUrl = document.getElementById('ed-badge').value.trim();
         const badgeFile = document.getElementById('ed-badge-file').files[0];
@@ -1661,25 +1549,12 @@
         if (!src) { if (confirm(`Для «${t.title}» нет аудио. Открыть редактор трека, чтобы указать assets/audio/... или файл?`)) openTrackEditor(t.id); return; }
         if (Array.isArray(queueIds) && queueIds.length) { activeQueueIds = queueIds; activeQueueLabel = queueLabel || 'Очередь'; }
         t.streams += 1; currentTrack = t; isPlaying = true; recordHistory(t);
-        document.getElementById('seek-bar').value = 0;
-        document.getElementById('time-current').textContent = '0:00';
-        document.getElementById('time-total').textContent = '0:00';
-        audioEl.muted = false; audioEl.volume = 1;
-        audioEl.src = src;
-        audioEl.load();
-        audioEl.play().catch(() => {
-            isPlaying = false;
-            document.getElementById('play-pause-btn').textContent = '▶';
-            document.getElementById('player-artist').textContent = 'Ошибка аудио (путь/формат)';
-            renderVinylShelf();
-        });
-        const feats = getTrackFeats(t);
-        const artistLine = feats.length ? `${t.artist} feat. ${feats.join(', ')}` : t.artist;
-        document.getElementById('player-title').textContent = t.title;
-        document.getElementById('player-artist').textContent = `${artistLine} • ${t.streams.toLocaleString()}`;
-        document.getElementById('play-pause-btn').textContent = '⏸';
-        const c = getCover(t), mini = document.getElementById('player-cover');
-        mini.style.backgroundImage = c ? `url('${c}')` : 'none'; mini.textContent = c ? '' : '🍷';
+        document.getElementById('seek-bar').value = 0; document.getElementById('time-current').textContent = '0:00'; document.getElementById('time-total').textContent = '0:00';
+        audioEl.muted = false; audioEl.volume = 1; audioEl.src = src; audioEl.load();
+        audioEl.play().catch(() => { isPlaying = false; document.getElementById('play-pause-btn').textContent = '▶'; document.getElementById('player-artist').textContent = 'Ошибка аудио (путь/формат)'; renderVinylShelf(); });
+        const feats = getTrackFeats(t), artistLine = feats.length ? `${t.artist} feat. ${feats.join(', ')}` : t.artist;
+        document.getElementById('player-title').textContent = t.title; document.getElementById('player-artist').textContent = `${artistLine} • ${t.streams.toLocaleString()}`; document.getElementById('play-pause-btn').textContent = '⏸';
+        const c = getCover(t), mini = document.getElementById('player-cover'); mini.style.backgroundImage = c ? `url('${c}')` : 'none'; mini.textContent = c ? '' : '🍷';
         renderVinylShelf(); renderCharts();
         if (document.getElementById('view-release').classList.contains('active')) renderReleasePage();
     }
@@ -1697,14 +1572,7 @@
     }
     audioEl.addEventListener('loadedmetadata', () => { if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) document.getElementById('time-total').textContent = fmt(audioEl.duration); });
     audioEl.addEventListener('timeupdate', () => { if (!Number.isFinite(audioEl.duration) || !audioEl.duration) return; document.getElementById('seek-bar').value = (audioEl.currentTime / audioEl.duration) * 100; document.getElementById('time-current').textContent = fmt(audioEl.currentTime); document.getElementById('time-total').textContent = fmt(audioEl.duration); });
-    audioEl.addEventListener('error', () => {
-        const code = audioEl.error ? audioEl.error.code : 0;
-        isPlaying = false;
-        document.getElementById('play-pause-btn').textContent = '▶';
-        document.getElementById('time-total').textContent = '0:00';
-        document.getElementById('player-artist').textContent = `Ошибка аудио (код ${code})`;
-        renderVinylShelf();
-    });
+    audioEl.addEventListener('error', () => { const code = audioEl.error ? audioEl.error.code : 0; isPlaying = false; document.getElementById('play-pause-btn').textContent = '▶'; document.getElementById('time-total').textContent = '0:00'; document.getElementById('player-artist').textContent = `Ошибка аудио (код ${code})`; renderVinylShelf(); });
     audioEl.addEventListener('ended', () => { if (repeatMode === 'one' && currentTrack) { playTrack(currentTrack.id); return; } nextTrack(); });
     function seekAudio(v) { if (currentTrack && Number.isFinite(audioEl.duration) && audioEl.duration > 0) audioEl.currentTime = (v / 100) * audioEl.duration; }
     function fmt(s) { const m = Math.floor(s / 60), sec = Math.floor(s % 60); return `${m}:${sec < 10 ? '0' : ''}${sec}`; }
@@ -1713,23 +1581,18 @@
         if (!title || !artistName) return alert('Укажите название трека и артиста.');
         const id = Date.now(), localAudio = document.getElementById('new-local-audio').files[0], localCover = document.getElementById('new-local-cover').files[0];
         let coverUrl = document.getElementById('new-cover').value.trim();
-        const audioUrl = normalizeAudioPath(document.getElementById('new-audio').value);
-        const featuredArtists = [...collabState.newTrack];
+        const audioUrl = normalizeAudioPath(document.getElementById('new-audio').value), featuredArtists = [...collabState.newTrack];
         if (localAudio) sessionLocalAudio[id] = URL.createObjectURL(localAudio);
         if (localCover) { try { coverUrl = await compressImageToDataUrl(localCover); sessionLocalCover[id] = coverUrl; } catch { sessionLocalCover[id] = URL.createObjectURL(localCover); } }
         tracks.push({ id, title, artist: artistName, featuredArtists, album: document.getElementById('new-album').value.trim() || 'Single', releaseType: document.getElementById('new-release-type').value, year: parseInt(document.getElementById('new-year').value) || 2026, audioUrl, coverUrl, streams: parseInt(document.getElementById('new-streams').value) || 1, lyrics: document.getElementById('new-lyrics').value.trim() });
-        ensureArtist(artistName, coverUrl || '');
-        featuredArtists.forEach(f => ensureArtist(f, ''));
-        saveData();
-        collabState.newTrack = []; collabOpenPicker.newTrack = false;
+        ensureArtist(artistName, coverUrl || ''); featuredArtists.forEach(f => ensureArtist(f, ''));
+        saveData(); collabState.newTrack = []; collabOpenPicker.newTrack = false;
         ['new-title','new-artist','new-album','new-audio','new-cover','new-lyrics'].forEach(k => document.getElementById(k).value = '');
         goHome();
     }
 
     applyTheme(localStorage.getItem(KEY_THEME) || 'light');
-    applyHeaderLogo();
-    refreshCollabHost('newTrack');
-    updateHistoryBadge(); goHome(); hydrateFromRepoCatalog();
+    applyHeaderLogo(); refreshCollabHost('newTrack'); updateHistoryBadge(); goHome(); hydrateFromRepoCatalog();
 </script>
 </body>
 </html>
