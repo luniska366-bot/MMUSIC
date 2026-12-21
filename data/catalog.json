@@ -1,5 +1,6 @@
 {
-  "version": "0.7",
+  "version": "0.8",
+  "glassMode": "off",
   "tracks": [
     {
       "id": 1797638433845,
@@ -69,7 +70,7 @@
       "year": 2021,
       "audioUrl": "assets/audio/1797885635227-olivia-rodrigo---drivers-license.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 274569130,
+      "streams": 274569131,
       "lyrics": "",
       "peakRank": 1,
       "releaseOrder": 2,
@@ -555,6 +556,15 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797706045367,
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "22 дек., 00:10"
+    },
     {
       "trackId": 1797886158771,
       "title": "stupid song",
