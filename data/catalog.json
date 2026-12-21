@@ -39,7 +39,7 @@
       "year": 2026,
       "audioUrl": "assets/45e65ef9_a9d9_42f5_917b_21ad71a4dbd4Housewife_140_audio_only_m.m4a",
       "coverUrl": "assets/covers/housewife.jpg",
-      "streams": 17326501,
+      "streams": 17326502,
       "lyrics": "",
       "peakRank": 1,
       "releaseOrder": 0,
@@ -67,7 +67,7 @@
       "album": "SOUR",
       "releaseType": "Альбом",
       "year": 2021,
-      "audioUrl": "",
+      "audioUrl": "assets/audio/1797885635227-olivia-rodrigo---drivers-license.mp3",
       "coverUrl": "assets/covers/sour.jpg",
       "streams": 274569128,
       "lyrics": "",
@@ -263,7 +263,7 @@
       "year": 2024,
       "audioUrl": "assets/audio/1797884827467-magnetic.mp3",
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
-      "streams": 122456178,
+      "streams": 122456180,
       "lyrics": "",
       "peakRank": 3
     }
@@ -483,6 +483,33 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797884841921,
+      "title": "Magnetic",
+      "artist": "ILLIT",
+      "featuredArtists": [],
+      "album": "SUPER REAL ME",
+      "coverUrl": "assets/covers/1797884718635-118816.jpg",
+      "playedAt": "21 дек., 23:35"
+    },
+    {
+      "trackId": 1797638707154,
+      "title": "Housewife",
+      "artist": "Tate Mcrae",
+      "featuredArtists": [],
+      "album": "Housewife",
+      "coverUrl": "assets/covers/housewife.jpg",
+      "playedAt": "21 дек., 23:34"
+    },
+    {
+      "trackId": 1797884841921,
+      "title": "Magnetic",
+      "artist": "ILLIT",
+      "featuredArtists": [],
+      "album": "SUPER REAL ME",
+      "coverUrl": "assets/covers/1797884718635-118816.jpg",
+      "playedAt": "21 дек., 23:34"
+    },
     {
       "trackId": 1797638707154,
       "title": "Housewife",
