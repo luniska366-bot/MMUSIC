@@ -7,57 +7,60 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>MMusic v0.8</title>
+    <title>MMusic v0.8.1</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
     <style>
         :root {
             --bg-cream: #FBF9F7;
-            --bg-latte: #F3ECE6;
-            --bg-card: rgba(255, 255, 255, 0.72);
+            --bg-latte: rgba(255, 248, 246, 0.56);
+            --bg-card: rgba(255, 255, 255, 0.44);
+            --bg-card-strong: rgba(255, 255, 255, 0.62);
             --bg-card-solid: #FFFFFF;
             --bg-sand: #E8D8C4;
             --cherry-deep: #5D0914;
             --cherry-rich: #74070E;
             --cherry-dark: #3B040B;
             --cherry-coffee: #561C24;
-            --cherry-soft: rgba(116, 7, 14, 0.09);
+            --cherry-soft: rgba(116, 7, 14, 0.12);
             --text-dark: #23090C;
-            --text-muted: #7A6366;
-            --border-soft: rgba(255, 255, 255, 0.55);
+            --text-muted: #6C5256;
+            --border-soft: rgba(255, 255, 255, 0.78);
             --verified-bg: #E8D8C4;
-            --nav-bg: rgba(255, 255, 255, 0.68);
-            --dock-shadow: rgba(35, 9, 12, 0.16);
-            --glass-blur: blur(22px) saturate(165%);
-            --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            --nav-bg: rgba(255, 255, 255, 0.42);
+            --dock-shadow: rgba(59, 4, 11, 0.22);
+            --glass-blur: blur(32px) saturate(215%) brightness(1.06);
+            --glass-shine: inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.28), 0 12px 30px rgba(59, 4, 11, 0.11);
             --page-bg:
-                radial-gradient(circle at 12% 8%, rgba(200, 12, 31, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 88% 18%, rgba(232, 216, 196, 0.65) 0%, transparent 48%),
-                radial-gradient(circle at 50% 92%, rgba(116, 7, 14, 0.14) 0%, transparent 52%),
-                linear-gradient(180deg, #FBF7F5 0%, #F2E8E3 100%);
+                radial-gradient(circle at 12% 8%, rgba(200, 12, 31, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 88% 16%, rgba(232, 216, 196, 0.92) 0%, transparent 50%),
+                radial-gradient(circle at 75% 70%, rgba(190, 24, 52, 0.22) 0%, transparent 48%),
+                radial-gradient(circle at 22% 92%, rgba(116, 7, 14, 0.24) 0%, transparent 52%),
+                linear-gradient(165deg, #FBF4F2 0%, #EFE2DC 52%, #E5D3CC 100%);
             --serif: Georgia, "Times New Roman", Times, serif;
             --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body[data-theme="dark"] {
             --bg-cream: #120608;
-            --bg-latte: rgba(38, 13, 18, 0.72);
-            --bg-card: rgba(38, 13, 18, 0.62);
+            --bg-latte: rgba(54, 16, 23, 0.56);
+            --bg-card: rgba(44, 13, 19, 0.44);
+            --bg-card-strong: rgba(66, 19, 28, 0.60);
             --bg-card-solid: #210C10;
             --bg-sand: #3A181E;
-            --cherry-soft: rgba(232, 216, 196, 0.14);
-            --text-dark: #FFF5F2;
-            --text-muted: #C2A8AB;
-            --border-soft: rgba(255, 224, 228, 0.18);
+            --cherry-soft: rgba(255, 224, 228, 0.16);
+            --text-dark: #FFF6F4;
+            --text-muted: #D2B7BA;
+            --border-soft: rgba(255, 226, 232, 0.28);
             --verified-bg: #3C161D;
-            --nav-bg: rgba(30, 9, 14, 0.66);
-            --dock-shadow: rgba(0, 0, 0, 0.55);
-            --glass-shine: inset 0 1px 0 rgba(255, 238, 240, 0.22);
+            --nav-bg: rgba(34, 9, 15, 0.46);
+            --dock-shadow: rgba(0, 0, 0, 0.62);
+            --glass-shine: inset 0 1.5px 0 rgba(255, 236, 240, 0.34), inset 0 -1px 0 rgba(255, 160, 175, 0.12), 0 14px 32px rgba(0, 0, 0, 0.38);
             --page-bg:
-                radial-gradient(circle at 15% 10%, rgba(180, 20, 42, 0.34) 0%, transparent 46%),
-                radial-gradient(circle at 85% 22%, rgba(116, 7, 14, 0.32) 0%, transparent 50%),
-                radial-gradient(circle at 50% 95%, rgba(59, 4, 11, 0.65) 0%, transparent 58%),
-                linear-gradient(180deg, #160609 0%, #0D0305 100%);
+                radial-gradient(circle at 14% 10%, rgba(214, 24, 52, 0.46) 0%, transparent 46%),
+                radial-gradient(circle at 86% 20%, rgba(138, 12, 32, 0.42) 0%, transparent 50%),
+                radial-gradient(circle at 50% 95%, rgba(59, 4, 11, 0.78) 0%, transparent 60%),
+                linear-gradient(170deg, #19060A 0%, #0E0305 100%);
         }
 
         /* Режим без стекла (выключается в Настройках) */
@@ -68,14 +71,16 @@
         }
         body[data-glass="off"][data-theme="light"] {
             --bg-card: #FFFFFF;
+            --bg-card-strong: #FFFFFF;
             --bg-latte: #F3ECE6;
-            --border-soft: rgba(93, 9, 20, 0.14);
+            --border-soft: rgba(93, 9, 20, 0.16);
             --page-bg: #FBF9F7;
         }
         body[data-glass="off"][data-theme="dark"] {
             --bg-card: #210C10;
+            --bg-card-strong: #2A1015;
             --bg-latte: #1D0B0E;
-            --border-soft: rgba(232, 216, 196, 0.16);
+            --border-soft: rgba(232, 216, 196, 0.18);
             --page-bg: #120608;
         }
 
@@ -109,13 +114,6 @@
             padding-bottom: calc(204px + env(safe-area-inset-bottom));
         }
 
-        .glass-surface {
-            background: var(--bg-card);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            box-shadow: var(--glass-shine);
-        }
-
         .mmusic-splash {
             position: fixed;
             inset: 0;
@@ -146,36 +144,44 @@
         @keyframes splashFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes splashSlide { 0% { transform: translateX(-115%); } 100% { transform: translateX(265%); } }
 
+        /* Стеклянная шапка в духе Liquid Glass (вместо плоской палки) */
         header {
             position: sticky; top: 0;
-            background: linear-gradient(135deg, rgba(93, 9, 20, 0.82) 0%, rgba(116, 7, 14, 0.78) 100%);
+            background: linear-gradient(135deg, rgba(116, 7, 14, 0.42) 0%, rgba(255, 255, 255, 0.24) 100%);
             backdrop-filter: var(--glass-blur);
             -webkit-backdrop-filter: var(--glass-blur);
-            color: #FFF8F5; padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+            color: var(--text-dark);
+            padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
             display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 100;
-            border-bottom: 1px solid rgba(255, 248, 245, 0.18);
-            box-shadow: 0 8px 28px rgba(59, 4, 11, 0.24);
+            border-bottom: 1px solid var(--border-soft);
+            box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 10px 28px rgba(59, 4, 11, 0.14);
+        }
+        body[data-theme="dark"] header {
+            background: linear-gradient(135deg, rgba(116, 7, 14, 0.56) 0%, rgba(30, 8, 13, 0.46) 100%);
+            color: #FFF8F5;
         }
         body[data-glass="off"] header {
             background: linear-gradient(135deg, var(--cherry-deep) 0%, var(--cherry-rich) 100%);
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
+            color: #FFF8F5;
         }
         .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .menu-btn { width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 248, 245, 0.16); border: 1px solid rgba(255, 248, 245, 0.32); color: #FFF8F5; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+        .menu-btn { width: 38px; height: 38px; border-radius: 13px; background: var(--bg-card-strong); border: 1px solid var(--border-soft); color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: var(--glass-shine); }
+        body[data-glass="off"] .menu-btn { background: rgba(255, 248, 245, 0.16); color: #FFF8F5; border-color: rgba(255, 248, 245, 0.32); }
         .menu-btn svg { width: 20px; height: 20px; }
-        .logo { font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: -0.5px; color: #FFF8F5; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
-        .header-logo-img { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; border: 1px solid rgba(255, 248, 245, 0.35); flex-shrink: 0; }
-        .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #E8D8C4; display: inline-block; }
+        .logo { font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: -0.5px; color: inherit; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+        .header-logo-img { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; border: 1px solid rgba(255, 248, 245, 0.45); flex-shrink: 0; }
+        .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #C80C1F; display: inline-block; box-shadow: 0 0 10px rgba(200, 12, 31, 0.65); }
 
-        .btn-pill-outline { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text-dark); border: 1px solid var(--border-soft); padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--glass-shine); }
-        .btn-pill-danger { background: rgba(200, 12, 31, 0.14); color: #ff6b7a; border: 1px solid rgba(200, 12, 31, 0.35); padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .btn-pill-outline { background: var(--bg-card-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text-dark); border: 1px solid var(--border-soft); padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--glass-shine); }
+        .btn-pill-danger { background: rgba(200, 12, 31, 0.22); color: #ff6b7a; border: 1px solid rgba(255, 120, 134, 0.45); padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: var(--glass-blur); }
         .btn-show-all {
             width: 100%;
             margin-top: 10px;
-            padding: 11px 16px;
-            border-radius: 16px;
-            background: var(--bg-card);
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: var(--bg-card-strong);
             backdrop-filter: var(--glass-blur);
             -webkit-backdrop-filter: var(--glass-blur);
             border: 1px solid var(--border-soft);
@@ -188,20 +194,20 @@
         .upload-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
         .upload-status { font-size: 11px; color: var(--text-muted); font-weight: 600; word-break: break-all; }
 
-        .search-box { display: flex; align-items: center; gap: 8px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 18px; padding: 10px 14px; margin-bottom: 12px; box-shadow: var(--glass-shine); }
+        .search-box { display: flex; align-items: center; gap: 8px; background: var(--bg-card-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 999px; padding: 11px 16px; margin-bottom: 14px; box-shadow: var(--glass-shine); }
         .search-box input { flex: 1; border: none; background: transparent; color: var(--text-dark); font-size: 14px; outline: none; }
-        .search-clear-btn { background: var(--cherry-soft); border: none; color: var(--text-dark); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .search-clear-btn { background: var(--cherry-soft); border: 1px solid var(--border-soft); color: var(--text-dark); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-        .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 3, 6, 0.55); z-index: 260; }
+        .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 3, 6, 0.45); backdrop-filter: blur(8px); z-index: 260; }
         .drawer-backdrop.open { display: block; }
-        .side-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(304px, 84vw); background: var(--nav-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-right: 1px solid var(--border-soft); z-index: 270; transform: translateX(-102%); transition: transform 0.24s ease; display: flex; flex-direction: column; padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)); box-shadow: 12px 0 36px rgba(0, 0, 0, 0.35); }
+        .side-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(304px, 84vw); background: var(--nav-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-right: 1px solid var(--border-soft); z-index: 270; transform: translateX(-102%); transition: transform 0.24s ease; display: flex; flex-direction: column; padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)); box-shadow: var(--glass-shine), 16px 0 42px rgba(0, 0, 0, 0.35); }
         .side-drawer.open { transform: translateX(0); }
         .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); margin-bottom: 12px; }
         .drawer-section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); margin: 10px 4px 6px; }
-        .drawer-nav { display: flex; flex-direction: column; gap: 6px; }
-        .drawer-item { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-soft); color: var(--text-dark); font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; box-shadow: var(--glass-shine); }
-        .drawer-item.danger { color: #ff8b94; border-color: rgba(255, 139, 148, 0.28); }
-        .drawer-pill { background: var(--cherry-rich); color: #FFF8F5; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+        .drawer-nav { display: flex; flex-direction: column; gap: 7px; }
+        .drawer-item { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px; border-radius: 18px; background: var(--bg-card); backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); color: var(--text-dark); font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; box-shadow: var(--glass-shine); }
+        .drawer-item.danger { color: #ff8b94; border-color: rgba(255, 139, 148, 0.35); }
+        .drawer-pill { background: var(--cherry-rich); color: #FFF8F5; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
         .drawer-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 4px; }
         .drawer-version { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--text-dark); }
         .drawer-version-sub { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
@@ -214,33 +220,33 @@
 
         .vinyl-shelf { display: flex; gap: 16px; overflow-x: auto; padding: 6px 4px 16px; scrollbar-width: none; }
         .vinyl-shelf::-webkit-scrollbar { display: none; }
-        .vinyl-card { flex: 0 0 126px; text-align: center; cursor: pointer; }
-        .vinyl-disc { width: 114px; height: 114px; border-radius: 50%; margin: 0 auto 8px; background: radial-gradient(circle at center, #1a0508 0%, #1a0508 16%, #470d16 17%, #1f0609 24%, #5c101b 25%, #23070b 38%, #6e1320 39%, #1c0508 55%, #470d16 56%, #140305 100%); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28); display: flex; align-items: center; justify-content: center; }
+        .vinyl-card { flex: 0 0 128px; text-align: center; cursor: pointer; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 22px; padding: 10px 8px 12px; box-shadow: var(--glass-shine); }
+        .vinyl-disc { width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 8px; background: radial-gradient(circle at center, #1a0508 0%, #1a0508 16%, #470d16 17%, #1f0609 24%, #5c101b 25%, #23070b 38%, #6e1320 39%, #1c0508 55%, #470d16 56%, #140305 100%); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28); display: flex; align-items: center; justify-content: center; }
         .vinyl-card.spinning .vinyl-disc { animation: spinVinyl 6s linear infinite; }
         @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .vinyl-label { width: 50px; height: 50px; border-radius: 50%; background-color: var(--cherry-deep); background-size: cover; background-position: center; border: 3px solid #E8D8C4; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #FFF8F5; }
+        .vinyl-label { width: 46px; height: 46px; border-radius: 50%; background-color: var(--cherry-deep); background-size: cover; background-position: center; border: 3px solid #E8D8C4; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FFF8F5; }
         .vinyl-title { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .vinyl-artist { font-size: 11px; color: var(--text-muted); }
+        .vinyl-artist { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .track-list { display: flex; flex-direction: column; gap: 8px; }
-        .track-item { display: flex; align-items: center; padding: 10px 12px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-radius: 18px; gap: 10px; border: 1px solid var(--border-soft); box-shadow: var(--glass-shine); }
-        .track-item.active { border: 1.5px solid var(--cherry-rich); background: linear-gradient(90deg, rgba(116, 7, 14, 0.22) 0%, var(--bg-card) 100%); }
+        .track-list { display: flex; flex-direction: column; gap: 9px; }
+        .track-item { display: flex; align-items: center; padding: 10px 12px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-radius: 22px; gap: 10px; border: 1px solid var(--border-soft); box-shadow: var(--glass-shine); }
+        .track-item.active { border: 1.5px solid rgba(200, 12, 31, 0.65); background: linear-gradient(115deg, rgba(160, 12, 32, 0.34) 0%, var(--bg-card-strong) 100%); }
         .track-rank { font-family: var(--serif); font-size: 16px; font-weight: 700; width: 24px; text-align: center; color: var(--text-muted); flex-shrink: 0; }
         .track-item.active .track-rank { color: #e4737c; }
-        .track-cover { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: #FFF8F5; flex-shrink: 0; cursor: pointer; }
+        .track-cover { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: #FFF8F5; flex-shrink: 0; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.35); }
         .track-info { flex: 1; min-width: 0; cursor: pointer; }
         .track-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .track-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .artist-link { color: inherit; text-decoration: none; cursor: pointer; font-weight: 600; }
         .artist-link:hover { text-decoration: underline; color: var(--text-dark); }
-        .peak-pill { display: inline-block; font-size: 10px; font-weight: 700; color: var(--text-muted); background: var(--cherry-soft); padding: 1px 6px; border-radius: 999px; margin-left: 6px; }
+        .peak-pill { display: inline-block; font-size: 10px; font-weight: 700; color: var(--text-muted); background: var(--cherry-soft); padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
         .promo-pill { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 0.4px; color: #FFF8F5; background: linear-gradient(135deg, #C80C1F, #74070E); padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
         .track-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-        .streams-count { font-weight: 700; color: var(--text-dark); opacity: 0.85; font-size: 12px; text-align: right; }
-        .icon-btn { background: var(--cherry-soft); border: none; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; font-size: 13px; cursor: pointer; flex-shrink: 0; }
-        .icon-btn.liked { background: var(--cherry-rich); color: #FFF8F5; }
+        .streams-count { font-weight: 700; color: var(--text-dark); opacity: 0.88; font-size: 12px; text-align: right; }
+        .icon-btn { background: var(--bg-card-strong); border: 1px solid var(--border-soft); color: var(--text-dark); width: 30px; height: 30px; border-radius: 50%; font-size: 13px; cursor: pointer; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.65); }
+        .icon-btn.liked { background: var(--cherry-rich); color: #FFF8F5; border-color: rgba(255, 224, 228, 0.45); }
 
-        .collab-box { background: var(--bg-latte); border: 1px solid var(--border-soft); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+        .collab-box { background: var(--bg-latte); backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
         .collab-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .collab-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .collab-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--cherry-rich); color: #FFF8F5; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
@@ -254,34 +260,36 @@
         .artists-shelf { display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 14px; scrollbar-width: none; }
         .artists-shelf::-webkit-scrollbar { display: none; }
         .artists-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
-        .artist-card { flex: 0 0 138px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); padding: 16px 12px; border-radius: 22px; text-align: center; cursor: pointer; border: 1px solid var(--border-soft); box-shadow: var(--glass-shine); }
+        .artist-card { flex: 0 0 138px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); padding: 16px 12px; border-radius: 24px; text-align: center; cursor: pointer; border: 1px solid var(--border-soft); box-shadow: var(--glass-shine); }
         .artists-grid .artist-card { flex: unset; }
-        .artist-avatar { width: 86px; height: 86px; border-radius: 50%; margin: 0 auto 10px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); background-size: cover; background-position: var(--avatar-pos, center 20%); display: flex; align-items: center; justify-content: center; color: #FFF8F5; font-family: var(--serif); font-size: 30px; font-weight: 700; }
+        .artist-avatar { width: 86px; height: 86px; border-radius: 50%; margin: 0 auto 10px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); background-size: cover; background-position: var(--avatar-pos, center 20%); display: flex; align-items: center; justify-content: center; color: #FFF8F5; font-family: var(--serif); font-size: 30px; font-weight: 700; border: 2px solid rgba(255, 255, 255, 0.55); }
 
-        .verified-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(206, 17, 38, 0.14); border: 1px solid rgba(206, 17, 38, 0.35); color: var(--text-dark); font-size: 11px; font-weight: 800; padding: 3px 9px 3px 4px; border-radius: 999px; }
-        .verified-badge.mini { padding: 0; background: none; border: none; border-radius: 50%; line-height: 0; vertical-align: middle; }
-        .verified-badge.on-banner { background: rgba(255, 248, 245, 0.16); border-color: rgba(255, 248, 245, 0.38); color: #FFF8F5; backdrop-filter: blur(6px); }
+        .verified-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(206, 17, 38, 0.16); border: 1px solid rgba(255, 255, 255, 0.45); color: var(--text-dark); font-size: 11px; font-weight: 800; padding: 3px 10px 3px 5px; border-radius: 999px; backdrop-filter: blur(12px); }
+        .verified-badge.mini { padding: 0; background: none; border: none; border-radius: 50%; line-height: 0; vertical-align: middle; backdrop-filter: none; }
+        .verified-badge.on-banner { background: rgba(255, 248, 245, 0.22); border-color: rgba(255, 248, 245, 0.55); color: #FFF8F5; }
         .badge-logo-img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
         .badge-svg { width: 17px; height: 17px; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25)); }
         .verified-badge.mini .badge-svg { width: 15px; height: 15px; }
         .verified-badge.on-banner .badge-svg { filter: drop-shadow(0 0 1px rgba(255, 248, 245, 0.85)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)); }
 
         .artist-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-        .circle-back-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--cherry-deep); color: #FFF8F5; border: none; font-size: 20px; cursor: pointer; flex-shrink: 0; }
-        .artist-hero { position: relative; isolation: isolate; min-height: 245px; border-radius: 26px; overflow: hidden; margin-bottom: 14px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); box-shadow: 0 14px 32px rgba(59, 4, 11, 0.32); display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--border-soft); }
-        .artist-hero-banner { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: var(--banner-pos, center 22%); background-repeat: no-repeat; opacity: 0.78; }
-        .artist-hero-scrim { position: relative; z-index: 2; padding: 32px 20px 20px; background: linear-gradient(180deg, rgba(20, 3, 6, 0.14) 0%, rgba(35, 9, 12, 0.78) 58%, rgba(20, 3, 6, 0.92) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: #FFF8F5; }
+        .circle-back-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-card-strong); backdrop-filter: var(--glass-blur); color: var(--text-dark); border: 1px solid var(--border-soft); font-size: 20px; cursor: pointer; flex-shrink: 0; box-shadow: var(--glass-shine); }
+
+        /* Баннер артиста — ЧЁТКИЙ, без размытия поверх фото */
+        .artist-hero { position: relative; isolation: isolate; min-height: 265px; border-radius: 28px; overflow: hidden; margin-bottom: 14px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); box-shadow: var(--glass-shine), 0 16px 36px rgba(35, 9, 12, 0.28); display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--border-soft); }
+        .artist-hero-banner { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: var(--banner-pos, center 22%); background-repeat: no-repeat; opacity: 1; filter: none; }
+        .artist-hero-scrim { position: relative; z-index: 2; padding: 54px 20px 20px; background: linear-gradient(180deg, rgba(20, 3, 6, 0.04) 0%, rgba(26, 5, 9, 0.56) 54%, rgba(18, 3, 6, 0.86) 100%); color: #FFF8F5; border-top: 1px solid rgba(255, 255, 255, 0.22); }
         .artist-hero-row { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 10px; }
-        .artist-banner-avatar { width: 78px; height: 78px; border-radius: 50%; background: var(--cherry-deep); background-size: cover; background-position: var(--avatar-pos, center 20%); background-repeat: no-repeat; border: 2.5px solid rgba(255, 248, 245, 0.85); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 30px; flex-shrink: 0; }
-        .artist-banner-name { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1.05; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-        .listeners-meta { font-size: 13px; color: rgba(255, 248, 245, 0.88); margin-bottom: 14px; }
+        .artist-banner-avatar { width: 78px; height: 78px; border-radius: 50%; background: var(--cherry-deep); background-size: cover; background-position: var(--avatar-pos, center 20%); background-repeat: no-repeat; border: 2.5px solid rgba(255, 248, 245, 0.9); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 30px; flex-shrink: 0; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
+        .artist-banner-name { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1.05; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
+        .listeners-meta { font-size: 13px; color: rgba(255, 248, 245, 0.92); margin-bottom: 14px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
         .artist-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
         .artist-controls-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .follow-btn { background: rgba(255, 248, 245, 0.08); color: #FFF8F5; border: 1px solid rgba(255, 248, 245, 0.55); padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
-        .follow-btn.active { background: #FFF8F5; color: var(--cherry-deep); border-color: #FFF8F5; }
-        .shuffle-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 248, 245, 0.14); color: #FFF8F5; border: 1px solid rgba(255, 248, 245, 0.3); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .follow-btn { background: rgba(255, 248, 245, 0.16); backdrop-filter: blur(18px); color: #FFF8F5; border: 1px solid rgba(255, 248, 245, 0.65); padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .follow-btn.active { background: rgba(255, 248, 245, 0.92); color: var(--cherry-deep); border-color: #FFF8F5; }
+        .shuffle-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 248, 245, 0.18); backdrop-filter: blur(18px); color: #FFF8F5; border: 1px solid rgba(255, 248, 245, 0.45); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
         .shuffle-btn svg { width: 17px; height: 17px; }
-        .play-circle-lg { width: 52px; height: 52px; border-radius: 50%; background: #FFF8F5; color: var(--cherry-deep); border: none; font-size: 20px; cursor: pointer; }
+        .play-circle-lg { width: 54px; height: 54px; border-radius: 50%; background: #FFF8F5; color: var(--cherry-deep); border: 1px solid rgba(255,255,255,0.85); font-size: 20px; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
 
         .artist-tabs { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border-soft); margin-bottom: 16px; }
         .artist-tabs::-webkit-scrollbar { display: none; }
@@ -290,89 +298,93 @@
         .artist-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--cherry-rich); border-radius: 2px; }
 
         .concerts-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-        .stat-box { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 18px; padding: 12px; text-align: center; box-shadow: var(--glass-shine); }
+        .stat-box { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 20px; padding: 12px; text-align: center; box-shadow: var(--glass-shine); }
         .stat-num { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--text-dark); }
         .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-        .gig-card { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 18px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--glass-shine); }
+        .gig-card { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 20px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--glass-shine); }
         .gig-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--verified-bg); color: var(--text-dark); margin-bottom: 4px; }
-        .gig-status { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 10px; white-space: nowrap; background: var(--cherry-soft); color: var(--text-dark); border: none; cursor: pointer; }
+        .gig-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; background: var(--cherry-soft); color: var(--text-dark); border: 1px solid var(--border-soft); cursor: pointer; }
 
-        .playlist-hero { background: linear-gradient(160deg, rgba(116, 7, 14, 0.86) 0%, rgba(59, 4, 11, 0.92) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255, 248, 245, 0.22); color: #FFF8F5; border-radius: 26px; padding: 20px; margin-bottom: 16px; box-shadow: var(--glass-shine); }
+        .playlist-hero { background: linear-gradient(155deg, rgba(116, 7, 14, 0.72) 0%, rgba(59, 4, 11, 0.84) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255, 248, 245, 0.34); color: #FFF8F5; border-radius: 28px; padding: 20px; margin-bottom: 16px; box-shadow: var(--glass-shine); }
         .playlist-hero-top { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
-        .playlist-hero-cover { width: 108px; height: 108px; border-radius: 16px; background: var(--cherry-deep); background-size: cover; background-position: center; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+        .playlist-hero-cover { width: 108px; height: 108px; border-radius: 18px; background: var(--cherry-deep); background-size: cover; background-position: center; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 30px; border: 1px solid rgba(255,255,255,0.35); }
 
-        .pl-cover-thumb { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: center; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #FFF8F5; font-size: 18px; }
+        .pl-cover-thumb { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: center; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #FFF8F5; font-size: 18px; }
         .collage-grid { width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
         .collage-cell { background-size: cover; background-position: center; background-color: var(--cherry-deep); }
 
         .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
         .chips-row::-webkit-scrollbar { display: none; }
-        .chip-btn { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text-dark); border: 1px solid var(--border-soft); padding: 6px 14px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-        .chip-btn.active { background: var(--cherry-rich); color: #FFF8F5; border-color: var(--cherry-rich); }
+        .chip-btn { background: var(--bg-card-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text-dark); border: 1px solid var(--border-soft); padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: var(--glass-shine); }
+        .chip-btn.active { background: var(--cherry-rich); color: #FFF8F5; border-color: rgba(255, 255, 255, 0.45); }
 
-        .release-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); padding: 10px 12px; border-radius: 18px; border: 1px solid var(--border-soft); margin-bottom: 8px; box-shadow: var(--glass-shine); }
+        .release-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); padding: 10px 12px; border-radius: 22px; border: 1px solid var(--border-soft); margin-bottom: 8px; box-shadow: var(--glass-shine); }
         .release-row-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; cursor: pointer; }
-        .release-cover { width: 64px; height: 64px; border-radius: 10px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: center; flex-shrink: 0; }
+        .release-cover { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: center; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.35); }
         .release-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
         .h-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
         .h-scroll::-webkit-scrollbar { display: none; }
-        .playlist-card { flex: 0 0 158px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-radius: 18px; padding: 10px; border: 1px solid var(--border-soft); cursor: pointer; box-shadow: var(--glass-shine); }
-        .playlist-cover { width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); background-size: cover; background-position: center; margin-bottom: 8px; overflow: hidden; position: relative; display: flex; align-items: flex-end; color: #FFF8F5; font-family: var(--serif); font-weight: 700; font-size: 13px; }
+        .playlist-card { flex: 0 0 158px; background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-radius: 22px; padding: 10px; border: 1px solid var(--border-soft); cursor: pointer; box-shadow: var(--glass-shine); }
+        .playlist-cover { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); background-size: cover; background-position: center; margin-bottom: 8px; overflow: hidden; position: relative; display: flex; align-items: flex-end; color: #FFF8F5; font-family: var(--serif); font-weight: 700; font-size: 13px; }
         .playlist-cover-caption { position: relative; z-index: 2; padding: 8px; width: 100%; background: linear-gradient(180deg, transparent 0%, rgba(20, 3, 6, 0.82) 100%); }
 
-        .about-card { background: linear-gradient(160deg, rgba(93, 9, 20, 0.88) 0%, rgba(59, 4, 11, 0.94) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255, 248, 245, 0.18); color: #FFF8F5; border-radius: 24px; padding: 18px; cursor: pointer; box-shadow: var(--glass-shine); }
-        .about-photo { width: 100%; height: 210px; border-radius: 16px; background: var(--cherry-coffee); background-size: cover; background-position: var(--banner-pos, center 22%); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 54px; }
+        .about-card { background: linear-gradient(160deg, rgba(116, 7, 14, 0.68) 0%, rgba(59, 4, 11, 0.82) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255, 248, 245, 0.32); color: #FFF8F5; border-radius: 26px; padding: 18px; cursor: pointer; box-shadow: var(--glass-shine); }
+        .about-photo { width: 100%; height: 210px; border-radius: 18px; background: var(--cherry-coffee); background-size: cover; background-position: var(--banner-pos, center 22%); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 54px; filter: none; }
         .about-rank-big { font-family: var(--serif); font-size: 28px; font-weight: 700; }
         .about-listeners-big { font-size: 22px; font-weight: 800; margin: 8px 0 2px; }
-        .about-breakdown { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 248, 245, 0.16); font-size: 12px; color: rgba(255, 248, 245, 0.85); display: flex; flex-direction: column; gap: 3px; }
+        .about-breakdown { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 248, 245, 0.22); font-size: 12px; color: rgba(255, 248, 245, 0.88); display: flex; flex-direction: column; gap: 3px; }
 
         .similar-shelf { display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 12px; scrollbar-width: none; }
         .similar-shelf::-webkit-scrollbar { display: none; }
-        .similar-card { flex: 0 0 116px; text-align: center; cursor: pointer; }
-        .similar-avatar { width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 8px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: var(--avatar-pos, center 20%); display: flex; align-items: center; justify-content: center; color: #FFF8F5; font-family: var(--serif); font-size: 32px; }
+        .similar-card { flex: 0 0 116px; text-align: center; cursor: pointer; background: var(--bg-card); backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 22px; padding: 10px 8px; box-shadow: var(--glass-shine); }
+        .similar-avatar { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 8px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); background-size: cover; background-position: var(--avatar-pos, center 20%); display: flex; align-items: center; justify-content: center; color: #FFF8F5; font-family: var(--serif); font-size: 30px; border: 2px solid rgba(255,255,255,0.5); }
 
         .page-view { display: none; }
         .page-view.active { display: block; }
-        .form-card { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); padding: 18px; border-radius: 24px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--border-soft); box-shadow: var(--glass-shine); }
+        .form-card { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); padding: 18px; border-radius: 26px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--border-soft); box-shadow: var(--glass-shine); }
         .form-group { display: flex; flex-direction: column; gap: 5px; }
         .form-group label { font-size: 12px; color: var(--text-dark); font-weight: 700; }
         .form-hint { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
-        .form-card input, .form-card textarea, .form-card select { background: var(--bg-card-solid); border: 1px solid var(--border-soft); color: var(--text-dark); padding: 10px 12px; border-radius: 12px; font-size: 14px; }
-        .btn-cherry { background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-deep)); color: #FFF8F5; border: none; padding: 12px 20px; border-radius: 24px; font-weight: 700; font-size: 14px; cursor: pointer; }
+        .form-card input, .form-card textarea, .form-card select { background: var(--bg-card-solid); border: 1px solid var(--border-soft); color: var(--text-dark); padding: 10px 12px; border-radius: 14px; font-size: 14px; }
+        .btn-cherry { background: linear-gradient(135deg, rgba(160, 12, 32, 0.92), rgba(93, 9, 20, 0.96)); color: #FFF8F5; border: 1px solid rgba(255, 255, 255, 0.35); padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 8px 22px rgba(93, 9, 20, 0.28); }
 
-        .note-card { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 20px; padding: 16px; margin-bottom: 10px; box-shadow: var(--glass-shine); }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card-strong); color: var(--text-dark); font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--glass-shine); }
+        .lang-btn.active { background: var(--cherry-rich); color: #FFF8F5; border-color: rgba(255,255,255,0.45); }
+
+        .note-card { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 22px; padding: 16px; margin-bottom: 10px; box-shadow: var(--glass-shine); }
         .note-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
         .note-list { margin-top: 8px; padding-left: 18px; font-size: 13px; color: var(--text-dark); display: flex; flex-direction: column; gap: 5px; }
-        .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-        .player-bar { position: fixed; bottom: calc(74px + env(safe-area-inset-bottom)); left: 10px; right: 10px; max-width: 800px; margin: 0 auto; background: linear-gradient(135deg, rgba(93, 9, 20, 0.84) 0%, rgba(59, 4, 11, 0.90) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255, 248, 245, 0.22); color: #FFF8F5; border-radius: 24px; padding: 8px 14px 10px; z-index: 150; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), var(--glass-shine); }
+        .player-bar { position: fixed; bottom: calc(74px + env(safe-area-inset-bottom)); left: 10px; right: 10px; max-width: 800px; margin: 0 auto; background: linear-gradient(135deg, rgba(116, 7, 14, 0.72) 0%, rgba(59, 4, 11, 0.84) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255, 248, 245, 0.36); color: #FFF8F5; border-radius: 28px; padding: 9px 14px 10px; z-index: 150; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), var(--glass-shine); }
         body[data-glass="off"] .player-bar { background: linear-gradient(135deg, var(--cherry-deep) 0%, var(--cherry-dark) 100%); backdrop-filter: none; -webkit-backdrop-filter: none; }
         .progress-container { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
-        .time-text { font-size: 10px; color: rgba(255, 248, 245, 0.75); width: 30px; text-align: center; }
-        input[type="range"].seek-bar { flex: 1; -webkit-appearance: none; height: 3.5px; background: rgba(255, 248, 245, 0.25); border-radius: 2px; }
-        input[type="range"].seek-bar::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #FFF8F5; }
+        .time-text { font-size: 10px; color: rgba(255, 248, 245, 0.82); width: 30px; text-align: center; }
+        input[type="range"].seek-bar { flex: 1; -webkit-appearance: none; height: 3.5px; background: rgba(255, 248, 245, 0.28); border-radius: 2px; }
+        input[type="range"].seek-bar::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #FFF8F5; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
         .player-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .player-track { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; }
-        .player-cover-mini { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,248,245,0.15); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .player-cover-mini { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,248,245,0.16); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.35); }
         .player-btns { display: flex; align-items: center; gap: 4px; }
-        .ctrl-mini-btn { background: none; border: none; color: rgba(255,248,245,0.78); width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 9px; }
+        .ctrl-mini-btn { background: none; border: none; color: rgba(255,248,245,0.82); width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 10px; }
         .ctrl-mini-btn svg { width: 16px; height: 16px; }
-        .ctrl-mini-btn.active { color: #FFF8F5; background: rgba(255,248,245,0.22); }
-        .play-btn { width: 38px; height: 38px; border-radius: 50%; background: #FFF8F5; color: var(--cherry-deep); border: none; font-size: 15px; cursor: pointer; }
+        .ctrl-mini-btn.active { color: #FFF8F5; background: rgba(255,248,245,0.24); }
+        .play-btn { width: 38px; height: 38px; border-radius: 50%; background: #FFF8F5; color: var(--cherry-deep); border: none; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
 
         .tiktok-dock-wrap { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); left: 12px; right: 12px; z-index: 160; pointer-events: none; }
-        .tiktok-dock { pointer-events: auto; max-width: 560px; margin: 0 auto; height: 58px; background: var(--nav-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 999px; padding: 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; box-shadow: 0 10px 28px var(--dock-shadow), var(--glass-shine); }
+        .tiktok-dock { pointer-events: auto; max-width: 560px; margin: 0 auto; height: 60px; background: var(--nav-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 999px; padding: 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; box-shadow: 0 12px 32px var(--dock-shadow), var(--glass-shine); }
         .dock-item { position: relative; background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 600; cursor: pointer; height: 100%; }
         .dock-item svg { width: 21px; height: 21px; }
         .dock-item.active { color: var(--text-dark); font-weight: 800; }
-        .dock-plus-btn { width: 46px; height: 32px; border-radius: 12px; border: none; background: linear-gradient(90deg, var(--cherry-deep) 0%, var(--cherry-rich) 50%, var(--cherry-coffee) 100%); color: #FFF8F5; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; box-shadow: 0 4px 12px rgba(93, 9, 20, 0.28); cursor: pointer; justify-self: center; }
+        .dock-plus-btn { width: 46px; height: 34px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.4); background: linear-gradient(90deg, var(--cherry-deep) 0%, var(--cherry-rich) 50%, var(--cherry-coffee) 100%); color: #FFF8F5; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; box-shadow: 0 6px 16px rgba(93, 9, 20, 0.34); cursor: pointer; justify-self: center; }
 
-        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 3, 6, 0.65); z-index: 300; align-items: center; justify-content: center; padding: 18px; }
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 3, 6, 0.55); backdrop-filter: blur(10px); z-index: 300; align-items: center; justify-content: center; padding: 18px; }
         .modal-backdrop.open { display: flex; }
-        .modal-sheet { background: var(--bg-card-solid); color: var(--text-dark); border-radius: 24px; padding: 20px; max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto; border: 1px solid var(--border-soft); }
-        body[data-glass="on"] .modal-sheet { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shine); }
+        .modal-sheet { background: var(--bg-card-solid); color: var(--text-dark); border-radius: 26px; padding: 20px; max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto; border: 1px solid var(--border-soft); }
+        body[data-glass="on"] .modal-sheet { background: var(--bg-card-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shine); }
     </style>
 </head>
 <body>
@@ -383,7 +395,7 @@
         <img id="splash-logo-img" src="assets/logo-header.jpg" alt="" class="mmusic-splash-img" onerror="this.style.display='none'">
         <div class="mmusic-splash-title" id="mmusic-splash-title"></div>
     </div>
-    <div class="mmusic-splash-sub">🍒 v0.8 • liquid glass</div>
+    <div class="mmusic-splash-sub">🍒 v0.8.1 • liquid glass</div>
     <div class="mmusic-splash-bar"><span></span></div>
 </div>
 
@@ -408,31 +420,31 @@
 <aside class="side-drawer" id="side-drawer" aria-label="Дополнительные вкладки">
     <div class="drawer-head">
         <div>
-            <div style="font-family:var(--serif);font-size:19px;font-weight:700;color:var(--text-dark)">Меню MMusic</div>
-            <div style="font-size:11px;color:var(--text-muted)">Разделы и каталог</div>
+            <div style="font-family:var(--serif);font-size:19px;font-weight:700;color:var(--text-dark)" data-i18n="drawerTitle">Меню MMusic</div>
+            <div style="font-size:11px;color:var(--text-muted)" data-i18n="drawerSub">Разделы и каталог</div>
         </div>
         <button class="icon-btn" onclick="closeDrawer()">✕</button>
     </div>
 
-    <div class="drawer-section-label">Разделы</div>
+    <div class="drawer-section-label" data-i18n="sections">Разделы</div>
     <div class="drawer-nav">
-        <button class="drawer-item" onclick="openDrawerView('inbox')"><span>Входящие</span><span class="drawer-pill">v0.8</span></button>
-        <button class="drawer-item" onclick="openDrawerView('notifications')"><span>Уведомления</span><span class="drawer-pill">4</span></button>
-        <button class="drawer-item" onclick="openDrawerView('history')"><span>История прослушиваний</span><span class="drawer-pill" id="drawer-history-count">0</span></button>
-        <button class="drawer-item" onclick="openDrawerView('charts')"><span>Чарты и тренды</span></button>
-        <button class="drawer-item" onclick="openDrawerView('settings')"><span>Настройки</span></button>
+        <button class="drawer-item" onclick="openDrawerView('inbox')"><span data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.8.1</span></button>
+        <button class="drawer-item" onclick="openDrawerView('notifications')"><span data-i18n="notifications">Уведомления</span><span class="drawer-pill">4</span></button>
+        <button class="drawer-item" onclick="openDrawerView('history')"><span data-i18n="history">История прослушиваний</span><span class="drawer-pill" id="drawer-history-count">0</span></button>
+        <button class="drawer-item" onclick="openDrawerView('charts')"><span data-i18n="charts">Чарты и тренды</span></button>
+        <button class="drawer-item" onclick="openDrawerView('settings')"><span data-i18n="settings">Настройки</span></button>
     </div>
 
-    <div class="drawer-section-label">Каталог и бэкап</div>
+    <div class="drawer-section-label" data-i18n="catalogBackup">Каталог и бэкап</div>
     <div class="drawer-nav">
-        <button class="drawer-item" onclick="closeDrawer();document.getElementById('import-json-input').click()"><span>Импорт JSON</span></button>
-        <button class="drawer-item" onclick="closeDrawer();exportData()"><span>Экспорт catalog.json</span></button>
-        <button class="drawer-item danger" onclick="closeDrawer();clearAllCache()"><span>Очистить кэш</span></button>
+        <button class="drawer-item" onclick="closeDrawer();document.getElementById('import-json-input').click()"><span data-i18n="importJson">Импорт JSON</span></button>
+        <button class="drawer-item" onclick="closeDrawer();exportData()"><span data-i18n="exportJson">Экспорт catalog.json</span></button>
+        <button class="drawer-item danger" onclick="closeDrawer();clearAllCache()"><span data-i18n="clearCache">Очистить кэш</span></button>
     </div>
 
     <div class="drawer-footer">
-        <div class="drawer-version">MMusic v0.8</div>
-        <div class="drawer-version-sub">Apple Music стекло + переключатель без стекла + топ-10 артиста.</div>
+        <div class="drawer-version">MMusic v0.8.1</div>
+        <div class="drawer-version-sub" data-i18n="versionSub">Чёткие баннеры, насыщенное стекло, топ-10 и смена языка.</div>
     </div>
 </aside>
 
@@ -441,68 +453,75 @@
         <div class="search-box">
             <span>🔍</span>
             <input type="search" id="home-search-input" placeholder="Поиск треков, альбомов, OST и артистов..." oninput="renderSearchResults()">
-            <button class="search-clear-btn" id="search-clear-btn" style="display:none" onclick="clearSearch()">Сброс</button>
+            <button class="search-clear-btn" id="search-clear-btn" style="display:none" onclick="clearSearch()" data-i18n="reset">Сброс</button>
         </div>
         <div id="search-results-wrap" style="display:none;margin-bottom:20px"></div>
 
         <div id="vinyl-section">
-            <div class="section-header"><h2 class="editorial-heading">Виниловая полка</h2><span class="section-sub">Популярное</span></div>
+            <div class="section-header"><h2 class="editorial-heading" data-i18n="vinylShelf">Виниловая полка</h2><span class="section-sub" data-i18n="popular">Популярное</span></div>
             <div class="vinyl-shelf" id="vinyl-shelf"></div>
         </div>
 
-        <div class="section-header"><h2 class="editorial-heading">Топ-чарт</h2><span class="section-sub">По прослушиваниям</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="topChart">Топ-чарт</h2><span class="section-sub" data-i18n="byStreams">По прослушиваниям</span></div>
         <div class="track-list" id="chart-list"></div>
 
-        <div class="section-header"><h2 class="editorial-heading">Артисты</h2><span class="section-sub">Профили</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="artists">Артисты</h2><span class="section-sub" data-i18n="profiles">Профили</span></div>
         <div class="artists-shelf" id="artists-grid"></div>
     </div>
 
     <div id="view-history" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">История прослушиваний</h2><button class="btn-pill-outline" onclick="clearHistory()">Очистить</button></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="history">История прослушиваний</h2><button class="btn-pill-outline" onclick="clearHistory()" data-i18n="clear">Очистить</button></div>
         <div id="history-content"></div>
     </div>
 
     <div id="view-library" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Моя медиатека</h2><span class="section-sub">Сохранённое</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="library">Моя медиатека</h2><span class="section-sub" data-i18n="saved">Сохранённое</span></div>
         <div class="chips-row" id="library-chips">
-            <button class="chip-btn active" data-lib="artists" onclick="setLibraryTab('artists')">Артисты</button>
-            <button class="chip-btn" data-lib="tracks" onclick="setLibraryTab('tracks')">Треки</button>
-            <button class="chip-btn" data-lib="albums" onclick="setLibraryTab('albums')">Альбомы</button>
-            <button class="chip-btn" data-lib="playlists" onclick="setLibraryTab('playlists')">Плейлисты</button>
+            <button class="chip-btn active" data-lib="artists" onclick="setLibraryTab('artists')" data-i18n="artists">Артисты</button>
+            <button class="chip-btn" data-lib="tracks" onclick="setLibraryTab('tracks')" data-i18n="tracks">Треки</button>
+            <button class="chip-btn" data-lib="albums" onclick="setLibraryTab('albums')" data-i18n="albums">Альбомы</button>
+            <button class="chip-btn" data-lib="playlists" onclick="setLibraryTab('playlists')" data-i18n="playlists">Плейлисты</button>
         </div>
         <div id="library-content"></div>
     </div>
 
     <div id="view-inbox" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Входящие</h2><span class="section-sub">Сводка v0.8</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="inbox">Входящие</h2><span class="section-sub">v0.8.1</span></div>
         <div class="note-card">
-            <div class="note-title">Обновление MMusic v0.8</div>
+            <div class="note-title">MMusic v0.8.1</div>
             <ul class="note-list">
-                <li><strong>Liquid Glass:</strong> стеклянный интерфейс в стиле Apple Music.</li>
-                <li><strong>Отключение стекла:</strong> в Настройках можно вернуться к классическому интерфейсу без блюра.</li>
-                <li><strong>Топ-10 артиста:</strong> остальные треки скрыты за кнопкой «Показать все».</li>
+                <li><strong>Чёткие баннеры:</strong> убран блюр с фото артистов, снизу оставлен аккуратный градиент.</li>
+                <li><strong>Максимум стекла:</strong> стеклянная шапка, насыщенный блюр и блики по всему интерфейсу.</li>
+                <li><strong>Язык:</strong> переключатель Русский 🇷🇺 / English 🇬🇧 в Настройках.</li>
             </ul>
         </div>
     </div>
 
     <div id="view-notifications" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Уведомления</h2><span class="section-sub">Лента</span></div>
-        <div class="note-card"><div class="note-title">Стекло включено по умолчанию</div><p style="font-size:13px;color:var(--text-muted)">Если хочется максимум контраста или экономии батареи — выключите эффект в Настройках.</p></div>
-        <div class="note-card"><div class="note-title">Топ-10 в профилях</div><p style="font-size:13px;color:var(--text-muted)">Нажмите «Показать все», чтобы раскрыть полную дискографию артиста.</p></div>
-        <div class="note-card"><div class="note-title">GitHub Upload активен</div><p style="font-size:13px;color:var(--text-muted)">Файлы грузятся в assets/ из всех редакторов.</p></div>
-        <div class="note-card"><div class="note-title">Автосинк каталога</div><p style="font-size:13px;color:var(--text-muted)">data/catalog.json обновляется после публикаций и правок.</p></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="notifications">Уведомления</h2><span class="section-sub">Лента</span></div>
+        <div class="note-card"><div class="note-title">Баннеры снова чёткие</div><p style="font-size:13px;color:var(--text-muted)">Фото артистов в шапке профиля больше не размываются.</p></div>
+        <div class="note-card"><div class="note-title">Новый язык в Настройках</div><p style="font-size:13px;color:var(--text-muted)">Можно переключиться на English 🇬🇧 в один клик.</p></div>
+        <div class="note-card"><div class="note-title">Топ-10 в профилях</div><p style="font-size:13px;color:var(--text-muted)">Кнопка «Показать все» раскрывает остальные треки артиста.</p></div>
+        <div class="note-card"><div class="note-title">Автосинк каталога</div><p style="font-size:13px;color:var(--text-muted)">data/catalog.json сохраняет язык, тему и стекло.</p></div>
     </div>
 
     <div id="view-settings" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Настройки</h2><span class="section-sub">v0.8</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="settings">Настройки</h2><span class="section-sub">v0.8.1</span></div>
         <div class="form-card" style="margin-bottom:12px">
             <div class="setting-row">
-                <div><div style="font-weight:700;font-size:15px">Тема оформления</div><div style="font-size:12px;color:var(--text-muted)" id="theme-status-label">Светлая тема</div></div>
+                <div><div style="font-weight:700;font-size:15px" data-i18n="themeTitle">Тема оформления</div><div style="font-size:12px;color:var(--text-muted)" id="theme-status-label">Светлая тема</div></div>
                 <button class="btn-cherry" id="theme-toggle-btn" onclick="toggleTheme()">Включить тёмную</button>
             </div>
             <div class="setting-row" style="padding-top:10px;border-top:1px solid var(--border-soft)">
-                <div><div style="font-weight:700;font-size:15px">Эффект стекла (Apple Music)</div><div style="font-size:12px;color:var(--text-muted)" id="glass-status-label">Включён (размытие и блики)</div></div>
+                <div><div style="font-weight:700;font-size:15px" data-i18n="glassTitle">Эффект стекла (Apple Music)</div><div style="font-size:12px;color:var(--text-muted)" id="glass-status-label">Включён (максимальный блюр и блики)</div></div>
                 <button class="btn-pill-outline" id="glass-toggle-btn" onclick="toggleGlass()">Отключить стекло</button>
+            </div>
+            <div class="setting-row" style="padding-top:10px;border-top:1px solid var(--border-soft)">
+                <div><div style="font-weight:700;font-size:15px" data-i18n="langTitle">Язык интерфейса</div><div style="font-size:12px;color:var(--text-muted)" id="lang-status-label">Русский 🇷🇺</div></div>
+                <div class="lang-switch">
+                    <button type="button" class="lang-btn active" id="lang-btn-ru" onclick="setLanguage('ru')">🇷🇺 Русский</button>
+                    <button type="button" class="lang-btn" id="lang-btn-en" onclick="setLanguage('en')">🇬🇧 English</button>
+                </div>
             </div>
         </div>
         <div class="form-card" style="margin-bottom:12px">
@@ -535,9 +554,9 @@
     </div>
 
     <div id="view-charts" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Чарты и тренды</h2><span class="section-sub">v0.8</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="charts">Чарты и тренды</h2><span class="section-sub">v0.8.1</span></div>
         <div class="chips-row">
-            <button class="chip-btn active" id="chart-filter-all" onclick="setChartFilter('all')">Все треки</button>
+            <button class="chip-btn active" id="chart-filter-all" onclick="setChartFilter('all')" data-i18n="allTracks">Все треки</button>
             <button class="chip-btn" id="chart-filter-ost" onclick="setChartFilter('ost')">OST / Саундтреки</button>
             <button class="chip-btn" id="chart-filter-promo" onclick="setChartFilter('promo')">📣 Промо</button>
         </div>
@@ -545,15 +564,15 @@
     </div>
 
     <div id="view-profile" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Профиль</h2><span class="section-sub">Статистика слушателя</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="profile">Профиль</h2><span class="section-sub" data-i18n="listenerStats">Статистика слушателя</span></div>
         <div id="profile-stats-content"></div>
-        <div class="form-card" style="margin-top:12px"><button class="btn-cherry" onclick="exportData()">Скачать резервную копию (catalog.json)</button></div>
+        <div class="form-card" style="margin-top:12px"><button class="btn-cherry" onclick="exportData()" data-i18n="downloadBackup">Скачать резервную копию (catalog.json)</button></div>
     </div>
 
     <div id="view-artist" class="page-view">
         <div class="artist-top-bar">
             <button class="circle-back-btn" onclick="goHome()">‹</button>
-            <button class="btn-pill-outline" onclick="openArtistEditor()">Редактировать профиль</button>
+            <button class="btn-pill-outline" onclick="openArtistEditor()" data-i18n="editProfile">Редактировать профиль</button>
         </div>
         <div id="artist-page-content"></div>
     </div>
@@ -563,14 +582,14 @@
             <button class="circle-back-btn" onclick="backFromRelease()">‹</button>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn-pill-outline" onclick="openReleasePromoModal()">📣 Продвигать</button>
-                <button class="btn-pill-outline" onclick="openReleaseEditor()">Редактировать</button>
+                <button class="btn-pill-outline" onclick="openReleaseEditor()" data-i18n="edit">Редактировать</button>
             </div>
         </div>
         <div id="release-page-content"></div>
     </div>
 
     <div id="view-playlist" class="page-view">
-        <div class="artist-top-bar"><button class="circle-back-btn" onclick="backToArtist()">‹</button><span style="font-size: 13px; font-weight: 700; color: var(--text-dark);">Плейлист</span></div>
+        <div class="artist-top-bar"><button class="circle-back-btn" onclick="backToArtist()">‹</button><span style="font-size: 13px; font-weight: 700; color: var(--text-dark);" data-i18n="playlist">Плейлист</span></div>
         <div id="playlist-page-content"></div>
     </div>
 
@@ -578,14 +597,14 @@
         <div class="artist-top-bar">
             <button class="circle-back-btn" onclick="goHome()">‹</button>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn-pill-outline" id="track-edit-top-btn">Редактировать</button>
+                <button class="btn-pill-outline" id="track-edit-top-btn" data-i18n="edit">Редактировать</button>
             </div>
         </div>
         <div id="track-page-content"></div>
     </div>
 
     <div id="view-add" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading">Новый релиз</h2><span class="section-sub">Публикация</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="newRelease">Новый релиз</h2><span class="section-sub" data-i18n="publish">Публикация</span></div>
         <div class="form-card">
             <div class="form-group"><label>Название трека *</label><input type="text" id="new-title" placeholder="Sparky / Main Theme"></div>
             <div class="form-group"><label>Имя артиста *</label><input type="text" id="new-artist" placeholder="Sabrina Carpenter"></div>
@@ -622,7 +641,7 @@
             </div>
             <div class="form-group"><label>Стартовые прослушивания</label><input type="number" id="new-streams" value="1"></div>
             <div class="form-group"><label>Текст или заметка</label><textarea id="new-lyrics" rows="3" placeholder="Слова песни или описание..."></textarea></div>
-            <button class="btn-cherry" onclick="addNewTrack()">Опубликовать релиз</button>
+            <button class="btn-cherry" onclick="addNewTrack()" data-i18n="publishRelease">Опубликовать релиз</button>
         </div>
     </div>
 </div>
@@ -645,7 +664,7 @@
             <div class="player-cover-mini" id="player-cover">🍷</div>
             <div class="track-info">
                 <div class="track-title" id="player-title">Выберите композицию</div>
-                <div class="track-sub" id="player-artist">MMusic v0.8</div>
+                <div class="track-sub" id="player-artist">MMusic v0.8.1</div>
             </div>
         </div>
         <div class="player-btns">
@@ -671,11 +690,11 @@
 
 <div class="tiktok-dock-wrap">
     <nav class="tiktok-dock" aria-label="Нижняя навигация">
-        <button class="dock-item active" id="dock-home" onclick="switchDock('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Главная</span></button>
-        <button class="dock-item" id="dock-charts" onclick="switchDock('charts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M12 19V5M20 19v-7"/></svg><span>Чарты</span></button>
+        <button class="dock-item active" id="dock-home" onclick="switchDock('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span data-i18n="home">Главная</span></button>
+        <button class="dock-item" id="dock-charts" onclick="switchDock('charts')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M12 19V5M20 19v-7"/></svg><span data-i18n="chartsShort">Чарты</span></button>
         <button class="dock-plus-btn" id="dock-add" onclick="switchDock('add')" title="Добавить">+</button>
-        <button class="dock-item" id="dock-library" onclick="switchDock('library')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 15V5l6-2v12M14 17V7l4-1v11"/></svg><span>Медиатека</span></button>
-        <button class="dock-item" id="dock-profile" onclick="switchDock('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg><span>Профиль</span></button>
+        <button class="dock-item" id="dock-library" onclick="switchDock('library')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 15V5l6-2v12M14 17V7l4-1v11"/></svg><span data-i18n="libraryShort">Медиатека</span></button>
+        <button class="dock-item" id="dock-profile" onclick="switchDock('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg><span data-i18n="profile">Профиль</span></button>
     </nav>
 </div>
 
@@ -685,16 +704,81 @@
     const KEY_LIBRARY = 'mmusic_library_v1';
     const KEY_THEME = 'mmusic_theme';
     const KEY_GLASS = 'mmusic_glass_v1';
+    const KEY_LANG = 'mmusic_lang_v1';
     const KEY_HISTORY = 'mmusic_history_v1';
     const KEY_CUSTOM_PLAYLISTS = 'mmusic_custom_playlists_v1';
     const KEY_UI = 'mmusic_ui_v1';
     const KEY_PROMOS = 'mmusic_promos_v1';
     const KEY_GH = 'mmusic_github_cfg_v1';
 
+    const I18N = {
+        ru: {
+            drawerTitle: 'Меню MMusic', drawerSub: 'Разделы и каталог', sections: 'Разделы',
+            inbox: 'Входящие', notifications: 'Уведомления', history: 'История прослушиваний',
+            charts: 'Чарты и тренды', chartsShort: 'Чарты', settings: 'Настройки',
+            catalogBackup: 'Каталог и бэкап', importJson: 'Импорт JSON', exportJson: 'Экспорт catalog.json',
+            clearCache: 'Очистить кэш', versionSub: 'Чёткие баннеры, насыщенное стекло, топ-10 и смена языка.',
+            searchPlaceholder: 'Поиск треков, альбомов, OST и артистов...', reset: 'Сброс',
+            vinylShelf: 'Виниловая полка', popular: 'Популярное', topChart: 'Топ-чарт',
+            byStreams: 'По прослушиваниям', artists: 'Артисты', profiles: 'Профили',
+            clear: 'Очистить', library: 'Моя медиатека', libraryShort: 'Медиатека', saved: 'Сохранённое',
+            tracks: 'Треки', albums: 'Альбомы', playlists: 'Плейлисты', playlist: 'Плейлист',
+            themeTitle: 'Тема оформления', lightTheme: 'Светлая тема', darkTheme: 'Тёмная тема',
+            enableDark: 'Включить тёмную', enableLight: 'Включить светлую',
+            glassTitle: 'Эффект стекла (Apple Music)', glassOn: 'Включён (максимальный блюр и блики)',
+            glassOff: 'Отключён (простой интерфейс)', disableGlass: 'Отключить стекло', enableGlass: 'Включить стекло',
+            langTitle: 'Язык интерфейса', langLabel: 'Русский 🇷🇺', allTracks: 'Все треки',
+            profile: 'Профиль', listenerStats: 'Статистика слушателя',
+            downloadBackup: 'Скачать резервную копию (catalog.json)', editProfile: 'Редактировать профиль',
+            edit: 'Редактировать', newRelease: 'Новый релиз', publish: 'Публикация',
+            publishRelease: 'Опубликовать релиз', home: 'Главная', pickTrack: 'Выберите композицию'
+        },
+        en: {
+            drawerTitle: 'MMusic Menu', drawerSub: 'Sections & catalog', sections: 'Sections',
+            inbox: 'Inbox', notifications: 'Notifications', history: 'Listening history',
+            charts: 'Charts & trends', chartsShort: 'Charts', settings: 'Settings',
+            catalogBackup: 'Catalog & backup', importJson: 'Import JSON', exportJson: 'Export catalog.json',
+            clearCache: 'Clear cache', versionSub: 'Sharp banners, rich glass, top-10 & language switch.',
+            searchPlaceholder: 'Search tracks, albums, OST & artists...', reset: 'Reset',
+            vinylShelf: 'Vinyl shelf', popular: 'Trending', topChart: 'Top chart',
+            byStreams: 'By streams', artists: 'Artists', profiles: 'Profiles',
+            clear: 'Clear', library: 'My library', libraryShort: 'Library', saved: 'Saved',
+            tracks: 'Tracks', albums: 'Albums', playlists: 'Playlists', playlist: 'Playlist',
+            themeTitle: 'Appearance theme', lightTheme: 'Light theme', darkTheme: 'Dark theme',
+            enableDark: 'Enable dark', enableLight: 'Enable light',
+            glassTitle: 'Glass effect (Apple Music)', glassOn: 'Enabled (max blur & specular highlights)',
+            glassOff: 'Disabled (flat interface)', disableGlass: 'Disable glass', enableGlass: 'Enable glass',
+            langTitle: 'Interface language', langLabel: 'English 🇬🇧', allTracks: 'All tracks',
+            profile: 'Profile', listenerStats: 'Listener stats',
+            downloadBackup: 'Download backup (catalog.json)', editProfile: 'Edit profile',
+            edit: 'Edit', newRelease: 'New release', publish: 'Publish',
+            publishRelease: 'Publish release', home: 'Home', pickTrack: 'Pick a track'
+        }
+    };
+
     const SHUFFLE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`;
     const VERIFIED_BADGE_SVG = `<svg class="badge-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#C80C1F" d="M12 1.2l2.5 2.4 3.4-.5 1.1 3.3 3.1 1.5-.8 3.3 1.7 3-2.5 2.4.5 3.4-3.3 1.1-1.5 3.1-3.3-.8-3 1.7-2.4-2.5-3.4.5-1.1-3.3-3.1-1.5.8-3.3-1.7-3 2.5-2.4-.5-3.4 3.3-1.1 1.5-3.1 3.3.8 3-1.7z"/><path d="M7.3 12.4l3 3 6.5-6.9" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
     let ghConfig = JSON.parse(localStorage.getItem(KEY_GH) || 'null') || { owner: 'luniska366-bot', repo: 'MMUSIC', branch: 'main', token: '', syncCatalog: true };
+    let currentLang = localStorage.getItem(KEY_LANG) === 'en' ? 'en' : 'ru';
+
+    function tStr(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key; }
+    function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'ru';
+        localStorage.setItem(KEY_LANG, currentLang);
+        document.documentElement.lang = currentLang;
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tStr(el.dataset.i18n); });
+        const searchInp = document.getElementById('home-search-input');
+        if (searchInp) searchInp.placeholder = tStr('searchPlaceholder');
+        const langLbl = document.getElementById('lang-status-label');
+        if (langLbl) langLbl.textContent = tStr('langLabel');
+        document.getElementById('lang-btn-ru')?.classList.toggle('active', currentLang === 'ru');
+        document.getElementById('lang-btn-en')?.classList.toggle('active', currentLang === 'en');
+        if (!currentTrack) document.getElementById('player-title').textContent = tStr('pickTrack');
+        applyTheme(document.body.dataset.theme || 'light');
+        applyGlass(document.body.dataset.glass || 'on');
+    }
+    async function setLanguage(lang) { applyLanguage(lang); await syncCatalogToGitHub(); }
 
     function applyGlass(mode) {
         const isOff = mode === 'off';
@@ -702,8 +786,8 @@
         localStorage.setItem(KEY_GLASS, isOff ? 'off' : 'on');
         const label = document.getElementById('glass-status-label');
         const btn = document.getElementById('glass-toggle-btn');
-        if (label) label.textContent = isOff ? 'Отключён (простой интерфейс)' : 'Включён (размытие и блики)';
-        if (btn) btn.textContent = isOff ? 'Включить стекло' : 'Отключить стекло';
+        if (label) label.textContent = isOff ? tStr('glassOff') : tStr('glassOn');
+        if (btn) btn.textContent = isOff ? tStr('enableGlass') : tStr('disableGlass');
     }
     async function toggleGlass() {
         applyGlass(document.body.dataset.glass === 'off' ? 'on' : 'off');
@@ -818,7 +902,7 @@
             }
 
             const repoPath = `${folder}/${slugFileName(fileName, fallbackExt)}`;
-            await githubPutFile(repoPath, bytesToBase64(bytes), `MMusic v0.8: upload ${repoPath}`);
+            await githubPutFile(repoPath, bytesToBase64(bytes), `MMusic v0.8.1: upload ${repoPath}`);
             if (targetInput) targetInput.value = repoPath;
             if (statusEl) statusEl.textContent = `Готово: ${repoPath}`;
             return repoPath;
@@ -833,12 +917,13 @@
         try {
             syncPeakRanks();
             const payload = JSON.stringify({
-                version: '0.8',
+                version: '0.8.1',
+                lang: currentLang,
                 glassMode: document.body.dataset.glass || 'on',
                 tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos
             }, null, 2);
             const bytes = new TextEncoder().encode(payload);
-            await githubPutFile('data/catalog.json', bytesToBase64(bytes), 'MMusic v0.8: sync data/catalog.json');
+            await githubPutFile('data/catalog.json', bytesToBase64(bytes), 'MMusic v0.8.1: sync data/catalog.json');
         } catch {}
     }
 
@@ -872,11 +957,11 @@
             splash.classList.add('hide');
             setTimeout(() => splash.remove(), 700);
         };
-        if (sessionStorage.getItem('mmusic_v08_splash_done')) {
+        if (sessionStorage.getItem('mmusic_v081_splash_done')) {
             splash.remove();
             return;
         }
-        sessionStorage.setItem('mmusic_v08_splash_done', '1');
+        sessionStorage.setItem('mmusic_v081_splash_done', '1');
         setTimeout(hide, 2200);
         setTimeout(hide, 4200);
     }
@@ -897,7 +982,7 @@
         if (!artist || !artist.verified) return '';
         const cls = ['verified-badge', opts.onBanner ? 'on-banner' : '', opts.mini ? 'mini' : ''].filter(Boolean).join(' ');
         const customLogo = (artist.badgeIconUrl || '').trim();
-        const label = opts.mini ? '' : 'Подтверждён';
+        const label = opts.mini ? '' : (currentLang === 'en' ? 'Verified' : 'Подтверждён');
         const icon = customLogo ? `<img class="badge-logo-img" src="${escapeAttr(customLogo)}" alt="">` : VERIFIED_BADGE_SVG;
         return `<span class="${cls}">${icon}${label ? `<span>${label}</span>` : ''}</span>`;
     }
@@ -908,8 +993,8 @@
         localStorage.setItem(KEY_THEME, isDark ? 'dark' : 'light');
         const label = document.getElementById('theme-status-label');
         const btn = document.getElementById('theme-toggle-btn');
-        if (label) label.textContent = isDark ? 'Тёмная тема' : 'Светлая тема';
-        if (btn) btn.textContent = isDark ? 'Включить светлую' : 'Включить тёмную';
+        if (label) label.textContent = isDark ? tStr('darkTheme') : tStr('lightTheme');
+        if (btn) btn.textContent = isDark ? tStr('enableLight') : tStr('enableDark');
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', isDark ? '#120608' : '#5D0914');
     }
@@ -1113,6 +1198,7 @@
         if (data.ui) uiPrefs = { ...uiPrefs, ...data.ui };
         if (data.promos) promos = data.promos;
         if (data.glassMode === 'off' || data.glassMode === 'on') applyGlass(data.glassMode);
+        if (data.lang === 'en' || data.lang === 'ru') applyLanguage(data.lang);
         saveData(); applyHeaderLogo(); updateHistoryBadge(); goHome();
     }
     async function hydrateFromRepoCatalog() {
@@ -1171,7 +1257,7 @@
     function exportData() {
         syncPeakRanks();
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: '0.8', glassMode: document.body.dataset.glass || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2)], { type: 'application/json' }));
+        a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: '0.8.1', lang: currentLang, glassMode: document.body.dataset.glass || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2)], { type: 'application/json' }));
         a.download = 'catalog.json'; a.click();
     }
     function setDockActive(tab) { document.querySelectorAll('.dock-item').forEach(el => el.classList.remove('active')); document.getElementById('dock-' + tab)?.classList.add('active'); }
@@ -1184,7 +1270,7 @@
         if (view === 'history') renderHistory();
         if (view === 'charts') renderChartsTab();
         if (view === 'profile') renderProfileStats();
-        if (view === 'settings') { applyHeaderLogo(); loadGitHubInputs(); applyTheme(document.body.dataset.theme || 'light'); applyGlass(document.body.dataset.glass || 'on'); }
+        if (view === 'settings') { applyHeaderLogo(); loadGitHubInputs(); applyLanguage(currentLang); }
         window.scrollTo(0, 0);
     }
     function switchDock(tab) { tab === 'home' ? goHome() : showView(tab); }
@@ -1326,7 +1412,7 @@
         library.savedAlbums = library.savedAlbums.filter(k => k !== rel.key);
         customPlaylists.forEach(pl => { pl.trackIds = pl.trackIds.filter(id => !removeIds.has(id)); });
         delete promos[rel.key];
-        if (currentTrack && removeIds.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = 'Выберите композицию'; document.getElementById('player-artist').textContent = 'MMusic v0.8'; document.getElementById('play-pause-btn').textContent = '▶'; }
+        if (currentTrack && removeIds.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = tStr('pickTrack'); document.getElementById('player-artist').textContent = 'MMusic v0.8.1'; document.getElementById('play-pause-btn').textContent = '▶'; }
         saveData(); await syncCatalogToGitHub(); goHome();
     }
     function openReleasePromoModal() {
@@ -1580,7 +1666,8 @@
         let releases = releasesAll;
         if (activeReleaseFilter !== 'Все') releases = releases.filter(r => r.type === typeMap[activeReleaseFilter]);
 
-        document.getElementById('artist-page-content').innerHTML = `<div class="artist-hero">${bannerImg ? `<div class="artist-hero-banner" style="background-image:url('${escapeAttr(bannerImg)}');--banner-pos:${escapeAttr(bannerPos)}"></div>` : ''}<div class="artist-hero-scrim"><div class="artist-hero-row"><div class="artist-banner-avatar" style="${avatarImg ? `background-image:url('${escapeAttr(avatarImg)}');--avatar-pos:${escapeAttr(avatarPos)}` : ''}">${avatarImg ? '' : escapeAttr(artist.name[0].toUpperCase())}</div><div class="artist-banner-name"><span>${escapeAttr(artist.name)}</span>${renderVerifiedBadge(artist, { onBanner: true })}</div></div><div class="listeners-meta">${effectiveListeners.toLocaleString()} слушателей за месяц • ${formatCompactCount(artist.followers)} подписчиков • ${allConcerts.length} шоу</div><div class="artist-controls"><div class="artist-controls-left"><button class="follow-btn ${artist.followed ? 'active' : ''}" onclick="toggleFollow()">${artist.followed ? 'Подписки' : 'Подписаться'}</button><button class="shuffle-btn" onclick="playArtistCatalog(true)">${SHUFFLE_SVG}</button></div><button class="play-circle-lg" onclick="playArtistCatalog(false)">▶</button></div></div></div><div class="artist-tabs"><button class="artist-tab ${activeArtistTab === 'music' ? 'active' : ''}" onclick="activeArtistTab='music';renderArtistPage()">Музыка</button><button class="artist-tab ${activeArtistTab === 'concerts' ? 'active' : ''}" onclick="activeArtistTab='concerts';renderArtistPage()">Концерты (${allConcerts.length})</button><button class="artist-tab ${activeArtistTab === 'stories' ? 'active' : ''}" onclick="activeArtistTab='stories';renderArtistPage()">Истории</button><button class="artist-tab ${activeArtistTab === 'shop' ? 'active' : ''}" onclick="activeArtistTab='shop';renderArtistPage()">Магазин</button></div>${activeArtistTab === 'music' ? `<div class="section-header"><h3 class="editorial-heading">Популярные треки</h3><span class="section-sub">${hasMoreArtistTracks && !activeArtistShowAllTracks ? `Топ-10 из ${artistTracks.length}` : `${artistTracks.length}`}</span></div><div class="track-list">${visibleArtistTracks.map((t, idx) => `<div class="track-item"><div class="track-rank">${idx + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(artistIds)}, '${escapeAttr(artist.name)}')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(artistIds)}, '${escapeAttr(artist.name)}')"><div class="track-title">${escapeAttr(t.title)}${isTrackPromoted(t) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}${t.releaseType === 'OST / Саундтрек' ? ' • OST' : ''}</div></div><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div>`).join('') || '<p style="color:var(--text-muted)">Треков пока нет</p>'}</div>${hasMoreArtistTracks ? `<button type="button" class="btn-show-all" onclick="toggleArtistTracksExpand()">${activeArtistShowAllTracks ? 'Свернуть до топ-10' : `Показать все (${artistTracks.length})`}</button>` : ''}${ostTracks.length ? `<div class="section-header"><h3 class="editorial-heading">OST / Саундтреки</h3><span class="section-sub">${ostTracks.length}</span></div><div class="track-list">${ostTracks.map((t, idx) => `<div class="track-item"><div class="track-rank">${idx + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ostIds)}, '${escapeAttr(artist.name)} • OST')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeAttr(t.album)} • ${t.streams.toLocaleString()}</div></div></div>`).join('')}</div>` : ''}<div class="section-header"><h3 class="editorial-heading">Популярные релизы</h3></div><div class="chips-row">${filters.map(f => `<button class="chip-btn ${activeReleaseFilter === f ? 'active' : ''}" onclick="activeReleaseFilter='${f}';renderArtistPage()">${f}</button>`).join('')}</div>${releases.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage('${escapeAttr(r.key)}','artist')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700;font-size:15px">${escapeAttr(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${escapeAttr(r.type)} • ${r.year} • ${r.tracks.length} тр.</div></div></div><button class="btn-pill-outline" onclick="toggleSaveAlbum('${escapeAttr(r.key)}')">${library.savedAlbums.includes(r.key) ? '✓' : '+'}</button></div>`).join('')}<div class="section-header"><h3 class="editorial-heading">${escapeAttr(artist.name)}: плейлисты</h3></div><div class="h-scroll">${playlists.map((p, idx) => renderArtistPlaylistCardHtml(artist, p, idx)).join('')}</div><div class="section-header"><h3 class="editorial-heading">Об исполнителе</h3></div><div class="about-card" onclick="openExpandedAbout()"><div class="about-photo" style="${bannerImg ? `background-image:url('${escapeAttr(bannerImg)}');--banner-pos:${escapeAttr(bannerPos)}` : ''}">${bannerImg ? '' : escapeAttr(artist.name[0].toUpperCase())}</div><div class="about-rank-big">${escapeAttr(worldRank)}</div><div style="font-size:12px;opacity:.8">в мире</div><div class="about-listeners-big">${effectiveListeners.toLocaleString()} слушателей за месяц</div><p style="font-size:13px;opacity:.9">${escapeAttr(artist.bio)}</p><div class="about-breakdown"><span>Треки каталога: ${trackStreams.toLocaleString()}</span>${(Number(artist.monthlyListeners) || 0) > 0 ? `<span>Ручной / промо-буст: ${manualBoost >= 0 ? '+' : ''}${manualBoost.toLocaleString()}</span>` : ''}</div></div><div class="section-header"><h3 class="editorial-heading">Поклонникам также нравится</h3></div><div class="similar-shelf">${similarArtists.map(s => { const av = getArtistAvatarFallback(s); return `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(s.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeAttr(s.name[0].toUpperCase())}</div><div style="font-size:13px;font-weight:700">${escapeAttr(s.name)}</div></div>`; }).join('')}</div>` : activeArtistTab === 'concerts' ? `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${allConcerts.length}</div><div class="stat-lbl">Всего шоу</div></div><div class="stat-box"><div class="stat-num">${upcomingCount}</div><div class="stat-lbl">Будущие</div></div><div class="stat-box"><div class="stat-num">${pastCount}</div><div class="stat-lbl">Прошедшие</div></div></div><div class="chips-row">${['Все', 'Будущие', 'Прошедшие'].map(f => `<button class="chip-btn ${activeConcertFilter === f ? 'active' : ''}" onclick="activeConcertFilter='${f}';renderArtistPage()">${f}</button>`).join('')}</div>${filteredConcerts.map(g => `<div class="gig-card"><div style="min-width:0"><span class="gig-badge">${escapeAttr(g.kind || 'Тур')}${g.award ? ` • 🏆 ${escapeAttr(g.award)}` : ''}</span><div style="font-weight:700;font-size:15px">${escapeAttr(g.title)}</div><div class="track-sub">${escapeAttr(g.date || '')}${g.venue ? ` • ${escapeAttr(g.venue)}` : ''}</div>${g.setlist ? `<div class="track-sub" style="margin-top:3px">Сет-лист: ${escapeAttr(g.setlist)}</div>` : ''}</div><button class="gig-status" onclick="toggleConcertStatus(${g.id})">${g.status === 'upcoming' ? 'Будущее' : 'Прошло'}</button></div>`).join('') || '<div class="artist-card"><p style="color:var(--text-muted)">Выступлений пока нет.</p></div>'}<div class="section-header"><h3 class="editorial-heading">Добавить выступление</h3></div><div class="form-card"><div class="form-group"><label>Название</label><input id="gig-title" placeholder="Mammy Awards / World Tour"></div><div class="form-group"><label>Город или площадка</label><input id="gig-venue" placeholder="Москва, ВТБ Арена"></div><div class="form-group"><label>Дата</label><input type="date" id="gig-date"></div><div class="form-group"><label>Награда</label><input id="gig-award" placeholder="Best Pop Live"></div><div class="form-group"><label>Сет-лист</label><input id="gig-setlist" placeholder="Sparky, Espresso"></div><div class="form-group"><label>Формат</label><select id="gig-kind"><option value="Тур">Тур</option><option value="Шоу">Шоу</option><option value="Конкурс">Конкурс</option><option value="Премия">Премия</option><option value="Фестиваль">Фестиваль</option></select></div><div class="form-group"><label>Статус</label><select id="gig-status"><option value="upcoming">Будущее</option><option value="past">Прошедшее</option></select></div><button class="btn-cherry" onclick="addConcert()">Добавить в историю шоу</button></div>` : '<div class="form-card"><p style="font-size:13px;color:var(--text-muted)">Раздел готов к наполнению.</p></div>'}`;
+        const isEn = currentLang === 'en';
+        document.getElementById('artist-page-content').innerHTML = `<div class="artist-hero">${bannerImg ? `<div class="artist-hero-banner" style="background-image:url('${escapeAttr(bannerImg)}');--banner-pos:${escapeAttr(bannerPos)}"></div>` : ''}<div class="artist-hero-scrim"><div class="artist-hero-row"><div class="artist-banner-avatar" style="${avatarImg ? `background-image:url('${escapeAttr(avatarImg)}');--avatar-pos:${escapeAttr(avatarPos)}` : ''}">${avatarImg ? '' : escapeAttr(artist.name[0].toUpperCase())}</div><div class="artist-banner-name"><span>${escapeAttr(artist.name)}</span>${renderVerifiedBadge(artist, { onBanner: true })}</div></div><div class="listeners-meta">${effectiveListeners.toLocaleString()} ${isEn ? 'monthly listeners' : 'слушателей за месяц'} • ${formatCompactCount(artist.followers)} ${isEn ? 'followers' : 'подписчиков'} • ${allConcerts.length} ${isEn ? 'shows' : 'шоу'}</div><div class="artist-controls"><div class="artist-controls-left"><button class="follow-btn ${artist.followed ? 'active' : ''}" onclick="toggleFollow()">${artist.followed ? (isEn ? 'Following' : 'Подписки') : (isEn ? 'Follow' : 'Подписаться')}</button><button class="shuffle-btn" onclick="playArtistCatalog(true)">${SHUFFLE_SVG}</button></div><button class="play-circle-lg" onclick="playArtistCatalog(false)">▶</button></div></div></div><div class="artist-tabs"><button class="artist-tab ${activeArtistTab === 'music' ? 'active' : ''}" onclick="activeArtistTab='music';renderArtistPage()">${isEn ? 'Music' : 'Музыка'}</button><button class="artist-tab ${activeArtistTab === 'concerts' ? 'active' : ''}" onclick="activeArtistTab='concerts';renderArtistPage()">${isEn ? 'Concerts' : 'Концерты'} (${allConcerts.length})</button><button class="artist-tab ${activeArtistTab === 'stories' ? 'active' : ''}" onclick="activeArtistTab='stories';renderArtistPage()">${isEn ? 'Stories' : 'Истории'}</button><button class="artist-tab ${activeArtistTab === 'shop' ? 'active' : ''}" onclick="activeArtistTab='shop';renderArtistPage()">${isEn ? 'Shop' : 'Магазин'}</button></div>${activeArtistTab === 'music' ? `<div class="section-header"><h3 class="editorial-heading">${isEn ? 'Popular tracks' : 'Популярные треки'}</h3><span class="section-sub">${hasMoreArtistTracks && !activeArtistShowAllTracks ? (isEn ? `Top 10 of ${artistTracks.length}` : `Топ-10 из ${artistTracks.length}`) : `${artistTracks.length}`}</span></div><div class="track-list">${visibleArtistTracks.map((t, idx) => `<div class="track-item"><div class="track-rank">${idx + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(artistIds)}, '${escapeAttr(artist.name)}')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(artistIds)}, '${escapeAttr(artist.name)}')"><div class="track-title">${escapeAttr(t.title)}${isTrackPromoted(t) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}${t.releaseType === 'OST / Саундтрек' ? ' • OST' : ''}</div></div><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div>`).join('') || '<p style="color:var(--text-muted)">Треков пока нет</p>'}</div>${hasMoreArtistTracks ? `<button type="button" class="btn-show-all" onclick="toggleArtistTracksExpand()">${activeArtistShowAllTracks ? (isEn ? 'Collapse to top 10' : 'Свернуть до топ-10') : (isEn ? `Show all (${artistTracks.length})` : `Показать все (${artistTracks.length})`)}</button>` : ''}${ostTracks.length ? `<div class="section-header"><h3 class="editorial-heading">OST / Саундтреки</h3><span class="section-sub">${ostTracks.length}</span></div><div class="track-list">${ostTracks.map((t, idx) => `<div class="track-item"><div class="track-rank">${idx + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ostIds)}, '${escapeAttr(artist.name)} • OST')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeAttr(t.album)} • ${t.streams.toLocaleString()}</div></div></div>`).join('')}</div>` : ''}<div class="section-header"><h3 class="editorial-heading">${isEn ? 'Popular releases' : 'Популярные релизы'}</h3></div><div class="chips-row">${filters.map(f => `<button class="chip-btn ${activeReleaseFilter === f ? 'active' : ''}" onclick="activeReleaseFilter='${f}';renderArtistPage()">${f}</button>`).join('')}</div>${releases.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage('${escapeAttr(r.key)}','artist')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700;font-size:15px">${escapeAttr(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${escapeAttr(r.type)} • ${r.year} • ${r.tracks.length} тр.</div></div></div><button class="btn-pill-outline" onclick="toggleSaveAlbum('${escapeAttr(r.key)}')">${library.savedAlbums.includes(r.key) ? '✓' : '+'}</button></div>`).join('')}<div class="section-header"><h3 class="editorial-heading">${escapeAttr(artist.name)}: ${isEn ? 'playlists' : 'плейлисты'}</h3></div><div class="h-scroll">${playlists.map((p, idx) => renderArtistPlaylistCardHtml(artist, p, idx)).join('')}</div><div class="section-header"><h3 class="editorial-heading">${isEn ? 'About' : 'Об исполнителе'}</h3></div><div class="about-card" onclick="openExpandedAbout()"><div class="about-photo" style="${bannerImg ? `background-image:url('${escapeAttr(bannerImg)}');--banner-pos:${escapeAttr(bannerPos)}` : ''}">${bannerImg ? '' : escapeAttr(artist.name[0].toUpperCase())}</div><div class="about-rank-big">${escapeAttr(worldRank)}</div><div style="font-size:12px;opacity:.8">${isEn ? 'in the world' : 'в мире'}</div><div class="about-listeners-big">${effectiveListeners.toLocaleString()} ${isEn ? 'monthly listeners' : 'слушателей за месяц'}</div><p style="font-size:13px;opacity:.9">${escapeAttr(artist.bio)}</p><div class="about-breakdown"><span>Треки каталога: ${trackStreams.toLocaleString()}</span>${(Number(a.monthlyListeners) || 0) > 0 ? `<span>Ручной / промо-буст: ${manualBoost >= 0 ? '+' : ''}${manualBoost.toLocaleString()}</span>` : ''}</div></div><div class="section-header"><h3 class="editorial-heading">${isEn ? 'Fans also like' : 'Поклонникам также нравится'}</h3></div><div class="similar-shelf">${similarArtists.map(s => { const av = getArtistAvatarFallback(s); return `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(s.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeAttr(s.name[0].toUpperCase())}</div><div style="font-size:13px;font-weight:700">${escapeAttr(s.name)}</div></div>`; }).join('')}</div>` : activeArtistTab === 'concerts' ? `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${allConcerts.length}</div><div class="stat-lbl">Всего шоу</div></div><div class="stat-box"><div class="stat-num">${upcomingCount}</div><div class="stat-lbl">Будущие</div></div><div class="stat-box"><div class="stat-num">${pastCount}</div><div class="stat-lbl">Прошедшие</div></div></div><div class="chips-row">${['Все', 'Будущие', 'Прошедшие'].map(f => `<button class="chip-btn ${activeConcertFilter === f ? 'active' : ''}" onclick="activeConcertFilter='${f}';renderArtistPage()">${f}</button>`).join('')}</div>${filteredConcerts.map(g => `<div class="gig-card"><div style="min-width:0"><span class="gig-badge">${escapeAttr(g.kind || 'Тур')}${g.award ? ` • 🏆 ${escapeAttr(g.award)}` : ''}</span><div style="font-weight:700;font-size:15px">${escapeAttr(g.title)}</div><div class="track-sub">${escapeAttr(g.date || '')}${g.venue ? ` • ${escapeAttr(g.venue)}` : ''}</div>${g.setlist ? `<div class="track-sub" style="margin-top:3px">Сет-лист: ${escapeAttr(g.setlist)}</div>` : ''}</div><button class="gig-status" onclick="toggleConcertStatus(${g.id})">${g.status === 'upcoming' ? 'Будущее' : 'Прошло'}</button></div>`).join('') || '<div class="artist-card"><p style="color:var(--text-muted)">Выступлений пока нет.</p></div>'}<div class="section-header"><h3 class="editorial-heading">Добавить выступление</h3></div><div class="form-card"><div class="form-group"><label>Название</label><input id="gig-title" placeholder="Mammy Awards / World Tour"></div><div class="form-group"><label>Город или площадка</label><input id="gig-venue" placeholder="Москва, ВТБ Арена"></div><div class="form-group"><label>Дата</label><input type="date" id="gig-date"></div><div class="form-group"><label>Награда</label><input id="gig-award" placeholder="Best Pop Live"></div><div class="form-group"><label>Сет-лист</label><input id="gig-setlist" placeholder="Sparky, Espresso"></div><div class="form-group"><label>Формат</label><select id="gig-kind"><option value="Тур">Тур</option><option value="Шоу">Шоу</option><option value="Конкурс">Конкурс</option><option value="Премия">Премия</option><option value="Фестиваль">Фестиваль</option></select></div><div class="form-group"><label>Статус</label><select id="gig-status"><option value="upcoming">Будущее</option><option value="past">Прошедшее</option></select></div><button class="btn-cherry" onclick="addConcert()">Добавить в историю шоу</button></div>` : '<div class="form-card"><p style="font-size:13px;color:var(--text-muted)">Раздел готов к наполнению.</p></div>'}`;
     }
 
     function toggleFollow() { const a = ensureArtist(activeArtistName); a.followed = !a.followed; a.followers = Math.max(0, (Number(a.followers) || 0) + (a.followed ? 1 : -1)); saveData(); renderArtistPage(); }
@@ -1704,6 +1791,7 @@
 
     applyTheme(localStorage.getItem(KEY_THEME) || 'light');
     applyGlass(localStorage.getItem(KEY_GLASS) || 'on');
+    applyLanguage(currentLang);
     applyHeaderLogo(); loadGitHubInputs(); refreshCollabHost('newTrack'); updateHistoryBadge(); goHome(); hydrateFromRepoCatalog(); runSplash();
 </script>
 </body>
