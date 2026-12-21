@@ -129,7 +129,7 @@
       "releaseOrder": 4,
       "audioUrl": "assets/audio/1797885674982-olivia-rodrigo---deja-vu.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 195871424,
+      "streams": 195871425,
       "lyrics": "",
       "peakRank": 2,
       "featuredArtists": []
@@ -263,21 +263,7 @@
       "year": 2024,
       "audioUrl": "assets/audio/1797884827467-magnetic.mp3",
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
-      "streams": 122456180,
-      "lyrics": "",
-      "peakRank": 3
-    },
-    {
-      "id": 1797886032307,
-      "title": "drop dead",
-      "artist": "Olivia Rodrigo",
-      "featuredArtists": [],
-      "album": "you seem pretty sad for a girl so in love",
-      "releaseType": "Альбом",
-      "year": 2026,
-      "audioUrl": "assets/audio/1797886007264-01-olivia-rodrigo---drop-dead.mp3",
-      "coverUrl": "assets/covers/youseem.jpg",
-      "streams": 124567143,
+      "streams": 122456181,
       "lyrics": "",
       "peakRank": 3
     }
@@ -497,6 +483,51 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797886032307,
+      "title": "drop dead",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "you seem pretty sad for a girl so in love",
+      "coverUrl": "assets/covers/youseem.jpg",
+      "playedAt": "21 дек., 23:47"
+    },
+    {
+      "trackId": 1797884841921,
+      "title": "Magnetic",
+      "artist": "ILLIT",
+      "featuredArtists": [],
+      "album": "SUPER REAL ME",
+      "coverUrl": "assets/covers/1797884718635-118816.jpg",
+      "playedAt": "21 дек., 23:47"
+    },
+    {
+      "trackId": 1797886032307,
+      "title": "drop dead",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "you seem pretty sad for a girl so in love",
+      "coverUrl": "assets/covers/youseem.jpg",
+      "playedAt": "21 дек., 23:47"
+    },
+    {
+      "trackId": 1797878012946,
+      "title": "deja vu",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "21 дек., 23:47"
+    },
+    {
+      "trackId": 1797886032307,
+      "title": "drop dead",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "you seem pretty sad for a girl so in love",
+      "coverUrl": "assets/covers/youseem.jpg",
+      "playedAt": "21 дек., 23:47"
+    },
     {
       "trackId": 1797878012946,
       "title": "deja vu",
