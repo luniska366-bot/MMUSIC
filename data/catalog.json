@@ -129,7 +129,7 @@
       "releaseOrder": 4,
       "audioUrl": "assets/audio/1797885674982-olivia-rodrigo---deja-vu.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 195871423,
+      "streams": 195871424,
       "lyrics": "",
       "peakRank": 2,
       "featuredArtists": []
@@ -142,7 +142,7 @@
       "releaseType": "Альбом",
       "year": 2021,
       "releaseOrder": 5,
-      "audioUrl": "",
+      "audioUrl": "assets/audio/1797885729536-olivia-rodrigo---good-4-u.mp3",
       "coverUrl": "assets/covers/sour.jpg",
       "streams": 49521346,
       "lyrics": "",
@@ -483,6 +483,15 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797878012946,
+      "title": "deja vu",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "21 дек., 23:42"
+    },
     {
       "trackId": 1797878012946,
       "title": "deja vu",
