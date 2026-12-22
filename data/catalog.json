@@ -1,7 +1,7 @@
 {
-  "version": "0.8.4",
+  "version": "0.8.5",
   "lang": "ru",
-  "glassMode": "on",
+  "glassMode": "off",
   "tracks": [
     {
       "id": 1797638433845,
@@ -222,7 +222,7 @@
       "releaseOrder": 10,
       "audioUrl": "assets/audio/1797885931744-olivia-rodrigo---hope-ur-ok.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 44521345,
+      "streams": 44521346,
       "lyrics": "",
       "peakRank": 6
     },
@@ -648,6 +648,15 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797878689995,
+      "title": "hope ur ok",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "22 дек., 18:32"
+    },
     {
       "trackId": 1797884841921,
       "title": "Magnetic",
