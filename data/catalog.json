@@ -1,7 +1,7 @@
 {
   "version": "0.8.5",
   "lang": "ru",
-  "glassMode": "off",
+  "glassMode": "on",
   "tracks": [
     {
       "id": 1797638433845,
@@ -26,7 +26,7 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 4789521,
+      "streams": 2456178245,
       "lyrics": "",
       "peakRank": 3,
       "releaseOrder": 0,
@@ -131,7 +131,7 @@
       "releaseOrder": 4,
       "audioUrl": "assets/audio/1797885674982-olivia-rodrigo---deja-vu.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 195871426,
+      "streams": 195871427,
       "lyrics": "",
       "peakRank": 2,
       "featuredArtists": []
@@ -648,6 +648,15 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797878012946,
+      "title": "deja vu",
+      "artist": "Olivia Rodrigo",
+      "featuredArtists": [],
+      "album": "SOUR",
+      "coverUrl": "assets/covers/sour.jpg",
+      "playedAt": "22 дек., 19:11"
+    },
     {
       "trackId": 1797878689995,
       "title": "hope ur ok",
