@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>MMusic v0.8.4</title>
+    <title>MMusic v0.8.5</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
     <style>
@@ -274,7 +274,7 @@
         <img id="splash-logo-img" src="assets/logo-header.jpg" alt="" class="mmusic-splash-img" onerror="this.style.display='none'">
         <div class="mmusic-splash-title" id="mmusic-splash-title"></div>
     </div>
-    <div class="mmusic-splash-sub">🍒 v0.8.4 • 14 langs</div>
+    <div class="mmusic-splash-sub">🍒 v0.8.5 • 14 langs</div>
     <div class="mmusic-splash-bar"><span></span></div>
 </div>
 
@@ -306,7 +306,7 @@
     </div>
     <div class="drawer-section-label" data-i18n="sections">Разделы</div>
     <div class="drawer-nav">
-        <button class="drawer-item" onclick="openDrawerView('inbox')"><span data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.8.4</span></button>
+        <button class="drawer-item" onclick="openDrawerView('inbox')"><span data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.8.5</span></button>
         <button class="drawer-item" onclick="openDrawerView('notifications')"><span data-i18n="notifications">Уведомления</span><span class="drawer-pill">4</span></button>
         <button class="drawer-item" onclick="openDrawerView('history')"><span data-i18n="history">История прослушиваний</span><span class="drawer-pill" id="drawer-history-count">0</span></button>
         <button class="drawer-item" onclick="openDrawerView('charts')"><span data-i18n="charts">Чарты и тренды</span></button>
@@ -319,8 +319,8 @@
         <button class="drawer-item danger" onclick="closeDrawer();clearAllCache()"><span data-i18n="clearCache">Очистить кэш</span></button>
     </div>
     <div class="drawer-footer">
-        <div class="drawer-version">MMusic v0.8.4</div>
-        <div class="drawer-version-sub" data-i18n="versionSub">Полный перевод настроек на 14 языков + KO, JA, RO, PT-PT и SV.</div>
+        <div class="drawer-version">MMusic v0.8.5</div>
+        <div class="drawer-version-sub" data-i18n="versionSub">Безопасный рендер, фикс очереди и автосинк каталога на 14 языках.</div>
     </div>
 </aside>
 
@@ -359,27 +359,27 @@
     </div>
 
     <div id="view-inbox" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="inbox">Входящие</h2><span class="section-sub">v0.8.4</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="inbox">Входящие</h2><span class="section-sub">v0.8.5</span></div>
         <div class="note-card">
-            <div class="note-title">MMusic v0.8.4</div>
+            <div class="note-title">MMusic v0.8.5</div>
             <ul class="note-list">
-                <li data-i18n="inboxFix1"><strong>Полный перевод настроек:</strong> все 14 языков переводят настройки, кнопки и подсказки без откатов.</li>
-                <li data-i18n="inboxFix2"><strong>Новые локализации:</strong> добавлены KO, JA, RO, PT-PT и SV.</li>
-                <li data-i18n="inboxFix3"><strong>Типы релизов и статусы:</strong> локализованы в карточках, модалках и поиске.</li>
+                <li data-i18n="inboxFix1"><strong>Безопасный рендер:</strong> экранирование HTML/атрибутов в карточках, поисках и модалках.</li>
+                <li data-i18n="inboxFix2"><strong>Фикс очереди и аудио:</strong> корректный запуск из очереди и очистка blob-URL при замене файлов.</li>
+                <li data-i18n="inboxFix3"><strong>14 языков без откатов:</strong> сохранение языка, темы и стекла в каталоге.</li>
             </ul>
         </div>
     </div>
 
     <div id="view-notifications" class="page-view">
         <div class="section-header"><h2 class="editorial-heading" data-i18n="notifications">Уведомления</h2><span class="section-sub" data-i18n="feed">Лента</span></div>
-        <div class="note-card"><div class="note-title" data-i18n="notif1Title">Фикс перевода настроек</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif1Body">Настройки больше не сбрасываются на русский или английский.</p></div>
-        <div class="note-card"><div class="note-title" data-i18n="notif2Title">14 языков интерфейса</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif2Body">Добавлены корейский, японский, румынский, португальский европейский и шведский.</p></div>
-        <div class="note-card"><div class="note-title" data-i18n="notif3Title">Топ-10 в профилях</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif3Body">Кнопка «Показать все» раскрывает остальные треки артиста.</p></div>
+        <div class="note-card"><div class="note-title" data-i18n="notif1Title">Обновление v0.8.5</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif1Body">Исправлены кавычки в очереди и экранирование текста.</p></div>
+        <div class="note-card"><div class="note-title" data-i18n="notif2Title">14 языков интерфейса</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif2Body">RU, EN, ES, PT-BR, PT-PT, FR, DE, IT, PL, RO, SV, UK, KO, JA.</p></div>
+        <div class="note-card"><div class="note-title" data-i18n="notif3Title">Топ-10 в профилях</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif3Body">Кнопка раскрывает остальные треки артиста.</p></div>
         <div class="note-card"><div class="note-title" data-i18n="notif4Title">Автосинк каталога</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif4Body">data/catalog.json сохраняет язык, тему и стекло.</p></div>
     </div>
 
     <div id="view-settings" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="settings">Настройки</h2><span class="section-sub">v0.8.4</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="settings">Настройки</h2><span class="section-sub">v0.8.5</span></div>
         <div class="form-card" style="margin-bottom:12px">
             <div class="setting-row">
                 <div><div style="font-weight:700;font-size:15px" data-i18n="themeTitle">Тема оформления</div><div style="font-size:12px;color:var(--text-muted)" id="theme-status-label">Светлая тема</div></div>
@@ -439,7 +439,7 @@
     </div>
 
     <div id="view-charts" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="charts">Чарты и тренды</h2><span class="section-sub">v0.8.4</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="charts">Чарты и тренды</h2><span class="section-sub">v0.8.5</span></div>
         <div class="chips-row">
             <button class="chip-btn active" id="chart-filter-all" onclick="setChartFilter('all')" data-i18n="allTracks">Все треки</button>
             <button class="chip-btn" id="chart-filter-ost" onclick="setChartFilter('ost')" data-i18n="ostFilter">OST / Саундтреки</button>
@@ -549,7 +549,7 @@
             <div class="player-cover-mini" id="player-cover">🍷</div>
             <div class="track-info">
                 <div class="track-title" id="player-title">Выберите композицию</div>
-                <div class="track-sub" id="player-artist">MMusic v0.8.4</div>
+                <div class="track-sub" id="player-artist">MMusic v0.8.5</div>
             </div>
         </div>
         <div class="player-btns">
@@ -580,6 +580,7 @@
 </div>
 
 <script>
+    const APP_VERSION = '0.8.5';
     const KEY_TRACKS = 'mmusic_tracks';
     const KEY_ARTISTS = 'mmusic_artists';
     const KEY_LIBRARY = 'mmusic_library_v1';
@@ -593,13 +594,28 @@
     const KEY_GH = 'mmusic_github_cfg_v1';
     const SUPPORTED_LANGS = ['ru', 'en', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ro', 'sv', 'uk', 'ko', 'ja'];
 
+    function escapeHtml(s = '') {
+        return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+    function escapeAttr(s = '') { return escapeHtml(s); }
+
+    function safeJsonParse(raw, fallback) {
+        if (!raw) return fallback;
+        try { return JSON.parse(raw); } catch { return fallback; }
+    }
+
     const BASE_I18N = {
         ru: {
             drawerTitle: 'Меню MMusic', drawerSub: 'Разделы и каталог', sections: 'Разделы',
             inbox: 'Входящие', notifications: 'Уведомления', history: 'История прослушиваний',
             charts: 'Чарты и тренды', chartsShort: 'Чарты', settings: 'Настройки',
             catalogBackup: 'Каталог и бэкап', importJson: 'Импорт JSON', exportJson: 'Экспорт catalog.json',
-            clearCache: 'Очистить кэш', versionSub: 'Полный перевод настроек на 14 языков + KO, JA, RO, PT-PT и SV.',
+            clearCache: 'Очистить кэш', versionSub: 'Безопасный рендер, фикс очереди и автосинк каталога на 14 языках.',
             searchPlaceholder: 'Поиск треков, альбомов, OST и артистов...', reset: 'Сброс',
             vinylShelf: 'Виниловая полка', popular: 'Популярное', topChart: 'Топ-чарт',
             byStreams: 'По прослушиваниям', artists: 'Артисты', profiles: 'Профили',
@@ -615,12 +631,12 @@
             downloadBackup: 'Скачать резервную копию (catalog.json)', editProfile: 'Редактировать профиль',
             edit: 'Редактировать', newRelease: 'Новый релиз', publish: 'Публикация',
             publishRelease: 'Опубликовать релиз', home: 'Главная', pickTrack: 'Выберите композицию', feed: 'Лента',
-            inboxFix1: '<strong>Полный перевод настроек:</strong> все 14 языков переводят настройки, кнопки и подсказки без откатов.',
-            inboxFix2: '<strong>Новые локализации:</strong> добавлены KO, JA, RO, PT-PT и SV.',
-            inboxFix3: '<strong>Типы релизов и статусы:</strong> локализованы в карточках, модалках и поиске.',
-            notif1Title: 'Фикс перевода настроек', notif1Body: 'Настройки больше не сбрасываются на русский или английский.',
-            notif2Title: '14 языков интерфейса', notif2Body: 'Добавлены корейский, японский, румынский, португальский европейский и шведский.',
-            notif3Title: 'Топ-10 в профилях', notif3Body: 'Кнопка «Показать все» раскрывает остальные треки артиста.',
+            inboxFix1: '<strong>Безопасный рендер:</strong> экранирование HTML/атрибутов в карточках, поисках и модалках.',
+            inboxFix2: '<strong>Фикс очереди и аудио:</strong> корректный запуск из очереди и очистка blob-URL при замене файлов.',
+            inboxFix3: '<strong>14 языков без откатов:</strong> сохранение языка, темы и стекла в каталоге.',
+            notif1Title: 'Обновление v0.8.5', notif1Body: 'Исправлены кавычки в очереди и экранирование текста.',
+            notif2Title: '14 языков интерфейса', notif2Body: 'RU, EN, ES, PT-BR, PT-PT, FR, DE, IT, PL, RO, SV, UK, KO, JA.',
+            notif3Title: 'Топ-10 в профилях', notif3Body: 'Кнопка раскрывает остальные треки артиста.',
             notif4Title: 'Автосинк каталога', notif4Body: 'data/catalog.json сохраняет язык, тему и стекло.',
             headerLogoLabel: 'Логотип в шапке (URL или путь в репозитории)', headerLogoFile: 'Или выбрать картинку с телефона',
             saveHeaderLogo: 'Сохранить логотип шапки', ghTitle: 'GitHub Upload (прямо в assets/)',
@@ -652,7 +668,7 @@
             inbox: 'Inbox', notifications: 'Notifications', history: 'Listening history',
             charts: 'Charts & trends', chartsShort: 'Charts', settings: 'Settings',
             catalogBackup: 'Catalog & backup', importJson: 'Import JSON', exportJson: 'Export catalog.json',
-            clearCache: 'Clear cache', versionSub: 'Full settings translation across 14 languages + KO, JA, RO, PT-PT & SV.',
+            clearCache: 'Clear cache', versionSub: 'Safe rendering, queue fix & 14-language catalog sync.',
             searchPlaceholder: 'Search tracks, albums, OST & artists...', reset: 'Reset',
             vinylShelf: 'Vinyl shelf', popular: 'Trending', topChart: 'Top chart',
             byStreams: 'By streams', artists: 'Artists', profiles: 'Profiles',
@@ -668,11 +684,11 @@
             downloadBackup: 'Download backup (catalog.json)', editProfile: 'Edit profile',
             edit: 'Edit', newRelease: 'New release', publish: 'Publish',
             publishRelease: 'Publish release', home: 'Home', pickTrack: 'Pick a track', feed: 'Feed',
-            inboxFix1: '<strong>Full settings translation:</strong> all 14 languages translate settings, buttons & hints.',
-            inboxFix2: '<strong>New locales:</strong> added KO, JA, RO, PT-PT & SV.',
-            inboxFix3: '<strong>Release types & statuses:</strong> localized across cards, modals & search.',
-            notif1Title: 'Settings translation fixed', notif1Body: 'Settings no longer fall back to Russian or English.',
-            notif2Title: '14 interface languages', notif2Body: 'Added Korean, Japanese, Romanian, European Portuguese & Swedish.',
+            inboxFix1: '<strong>Safe rendering:</strong> HTML/attribute escaping across cards, search & modals.',
+            inboxFix2: '<strong>Queue & audio fix:</strong> reliable queue playback & blob URL cleanup.',
+            inboxFix3: '<strong>14 languages:</strong> persisted language, theme & glass in catalog.',
+            notif1Title: 'Update v0.8.5', notif1Body: 'Fixed queue quotes & text escaping.',
+            notif2Title: '14 interface languages', notif2Body: 'RU, EN, ES, PT-BR, PT-PT, FR, DE, IT, PL, RO, SV, UK, KO, JA.',
             notif3Title: 'Top 10 in profiles', notif3Body: 'Show all expands the remaining tracks.',
             notif4Title: 'Catalog auto-sync', notif4Body: 'data/catalog.json saves language, theme & glass.',
             headerLogoLabel: 'Header logo (URL or repo path)', headerLogoFile: 'Or pick an image from device',
@@ -697,632 +713,7 @@
             statLeaders: 'Listening leaders', statTopTrack: 'Top track', statTopArtist: 'Top artist', statNone: 'None yet',
             relSingle: 'Single', relAlbum: 'Album', relEp: 'EP', relOst: 'OST / Soundtrack', relComp: 'Compilation',
             ghSavedAlert: 'GitHub settings saved locally.', tokenRemovedAlert: 'Token removed.',
-            logoSavedAlert: 'Header logo updated.', clearCacheConfirm: 'Clear local MMusic cache?',
-            importedAlert: 'Catalog imported!'
-        },
-        es: {
-            drawerTitle: 'Menú MMusic', drawerSub: 'Secciones y catálogo', sections: 'Secciones',
-            inbox: 'Bandeja', notifications: 'Notificaciones', history: 'Historial',
-            charts: 'Listas y tendencias', chartsShort: 'Listas', settings: 'Ajustes',
-            catalogBackup: 'Catálogo y copia', importJson: 'Importar JSON', exportJson: 'Exportar catalog.json',
-            clearCache: 'Borrar caché', versionSub: 'Traducción completa de ajustes en 14 idiomas.',
-            searchPlaceholder: 'Buscar pistas, álbumes, OST y artistas...', reset: 'Restablecer',
-            vinylShelf: 'Estantería de vinilos', popular: 'Tendencias', topChart: 'Top chart',
-            byStreams: 'Por reproducciones', artists: 'Artistas', profiles: 'Perfiles',
-            clear: 'Borrar', library: 'Mi biblioteca', libraryShort: 'Biblioteca', saved: 'Guardado',
-            tracks: 'Pistas', albums: 'Álbumes', playlists: 'Playlists', playlist: 'Playlist',
-            themeTitle: 'Tema visual', lightTheme: 'Tema claro', darkTheme: 'Tema oscuro',
-            enableDark: 'Activar oscuro', enableLight: 'Activar claro',
-            glassTitle: 'Efecto cristal (Apple Music)', glassOn: 'Activado (máximo desenfoque y brillos)',
-            glassOff: 'Desactivado (interfaz plana)', disableGlass: 'Desactivar cristal', enableGlass: 'Activar cristal',
-            langTitle: 'Idioma de la interfaz', langLabel: 'Español 🇪🇸', allTracks: 'Todas las pistas',
-            ostFilter: 'OST / Bandas sonoras', promoFilter: '📣 Promo', promoteBtn: '📣 Promocionar',
-            profile: 'Perfil', listenerStats: 'Estadísticas de oyente',
-            downloadBackup: 'Descargar copia (catalog.json)', editProfile: 'Editar perfil',
-            edit: 'Editar', newRelease: 'Nuevo lanzamiento', publish: 'Publicar',
-            publishRelease: 'Publicar lanzamiento', home: 'Inicio', pickTrack: 'Elige una pista', feed: 'Novedades',
-            inboxFix1: '<strong>Ajustes traducidos:</strong> los 14 idiomas traducen ajustes y botones.',
-            inboxFix2: '<strong>Nuevos idiomas:</strong> KO, JA, RO, PT-PT y SV.',
-            inboxFix3: '<strong>Tipos de lanzamiento:</strong> localizados en tarjetas y búsqueda.',
-            notif1Title: 'Ajustes corregidos', notif1Body: 'Los ajustes ya no vuelven a ruso o inglés.',
-            notif2Title: '14 idiomas', notif2Body: 'Coreano, japonés, rumano, portugués europeo y sueco.',
-            notif3Title: 'Top 10 en perfiles', notif3Body: 'Ver todo muestra el resto del catálogo.',
-            notif4Title: 'Sincronización', notif4Body: 'data/catalog.json guarda idioma, tema y cristal.',
-            headerLogoLabel: 'Logo superior (URL o ruta)', headerLogoFile: 'O elegir imagen del dispositivo',
-            saveHeaderLogo: 'Guardar logo', ghTitle: 'GitHub Upload (directo a assets/)',
-            ghHint: 'El token solo se guarda en localStorage. Requiere PAT con Contents: Read & write.',
-            ghBranch: 'Rama (branch)', ghSync: 'Actualizar data/catalog.json automáticamente',
-            saveGh: 'Guardar GitHub', forgetToken: 'Olvidar token',
-            trackTitleLbl: 'Título de la pista *', artistNameLbl: 'Nombre del artista *', releaseNameLbl: 'Nombre del lanzamiento',
-            releaseTypeLbl: 'Tipo de lanzamiento', releaseYearLbl: 'Año', audioLbl: 'Audio online (ruta o URL)',
-            uploadAudioBtn: '⬆ Subir audio a assets/audio/', coverLbl: 'Portada (ruta o URL)',
-            uploadCoverBtn: '⬆ Subir portada a assets/covers/', startStreamsLbl: 'Reproducciones iniciales', lyricsLbl: 'Letra o notas',
-            relTracks: 'pista(s)', relStreams: 'reproducciones', relCampaign: 'Campaña', relBoost: 'impulso',
-            relSaved: 'En biblioteca', relSave: 'Guardar', relNewTrack: '+ Nueva pista', relAttach: '+ Adjuntar pista',
-            relPromo: '📣 Promocionar', relDelete: 'Eliminar lanzamiento', relTracklist: 'Lista de pistas', relNoAudio: 'sin audio',
-            relNotFound: 'Lanzamiento no encontrado.', releaseWord: 'Lanzamiento',
-            trackPlayBtn: '▶ Reproducir (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 Archivo local',
-            trackNoAudioBadge: 'sin audio', trackNoLyrics: 'Sin letra ni notas.',
-            queueTitle: 'Cola', queueSource: 'Origen', queueEmpty: 'La cola está vacía.', playingBadge: 'Reproduciendo',
-            peakTag: 'pico', playsWord: 'repr.',
-            filterAll: 'Todo', filterAlbums: 'Álbumes', filterSingles: 'Sencillos', filterEps: 'EPs', filterOst: 'OST / Bandas sonoras', filterComps: 'Recopilaciones',
-            histEmpty: 'El historial está vacío.', statSession: 'Sesión', statHistory: 'Historial', statLikes: 'Me gusta',
-            statLeaders: 'Más escuchados', statTopTrack: 'Top pista', statTopArtist: 'Top artista', statNone: 'Ninguno',
-            relSingle: 'Sencillo', relAlbum: 'Álbum', relEp: 'EP', relOst: 'OST / Banda sonora', relComp: 'Recopilación',
-            ghSavedAlert: 'Ajustes de GitHub guardados.', tokenRemovedAlert: 'Token eliminado.',
-            logoSavedAlert: 'Logo actualizado.', clearCacheConfirm: '¿Borrar caché local?', importedAlert: '¡Catálogo importado!'
-        },
-        'pt-BR': {
-            drawerTitle: 'Menu MMusic', drawerSub: 'Seções e catálogo', sections: 'Seções',
-            inbox: 'Caixa de entrada', notifications: 'Notificações', history: 'Histórico',
-            charts: 'Paradas e tendências', chartsShort: 'Paradas', settings: 'Configurações',
-            catalogBackup: 'Catálogo e backup', importJson: 'Importar JSON', exportJson: 'Exportar catalog.json',
-            clearCache: 'Limpar cache', versionSub: 'Tradução completa das configurações em 14 idiomas.',
-            searchPlaceholder: 'Buscar faixas, álbuns, OST e artistas...', reset: 'Limpar',
-            vinylShelf: 'Prateleira de vinil', popular: 'Em alta', topChart: 'Top chart',
-            byStreams: 'Por reproduções', artists: 'Artistas', profiles: 'Perfis',
-            clear: 'Limpar', library: 'Minha biblioteca', libraryShort: 'Biblioteca', saved: 'Salvos',
-            tracks: 'Faixas', albums: 'Álbuns', playlists: 'Playlists', playlist: 'Playlist',
-            themeTitle: 'Tema', lightTheme: 'Tema claro', darkTheme: 'Tema escuro',
-            enableDark: 'Ativar escuro', enableLight: 'Ativar claro',
-            glassTitle: 'Efeito vidro (Apple Music)', glassOn: 'Ativado (desfoque e brilho máx.)',
-            glassOff: 'Desativado (interface simples)', disableGlass: 'Desativar vidro', enableGlass: 'Ativar vidro',
-            langTitle: 'Idioma da interface', langLabel: 'Português (BR) 🇧🇷', allTracks: 'Todas as faixas',
-            ostFilter: 'OST / Trilhas', promoFilter: '📣 Promo', promoteBtn: '📣 Promover',
-            profile: 'Perfil', listenerStats: 'Estatísticas do ouvinte',
-            downloadBackup: 'Baixar backup (catalog.json)', editProfile: 'Editar perfil',
-            edit: 'Editar', newRelease: 'Novo lançamento', publish: 'Publicar',
-            publishRelease: 'Publicar lançamento', home: 'Início', pickTrack: 'Escolha uma faixa', feed: 'Feed',
-            inboxFix1: '<strong>Configurações traduzidas:</strong> 14 idiomas sem fallback.',
-            inboxFix2: '<strong>Novos idiomas:</strong> KO, JA, RO, PT-PT e SV.',
-            inboxFix3: '<strong>Tipos de lançamento:</strong> traduzidos em todo o app.',
-            notif1Title: 'Configurações corrigidas', notif1Body: 'Tradução aplicada em todos os idiomas.',
-            notif2Title: '14 idiomas', notif2Body: 'Coreano, japonês, romeno, português europeu e sueco.',
-            notif3Title: 'Top 10 nos perfis', notif3Body: 'Ver tudo expande as faixas.',
-            notif4Title: 'Sincronização', notif4Body: 'data/catalog.json salva idioma, tema e vidro.',
-            headerLogoLabel: 'Logo do topo (URL ou caminho)', headerLogoFile: 'Ou escolher imagem',
-            saveHeaderLogo: 'Salvar logo', ghTitle: 'GitHub Upload (direto em assets/)',
-            ghHint: 'Token apenas no localStorage. PAT com Contents: Read & write.',
-            ghBranch: 'Branch', ghSync: 'Atualizar data/catalog.json automaticamente',
-            saveGh: 'Salvar GitHub', forgetToken: 'Esquecer token',
-            trackTitleLbl: 'Título da faixa *', artistNameLbl: 'Nome do artista *', releaseNameLbl: 'Nome do lançamento',
-            releaseTypeLbl: 'Tipo', releaseYearLbl: 'Ano', audioLbl: 'Áudio online (caminho ou URL)',
-            uploadAudioBtn: '⬆ Enviar áudio para assets/audio/', coverLbl: 'Capa (caminho ou URL)',
-            uploadCoverBtn: '⬆ Enviar capa para assets/covers/', startStreamsLbl: 'Reproduções iniciais', lyricsLbl: 'Letra ou notas',
-            relTracks: 'faixa(s)', relStreams: 'reproduções', relCampaign: 'Campanha', relBoost: 'impulso',
-            relSaved: 'Na biblioteca', relSave: 'Salvar', relNewTrack: '+ Nova faixa', relAttach: '+ Anexar faixa',
-            relPromo: '📣 Promover', relDelete: 'Excluir lançamento', relTracklist: 'Faixas', relNoAudio: 'sem áudio',
-            relNotFound: 'Lançamento não encontrado.', releaseWord: 'Lançamento',
-            trackPlayBtn: '▶ Tocar (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 Arquivo local',
-            trackNoAudioBadge: 'sem áudio', trackNoLyrics: 'Sem letra ou notas.',
-            queueTitle: 'Fila', queueSource: 'Origem', queueEmpty: 'Fila vazia.', playingBadge: 'Tocando',
-            peakTag: 'pico', playsWord: 'repr.',
-            filterAll: 'Todos', filterAlbums: 'Álbuns', filterSingles: 'Singles', filterEps: 'EPs', filterOst: 'OST / Trilhas', filterComps: 'Compilações',
-            histEmpty: 'Histórico vazio.', statSession: 'Sessão', statHistory: 'Histórico', statLikes: 'Curtidas',
-            statLeaders: 'Mais ouvidos', statTopTrack: 'Top faixa', statTopArtist: 'Top artista', statNone: 'Nenhum',
-            relSingle: 'Single', relAlbum: 'Álbum', relEp: 'EP', relOst: 'OST / Trilha', relComp: 'Compilação',
-            ghSavedAlert: 'GitHub salvo.', tokenRemovedAlert: 'Token removido.',
-            logoSavedAlert: 'Logo atualizado.', clearCacheConfirm: 'Limpar cache local?', importedAlert: 'Catálogo importado!'
-        },
-        'pt-PT': {
-            drawerTitle: 'Menu MMusic', drawerSub: 'Secções e catálogo', sections: 'Secções',
-            inbox: 'Caixa de entrada', notifications: 'Notificações', history: 'Histórico',
-            charts: 'Tabelas e tendências', chartsShort: 'Tabelas', settings: 'Definições',
-            catalogBackup: 'Catálogo e cópia', importJson: 'Importar JSON', exportJson: 'Exportar catalog.json',
-            clearCache: 'Limpar cache', versionSub: 'Tradução completa das definições em 14 idiomas.',
-            searchPlaceholder: 'Pesquisar faixas, álbuns, OST e artistas...', reset: 'Repor',
-            vinylShelf: 'Prateleira de vinil', popular: 'Em alta', topChart: 'Top chart',
-            byStreams: 'Por reproduções', artists: 'Artistas', profiles: 'Perfis',
-            clear: 'Limpar', library: 'A minha biblioteca', libraryShort: 'Biblioteca', saved: 'Guardados',
-            tracks: 'Faixas', albums: 'Álbuns', playlists: 'Playlists', playlist: 'Playlist',
-            themeTitle: 'Tema', lightTheme: 'Tema claro', darkTheme: 'Tema escuro',
-            enableDark: 'Ativar escuro', enableLight: 'Ativar claro',
-            glassTitle: 'Efeito vidro (Apple Music)', glassOn: 'Ativado (desfoque e brilho máx.)',
-            glassOff: 'Desativado (interface simples)', disableGlass: 'Desativar vidro', enableGlass: 'Ativar vidro',
-            langTitle: 'Idioma da interface', langLabel: 'Português (PT) 🇵🇹', allTracks: 'Todas as faixas',
-            ostFilter: 'OST / Bandas sonoras', promoFilter: '📣 Promo', promoteBtn: '📣 Promover',
-            profile: 'Perfil', listenerStats: 'Estatísticas do ouvinte',
-            downloadBackup: 'Transferir cópia (catalog.json)', editProfile: 'Editar perfil',
-            edit: 'Editar', newRelease: 'Novo lançamento', publish: 'Publicar',
-            publishRelease: 'Publicar lançamento', home: 'Início', pickTrack: 'Escolha uma faixa', feed: 'Feed',
-            inboxFix1: '<strong>Definições traduzidas:</strong> 14 idiomas sem falhas.',
-            inboxFix2: '<strong>Novos idiomas:</strong> KO, JA, RO, PT-PT e SV.',
-            inboxFix3: '<strong>Tipos de lançamento:</strong> traduzidos em todo o app.',
-            notif1Title: 'Definições corrigidas', notif1Body: 'Tradução aplicada em todos os idiomas.',
-            notif2Title: '14 idiomas', notif2Body: 'Coreano, japonês, romeno, português europeu e sueco.',
-            notif3Title: 'Top 10 nos perfis', notif3Body: 'Ver tudo expande as faixas.',
-            notif4Title: 'Sincronização', notif4Body: 'data/catalog.json guarda idioma, tema e vidro.',
-            headerLogoLabel: 'Logótipo do topo (URL ou caminho)', headerLogoFile: 'Ou escolher imagem',
-            saveHeaderLogo: 'Guardar logótipo', ghTitle: 'GitHub Upload (direto em assets/)',
-            ghHint: 'Token apenas no localStorage. PAT com Contents: Read & write.',
-            ghBranch: 'Branch', ghSync: 'Atualizar data/catalog.json automaticamente',
-            saveGh: 'Guardar GitHub', forgetToken: 'Esquecer token',
-            trackTitleLbl: 'Título da faixa *', artistNameLbl: 'Nome do artista *', releaseNameLbl: 'Nome do lançamento',
-            releaseTypeLbl: 'Tipo', releaseYearLbl: 'Ano', audioLbl: 'Áudio online (caminho ou URL)',
-            uploadAudioBtn: '⬆ Enviar áudio para assets/audio/', coverLbl: 'Capa (caminho ou URL)',
-            uploadCoverBtn: '⬆ Enviar capa para assets/covers/', startStreamsLbl: 'Reproduções iniciais', lyricsLbl: 'Letra ou notas',
-            relTracks: 'faixa(s)', relStreams: 'reproduções', relCampaign: 'Campanha', relBoost: 'impulso',
-            relSaved: 'Na biblioteca', relSave: 'Guardar', relNewTrack: '+ Nova faixa', relAttach: '+ Anexar faixa',
-            relPromo: '📣 Promover', relDelete: 'Eliminar lançamento', relTracklist: 'Faixas', relNoAudio: 'sem áudio',
-            relNotFound: 'Lançamento não encontrado.', releaseWord: 'Lançamento',
-            trackPlayBtn: '▶ Reproduzir (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 Ficheiro local',
-            trackNoAudioBadge: 'sem áudio', trackNoLyrics: 'Sem letra ou notas.',
-            queueTitle: 'Fila', queueSource: 'Origem', queueEmpty: 'Fila vazia.', playingBadge: 'A reproduzir',
-            peakTag: 'pico', playsWord: 'repr.',
-            filterAll: 'Todos', filterAlbums: 'Álbuns', filterSingles: 'Singles', filterEps: 'EPs', filterOst: 'OST / Bandas sonoras', filterComps: 'Compilações',
-            histEmpty: 'Histórico vazio.', statSession: 'Sessão', statHistory: 'Histórico', statLikes: 'Gostos',
-            statLeaders: 'Mais ouvidos', statTopTrack: 'Top faixa', statTopArtist: 'Top artista', statNone: 'Nenhum',
-            relSingle: 'Single', relAlbum: 'Álbum', relEp: 'EP', relOst: 'OST / Banda sonora', relComp: 'Compilação',
-            ghSavedAlert: 'GitHub guardado.', tokenRemovedAlert: 'Token removido.',
-            logoSavedAlert: 'Logótipo atualizado.', clearCacheConfirm: 'Limpar cache local?', importedAlert: 'Catálogo importado!'
-        },
-        fr: {
-            drawerTitle: 'Menu MMusic', drawerSub: 'Sections & catalogue', sections: 'Sections',
-            inbox: 'Boîte de réception', notifications: 'Notifications', history: 'Historique',
-            charts: 'Classements & tendances', chartsShort: 'Classements', settings: 'Réglages',
-            catalogBackup: 'Catalogue & sauvegarde', importJson: 'Importer JSON', exportJson: 'Exporter catalog.json',
-            clearCache: 'Vider le cache', versionSub: 'Traduction complète des réglages en 14 langues.',
-            searchPlaceholder: 'Rechercher titres, albums, OST et artistes...', reset: 'Réinitialiser',
-            vinylShelf: 'Étagère vinyle', popular: 'Tendances', topChart: 'Top chart',
-            byStreams: 'Par écoutes', artists: 'Artistes', profiles: 'Profils',
-            clear: 'Effacer', library: 'Ma bibliothèque', libraryShort: 'Bibliothèque', saved: 'Enregistrés',
-            tracks: 'Titres', albums: 'Albums', playlists: 'Playlists', playlist: 'Playlist',
-            themeTitle: 'Thème', lightTheme: 'Thème clair', darkTheme: 'Thème sombre',
-            enableDark: 'Activer sombre', enableLight: 'Activer clair',
-            glassTitle: 'Effet verre (Apple Music)', glassOn: 'Activé (flou & reflets max.)',
-            glassOff: 'Désactivé (interface simple)', disableGlass: 'Désactiver verre', enableGlass: 'Activer verre',
-            langTitle: 'Langue de l’interface', langLabel: 'Français 🇫🇷', allTracks: 'Tous les titres',
-            ostFilter: 'OST / Bandes originales', promoFilter: '📣 Promo', promoteBtn: '📣 Promouvoir',
-            profile: 'Profil', listenerStats: 'Stats d’écoute',
-            downloadBackup: 'Télécharger sauvegarde (catalog.json)', editProfile: 'Modifier le profil',
-            edit: 'Modifier', newRelease: 'Nouvelle sortie', publish: 'Publier',
-            publishRelease: 'Publier la sortie', home: 'Accueil', pickTrack: 'Choisir un titre', feed: 'Fil',
-            inboxFix1: '<strong>Réglages traduits :</strong> 14 langues sans retour en arrière.',
-            inboxFix2: '<strong>Nouvelles langues :</strong> KO, JA, RO, PT-PT et SV.',
-            inboxFix3: '<strong>Types de sorties :</strong> traduits partout.',
-            notif1Title: 'Réglages corrigés', notif1Body: 'Traduction complète dans toutes les langues.',
-            notif2Title: '14 langues', notif2Body: 'Coréen, japonais, roumain, portugais européen et suédois.',
-            notif3Title: 'Top 10 profils', notif3Body: 'Tout afficher déploie le catalogue.',
-            notif4Title: 'Synchro auto', notif4Body: 'data/catalog.json garde langue, thème et verre.',
-            headerLogoLabel: 'Logo d’en-tête (URL ou chemin)', headerLogoFile: 'Ou choisir une image',
-            saveHeaderLogo: 'Enregistrer le logo', ghTitle: 'GitHub Upload (vers assets/)',
-            ghHint: 'Jeton local uniquement. PAT avec Contents: Read & write.',
-            ghBranch: 'Branche', ghSync: 'Mettre à jour data/catalog.json automatiquement',
-            saveGh: 'Enregistrer GitHub', forgetToken: 'Oublier le jeton',
-            trackTitleLbl: 'Titre *', artistNameLbl: 'Artiste *', releaseNameLbl: 'Nom de la sortie',
-            releaseTypeLbl: 'Type', releaseYearLbl: 'Année', audioLbl: 'Audio en ligne (chemin ou URL)',
-            uploadAudioBtn: '⬆ Envoyer audio vers assets/audio/', coverLbl: 'Pochette (chemin ou URL)',
-            uploadCoverBtn: '⬆ Envoyer pochette vers assets/covers/', startStreamsLbl: 'Écoutes initiales', lyricsLbl: 'Paroles ou notes',
-            relTracks: 'titre(s)', relStreams: 'écoutes', relCampaign: 'Campagne', relBoost: 'boost',
-            relSaved: 'Dans la bibliothèque', relSave: 'Enregistrer', relNewTrack: '+ Nouveau titre', relAttach: '+ Ajouter un titre',
-            relPromo: '📣 Promouvoir', relDelete: 'Supprimer la sortie', relTracklist: 'Pistes', relNoAudio: 'sans audio',
-            relNotFound: 'Sortie introuvable.', releaseWord: 'Sortie',
-            trackPlayBtn: '▶ Lire (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 Fichier local',
-            trackNoAudioBadge: 'sans audio', trackNoLyrics: 'Aucune note.',
-            queueTitle: 'File', queueSource: 'Source', queueEmpty: 'File vide.', playingBadge: 'Lecture',
-            peakTag: 'pic', playsWord: 'lect.',
-            filterAll: 'Tout', filterAlbums: 'Albums', filterSingles: 'Singles', filterEps: 'EPs', filterOst: 'OST / BO', filterComps: 'Compilations',
-            histEmpty: 'Historique vide.', statSession: 'Session', statHistory: 'Historique', statLikes: 'J’aime',
-            statLeaders: 'Plus écoutés', statTopTrack: 'Top titre', statTopArtist: 'Top artiste', statNone: 'Aucun',
-            relSingle: 'Single', relAlbum: 'Album', relEp: 'EP', relOst: 'OST / BO', relComp: 'Compilation',
-            ghSavedAlert: 'GitHub enregistré.', tokenRemovedAlert: 'Jeton supprimé.',
-            logoSavedAlert: 'Logo mis à jour.', clearCacheConfirm: 'Vider le cache local ?', importedAlert: 'Catalogue importé !'
-        },
-        de: {
-            drawerTitle: 'MMusic Menü', drawerSub: 'Bereiche & Katalog', sections: 'Bereiche',
-            inbox: 'Posteingang', notifications: 'Mitteilungen', history: 'Verlauf',
-            charts: 'Charts & Trends', chartsShort: 'Charts', settings: 'Einstellungen',
-            catalogBackup: 'Katalog & Backup', importJson: 'JSON importieren', exportJson: 'catalog.json exportieren',
-            clearCache: 'Cache leeren', versionSub: 'Vollständige Übersetzung der Einstellungen in 14 Sprachen.',
-            searchPlaceholder: 'Titel, Alben, OST & Künstler suchen...', reset: 'Zurücksetzen',
-            vinylShelf: 'Vinyl-Regal', popular: 'Beliebt', topChart: 'Top-Chart',
-            byStreams: 'Nach Streams', artists: 'Künstler', profiles: 'Profile',
-            clear: 'Leeren', library: 'Meine Mediathek', libraryShort: 'Mediathek', saved: 'Gespeichert',
-            tracks: 'Titel', albums: 'Alben', playlists: 'Playlists', playlist: 'Playlist',
-            themeTitle: 'Design', lightTheme: 'Helles Design', darkTheme: 'Dunkles Design',
-            enableDark: 'Dunkel aktivieren', enableLight: 'Hell aktivieren',
-            glassTitle: 'Glaseffekt (Apple Music)', glassOn: 'Aktiv (max. Unschärfe & Glanz)',
-            glassOff: 'Aus (flache Oberfläche)', disableGlass: 'Glas aus', enableGlass: 'Glas an',
-            langTitle: 'Sprache', langLabel: 'Deutsch 🇩🇪', allTracks: 'Alle Titel',
-            ostFilter: 'OST / Soundtracks', promoFilter: '📣 Promo', promoteBtn: '📣 Bewerben',
-            profile: 'Profil', listenerStats: 'Hörerstatistik',
-            downloadBackup: 'Backup laden (catalog.json)', editProfile: 'Profil bearbeiten',
-            edit: 'Bearbeiten', newRelease: 'Neuer Release', publish: 'Veröffentlichen',
-            publishRelease: 'Release veröffentlichen', home: 'Start', pickTrack: 'Titel auswählen', feed: 'Feed',
-            inboxFix1: '<strong>Einstellungen übersetzt:</strong> 14 Sprachen ohne Fallback.',
-            inboxFix2: '<strong>Neue Sprachen:</strong> KO, JA, RO, PT-PT & SV.',
-            inboxFix3: '<strong>Release-Typen:</strong> überall lokalisiert.',
-            notif1Title: 'Einstellungen gefixt', notif1Body: 'Alle Sprachen übersetzen die Einstellungen.',
-            notif2Title: '14 Sprachen', notif2Body: 'Koreanisch, Japanisch, Rumänisch, Europäisches Portugiesisch & Schwedisch.',
-            notif3Title: 'Top 10 in Profilen', notif3Body: 'Alle anzeigen erweitert die Liste.',
-            notif4Title: 'Auto-Sync', notif4Body: 'data/catalog.json speichert Sprache, Design & Glas.',
-            headerLogoLabel: 'Header-Logo (URL oder Pfad)', headerLogoFile: 'Oder Bild wählen',
-            saveHeaderLogo: 'Logo speichern', ghTitle: 'GitHub Upload (nach assets/)',
-            ghHint: 'Token nur im localStorage. PAT mit Contents: Read & write.',
-            ghBranch: 'Branch', ghSync: 'data/catalog.json automatisch aktualisieren',
-            saveGh: 'GitHub speichern', forgetToken: 'Token vergessen',
-            trackTitleLbl: 'Titel *', artistNameLbl: 'Künstler *', releaseNameLbl: 'Release-Name',
-            releaseTypeLbl: 'Typ', releaseYearLbl: 'Jahr', audioLbl: 'Online-Audio (Pfad oder URL)',
-            uploadAudioBtn: '⬆ Audio nach assets/audio/', coverLbl: 'Cover (Pfad oder URL)',
-            uploadCoverBtn: '⬆ Cover nach assets/covers/', startStreamsLbl: 'Start-Streams', lyricsLbl: 'Lyrics / Notizen',
-            relTracks: 'Titel', relStreams: 'Streams', relCampaign: 'Kampagne', relBoost: 'Boost',
-            relSaved: 'In Mediathek', relSave: 'Speichern', relNewTrack: '+ Neuer Titel', relAttach: '+ Titel anhängen',
-            relPromo: '📣 Bewerben', relDelete: 'Release löschen', relTracklist: 'Tracklist', relNoAudio: 'kein Audio',
-            relNotFound: 'Release nicht gefunden.', releaseWord: 'Release',
-            trackPlayBtn: '▶ Abspielen (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 Lokale Datei',
-            trackNoAudioBadge: 'kein Audio', trackNoLyrics: 'Keine Notizen.',
-            queueTitle: 'Warteschlange', queueSource: 'Quelle', queueEmpty: 'Leer.', playingBadge: 'Läuft',
-            peakTag: 'Peak', playsWord: 'Plays',
-            filterAll: 'Alle', filterAlbums: 'Alben', filterSingles: 'Singles', filterEps: 'EPs', filterOst: 'OST / Soundtracks', filterComps: 'Compilations',
-            histEmpty: 'Verlauf leer.', statSession: 'Sitzung', statHistory: 'Verlauf', statLikes: 'Likes',
-            statLeaders: 'Top-Hörer', statTopTrack: 'Top-Titel', statTopArtist: 'Top-Künstler', statNone: 'Keine',
-            relSingle: 'Single', relAlbum: 'Album', relEp: 'EP', relOst: 'OST / Soundtrack', relComp: 'Compilation',
-            ghSavedAlert: 'GitHub gespeichert.', tokenRemovedAlert: 'Token entfernt.',
-            logoSavedAlert: 'Logo aktualisiert.', clearCacheConfirm: 'Lokalen Cache leeren?', importedAlert: 'Katalog importiert!'
-        },
-        it: {
-            drawerTitle: 'Menu MMusic', drawerSub: 'Sezioni e catalogo', sections: 'Sezioni',
-            inbox: 'Posta in arrivo', notifications: 'Notifiche', history: 'Cronologia',
-            charts: 'Classifiche e trend', chartsShort: 'Classifiche', settings: 'Impostazioni',
-            catalogBackup: 'Catalogo e backup', importJson: 'Importa JSON', exportJson: 'Esporta catalog.json',
-            clearCache: 'Svuota cache', versionSub: 'Traduzione completa delle impostazioni in 14 lingue.',
-            searchPlaceholder: 'Cerca brani, album, OST e artisti...', reset: 'Reimposta',
-            vinylShelf: 'Scaffale vinili', popular: 'Popolari', topChart: 'Top chart',
-            byStreams: 'Per ascolti', artists: 'Artisti', profiles: 'Profili',
-            clear: 'Svuota', library: 'La mia libreria', libraryShort: 'Libreria', saved: 'Salvati',
-            tracks: 'Brani', albums: 'Album', playlists: 'Playlist', playlist: 'Playlist',
-            themeTitle: 'Tema', lightTheme: 'Tema chiaro', darkTheme: 'Tema scuro',
-            enableDark: 'Attiva scuro', enableLight: 'Attiva chiaro',
-            glassTitle: 'Effetto vetro (Apple Music)', glassOn: 'Attivo (sfocatura e riflessi max.)',
-            glassOff: 'Disattivato (interfaccia semplice)', disableGlass: 'Disattiva vetro', enableGlass: 'Attiva vetro',
-            langTitle: 'Lingua interfaccia', langLabel: 'Italiano 🇮🇹', allTracks: 'Tutti i brani',
-            ostFilter: 'OST / Colonne sonore', promoFilter: '📣 Promo', promoteBtn: '📣 Promuovi',
-            profile: 'Profilo', listenerStats: 'Statistiche ascolto',
-            downloadBackup: 'Scarica backup (catalog.json)', editProfile: 'Modifica profilo',
-            edit: 'Modifica', newRelease: 'Nuova uscita', publish: 'Pubblica',
-            publishRelease: 'Pubblica uscita', home: 'Home', pickTrack: 'Scegli un brano', feed: 'Feed',
-            inboxFix1: '<strong>Impostazioni tradotte:</strong> 14 lingue senza fallback.',
-            inboxFix2: '<strong>Nuove lingue:</strong> KO, JA, RO, PT-PT e SV.',
-            inboxFix3: '<strong>Tipi di uscita:</strong> localizzati ovunque.',
-            notif1Title: 'Impostazioni corrette', notif1Body: 'Traduzione completa in tutte le lingue.',
-            notif2Title: '14 lingue', notif2Body: 'Coreano, giapponese, rumeno, portoghese europeo e svedese.',
-            notif3Title: 'Top 10 nei profili', notif3Body: 'Mostra tutto espande i brani.',
-            notif4Title: 'Auto-sync', notif4Body: 'data/catalog.json salva lingua, tema e vetro.',
-            headerLogoLabel: 'Logo header (URL o percorso)', headerLogoFile: 'O scegli immagine',
-            saveHeaderLogo: 'Salva logo', ghTitle: 'GitHub Upload (in assets/)',
-            ghHint: 'Token solo in localStorage. PAT con Contents: Read & write.',
-            ghBranch: 'Branch', ghSync: 'Aggiorna data/catalog.json automaticamente',
-            saveGh: 'Salva GitHub', forgetToken: 'Dimentica token',
-            trackTitleLbl: 'Titolo *', artistNameLbl: 'Artista *', releaseNameLbl: 'Nome uscita',
-            releaseTypeLbl: 'Tipo', releaseYearLbl: 'Anno', audioLbl: 'Audio online (percorso o URL)',
-            uploadAudioBtn: '⬆ Carica audio in assets/audio/', coverLbl: 'Copertina (percorso o URL)',
-            uploadCoverBtn: '⬆ Carica copertina in assets/covers/', startStreamsLbl: 'Ascolti iniziali', lyricsLbl: 'Testo o note',
-            relTracks: 'brano/i', relStreams: 'ascolti', relCampaign: 'Campagna', relBoost: 'boost',
-            relSaved: 'In libreria', relSave: 'Salva', relNewTrack: '+ Nuovo brano', relAttach: '+ Collega brano',
-            relPromo: '📣 Promuovi', relDelete: 'Elimina uscita', relTracklist: 'Brani', relNoAudio: 'senza audio',
-            relNotFound: 'Uscita non trovata.', releaseWord: 'Uscita',
-            trackPlayBtn: '▶ Riproduci (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 File locale',
-            trackNoAudioBadge: 'senza audio', trackNoLyrics: 'Nessuna nota.',
-            queueTitle: 'Coda', queueSource: 'Fonte', queueEmpty: 'Coda vuota.', playingBadge: 'In riproduzione',
-            peakTag: 'picco', playsWord: 'ascolti',
-            filterAll: 'Tutti', filterAlbums: 'Album', filterSingles: 'Singoli', filterEps: 'EP', filterOst: 'OST / Colonne sonore', filterComps: 'Raccolte',
-            histEmpty: 'Cronologia vuota.', statSession: 'Sessione', statHistory: 'Cronologia', statLikes: 'Mi piace',
-            statLeaders: 'Più ascoltati', statTopTrack: 'Top brano', statTopArtist: 'Top artista', statNone: 'Nessuno',
-            relSingle: 'Singolo', relAlbum: 'Album', relEp: 'EP', relOst: 'OST / Colonna sonora', relComp: 'Raccolta',
-            ghSavedAlert: 'GitHub salvato.', tokenRemovedAlert: 'Token rimosso.',
-            logoSavedAlert: 'Logo aggiornato.', clearCacheConfirm: 'Svuotare la cache locale?', importedAlert: 'Catalogo importato!'
-        },
-        pl: {
-            drawerTitle: 'Menu MMusic', drawerSub: 'Sekcje i katalog', sections: 'Sekcje',
-            inbox: 'Odebrane', notifications: 'Powiadomienia', history: 'Historia',
-            charts: 'Listy i trendy', chartsShort: 'Listy', settings: 'Ustawienia',
-            catalogBackup: 'Katalog i kopia', importJson: 'Importuj JSON', exportJson: 'Eksportuj catalog.json',
-            clearCache: 'Wyczyść cache', versionSub: 'Pełne tłumaczenie ustawień w 14 językach.',
-            searchPlaceholder: 'Szukaj utworów, albumów, OST i artystów...', reset: 'Reset',
-            vinylShelf: 'Półka z winylami', popular: 'Na czasie', topChart: 'Top lista',
-            byStreams: 'Wg odtworzeń', artists: 'Artyści', profiles: 'Profile',
-            clear: 'Wyczyść', library: 'Moja biblioteka', libraryShort: 'Biblioteka', saved: 'Zapisane',
-            tracks: 'Utwory', albums: 'Albumy', playlists: 'Playlisty', playlist: 'Playlista',
-            themeTitle: 'Motyw', lightTheme: 'Jasny motyw', darkTheme: 'Ciemny motyw',
-            enableDark: 'Włącz ciemny', enableLight: 'Włącz jasny',
-            glassTitle: 'Efekt szkła (Apple Music)', glassOn: 'Włączony (maks. rozmycie i blask)',
-            glassOff: 'Wyłączony (prosty interfejs)', disableGlass: 'Wyłącz szkło', enableGlass: 'Włącz szkło',
-            langTitle: 'Język interfejsu', langLabel: 'Polski 🇵🇱', allTracks: 'Wszystkie utwory',
-            ostFilter: 'OST / Ścieżki dźwiękowe', promoFilter: '📣 Promo', promoteBtn: '📣 Promuj',
-            profile: 'Profil', listenerStats: 'Statystyki słuchacza',
-            downloadBackup: 'Pobierz kopię (catalog.json)', editProfile: 'Edytuj profil',
-            edit: 'Edytuj', newRelease: 'Nowe wydanie', publish: 'Opublikuj',
-            publishRelease: 'Opublikuj wydanie', home: 'Główna', pickTrack: 'Wybierz utwór', feed: 'Aktualności',
-            inboxFix1: '<strong>Ustawienia przetłumaczone:</strong> 14 języków.',
-            inboxFix2: '<strong>Nowe języki:</strong> KO, JA, RO, PT-PT i SV.',
-            inboxFix3: '<strong>Typy wydań:</strong> przetłumaczone wszędzie.',
-            notif1Title: 'Poprawka ustawień', notif1Body: 'Wszystkie języki tłumaczą ustawienia.',
-            notif2Title: '14 języków', notif2Body: 'Koreański, japoński, rumuński, portugalski europejski i szwedzki.',
-            notif3Title: 'Top 10 w profilach', notif3Body: 'Pokaż wszystko rozwija listę.',
-            notif4Title: 'Auto-sync', notif4Body: 'data/catalog.json zapisuje język, motyw i szkło.',
-            headerLogoLabel: 'Logo w nagłówku (URL lub ścieżka)', headerLogoFile: 'Lub wybierz obraz',
-            saveHeaderLogo: 'Zapisz logo', ghTitle: 'GitHub Upload (do assets/)',
-            ghHint: 'Token tylko w localStorage. PAT z Contents: Read & write.',
-            ghBranch: 'Gałąź', ghSync: 'Aktualizuj data/catalog.json automatycznie',
-            saveGh: 'Zapisz GitHub', forgetToken: 'Zapomnij token',
-            trackTitleLbl: 'Tytuł *', artistNameLbl: 'Artysta *', releaseNameLbl: 'Nazwa wydania',
-            releaseTypeLbl: 'Typ', releaseYearLbl: 'Rok', audioLbl: 'Audio online (ścieżka lub URL)',
-            uploadAudioBtn: '⬆ Wyślij audio do assets/audio/', coverLbl: 'Okładka (ścieżka lub URL)',
-            uploadCoverBtn: '⬆ Wyślij okładkę do assets/covers/', startStreamsLbl: 'Startowe odtworzenia', lyricsLbl: 'Tekst lub notatki',
-            relTracks: 'utwór(ów)', relStreams: 'odtworzeń', relCampaign: 'Kampania', relBoost: 'boost',
-            relSaved: 'W bibliotece', relSave: 'Zapisz', relNewTrack: '+ Nowy utwór', relAttach: '+ Dołącz utwór',
-            relPromo: '📣 Promuj', relDelete: 'Usuń wydanie', relTracklist: 'Lista utworów', relNoAudio: 'brak audio',
-            relNotFound: 'Nie znaleziono wydania.', releaseWord: 'Wydanie',
-            trackPlayBtn: '▶ Odtwórz (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 Plik lokalny',
-            trackNoAudioBadge: 'brak audio', trackNoLyrics: 'Brak notatek.',
-            queueTitle: 'Kolejka', queueSource: 'Źródło', queueEmpty: 'Kolejka pusta.', playingBadge: 'Gra',
-            peakTag: 'szczyt', playsWord: 'odtw.',
-            filterAll: 'Wszystkie', filterAlbums: 'Albumy', filterSingles: 'Single', filterEps: 'EP', filterOst: 'OST / Ścieżki', filterComps: 'Składanki',
-            histEmpty: 'Historia pusta.', statSession: 'Sesja', statHistory: 'Historia', statLikes: 'Polubienia',
-            statLeaders: 'Liderzy', statTopTrack: 'Top utwór', statTopArtist: 'Top artysta', statNone: 'Brak',
-            relSingle: 'Singiel', relAlbum: 'Album', relEp: 'EP', relOst: 'OST / Ścieżka dźwiękowa', relComp: 'Składanka',
-            ghSavedAlert: 'GitHub zapisany.', tokenRemovedAlert: 'Token usunięty.',
-            logoSavedAlert: 'Logo zaktualizowane.', clearCacheConfirm: 'Wyczyścić lokalny cache?', importedAlert: 'Zaimportowano!'
-        },
-        ro: {
-            drawerTitle: 'Meniu MMusic', drawerSub: 'Secțiuni și catalog', sections: 'Secțiuni',
-            inbox: 'Primite', notifications: 'Notificări', history: 'Istoric ascultări',
-            charts: 'Clasamente și trenduri', chartsShort: 'Clasamente', settings: 'Setări',
-            catalogBackup: 'Catalog și backup', importJson: 'Importă JSON', exportJson: 'Exportă catalog.json',
-            clearCache: 'Șterge cache', versionSub: 'Traducere completă a setărilor în 14 limbi.',
-            searchPlaceholder: 'Caută piese, albume, OST și artiști...', reset: 'Reset',
-            vinylShelf: 'Raft de vinil', popular: 'Popular', topChart: 'Top chart',
-            byStreams: 'După redări', artists: 'Artiști', profiles: 'Profile',
-            clear: 'Șterge', library: 'Biblioteca mea', libraryShort: 'Bibliotecă', saved: 'Salvate',
-            tracks: 'Piese', albums: 'Albume', playlists: 'Playlisturi', playlist: 'Playlist',
-            themeTitle: 'Temă', lightTheme: 'Temă luminoasă', darkTheme: 'Temă întunecată',
-            enableDark: 'Activează întunecat', enableLight: 'Activează luminos',
-            glassTitle: 'Efect sticlă (Apple Music)', glassOn: 'Activat (blur și reflexii max.)',
-            glassOff: 'Dezactivat (interfață simplă)', disableGlass: 'Dezactivează sticla', enableGlass: 'Activează sticla',
-            langTitle: 'Limba interfeței', langLabel: 'Română 🇷🇴', allTracks: 'Toate piesele',
-            ostFilter: 'OST / Coloane sonore', promoFilter: '📣 Promo', promoteBtn: '📣 Promovează',
-            profile: 'Profil', listenerStats: 'Statistici ascultător',
-            downloadBackup: 'Descarcă backup (catalog.json)', editProfile: 'Editează profilul',
-            edit: 'Editează', newRelease: 'Lansare nouă', publish: 'Publică',
-            publishRelease: 'Publică lansarea', home: 'Acasă', pickTrack: 'Alege o piesă', feed: 'Flux',
-            inboxFix1: '<strong>Setări traduse:</strong> 14 limbi fără fallback.',
-            inboxFix2: '<strong>Limbi noi:</strong> KO, JA, RO, PT-PT și SV.',
-            inboxFix3: '<strong>Tipuri de lansări:</strong> traduse peste tot.',
-            notif1Title: 'Setări reparate', notif1Body: 'Toate limbile traduc setările.',
-            notif2Title: '14 limbi', notif2Body: 'Coreeană, japoneză, română, portugheză europeană și suedeză.',
-            notif3Title: 'Top 10 în profile', notif3Body: 'Arată tot extinde lista.',
-            notif4Title: 'Auto-sync', notif4Body: 'data/catalog.json salvează limba, tema și sticla.',
-            headerLogoLabel: 'Logo antet (URL sau cale)', headerLogoFile: 'Sau alege o imagine',
-            saveHeaderLogo: 'Salvează logo', ghTitle: 'GitHub Upload (în assets/)',
-            ghHint: 'Token doar în localStorage. PAT cu Contents: Read & write.',
-            ghBranch: 'Branch', ghSync: 'Actualizează data/catalog.json automat',
-            saveGh: 'Salvează GitHub', forgetToken: 'Uitǎ tokenul',
-            trackTitleLbl: 'Titlu piesă *', artistNameLbl: 'Artist *', releaseNameLbl: 'Nume lansare',
-            releaseTypeLbl: 'Tip', releaseYearLbl: 'An', audioLbl: 'Audio online (cale sau URL)',
-            uploadAudioBtn: '⬆ Încarcă audio în assets/audio/', coverLbl: 'Copertă (cale sau URL)',
-            uploadCoverBtn: '⬆ Încarcă copertă în assets/covers/', startStreamsLbl: 'Redări inițiale', lyricsLbl: 'Versuri sau note',
-            relTracks: 'piesă/e', relStreams: 'redări', relCampaign: 'Campanie', relBoost: 'boost',
-            relSaved: 'În bibliotecă', relSave: 'Salvează', relNewTrack: '+ Piesă nouă', relAttach: '+ Atașează piesă',
-            relPromo: '📣 Promovează', relDelete: 'Șterge lansarea', relTracklist: 'Piese', relNoAudio: 'fără audio',
-            relNotFound: 'Lansarea nu a fost găsită.', releaseWord: 'Lansare',
-            trackPlayBtn: '▶ Redă (+1)', trackAddPl: '+ Playlist', trackLocal: '📂 Fișier local',
-            trackNoAudioBadge: 'fără audio', trackNoLyrics: 'Fără note.',
-            queueTitle: 'Coadă', queueSource: 'Sursă', queueEmpty: 'Coada este goală.', playingBadge: 'Rulează',
-            peakTag: 'vârf', playsWord: 'redări',
-            filterAll: 'Toate', filterAlbums: 'Albume', filterSingles: 'Single-uri', filterEps: 'EP-uri', filterOst: 'OST / Coloane sonore', filterComps: 'Compilații',
-            histEmpty: 'Istoric gol.', statSession: 'Sesiune', statHistory: 'Istoric', statLikes: 'Aprecieri',
-            statLeaders: 'Lideri', statTopTrack: 'Top piesă', statTopArtist: 'Top artist', statNone: 'Niciunul',
-            relSingle: 'Single', relAlbum: 'Album', relEp: 'EP', relOst: 'OST / Coloană sonoră', relComp: 'Compilație',
-            ghSavedAlert: 'GitHub salvat.', tokenRemovedAlert: 'Token șters.',
-            logoSavedAlert: 'Logo actualizat.', clearCacheConfirm: 'Ștergi cache-ul local?', importedAlert: 'Catalog importat!'
-        },
-        sv: {
-            drawerTitle: 'MMusic-meny', drawerSub: 'Sektioner & katalog', sections: 'Sektioner',
-            inbox: 'Inkorg', notifications: 'Aviseringar', history: 'Lyssningshistorik',
-            charts: 'Listor & trender', chartsShort: 'Listor', settings: 'Inställningar',
-            catalogBackup: 'Katalog & backup', importJson: 'Importera JSON', exportJson: 'Exportera catalog.json',
-            clearCache: 'Rensa cache', versionSub: 'Full översättning av inställningar på 14 språk.',
-            searchPlaceholder: 'Sök låtar, album, OST & artister...', reset: 'Återställ',
-            vinylShelf: 'Vinylhylla', popular: 'Populärt', topChart: 'Topplista',
-            byStreams: 'Efter spelningar', artists: 'Artister', profiles: 'Profiler',
-            clear: 'Rensa', library: 'Mitt bibliotek', libraryShort: 'Bibliotek', saved: 'Sparat',
-            tracks: 'Låtar', albums: 'Album', playlists: 'Spellistor', playlist: 'Spellista',
-            themeTitle: 'Tema', lightTheme: 'Ljust tema', darkTheme: 'Mörkt tema',
-            enableDark: 'Aktivera mörkt', enableLight: 'Aktivera ljust',
-            glassTitle: 'Glaseffekt (Apple Music)', glassOn: 'På (max oskärpa & glans)',
-            glassOff: 'Av (platt gränssnitt)', disableGlass: 'Stäng av glas', enableGlass: 'Aktivera glas',
-            langTitle: 'Gränssnittsspråk', langLabel: 'Svenska 🇸🇪', allTracks: 'Alla låtar',
-            ostFilter: 'OST / Soundtracks', promoFilter: '📣 Promo', promoteBtn: '📣 Marknadsför',
-            profile: 'Profil', listenerStats: 'Lyssnarstatistik',
-            downloadBackup: 'Ladda ner backup (catalog.json)', editProfile: 'Redigera profil',
-            edit: 'Redigera', newRelease: 'Ny release', publish: 'Publicera',
-            publishRelease: 'Publicera release', home: 'Hem', pickTrack: 'Välj en låt', feed: 'Flöde',
-            inboxFix1: '<strong>Inställningar översatta:</strong> 14 språk utan fallback.',
-            inboxFix2: '<strong>Nya språk:</strong> KO, JA, RO, PT-PT & SV.',
-            inboxFix3: '<strong>Releasetyper:</strong> översatta överallt.',
-            notif1Title: 'Inställningar fixade', notif1Body: 'Alla språk översätter inställningarna.',
-            notif2Title: '14 språk', notif2Body: 'Koreanska, japanska, rumänska, europeisk portugisiska & svenska.',
-            notif3Title: 'Topp 10 i profiler', notif3Body: 'Visa alla expanderar listan.',
-            notif4Title: 'Auto-sync', notif4Body: 'data/catalog.json sparar språk, tema & glas.',
-            headerLogoLabel: 'Sidhuvudets logotyp (URL eller sökväg)', headerLogoFile: 'Eller välj bild',
-            saveHeaderLogo: 'Spara logotyp', ghTitle: 'GitHub Upload (till assets/)',
-            ghHint: 'Token sparas bara i localStorage. PAT med Contents: Read & write.',
-            ghBranch: 'Gren', ghSync: 'Uppdatera data/catalog.json automatiskt',
-            saveGh: 'Spara GitHub', forgetToken: 'Glöm token',
-            trackTitleLbl: 'Låttitel *', artistNameLbl: 'Artist *', releaseNameLbl: 'Releasenamn',
-            releaseTypeLbl: 'Typ', releaseYearLbl: 'År', audioLbl: 'Online-ljud (sökväg eller URL)',
-            uploadAudioBtn: '⬆ Ladda upp ljud till assets/audio/', coverLbl: 'Omslag (sökväg eller URL)',
-            uploadCoverBtn: '⬆ Ladda upp omslag till assets/covers/', startStreamsLbl: 'Startspelningar', lyricsLbl: 'Text eller anteckningar',
-            relTracks: 'låt(ar)', relStreams: 'spelningar', relCampaign: 'Kampanj', relBoost: 'boost',
-            relSaved: 'I biblioteket', relSave: 'Spara', relNewTrack: '+ Ny låt', relAttach: '+ Bifoga låt',
-            relPromo: '📣 Marknadsför', relDelete: 'Ta bort release', relTracklist: 'Låtlista', relNoAudio: 'inget ljud',
-            relNotFound: 'Releasen hittades inte.', releaseWord: 'Release',
-            trackPlayBtn: '▶ Spela (+1)', trackAddPl: '+ Spellista', trackLocal: '📂 Lokal fil',
-            trackNoAudioBadge: 'inget ljud', trackNoLyrics: 'Inga anteckningar.',
-            queueTitle: 'Kö', queueSource: 'Källa', queueEmpty: 'Kön är tom.', playingBadge: 'Spelar',
-            peakTag: 'topp', playsWord: 'spel.',
-            filterAll: 'Alla', filterAlbums: 'Album', filterSingles: 'Singlar', filterEps: 'EP:er', filterOst: 'OST / Soundtracks', filterComps: 'Samlingar',
-            histEmpty: 'Historiken är tom.', statSession: 'Session', statHistory: 'Historik', statLikes: 'Gillningar',
-            statLeaders: 'Mest spelade', statTopTrack: 'Topplåt', statTopArtist: 'Toppartist', statNone: 'Ingen',
-            relSingle: 'Singel', relAlbum: 'Album', relEp: 'EP', relOst: 'OST / Soundtrack', relComp: 'Samling',
-            ghSavedAlert: 'GitHub sparad.', tokenRemovedAlert: 'Token borttagen.',
-            logoSavedAlert: 'Logotyp uppdaterad.', clearCacheConfirm: 'Rensa lokal cache?', importedAlert: 'Katalog importerad!'
-        },
-        uk: {
-            drawerTitle: 'Меню MMusic', drawerSub: 'Розділи та каталог', sections: 'Розділи',
-            inbox: 'Вхідні', notifications: 'Сповіщення', history: 'Історія прослуховувань',
-            charts: 'Чарти й тренди', chartsShort: 'Чарти', settings: 'Налаштування',
-            catalogBackup: 'Каталог і бекап', importJson: 'Імпорт JSON', exportJson: 'Експорт catalog.json',
-            clearCache: 'Очистити кеш', versionSub: 'Повний переклад налаштувань на 14 мов + KO, JA, RO, PT-PT та SV.',
-            searchPlaceholder: 'Пошук треків, альбомів, OST і артистів...', reset: 'Скинути',
-            vinylShelf: 'Вінілова полиця', popular: 'Популярне', topChart: 'Топ-чарт',
-            byStreams: 'За прослуховуваннями', artists: 'Артисти', profiles: 'Профілі',
-            clear: 'Очистити', library: 'Моя медіатека', libraryShort: 'Медіатека', saved: 'Збережене',
-            tracks: 'Треки', albums: 'Альбоми', playlists: 'Плейлисти', playlist: 'Плейлист',
-            themeTitle: 'Тема оформлення', lightTheme: 'Світла тема', darkTheme: 'Темна тема',
-            enableDark: 'Увімкнути темну', enableLight: 'Увімкнути світлу',
-            glassTitle: 'Ефект скла (Apple Music)', glassOn: 'Увімкнено (макс. блюр і відблиски)',
-            glassOff: 'Вимкнено (простий інтерфейс)', disableGlass: 'Вимкнути скло', enableGlass: 'Увімкнути скло',
-            langTitle: 'Мова інтерфейсу', langLabel: 'Українська 🇺🇦', allTracks: 'Усі треки',
-            ostFilter: 'OST / Саундтреки', promoFilter: '📣 Промо', promoteBtn: '📣 Просувати',
-            profile: 'Профіль', listenerStats: 'Статистика слухача',
-            downloadBackup: 'Завантажити копію (catalog.json)', editProfile: 'Редагувати профіль',
-            edit: 'Редагувати', newRelease: 'Новий реліз', publish: 'Публікація',
-            publishRelease: 'Опублікувати реліз', home: 'Головна', pickTrack: 'Оберіть композицію', feed: 'Стрічка',
-            inboxFix1: '<strong>Повний переклад налаштувань:</strong> 14 мов без відкатів.',
-            inboxFix2: '<strong>Нові локалізації:</strong> KO, JA, RO, PT-PT та SV.',
-            inboxFix3: '<strong>Типи релізів:</strong> локалізовані скрізь.',
-            notif1Title: 'Фікс перекладу налаштувань', notif1Body: 'Налаштування більше не скидаються.',
-            notif2Title: '14 мов інтерфейсу', notif2Body: 'Корейська, японська, румунська, європейська португальська та шведська.',
-            notif3Title: 'Топ-10 у профілях', notif3Body: 'Кнопка «Показати все» розкриває решту.',
-            notif4Title: 'Автосинк каталогу', notif4Body: 'data/catalog.json зберігає мову, тему й скло.',
-            headerLogoLabel: 'Логотип у шапці (URL або шлях)', headerLogoFile: 'Або обрати зображення',
-            saveHeaderLogo: 'Зберегти логотип', ghTitle: 'GitHub Upload (у assets/)',
-            ghHint: 'Токен лише у localStorage. PAT з Contents: Read & write.',
-            ghBranch: 'Гілка (branch)', ghSync: 'Автооновлення data/catalog.json',
-            saveGh: 'Зберегти GitHub', forgetToken: 'Забути токен',
-            trackTitleLbl: 'Назва треку *', artistNameLbl: 'Ім’я артиста *', releaseNameLbl: 'Назва релізу',
-            releaseTypeLbl: 'Тип релізу', releaseYearLbl: 'Рік', audioLbl: 'Онлайн-аудіо (шлях або URL)',
-            uploadAudioBtn: '⬆ Завантажити аудіо в assets/audio/', coverLbl: 'Обкладинка (шлях або URL)',
-            uploadCoverBtn: '⬆ Завантажити обкладинку в assets/covers/', startStreamsLbl: 'Стартові прослуховування', lyricsLbl: 'Текст або нотатка',
-            relTracks: 'трек(ів)', relStreams: 'прослуховувань', relCampaign: 'Кампанія', relBoost: 'буст',
-            relSaved: 'У медіатеці', relSave: 'Зберегти', relNewTrack: '+ Новий трек', relAttach: '+ Прикріпити готовий',
-            relPromo: '📣 Рекламувати', relDelete: 'Видалити реліз', relTracklist: 'Треклист', relNoAudio: 'немає аудіо',
-            relNotFound: 'Реліз не знайдено.', releaseWord: 'Реліз',
-            trackPlayBtn: '▶ Увімкнути (+1)', trackAddPl: '+ Плейлист', trackLocal: '📂 З телефону',
-            trackNoAudioBadge: 'аудіо не прив’язано', trackNoLyrics: 'Опис не додано.',
-            queueTitle: 'Черга', queueSource: 'Джерело', queueEmpty: 'Черга порожня.', playingBadge: 'Грає',
-            peakTag: 'пік', playsWord: 'просл.',
-            filterAll: 'Усі', filterAlbums: 'Альбоми', filterSingles: 'Сингли', filterEps: 'Міні-альбоми', filterOst: 'OST / Саундтреки', filterComps: 'Збірки',
-            histEmpty: 'Історія порожня.', statSession: 'За сесію', statHistory: 'В історії', statLikes: 'Лайків',
-            statLeaders: 'Лідери', statTopTrack: 'Топ-трек', statTopArtist: 'Топ-артист', statNone: 'Немає',
-            relSingle: 'Сингл', relAlbum: 'Альбом', relEp: 'Міні-альбом', relOst: 'OST / Саундтрек', relComp: 'Збірка',
-            ghSavedAlert: 'GitHub збережено.', tokenRemovedAlert: 'Токен видалено.',
-            logoSavedAlert: 'Логотип оновлено.', clearCacheConfirm: 'Очистити локальний кеш?', importedAlert: 'Каталог імпортовано!'
-        },
-        ko: {
-            drawerTitle: 'MMusic 메뉴', drawerSub: '섹션 및 카탈로그', sections: '섹션',
-            inbox: '받은편지함', notifications: '알림', history: '재생 기록',
-            charts: '차트 및 트렌드', chartsShort: '차트', settings: '설정',
-            catalogBackup: '카탈로그 및 백업', importJson: 'JSON 가져오기', exportJson: 'catalog.json 내보내기',
-            clearCache: '캐시 지우기', versionSub: '14개 언어 설정 번역 완료 + KO, JA, RO, PT-PT, SV.',
-            searchPlaceholder: '트랙, 앨범, OST, 아티스트 검색...', reset: '초기화',
-            vinylShelf: '바이닐 선반', popular: '인기', topChart: '톱 차트',
-            byStreams: '재생수 기준', artists: '아티스트', profiles: '프로필',
-            clear: '지우기', library: '내 라이브러리', libraryShort: '라이브러리', saved: '저장됨',
-            tracks: '트랙', albums: '앨범', playlists: '플레이리스트', playlist: '플레이리스트',
-            themeTitle: '테마', lightTheme: '라이트 테마', darkTheme: '다크 테마',
-            enableDark: '다크 모드 켜기', enableLight: '라이트 모드 켜기',
-            glassTitle: '글래스 효과 (Apple Music)', glassOn: '켜짐 (최대 블러 및 광택)',
-            glassOff: '꺼짐 (단순 UI)', disableGlass: '글래스 끄기', enableGlass: '글래스 켜기',
-            langTitle: '인터페이스 언어', langLabel: '한국어 🇰🇷', allTracks: '전체 트랙',
-            ostFilter: 'OST / 사운드트랙', promoFilter: '📣 프로모션', promoteBtn: '📣 홍보하기',
-            profile: '프로필', listenerStats: '청취 통계',
-            downloadBackup: '백업 다운로드 (catalog.json)', editProfile: '프로필 편집',
-            edit: '편집', newRelease: '새 발매', publish: '발매',
-            publishRelease: '발매하기', home: '홈', pickTrack: '트랙을 선택하세요', feed: '피드',
-            inboxFix1: '<strong>설정 번역 완료:</strong> 14개 언어 모두 적용됩니다.',
-            inboxFix2: '<strong>새 언어:</strong> KO, JA, RO, PT-PT, SV 추가.',
-            inboxFix3: '<strong>발매 유형:</strong> 카드와 검색에 현지화됨.',
-            notif1Title: '설정 번역 수정', notif1Body: '언어 전환 시 설정이 초기화되지 않습니다.',
-            notif2Title: '14개 언어 지원', notif2Body: '한국어, 일본어, 루마니아어, 유럽 포르투갈어, 스웨덴어 추가.',
-            notif3Title: '프로필 톱 10', notif3Body: '모두 보기로 전체 트랙을 확인하세요.',
-            notif4Title: '자동 동기화', notif4Body: 'data/catalog.json에 언어·테마·글래스가 저장됩니다.',
-            headerLogoLabel: '헤더 로고 (URL 또는 경로)', headerLogoFile: '기기에서 이미지 선택',
-            saveHeaderLogo: '로고 저장', ghTitle: 'GitHub 업로드 (assets/)',
-            ghHint: '토큰은 localStorage에만 저장됩니다. Contents: Read & write 권한 필요.',
-            ghBranch: '브랜치', ghSync: 'data/catalog.json 자동 업데이트',
-            saveGh: 'GitHub 저장', forgetToken: '토큰 삭제',
-            trackTitleLbl: '트랙 제목 *', artistNameLbl: '아티스트 이름 *', releaseNameLbl: '발매명',
-            releaseTypeLbl: '발매 유형', releaseYearLbl: '연도', audioLbl: '온라인 오디오 (경로 또는 URL)',
-            uploadAudioBtn: '⬆ assets/audio/에 업로드', coverLbl: '커버 (경로 또는 URL)',
-            uploadCoverBtn: '⬆ assets/covers/에 업로드', startStreamsLbl: '초기 재생수', lyricsLbl: '가사 또는 메모',
-            relTracks: '트랙', relStreams: '재생', relCampaign: '캠페인', relBoost: '부스트',
-            relSaved: '라이브러리에 있음', relSave: '저장', relNewTrack: '+ 새 트랙', relAttach: '+ 기존 트랙 연결',
-            relPromo: '📣 홍보', relDelete: '발매 삭제', relTracklist: '트랙리스트', relNoAudio: '오디오 없음',
-            relNotFound: '발매를 찾을 수 없습니다.', releaseWord: '발매',
-            trackPlayBtn: '▶ 재생 (+1)', trackAddPl: '+ 플레이리스트', trackLocal: '📂 로컬 파일',
-            trackNoAudioBadge: '오디오 미연결', trackNoLyrics: '메모가 없습니다.',
-            queueTitle: '재생목록', queueSource: '출처', queueEmpty: '재생목록이 비어 있습니다.', playingBadge: '재생 중',
-            peakTag: '최고', playsWord: '재생',
-            filterAll: '전체', filterAlbums: '앨범', filterSingles: '싱글', filterEps: 'EP', filterOst: 'OST / 사운드트랙', filterComps: '컴필레이션',
-            histEmpty: '기록이 없습니다.', statSession: '세션', statHistory: '기록', statLikes: '좋아요',
-            statLeaders: '최다 청취', statTopTrack: '최고 트랙', statTopArtist: '최고 아티스트', statNone: '없음',
-            relSingle: '싱글', relAlbum: '앨범', relEp: 'EP', relOst: 'OST / 사운드트랙', relComp: '컴필레이션',
-            ghSavedAlert: 'GitHub 설정이 저장되었습니다.', tokenRemovedAlert: '토큰이 삭제되었습니다.',
-            logoSavedAlert: '로고가 업데이트되었습니다.', clearCacheConfirm: '로컬 캐시를 지울까요?', importedAlert: '카탈로그를 가져왔습니다!'
-        },
-        ja: {
-            drawerTitle: 'MMusic メニュー', drawerSub: 'セクションとカタログ', sections: 'セクション',
-            inbox: '受信トレイ', notifications: '通知', history: '再生履歴',
-            charts: 'チャート＆トレンド', chartsShort: 'チャート', settings: '設定',
-            catalogBackup: 'カタログ＆バックアップ', importJson: 'JSONを読み込む', exportJson: 'catalog.jsonを書き出す',
-            clearCache: 'キャッシュを削除', versionSub: '14言語の設定翻訳に対応（KO・JA・RO・PT-PT・SV追加）。',
-            searchPlaceholder: '曲・アルバム・OST・アーティストを検索...', reset: 'リセット',
-            vinylShelf: 'レコード棚', popular: '人気', topChart: 'トップチャート',
-            byStreams: '再生数順', artists: 'アーティスト', profiles: 'プロフィール',
-            clear: 'クリア', library: 'ライブラリ', libraryShort: 'ライブラリ', saved: '保存済み',
-            tracks: '曲', albums: 'アルバム', playlists: 'プレイリスト', playlist: 'プレイリスト',
-            themeTitle: 'テーマ', lightTheme: 'ライトテーマ', darkTheme: 'ダークテーマ',
-            enableDark: 'ダークにする', enableLight: 'ライトにする',
-            glassTitle: 'グラス効果 (Apple Music)', glassOn: 'オン（ぼかし・光沢最大）',
-            glassOff: 'オフ（シンプル表示）', disableGlass: 'グラスをオフ', enableGlass: 'グラスをオン',
-            langTitle: '表示言語', langLabel: '日本語 🇯🇵', allTracks: 'すべての曲',
-            ostFilter: 'OST / サントラ', promoFilter: '📣 プロモ', promoteBtn: '📣 プロモーション',
-            profile: 'プロフィール', listenerStats: '再生統計',
-            downloadBackup: 'バックアップ保存 (catalog.json)', editProfile: 'プロフィール編集',
-            edit: '編集', newRelease: '新規リリース', publish: '公開',
-            publishRelease: 'リリースを公開', home: 'ホーム', pickTrack: '曲を選択してください', feed: 'フィード',
-            inboxFix1: '<strong>設定翻訳を修正:</strong> 14言語すべてに対応。',
-            inboxFix2: '<strong>新言語:</strong> KO・JA・RO・PT-PT・SVを追加。',
-            inboxFix3: '<strong>リリース種別:</strong> カードや検索でも翻訳。',
-            notif1Title: '設定翻訳を修正', notif1Body: '言語切り替え時に元に戻らなくなりました。',
-            notif2Title: '14言語に対応', notif2Body: '韓国語・日本語・ルーマニア語・欧州ポルトガル語・スウェーデン語を追加。',
-            notif3Title: 'トップ10表示', notif3Body: 'すべて表示で全曲を展開できます。',
-            notif4Title: '自動同期', notif4Body: 'data/catalog.jsonに言語・テーマ・グラスを保存。',
-            headerLogoLabel: 'ヘッダーロゴ（URLまたはパス）', headerLogoFile: '端末から画像を選択',
-            saveHeaderLogo: 'ロゴを保存', ghTitle: 'GitHubアップロード（assets/へ）',
-            ghHint: 'トークンはlocalStorageのみに保存。Contents: Read & write権限が必要。',
-            ghBranch: 'ブランチ', ghSync: 'data/catalog.jsonを自動更新',
-            saveGh: 'GitHubを保存', forgetToken: 'トークンを削除',
-            trackTitleLbl: '曲名 *', artistNameLbl: 'アーティスト名 *', releaseNameLbl: 'リリース名',
-            releaseTypeLbl: '種別', releaseYearLbl: '年', audioLbl: 'オンライン音源（パスまたはURL）',
-            uploadAudioBtn: '⬆ assets/audio/へアップロード', coverLbl: 'カバー（パスまたはURL）',
-            uploadCoverBtn: '⬆ assets/covers/へアップロード', startStreamsLbl: '初期再生数', lyricsLbl: '歌詞・メモ',
-            relTracks: '曲', relStreams: '再生', relCampaign: 'キャンペーン', relBoost: 'ブースト',
-            relSaved: 'ライブラリ済', relSave: '保存', relNewTrack: '+ 新曲を追加', relAttach: '+ 既存曲を追加',
-            relPromo: '📣 宣伝', relDelete: 'リリースを削除', relTracklist: 'トラックリスト', relNoAudio: '音源なし',
-            relNotFound: 'リリースが見つかりません。', releaseWord: 'リリース',
-            trackPlayBtn: '▶ 再生 (+1)', trackAddPl: '+ プレイリスト', trackLocal: '📂 ローカル音源',
-            trackNoAudioBadge: '音源未設定', trackNoLyrics: 'メモはありません。',
-            queueTitle: 'キュー', queueSource: '再生元', queueEmpty: 'キューは空です。', playingBadge: '再生中',
-            peakTag: '最高', playsWord: '再生',
-            filterAll: 'すべて', filterAlbums: 'アルバム', filterSingles: 'シングル', filterEps: 'EP', filterOst: 'OST / サントラ', filterComps: 'コンピレーション',
-            histEmpty: '履歴はありません。', statSession: '今回', statHistory: '履歴', statLikes: 'いいね',
-            statLeaders: 'よく聴く項目', statTopTrack: 'トップ曲', statTopArtist: 'トップアーティスト', statNone: 'なし',
-            relSingle: 'シングル', relAlbum: 'アルバム', relEp: 'EP', relOst: 'OST / サントラ', relComp: 'コンピレーション',
-            ghSavedAlert: 'GitHub設定を保存しました。', tokenRemovedAlert: 'トークンを削除しました。',
-            logoSavedAlert: 'ロゴを更新しました。', clearCacheConfirm: 'ローカルキャッシュを削除しますか？', importedAlert: 'カタログを読み込みました！'
+            logoSavedAlert: 'Header logo updated.', clearCacheConfirm: 'Clear local MMusic cache?', importedAlert: 'Catalog imported!'
         }
     };
 
@@ -1344,7 +735,7 @@
     const SHUFFLE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`;
     const VERIFIED_BADGE_SVG = `<svg class="badge-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#C80C1F" d="M12 1.2l2.5 2.4 3.4-.5 1.1 3.3 3.1 1.5-.8 3.3 1.7 3-2.5 2.4.5 3.4-3.3 1.1-1.5 3.1-3.3-.8-3 1.7-2.4-2.5-3.4.5-1.1-3.3-3.1-1.5.8-3.3-1.7-3 2.5-2.4-.5-3.4 3.3-1.1 1.5-3.1 3.3.8 3-1.7z"/><path d="M7.3 12.4l3 3 6.5-6.9" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-    let ghConfig = JSON.parse(localStorage.getItem(KEY_GH) || 'null') || { owner: 'luniska366-bot', repo: 'MMUSIC', branch: 'main', token: '', syncCatalog: true };
+    let ghConfig = safeJsonParse(localStorage.getItem(KEY_GH), null) || { owner: 'luniska366-bot', repo: 'MMUSIC', branch: 'main', token: '', syncCatalog: true };
     const savedLang = localStorage.getItem(KEY_LANG);
     let currentLang = SUPPORTED_LANGS.includes(savedLang) ? savedLang : 'ru';
 
@@ -1365,7 +756,7 @@
         document.querySelectorAll('#lang-switch-grid .lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === currentLang));
         if (!currentTrack) {
             document.getElementById('player-title').textContent = tStr('pickTrack');
-            document.getElementById('player-artist').textContent = 'MMusic v0.8.4';
+            document.getElementById('player-artist').textContent = `MMusic v${APP_VERSION}`;
         }
         applyTheme(document.body.dataset.theme || 'light');
         applyGlass(document.body.dataset.glass || 'on');
@@ -1449,7 +840,7 @@
                 const parsed = dataUrlToBytes(currentVal); if (!parsed) throw new Error('Invalid base64.'); bytes = parsed.bytes; fallbackExt = parsed.ext;
             } else throw new Error(isAudio ? 'Choose an audio file first.' : 'Choose an image first.');
             const repoPath = `${folder}/${slugFileName(fileName, fallbackExt)}`;
-            await githubPutFile(repoPath, bytesToBase64(bytes), `MMusic v0.8.4: upload ${repoPath}`);
+            await githubPutFile(repoPath, bytesToBase64(bytes), `MMusic v${APP_VERSION}: upload ${repoPath}`);
             if (targetInput) targetInput.value = repoPath;
             if (statusEl) statusEl.textContent = `OK: ${repoPath}`;
             return repoPath;
@@ -1459,8 +850,8 @@
         if (!ghConfig.syncCatalog || !ghConfig.owner || !ghConfig.repo || !ghConfig.token) return;
         try {
             syncPeakRanks();
-            const payload = JSON.stringify({ version: '0.8.4', lang: currentLang, glassMode: document.body.dataset.glass || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2);
-            await githubPutFile('data/catalog.json', bytesToBase64(new TextEncoder().encode(payload)), 'MMusic v0.8.4: sync data/catalog.json');
+            const payload = JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2);
+            await githubPutFile('data/catalog.json', bytesToBase64(new TextEncoder().encode(payload)), `MMusic v${APP_VERSION}: sync data/catalog.json`);
         } catch {}
     }
 
@@ -1475,8 +866,8 @@
             particlesEl.innerHTML = items.map((it, idx) => `<span class="mmusic-particle" style="left:${it.left};--size:${it.size};--dur:${it.dur};--delay:${it.delay}">${glyphs[idx % glyphs.length]}</span>`).join('');
         }
         const hide = () => { splash.classList.add('hide'); setTimeout(() => splash.remove(), 700); };
-        if (sessionStorage.getItem('mmusic_v084_splash_done')) { splash.remove(); return; }
-        sessionStorage.setItem('mmusic_v084_splash_done', '1');
+        if (sessionStorage.getItem('mmusic_v085_splash_done')) { splash.remove(); return; }
+        sessionStorage.setItem('mmusic_v085_splash_done', '1');
         setTimeout(hide, 2200); setTimeout(hide, 4200);
     }
 
@@ -1494,7 +885,7 @@
         const customLogo = (artist.badgeIconUrl || '').trim();
         const label = opts.mini ? '' : (currentLang === 'ru' ? 'Подтверждён' : 'Verified');
         const icon = customLogo ? `<img class="badge-logo-img" src="${escapeAttr(customLogo)}" alt="">` : VERIFIED_BADGE_SVG;
-        return `<span class="${cls}">${icon}${label ? `<span>${label}</span>` : ''}</span>`;
+        return `<span class="${cls}">${icon}${label ? `<span>${escapeHtml(label)}</span>` : ''}</span>`;
     }
     function applyTheme(theme) {
         const isDark = theme === 'dark';
@@ -1508,7 +899,7 @@
     }
     async function toggleTheme() { applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); await syncCatalogToGitHub(); }
 
-    let uiPrefs = JSON.parse(localStorage.getItem(KEY_UI) || 'null') || { headerLogoUrl: 'assets/logo-header.jpg' };
+    let uiPrefs = safeJsonParse(localStorage.getItem(KEY_UI), null) || { headerLogoUrl: 'assets/logo-header.jpg' };
     function applyHeaderLogo() {
         const img = document.getElementById('header-logo-img'), splashImg = document.getElementById('splash-logo-img'), input = document.getElementById('setting-header-logo'), src = (uiPrefs.headerLogoUrl || '').trim();
         if (input) input.value = src;
@@ -1527,10 +918,10 @@
         return rawArtists.map(a => ({ ...a, avatarPosition: a.avatarPosition || 'center 20%', bannerPosition: a.bannerPosition || 'center 22%', playlists: Array.isArray(a.playlists) ? a.playlists.map(p => { const pCopy = { ...p }; if (pCopy.isAuto) pCopy.coverUrl = (a.avatarUrl || a.bannerUrl || '').trim(); return pCopy; }) : [] }));
     }
     function migrateStorage() {
-        let t = JSON.parse(localStorage.getItem(KEY_TRACKS) || 'null'), a = JSON.parse(localStorage.getItem(KEY_ARTISTS) || 'null');
+        let t = safeJsonParse(localStorage.getItem(KEY_TRACKS), null), a = safeJsonParse(localStorage.getItem(KEY_ARTISTS), null);
         if (!t || !a) {
             for (const ver of ['v5', 'v4']) {
-                const oldT = JSON.parse(localStorage.getItem(`mmusic_cherry_${ver}_tracks`) || 'null'), oldA = JSON.parse(localStorage.getItem(`mmusic_cherry_${ver}_artists`) || 'null');
+                const oldT = safeJsonParse(localStorage.getItem(`mmusic_cherry_${ver}_tracks`), null), oldA = safeJsonParse(localStorage.getItem(`mmusic_cherry_${ver}_artists`), null);
                 if (oldT && !t) t = oldT; if (oldA && !a) a = oldA;
             }
         }
@@ -1540,11 +931,15 @@
     const migrated = migrateStorage();
     let tracks = migrated.tracks.map(t => ({ ...t, featuredArtists: Array.isArray(t.featuredArtists) ? t.featuredArtists : [] }));
     let artists = sanitizeArtistsList(migrated.artists);
-    let library = JSON.parse(localStorage.getItem(KEY_LIBRARY) || 'null') || { likedTracks: [], savedAlbums: [], savedPlaylists: [] };
-    let historyLog = JSON.parse(localStorage.getItem(KEY_HISTORY) || '[]');
-    let customPlaylists = JSON.parse(localStorage.getItem(KEY_CUSTOM_PLAYLISTS) || '[]');
-    let promos = JSON.parse(localStorage.getItem(KEY_PROMOS) || '{}');
+    let library = safeJsonParse(localStorage.getItem(KEY_LIBRARY), null) || { likedTracks: [], savedAlbums: [], savedPlaylists: [] };
+    let historyLog = safeJsonParse(localStorage.getItem(KEY_HISTORY), []);
+    let customPlaylists = safeJsonParse(localStorage.getItem(KEY_CUSTOM_PLAYLISTS), []);
+    let promos = safeJsonParse(localStorage.getItem(KEY_PROMOS), {});
     const sessionLocalAudio = {}, sessionLocalCover = {};
+    function setSessionLocalAudio(id, file) {
+        if (sessionLocalAudio[id] && sessionLocalAudio[id].startsWith('blob:')) URL.revokeObjectURL(sessionLocalAudio[id]);
+        sessionLocalAudio[id] = URL.createObjectURL(file);
+    }
     let currentTrack = null, isPlaying = false, shuffleMode = false, repeatMode = 'off', sessionPlays = 0;
     let activeQueueIds = [], activeQueueLabel = 'Top Chart';
     let activeArtistName = null, activePlaylistIdx = null, activeReleaseKey = null, activeReleaseBack = 'artist';
@@ -1562,12 +957,12 @@
         return (t.artist || '').toLowerCase() === target || getTrackFeats(t).some(f => f.toLowerCase() === target);
     }
     function jsStringLiteral(s = '') { return JSON.stringify(String(s)); }
-    function renderArtistLink(name) { const clean = String(name || '').trim(); return `<span class="artist-link" onclick="event.stopPropagation();openArtistPage(${escapeAttr(jsStringLiteral(clean))})">${escapeAttr(clean)}</span>`; }
+    function renderArtistLink(name) { const clean = String(name || '').trim(); return `<span class="artist-link" onclick="event.stopPropagation();openArtistPage(${escapeAttr(jsStringLiteral(clean))})">${escapeHtml(clean)}</span>`; }
     function renderTrackArtistsHtml(t) { const feats = getTrackFeats(t); return feats.length ? `${renderArtistLink(t.artist)} <span style="opacity:.78">feat.</span> ${feats.map(renderArtistLink).join(', ')}` : renderArtistLink(t.artist); }
     function renderCollabPickerHtml(scopeKey, labelText = null) {
         const lbl = labelText || (currentLang === 'ru' ? 'Коллаборация (feat.)' : 'Collaboration (feat.)');
         const list = collabState[scopeKey] || [], isOpen = Boolean(collabOpenPicker[scopeKey]);
-        return `<div class="collab-box" id="collab-box-${scopeKey}"><div class="collab-header"><span style="font-size:12px;font-weight:700;color:var(--text-dark)">${escapeAttr(lbl)}</span><button type="button" class="collab-add-btn" onclick="toggleCollabPicker('${scopeKey}')">+</button></div><div class="collab-chips">${list.length ? list.map((name, idx) => `<span class="collab-chip">${escapeAttr(name)}<button type="button" onclick="removeCollabArtist('${scopeKey}',${idx})">×</button></span>`).join('') : `<span class="form-hint">${currentLang === 'ru' ? 'Без фитов' : 'No features yet'}</span>`}</div>${isOpen ? `<div class="collab-picker"><input type="text" id="collab-search-${scopeKey}" placeholder="${currentLang === 'ru' ? 'Найти артиста...' : 'Search artist...'}" oninput="renderCollabResults('${scopeKey}')" autofocus><div class="collab-results" id="collab-results-${scopeKey}"></div></div>` : ''}</div>`;
+        return `<div class="collab-box" id="collab-box-${scopeKey}"><div class="collab-header"><span style="font-size:12px;font-weight:700;color:var(--text-dark)">${escapeHtml(lbl)}</span><button type="button" class="collab-add-btn" onclick="toggleCollabPicker('${scopeKey}')">+</button></div><div class="collab-chips">${list.length ? list.map((name, idx) => `<span class="collab-chip">${escapeHtml(name)}<button type="button" onclick="removeCollabArtist('${scopeKey}',${idx})">×</button></span>`).join('') : `<span class="form-hint">${currentLang === 'ru' ? 'Без фитов' : 'No features yet'}</span>`}</div>${isOpen ? `<div class="collab-picker"><input type="text" id="collab-search-${scopeKey}" placeholder="${currentLang === 'ru' ? 'Найти артиста...' : 'Search artist...'}" oninput="renderCollabResults('${scopeKey}')" autofocus><div class="collab-results" id="collab-results-${scopeKey}"></div></div>` : ''}</div>`;
     }
     function toggleCollabPicker(scopeKey) { collabOpenPicker[scopeKey] = !collabOpenPicker[scopeKey]; refreshCollabHost(scopeKey); if (collabOpenPicker[scopeKey]) { document.getElementById(`collab-search-${scopeKey}`)?.focus(); renderCollabResults(scopeKey); } }
     function refreshCollabHost(scopeKey) { const hostMap = { newTrack: 'new-collab-host', releaseNew: 'rel-new-collab-host', trackEdit: 'tr-collab-host', releaseEdit: 'rel-ed-collab-host' }; const host = document.getElementById(hostMap[scopeKey]); if (host) host.innerHTML = renderCollabPickerHtml(scopeKey); }
@@ -1583,8 +978,8 @@
         const q = inp.value.trim(), qLower = q.toLowerCase(), mainLower = getMainArtistInputValue(scopeKey).toLowerCase(), selectedLower = new Set((collabState[scopeKey] || []).map(x => x.toLowerCase()));
         const matches = artists.filter(a => { const nLower = a.name.toLowerCase(); return nLower !== mainLower && !selectedLower.has(nLower) && (!qLower || nLower.includes(qLower)); });
         const exactExists = artists.some(a => a.name.toLowerCase() === qLower);
-        const rows = matches.map(a => `<button type="button" class="collab-option" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(a.name))}, false)"><span>${escapeAttr(a.name)}</span><span class="peak-pill">${currentLang === 'ru' ? 'в базе' : 'catalog'}</span></button>`);
-        if (q && !exactExists && qLower !== mainLower) rows.push(`<button type="button" class="collab-option create" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(q))}, true)"><span>+ ${escapeAttr(q)}</span><span>${currentLang === 'ru' ? 'новый' : 'new'}</span></button>`);
+        const rows = matches.map(a => `<button type="button" class="collab-option" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(a.name))}, false)"><span>${escapeHtml(a.name)}</span><span class="peak-pill">${currentLang === 'ru' ? 'в базе' : 'catalog'}</span></button>`);
+        if (q && !exactExists && qLower !== mainLower) rows.push(`<button type="button" class="collab-option create" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(q))}, true)"><span>+ ${escapeHtml(q)}</span><span>${currentLang === 'ru' ? 'новый' : 'new'}</span></button>`);
         box.innerHTML = rows.join('');
     }
     function selectCollabArtist(scopeKey, name, createIfMissing = false) {
@@ -1620,21 +1015,22 @@
         const wrap = document.getElementById('history-content');
         wrap.innerHTML = historyLog.length ? `<div class="track-list">${historyLog.map((item, idx) => {
             const feats = Array.isArray(item.featuredArtists) && item.featuredArtists.length ? ` feat. ${item.featuredArtists.join(', ')}` : '';
-            return `<div class="track-item"><div class="track-rank">${idx + 1}</div><div class="track-cover" style="${item.coverUrl ? `background-image:url('${escapeAttr(item.coverUrl)}')` : ''}" onclick="playTrack(${item.trackId})">${item.coverUrl ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${item.trackId})"><div class="track-title">${escapeAttr(item.title)}</div><div class="track-sub">${escapeAttr(item.artist + feats)} • ${escapeAttr(item.playedAt)}</div></div></div>`;
-        }).join('')}</div>` : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeAttr(tStr('histEmpty'))}</p></div>`;
+            return `<div class="track-item"><div class="track-rank">${idx + 1}</div><div class="track-cover" style="${item.coverUrl ? `background-image:url('${escapeAttr(item.coverUrl)}')` : ''}" onclick="playTrack(${item.trackId})">${item.coverUrl ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${item.trackId})"><div class="track-title">${escapeHtml(item.title)}</div><div class="track-sub">${escapeHtml(item.artist + feats)} • ${escapeHtml(item.playedAt)}</div></div></div>`;
+        }).join('')}</div>` : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('histEmpty'))}</p></div>`;
     }
     function renderProfileStats() {
         const wrap = document.getElementById('profile-stats-content'); if (!wrap) return;
         const cTrack = {}, cArtist = {};
         historyLog.forEach(h => { cTrack[h.title] = (cTrack[h.title] || 0) + 1; [h.artist, ...(Array.isArray(h.featuredArtists) ? h.featuredArtists : [])].filter(Boolean).forEach(p => { cArtist[p] = (cArtist[p] || 0) + 1; }); });
         const topTrack = Object.entries(cTrack).sort((a, b) => b[1] - a[1])[0], topArtist = Object.entries(cArtist).sort((a, b) => b[1] - a[1])[0];
-        wrap.innerHTML = `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${sessionPlays}</div><div class="stat-lbl">${escapeAttr(tStr('statSession'))}</div></div><div class="stat-box"><div class="stat-num">${historyLog.length}</div><div class="stat-lbl">${escapeAttr(tStr('statHistory'))}</div></div><div class="stat-box"><div class="stat-num">${library.likedTracks.length}</div><div class="stat-lbl">${escapeAttr(tStr('statLikes'))}</div></div></div><div class="note-card"><div class="note-title">${escapeAttr(tStr('statLeaders'))}</div><p style="font-size:13px;color:var(--text-muted)">${escapeAttr(tStr('statTopTrack'))}: <strong style="color:var(--text-dark)">${topTrack ? `${escapeAttr(topTrack[0])} (${topTrack[1]})` : escapeAttr(tStr('statNone'))}</strong></p><p style="font-size:13px;color:var(--text-muted);margin-top:4px">${escapeAttr(tStr('statTopArtist'))}: <strong style="color:var(--text-dark)">${topArtist ? `${escapeAttr(topArtist[0])} (${topArtist[1]})` : escapeAttr(tStr('statNone'))}</strong></p></div>`;
+        wrap.innerHTML = `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${sessionPlays}</div><div class="stat-lbl">${escapeHtml(tStr('statSession'))}</div></div><div class="stat-box"><div class="stat-num">${historyLog.length}</div><div class="stat-lbl">${escapeHtml(tStr('statHistory'))}</div></div><div class="stat-box"><div class="stat-num">${library.likedTracks.length}</div><div class="stat-lbl">${escapeHtml(tStr('statLikes'))}</div></div></div><div class="note-card"><div class="note-title">${escapeHtml(tStr('statLeaders'))}</div><p style="font-size:13px;color:var(--text-muted)">${escapeHtml(tStr('statTopTrack'))}: <strong style="color:var(--text-dark)">${topTrack ? `${escapeHtml(topTrack[0])} (${topTrack[1]})` : escapeHtml(tStr('statNone'))}</strong></p><p style="font-size:13px;color:var(--text-muted);margin-top:4px">${escapeHtml(tStr('statTopArtist'))}: <strong style="color:var(--text-dark)">${topArtist ? `${escapeHtml(topArtist[0])} (${topArtist[1]})` : escapeHtml(tStr('statNone'))}</strong></p></div>`;
     }
     function openDrawer() { updateHistoryBadge(); document.getElementById('drawer-backdrop').classList.add('open'); document.getElementById('side-drawer').classList.add('open'); }
     function closeDrawer() { document.getElementById('drawer-backdrop').classList.remove('open'); document.getElementById('side-drawer').classList.remove('open'); }
     function openDrawerView(view) { closeDrawer(); showView(view); }
 
     function applyImportedCatalog(data) {
+        if (!data || typeof data !== 'object') return;
         if (Array.isArray(data.tracks)) tracks = data.tracks.map(t => ({ ...t, audioUrl: normalizeAudioPath(t.audioUrl), featuredArtists: Array.isArray(t.featuredArtists) ? t.featuredArtists : [] }));
         if (Array.isArray(data.artists)) artists = sanitizeArtistsList(data.artists);
         if (data.library) library = { ...library, ...data.library };
@@ -1682,7 +1078,7 @@
     function exportData() {
         syncPeakRanks();
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: '0.8.4', lang: currentLang, glassMode: document.body.dataset.glass || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2)], { type: 'application/json' }));
+        a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2)], { type: 'application/json' }));
         a.download = 'catalog.json'; a.click();
     }
     function setDockActive(tab) { document.querySelectorAll('.dock-item').forEach(el => el.classList.remove('active')); document.getElementById('dock-' + tab)?.classList.add('active'); }
@@ -1714,7 +1110,7 @@
         if (activeChartFilter === 'ost') list = list.filter(t => t.releaseType === 'OST / Саундтрек');
         if (activeChartFilter === 'promo') list = list.filter(isTrackPromoted);
         const ids = list.map(t => t.id), label = tStr('charts');
-        document.getElementById('charts-tab-list').innerHTML = list.length ? list.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')"><div class="track-title">${escapeAttr(t.title)}${isTrackPromoted(t) ? '<span class="promo-pill">PROMO</span>' : ''}<span class="peak-pill">${escapeAttr(tStr('peakTag'))} #${t.peakRank || (i + 1)}</span></div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeAttr(localizeReleaseType(t.releaseType))}</div></div><div class="streams-count">${t.streams.toLocaleString()}</div></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeAttr(tStr('queueEmpty'))}</p></div>`;
+        document.getElementById('charts-tab-list').innerHTML = list.length ? list.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})"><div class="track-title">${escapeHtml(t.title)}${isTrackPromoted(t) ? '<span class="promo-pill">PROMO</span>' : ''}<span class="peak-pill">${escapeHtml(tStr('peakTag'))} #${t.peakRank || (i + 1)}</span></div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeHtml(localizeReleaseType(t.releaseType))}</div></div><div class="streams-count">${t.streams.toLocaleString()}</div></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p></div>`;
     }
 
     function getAllReleasesMap() {
@@ -1736,25 +1132,25 @@
     }
     function renderReleasePage() {
         const rel = getAllReleasesMap().get(activeReleaseKey), wrap = document.getElementById('release-page-content');
-        if (!rel) { wrap.innerHTML = `<div class="artist-card"><p style="color:var(--text-muted)">${escapeAttr(tStr('relNotFound'))}</p></div>`; return; }
+        if (!rel) { wrap.innerHTML = `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('relNotFound'))}</p></div>`; return; }
         activeArtistName = rel.artist;
         const list = [...rel.tracks].sort((a, b) => getReleaseTrackOrder(a) - getReleaseTrackOrder(b) || b.streams - a.streams);
         const totalStreams = list.reduce((s, t) => s + (Number(t.streams) || 0), 0), isSaved = library.savedAlbums.includes(rel.key), promo = promos[rel.key];
         const ids = list.map(t => t.id), label = `${tStr('releaseWord')}: ${rel.title}`;
-        wrap.innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover" style="${rel.cover ? `background-image:url('${escapeAttr(rel.cover)}')` : ''}">${rel.cover ? '' : '💿'}</div><div style="min-width:0;flex:1"><div style="font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">${escapeAttr(localizeReleaseType(rel.type))} • ${rel.year}${promo && promo.active ? '<span class="promo-pill">PROMO</span>' : ''}</div><div style="font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.1">${escapeAttr(rel.title)}</div><div class="listeners-meta" style="margin:6px 0 0">${renderArtistLink(rel.artist)}</div><div class="listeners-meta" style="margin:4px 0 0">${list.length} ${escapeAttr(tStr('relTracks'))} • ${totalStreams.toLocaleString()} ${escapeAttr(tStr('relStreams'))}</div>${promo && promo.active ? `<div style="font-size:11px;opacity:.9;margin-top:6px">${escapeAttr(tStr('relCampaign'))}: ${escapeAttr(promo.campaign || 'Active')} • ${escapeAttr(tStr('relBoost'))} +${(promo.totalBoost || 0).toLocaleString()}</div>` : ''}</div></div><div class="artist-controls"><div class="artist-controls-left"><button class="shuffle-btn" onclick="playTrack(${list[Math.floor(Math.random() * list.length)].id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')">${SHUFFLE_SVG}</button><button class="follow-btn ${isSaved ? 'active' : ''}" onclick="toggleSaveAlbum('${escapeAttr(rel.key)}', true)">${isSaved ? escapeAttr(tStr('relSaved')) : escapeAttr(tStr('relSave'))}</button></div><button class="play-circle-lg" onclick="playTrack(${list[0].id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')">▶</button></div></div><div class="release-actions-row"><button class="btn-cherry" onclick="openCreateTrackInReleaseModal()">${escapeAttr(tStr('relNewTrack'))}</button><button class="btn-pill-outline" onclick="openAttachTrackModal()">${escapeAttr(tStr('relAttach'))}</button><button class="btn-pill-outline" onclick="openReleasePromoModal()">${escapeAttr(tStr('relPromo'))}</button><button class="btn-pill-danger" onclick="deleteCurrentRelease()">${escapeAttr(tStr('relDelete'))}</button></div><div class="section-header"><h3 class="editorial-heading">${escapeAttr(tStr('relTracklist'))}</h3><span class="section-sub">${list.length}</span></div><div class="track-list">${list.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')"><div class="track-title">${escapeAttr(t.title)}${!(sessionLocalAudio[t.id] || t.audioUrl) ? ` <span class="peak-pill">${escapeAttr(tStr('relNoAudio'))}</span>` : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="icon-btn" onclick="openTrackEditor(${t.id})">✎</button><button class="icon-btn" onclick="moveReleaseTrack(${t.id}, -1)">↑</button><button class="icon-btn" onclick="moveReleaseTrack(${t.id}, 1)">↓</button><button class="icon-btn ${library.likedTracks.includes(t.id) ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>`;
+        wrap.innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover" style="${rel.cover ? `background-image:url('${escapeAttr(rel.cover)}')` : ''}">${rel.cover ? '' : '💿'}</div><div style="min-width:0;flex:1"><div style="font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">${escapeHtml(localizeReleaseType(rel.type))} • ${rel.year}${promo && promo.active ? '<span class="promo-pill">PROMO</span>' : ''}</div><div style="font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.1">${escapeHtml(rel.title)}</div><div class="listeners-meta" style="margin:6px 0 0">${renderArtistLink(rel.artist)}</div><div class="listeners-meta" style="margin:4px 0 0">${list.length} ${escapeHtml(tStr('relTracks'))} • ${totalStreams.toLocaleString()} ${escapeHtml(tStr('relStreams'))}</div>${promo && promo.active ? `<div style="font-size:11px;opacity:.9;margin-top:6px">${escapeHtml(tStr('relCampaign'))}: ${escapeHtml(promo.campaign || 'Active')} • ${escapeHtml(tStr('relBoost'))} +${(promo.totalBoost || 0).toLocaleString()}</div>` : ''}</div></div><div class="artist-controls"><div class="artist-controls-left"><button class="shuffle-btn" onclick="playTrack(${list[Math.floor(Math.random() * list.length)].id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">${SHUFFLE_SVG}</button><button class="follow-btn ${isSaved ? 'active' : ''}" onclick="toggleSaveAlbum(${escapeAttr(jsStringLiteral(rel.key))}, true)">${isSaved ? escapeHtml(tStr('relSaved')) : escapeHtml(tStr('relSave'))}</button></div><button class="play-circle-lg" onclick="playTrack(${list[0].id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">▶</button></div></div><div class="release-actions-row"><button class="btn-cherry" onclick="openCreateTrackInReleaseModal()">${escapeHtml(tStr('relNewTrack'))}</button><button class="btn-pill-outline" onclick="openAttachTrackModal()">${escapeHtml(tStr('relAttach'))}</button><button class="btn-pill-outline" onclick="openReleasePromoModal()">${escapeHtml(tStr('relPromo'))}</button><button class="btn-pill-danger" onclick="deleteCurrentRelease()">${escapeHtml(tStr('relDelete'))}</button></div><div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('relTracklist'))}</h3><span class="section-sub">${list.length}</span></div><div class="track-list">${list.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})"><div class="track-title">${escapeHtml(t.title)}${!(sessionLocalAudio[t.id] || t.audioUrl) ? ` <span class="peak-pill">${escapeHtml(tStr('relNoAudio'))}</span>` : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="icon-btn" onclick="openTrackEditor(${t.id})">✎</button><button class="icon-btn" onclick="moveReleaseTrack(${t.id}, -1)">↑</button><button class="icon-btn" onclick="moveReleaseTrack(${t.id}, 1)">↓</button><button class="icon-btn ${library.likedTracks.includes(t.id) ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>`;
     }
 
     function openCreateTrackInReleaseModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         collabState.releaseNew = []; collabOpenPicker.releaseNew = false; const ru = currentLang === 'ru';
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${ru ? 'Новый трек в' : 'New track in'} «${escapeAttr(rel.title)}»</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('trackTitleLbl'))}</label><input id="rel-new-title"></div><div id="rel-new-collab-host">${renderCollabPickerHtml('releaseNew')}</div><div class="form-group"><label>${escapeAttr(tStr('audioLbl'))}</label><input id="rel-new-audio"><input type="file" id="rel-new-local-audio" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-new-local-audio','rel-new-audio','rel-new-audio-status','audio')">⬆ GitHub</button><span class="upload-status" id="rel-new-audio-status"></span></div></div><div class="form-group"><label>${escapeAttr(tStr('startStreamsLbl'))}</label><input type="number" id="rel-new-streams" value="1"></div><div class="form-group"><label>${escapeAttr(tStr('coverLbl'))}</label><input id="rel-new-cover" value="${escapeAttr(rel.cover || '')}"><input type="file" id="rel-new-local-cover" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-new-local-cover','rel-new-cover','rel-new-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="rel-new-cover-status"></span></div></div><div class="form-group"><label>${escapeAttr(tStr('lyricsLbl'))}</label><textarea id="rel-new-lyrics" rows="2"></textarea></div><button class="btn-cherry" onclick="saveNewTrackInRelease()">${escapeAttr(tStr('relNewTrack'))}</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${ru ? 'Новый трек в' : 'New track in'} «${escapeHtml(rel.title)}»</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('trackTitleLbl'))}</label><input id="rel-new-title"></div><div id="rel-new-collab-host">${renderCollabPickerHtml('releaseNew')}</div><div class="form-group"><label>${escapeHtml(tStr('audioLbl'))}</label><input id="rel-new-audio"><input type="file" id="rel-new-local-audio" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-new-local-audio','rel-new-audio','rel-new-audio-status','audio')">⬆ GitHub</button><span class="upload-status" id="rel-new-audio-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('startStreamsLbl'))}</label><input type="number" id="rel-new-streams" value="1"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="rel-new-cover" value="${escapeAttr(rel.cover || '')}"><input type="file" id="rel-new-local-cover" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-new-local-cover','rel-new-cover','rel-new-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="rel-new-cover-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('lyricsLbl'))}</label><textarea id="rel-new-lyrics" rows="2"></textarea></div><button class="btn-cherry" onclick="saveNewTrackInRelease()">${escapeHtml(tStr('relNewTrack'))}</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveNewTrackInRelease() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const title = (document.getElementById('rel-new-title').value || '').trim(); if (!title) return alert('Title required.');
         const id = Date.now(), audioUrl = normalizeAudioPath(document.getElementById('rel-new-audio').value), localAudio = document.getElementById('rel-new-local-audio').files[0];
-        if (localAudio) sessionLocalAudio[id] = URL.createObjectURL(localAudio);
+        if (localAudio) setSessionLocalAudio(id, localAudio);
         const coverUrl = (document.getElementById('rel-new-cover').value || '').trim() || rel.cover || '', streams = Math.max(0, parseInt(document.getElementById('rel-new-streams').value, 10) || 1), lyrics = (document.getElementById('rel-new-lyrics').value || '').trim();
         const maxOrder = rel.tracks.reduce((m, t) => Math.max(m, Number.isFinite(Number(t.releaseOrder)) ? Number(t.releaseOrder) : -1), -1);
         const featuredArtists = [...collabState.releaseNew];
@@ -1766,7 +1162,7 @@
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const commonFeats = rel.tracks.length && rel.tracks.every(t => JSON.stringify(getTrackFeats(t)) === JSON.stringify(getTrackFeats(rel.tracks[0]))) ? [...getTrackFeats(rel.tracks[0])] : [];
         collabState.releaseEdit = commonFeats; collabOpenPicker.releaseEdit = false;
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeAttr(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('releaseNameLbl'))}</label><input id="rel-title" value="${escapeAttr(rel.title)}"></div><div class="form-group"><label>${escapeAttr(tStr('artistNameLbl'))}</label><input id="rel-artist" value="${escapeAttr(rel.artist)}"></div><div id="rel-ed-collab-host">${renderCollabPickerHtml('releaseEdit')}</div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-feats" style="width:auto"><label for="rel-apply-feats" style="margin:0">feat.</label></div><div class="form-group"><label>${escapeAttr(tStr('releaseTypeLbl'))}</label><select id="rel-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${escapeAttr(localizeReleaseType(tp))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeAttr(tStr('releaseYearLbl'))}</label><input type="number" id="rel-year" value="${escapeAttr(rel.year || 2026)}"></div><div class="form-group"><label>${escapeAttr(tStr('coverLbl'))}</label><input id="rel-cover" value="${escapeAttr(rel.cover || '')}"><input type="file" id="rel-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-cover-file','rel-cover','rel-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="rel-cover-status"></span></div></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-all" checked style="width:auto"><label for="rel-apply-all" style="margin:0">${escapeAttr(tStr('coverLbl'))}</label></div><button class="btn-cherry" onclick="saveReleaseEditor()">${escapeAttr(tStr('relSave'))}</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeHtml(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="rel-title" value="${escapeAttr(rel.title)}"></div><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="rel-artist" value="${escapeAttr(rel.artist)}"></div><div id="rel-ed-collab-host">${renderCollabPickerHtml('releaseEdit')}</div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-feats" style="width:auto"><label for="rel-apply-feats" style="margin:0">feat.</label></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="rel-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${escapeHtml(localizeReleaseType(tp))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="rel-year" value="${escapeAttr(rel.year || 2026)}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="rel-cover" value="${escapeAttr(rel.cover || '')}"><input type="file" id="rel-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-cover-file','rel-cover','rel-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="rel-cover-status"></span></div></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-all" checked style="width:auto"><label for="rel-apply-all" style="margin:0">${escapeHtml(tStr('coverLbl'))}</label></div><button class="btn-cherry" onclick="saveReleaseEditor()">${escapeHtml(tStr('relSave'))}</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveReleaseEditor() {
@@ -1793,7 +1189,7 @@
     function openAttachTrackModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const existing = new Set(rel.tracks.map(t => t.id)), candidates = tracks.filter(t => !existing.has(t.id));
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(tStr('relAttach'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>${candidates.length ? candidates.map(t => `<div class="release-row"><div style="flex:1;min-width:0"><div style="font-weight:700">${escapeAttr(t.title)}</div><div class="track-sub">${escapeAttr(t.artist)} • ${escapeAttr(t.album || 'Single')}</div></div><button class="btn-cherry" onclick="attachTrackToRelease(${t.id})">+</button></div>`).join('') : `<p style="color:var(--text-muted)">${escapeAttr(tStr('queueEmpty'))}</p>`}`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('relAttach'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>${candidates.length ? candidates.map(t => `<div class="release-row"><div style="flex:1;min-width:0"><div style="font-weight:700">${escapeHtml(t.title)}</div><div class="track-sub">${escapeHtml(t.artist)} • ${escapeHtml(t.album || 'Single')}</div></div><button class="btn-cherry" onclick="attachTrackToRelease(${t.id})">+</button></div>`).join('') : `<p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p>`}`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function attachTrackToRelease(trackId) {
@@ -1813,7 +1209,7 @@
     function openReleasePromoModal() {
         const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
         const p = promos[rel.key] || { active: false, campaign: 'Home & Top Chart', boostPerTrack: 1500, totalBoost: 0 };
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">📣 ${escapeAttr(rel.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('relCampaign'))}</label><select id="promo-campaign"><option value="Home Banner">${escapeAttr(tStr('home'))}</option><option value="Chart Push">${escapeAttr(tStr('charts'))}</option><option value="Fan Target">${escapeAttr(tStr('artists'))}</option></select></div><div class="form-group"><label>${escapeAttr(tStr('relBoost'))}</label><input type="number" id="promo-boost" value="${p.boostPerTrack || 1500}" min="0" step="100"></div><button class="btn-cherry" onclick="launchReleasePromo()">${escapeAttr(tStr('promoteBtn'))}</button>${p.active ? `<button class="btn-pill-danger" onclick="stopReleasePromo()">${escapeAttr(tStr('clear'))}</button>` : ''}</div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">📣 ${escapeHtml(rel.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('relCampaign'))}</label><select id="promo-campaign"><option value="Home Banner">${escapeHtml(tStr('home'))}</option><option value="Chart Push">${escapeHtml(tStr('charts'))}</option><option value="Fan Target">${escapeHtml(tStr('artists'))}</option></select></div><div class="form-group"><label>${escapeHtml(tStr('relBoost'))}</label><input type="number" id="promo-boost" value="${p.boostPerTrack || 1500}" min="0" step="100"></div><button class="btn-cherry" onclick="launchReleasePromo()">${escapeHtml(tStr('promoteBtn'))}</button>${p.active ? `<button class="btn-pill-danger" onclick="stopReleasePromo()">${escapeHtml(tStr('clear'))}</button>` : ''}</div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function launchReleasePromo() {
@@ -1829,7 +1225,7 @@
     function openTrackEditor(id) {
         const t = tracks.find(x => x.id === id); if (!t) return;
         collabState.trackEdit = [...getTrackFeats(t)]; collabOpenPicker.trackEdit = false;
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeAttr(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('trackTitleLbl'))}</label><input id="tr-title" value="${escapeAttr(t.title)}"></div><div class="form-group"><label>${escapeAttr(tStr('artistNameLbl'))}</label><input id="tr-artist" value="${escapeAttr(t.artist)}"></div><div id="tr-collab-host">${renderCollabPickerHtml('trackEdit')}</div><div class="form-group"><label>${escapeAttr(tStr('releaseNameLbl'))}</label><input id="tr-album" value="${escapeAttr(t.album || 'Single')}"></div><div class="form-group"><label>${escapeAttr(tStr('releaseTypeLbl'))}</label><select id="tr-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${(t.releaseType || 'Сингл') === tp ? 'selected' : ''}>${escapeAttr(localizeReleaseType(tp))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeAttr(tStr('releaseYearLbl'))}</label><input type="number" id="tr-year" value="${escapeAttr(t.year || 2026)}"></div><div class="form-group"><label>${escapeAttr(tStr('relStreams'))}</label><input type="number" id="tr-streams" value="${escapeAttr(t.streams || 0)}"></div><div class="form-group"><label>${escapeAttr(tStr('audioLbl'))}</label><input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}"><input type="file" id="tr-audio-file" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-audio-file','tr-audio','tr-audio-status','audio')">⬆ GitHub</button><span class="upload-status" id="tr-audio-status"></span></div></div><div class="form-group"><label>${escapeAttr(tStr('coverLbl'))}</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}"><input type="file" id="tr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-cover-file','tr-cover','tr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="tr-cover-status"></span></div></div><div class="form-group"><label>${escapeAttr(tStr('lyricsLbl'))}</label><textarea id="tr-lyrics" rows="3">${escapeAttr(t.lyrics || '')}</textarea></div><button class="btn-cherry" onclick="saveTrackEditor(${t.id})">${escapeAttr(tStr('relSave'))}</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeHtml(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('trackTitleLbl'))}</label><input id="tr-title" value="${escapeAttr(t.title)}"></div><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="tr-artist" value="${escapeAttr(t.artist)}"></div><div id="tr-collab-host">${renderCollabPickerHtml('trackEdit')}</div><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="tr-album" value="${escapeAttr(t.album || 'Single')}"></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="tr-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${(t.releaseType || 'Сингл') === tp ? 'selected' : ''}>${escapeHtml(localizeReleaseType(tp))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="tr-year" value="${escapeAttr(t.year || 2026)}"></div><div class="form-group"><label>${escapeHtml(tStr('relStreams'))}</label><input type="number" id="tr-streams" value="${escapeAttr(t.streams || 0)}"></div><div class="form-group"><label>${escapeHtml(tStr('audioLbl'))}</label><input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}"><input type="file" id="tr-audio-file" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-audio-file','tr-audio','tr-audio-status','audio')">⬆ GitHub</button><span class="upload-status" id="tr-audio-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}"><input type="file" id="tr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-cover-file','tr-cover','tr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="tr-cover-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('lyricsLbl'))}</label><textarea id="tr-lyrics" rows="3">${escapeHtml(t.lyrics || '')}</textarea></div><button class="btn-cherry" onclick="saveTrackEditor(${t.id})">${escapeHtml(tStr('relSave'))}</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveTrackEditor(id) {
@@ -1837,7 +1233,7 @@
         t.title = (document.getElementById('tr-title').value || '').trim() || t.title; t.artist = (document.getElementById('tr-artist').value || '').trim() || t.artist; t.featuredArtists = [...collabState.trackEdit];
         t.album = (document.getElementById('tr-album').value || '').trim() || 'Single'; t.releaseType = document.getElementById('tr-type').value; t.year = parseInt(document.getElementById('tr-year').value, 10) || t.year || 2026;
         t.streams = Math.max(0, parseInt(document.getElementById('tr-streams').value, 10) || 0); t.audioUrl = normalizeAudioPath(document.getElementById('tr-audio').value); t.lyrics = document.getElementById('tr-lyrics').value.trim();
-        const audioFile = document.getElementById('tr-audio-file').files[0]; if (audioFile) sessionLocalAudio[t.id] = URL.createObjectURL(audioFile);
+        const audioFile = document.getElementById('tr-audio-file').files[0]; if (audioFile) setSessionLocalAudio(t.id, audioFile);
         let coverUrl = (document.getElementById('tr-cover').value || '').trim(); const coverFile = document.getElementById('tr-cover-file').files[0];
         if (coverFile) { try { coverUrl = await compressImageToDataUrl(coverFile, 720, 0.78); sessionLocalCover[t.id] = coverUrl; } catch { sessionLocalCover[t.id] = URL.createObjectURL(coverFile); } }
         t.coverUrl = coverUrl; ensureArtist(t.artist, coverUrl || ''); t.featuredArtists.forEach(f => ensureArtist(f, ''));
@@ -1865,12 +1261,11 @@
         const total = (activeSearchFilter === 'all') ? (ma.length + mr.length + mt.length) : activeSearchFilter === 'artists' ? ma.length : activeSearchFilter === 'albums' ? mr.length : shownTracks.length;
         const ids = shownTracks.map(t => t.id);
         wrap.style.display = 'block';
-        wrap.innerHTML = `<div class="section-header"><h3 class="editorial-heading">${escapeAttr(tStr('charts'))}</h3><span class="section-sub">${total}</span></div><div class="chips-row">${chips.map(([k, l]) => `<button class="chip-btn ${activeSearchFilter === k ? 'active' : ''}" onclick="setSearchFilter('${k}')">${escapeAttr(l)}</button>`).join('')}</div>${showArtists ? `<div class="artists-shelf" style="margin-bottom:10px">${ma.map(a => { const av = getArtistAvatarFallback(a); return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeAttr(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeAttr(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div></div>`; }).join('')}</div>` : ''}${showAlbums ? `<div style="margin-bottom:10px">${mr.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage('${escapeAttr(r.key)}','home')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700">${escapeAttr(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${renderArtistLink(r.artist)} • ${escapeAttr(localizeReleaseType(r.type))} • ${r.year}</div></div></div><button class="btn-pill-outline" onclick="openReleasePage('${escapeAttr(r.key)}','home')">›</button></div>`).join('')}</div>` : ''}${shownTracks.length ? `<div class="track-list">${shownTracks.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Search')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Search')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeAttr(t.album)}</div></div><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div>`).join('')}</div>` : ''}`;
+        wrap.innerHTML = `<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('charts'))}</h3><span class="section-sub">${total}</span></div><div class="chips-row">${chips.map(([k, l]) => `<button class="chip-btn ${activeSearchFilter === k ? 'active' : ''}" onclick="setSearchFilter('${k}')">${escapeHtml(l)}</button>`).join('')}</div>${showArtists ? `<div class="artists-shelf" style="margin-bottom:10px">${ma.map(a => { const av = getArtistAvatarFallback(a); return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeHtml(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div></div>`; }).join('')}</div>` : ''}${showAlbums ? `<div style="margin-bottom:10px">${mr.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700">${escapeHtml(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${renderArtistLink(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))} • ${r.year}</div></div></div><button class="btn-pill-outline" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')">›</button></div>`).join('')}</div>` : ''}${shownTracks.length ? `<div class="track-list">${shownTracks.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Search')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Search')"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeHtml(t.album)}</div></div><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div>`).join('')}</div>` : ''}`;
     }
 
     function backToArtist() { if (activeArtistName) { renderArtistPage(); showView('artist'); } else goHome(); }
     function getCover(t) { return t.coverUrl || sessionLocalCover[t.id] || ''; }
-    function escapeAttr(s = '') { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
     function toggleLikeTrack(id) { const i = library.likedTracks.indexOf(id); i >= 0 ? library.likedTracks.splice(i, 1) : library.likedTracks.push(id); saveData(); renderCharts(); if (document.getElementById('view-library').classList.contains('active')) renderLibrary(); if (document.getElementById('view-release').classList.contains('active')) renderReleasePage(); }
     function toggleSaveAlbum(key, fromRelease = false) { const i = library.savedAlbums.indexOf(key); i >= 0 ? library.savedAlbums.splice(i, 1) : library.savedAlbums.push(key); saveData(); if (fromRelease) renderReleasePage(); else if (document.getElementById('view-library').classList.contains('active')) renderLibrary(); else renderArtistPage(); }
     function toggleSavePlaylist(n, t) { const k = `${n}::${t}`, i = library.savedPlaylists.indexOf(k); i >= 0 ? library.savedPlaylists.splice(i, 1) : library.savedPlaylists.push(k); saveData(); if (document.getElementById('view-library').classList.contains('active')) renderLibrary(); }
@@ -1886,7 +1281,7 @@
     function createCustomPlaylist() { const title = (document.getElementById('new-playlist-title')?.value || '').trim(); if (!title) return alert('Title required.'); customPlaylists.unshift({ id: Date.now(), title, coverUrl: '', trackIds: [] }); saveData(); renderLibrary(); }
     function openCustomPlaylistCoverEditor(pid) {
         const pl = customPlaylists.find(p => p.id === pid); if (!pl) return;
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(pl.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('coverLbl'))}</label><input id="cpl-cover-url" value="${escapeAttr(pl.coverUrl || '')}"></div><div class="form-group"><label>${escapeAttr(tStr('headerLogoFile'))}</label><input type="file" id="cpl-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('cpl-cover-file','cpl-cover-url','cpl-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="cpl-cover-status"></span></div></div><button class="btn-cherry" onclick="saveCustomPlaylistCover(${pid})">${escapeAttr(tStr('relSave'))}</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(pl.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="cpl-cover-url" value="${escapeAttr(pl.coverUrl || '')}"></div><div class="form-group"><label>${escapeHtml(tStr('headerLogoFile'))}</label><input type="file" id="cpl-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('cpl-cover-file','cpl-cover-url','cpl-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="cpl-cover-status"></span></div></div><button class="btn-cherry" onclick="saveCustomPlaylistCover(${pid})">${escapeHtml(tStr('relSave'))}</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveCustomPlaylistCover(pid) { const pl = customPlaylists.find(p => p.id === pid); if (!pl) return; let url = (document.getElementById('cpl-cover-url').value || '').trim(); const file = document.getElementById('cpl-cover-file').files[0]; if (file) { try { url = await compressImageToDataUrl(file, 480, 0.8); } catch {} } pl.coverUrl = url; saveData(); await syncCatalogToGitHub(); closeModal(); renderLibrary(); }
@@ -1894,7 +1289,7 @@
     function removeTrackFromCustomPlaylist(pid, tid) { const pl = customPlaylists.find(p => p.id === pid); if (!pl) return; pl.trackIds = pl.trackIds.filter(id => id !== tid); saveData(); renderLibrary(); }
     function openAddToPlaylistModal(tid) {
         if (!customPlaylists.length) return alert(tStr('queueEmpty'));
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(tStr('trackAddPl'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>${customPlaylists.map(p => `<div class="release-row"><div style="flex:1"><div style="font-weight:700">${escapeAttr(p.title)}</div><div class="track-sub">${p.trackIds.length} ${escapeAttr(tStr('tracks'))}</div></div><button class="btn-cherry" onclick="addTrackToCustomPlaylist(${p.id},${tid})">+</button></div>`).join('')}`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('trackAddPl'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>${customPlaylists.map(p => `<div class="release-row"><div style="flex:1"><div style="font-weight:700">${escapeHtml(p.title)}</div><div class="track-sub">${p.trackIds.length} ${escapeHtml(tStr('tracks'))}</div></div><button class="btn-cherry" onclick="addTrackToCustomPlaylist(${p.id},${tid})">+</button></div>`).join('')}`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     function setLibraryTab(tab) { activeLibraryTab = tab; document.querySelectorAll('#library-chips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.lib === tab)); renderLibrary(); }
@@ -1902,22 +1297,22 @@
         const wrap = document.getElementById('library-content');
         if (activeLibraryTab === 'artists') {
             const favs = artists.filter(a => a.followed);
-            wrap.innerHTML = favs.length ? `<div class="artists-grid">${favs.map(a => { const av = getArtistAvatarFallback(a); return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeAttr(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeAttr(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div></div>`; }).join('')}</div>` : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeAttr(tStr('saved'))}</p></div>`;
+            wrap.innerHTML = favs.length ? `<div class="artists-grid">${favs.map(a => { const av = getArtistAvatarFallback(a); return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeHtml(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div></div>`; }).join('')}</div>` : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('saved'))}</p></div>`;
             return;
         }
         if (activeLibraryTab === 'tracks') {
             const liked = tracks.filter(t => library.likedTracks.includes(t.id)), ids = liked.map(t => t.id);
-            wrap.innerHTML = liked.length ? `<div class="track-list">${liked.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Liked')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Liked')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeAttr(t.album)}</div></div><button class="icon-btn" onclick="openAddToPlaylistModal(${t.id})">+</button><button class="icon-btn liked" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>` : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeAttr(tStr('saved'))}</p></div>`;
+            wrap.innerHTML = liked.length ? `<div class="track-list">${liked.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Liked')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, 'Liked')"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeHtml(t.album)}</div></div><button class="icon-btn" onclick="openAddToPlaylistModal(${t.id})">+</button><button class="icon-btn liked" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>` : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('saved'))}</p></div>`;
             return;
         }
         if (activeLibraryTab === 'albums') {
             const relMap = getAllReleasesMap(), saved = library.savedAlbums.map(k => relMap.get(k)).filter(Boolean);
-            wrap.innerHTML = saved.length ? saved.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage('${escapeAttr(r.key)}','library')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700">${escapeAttr(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${renderArtistLink(r.artist)} • ${escapeAttr(localizeReleaseType(r.type))} • ${r.tracks.length}</div></div></div><button class="btn-pill-outline" onclick="toggleSaveAlbum('${escapeAttr(r.key)}')">${escapeAttr(tStr('clear'))}</button></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeAttr(tStr('saved'))}</p></div>`;
+            wrap.innerHTML = saved.length ? saved.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'library')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700">${escapeHtml(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${renderArtistLink(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))} • ${r.tracks.length}</div></div></div><button class="btn-pill-outline" onclick="toggleSaveAlbum(${escapeAttr(jsStringLiteral(r.key))})">${escapeHtml(tStr('clear'))}</button></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('saved'))}</p></div>`;
             return;
         }
         wrap.innerHTML = `<div class="form-card" style="margin-bottom:14px"><div class="setting-row"><input type="text" id="new-playlist-title" placeholder="${escapeAttr(tStr('playlist'))}"><button class="btn-cherry" onclick="createCustomPlaylist()">+</button></div></div>` + customPlaylists.map(pl => {
             const list = tracks.filter(t => pl.trackIds.includes(t.id)), ids = list.map(t => t.id);
-            return `<div class="note-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:10px;min-width:0">${renderPlaylistCoverHtml(pl, list)}<div style="min-width:0"><div class="note-title" style="margin:0">${escapeAttr(pl.title)}</div><div class="track-sub">${list.length} ${escapeAttr(tStr('relTracks'))}</div></div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="btn-pill-outline" onclick="openCustomPlaylistCoverEditor(${pl.id})">${escapeAttr(tStr('edit'))}</button>${list.length ? `<button class="btn-pill-outline" onclick="playTrack(${list[0].id}, ${JSON.stringify(ids)}, '${escapeAttr(pl.title)}')">▶</button>` : ''}</div></div>${list.length ? `<div class="track-list">${list.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(pl.title)}')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div><button class="icon-btn" onclick="removeTrackFromCustomPlaylist(${pl.id},${t.id})">✕</button></div>`).join('')}</div>` : ''}</div>`;
+            return `<div class="note-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:10px;min-width:0">${renderPlaylistCoverHtml(pl, list)}<div style="min-width:0"><div class="note-title" style="margin:0">${escapeHtml(pl.title)}</div><div class="track-sub">${list.length} ${escapeHtml(tStr('relTracks'))}</div></div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="btn-pill-outline" onclick="openCustomPlaylistCoverEditor(${pl.id})">${escapeHtml(tStr('edit'))}</button>${list.length ? `<button class="btn-pill-outline" onclick="playTrack(${list[0].id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(pl.title))})">▶</button>` : ''}</div></div>${list.length ? `<div class="track-list">${list.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(pl.title))})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div><button class="icon-btn" onclick="removeTrackFromCustomPlaylist(${pl.id},${t.id})">✕</button></div>`).join('')}</div>` : ''}</div>`;
         }).join('');
     }
 
@@ -1936,19 +1331,19 @@
         [...tracks].sort((a, b) => b.streams - a.streams).forEach(t => { const key = `${t.artist}__${(t.album || 'Single').trim()}`; if (!map.has(key)) map.set(key, { key, artist: t.artist, title: (t.album || 'Single').trim(), cover: getCover(t), trackId: t.id, streams: t.streams }); });
         const list = [...map.values()].slice(0, 12); if (!list.length) { sec.style.display = 'none'; return; }
         sec.style.display = 'block';
-        shelf.innerHTML = list.map(item => `<div class="vinyl-card ${currentTrack && isPlaying && currentTrack.id === item.trackId ? 'spinning' : ''}" onclick="openReleasePage('${escapeAttr(item.key)}','home')"><div class="vinyl-disc"><div class="vinyl-label" style="${item.cover ? `background-image:url('${escapeAttr(item.cover)}')` : ''}">${item.cover ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeAttr(item.title)}</div><div class="vinyl-artist">${escapeAttr(item.artist)}</div></div>`).join('');
+        shelf.innerHTML = list.map(item => `<div class="vinyl-card ${currentTrack && isPlaying && currentTrack.id === item.trackId ? 'spinning' : ''}" onclick="openReleasePage(${escapeAttr(jsStringLiteral(item.key))},'home')"><div class="vinyl-disc"><div class="vinyl-label" style="${item.cover ? `background-image:url('${escapeAttr(item.cover)}')` : ''}">${item.cover ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeHtml(item.title)}</div><div class="vinyl-artist">${escapeHtml(item.artist)}</div></div>`).join('');
     }
     function renderCharts() {
         syncPeakRanks();
         const sorted = [...tracks].sort((a, b) => b.streams - a.streams), ids = sorted.map(t => t.id), label = tStr('topChart');
         document.getElementById('chart-list').innerHTML = sorted.map((t, i) => {
             const cov = getCover(t), liked = library.likedTracks.includes(t.id), active = currentTrack && currentTrack.id === t.id;
-            return `<div class="track-item ${active ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')">${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(label)}')"><div class="track-title">${escapeAttr(t.title)}${isTrackPromoted(t) ? '<span class="promo-pill">PROMO</span>' : ''}<span class="peak-pill">${escapeAttr(tStr('peakTag'))} #${t.peakRank || (i + 1)}</span></div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeAttr(t.album)}</div></div><div class="track-right"><div class="streams-count">${t.streams.toLocaleString()}<br><span style="font-size:10px;opacity:.75">${escapeAttr(tStr('playsWord'))}</span></div><button class="icon-btn ${liked ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div></div>`;
+            return `<div class="track-item ${active ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})"><div class="track-title">${escapeHtml(t.title)}${isTrackPromoted(t) ? '<span class="promo-pill">PROMO</span>' : ''}<span class="peak-pill">${escapeHtml(tStr('peakTag'))} #${t.peakRank || (i + 1)}</span></div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeHtml(t.album)}</div></div><div class="track-right"><div class="streams-count">${t.streams.toLocaleString()}<br><span style="font-size:10px;opacity:.75">${escapeHtml(tStr('playsWord'))}</span></div><button class="icon-btn ${liked ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div></div>`;
         }).join('');
     }
     function renderArtistsGrid() {
         const g = document.getElementById('artists-grid'); if (!g) return;
-        g.innerHTML = artists.map(a => { const av = getArtistAvatarFallback(a); return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeAttr(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeAttr(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">${formatCompactCount(getArtistEffectiveListeners(a))}</div></div>`; }).join('');
+        g.innerHTML = artists.map(a => { const av = getArtistAvatarFallback(a); return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeHtml(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">${formatCompactCount(getArtistEffectiveListeners(a))}</div></div>`; }).join('');
     }
 
     function openArtistPage(name) { activeArtistName = name; activeArtistTab = 'music'; activeArtistShowAllTracks = false; activeReleaseFilter = 'Все'; activeConcertFilter = 'Все'; renderArtistPage(); showView('artist'); }
@@ -1968,13 +1363,13 @@
         const similarArtists = artists.filter(x => x.name.toLowerCase() !== a.name.toLowerCase());
         let tabHtml = '';
         if (activeArtistTab === 'music') {
-            tabHtml = `<div class="section-header"><h3 class="editorial-heading">${escapeAttr(tStr('topChart'))}</h3><span class="section-sub">${topTracks.length} / ${allArtistTracks.length}</span></div><div class="track-list">${topTracks.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(trackIds)}, '${escapeAttr(queueLabel)}')">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(trackIds)}, '${escapeAttr(queueLabel)}')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="icon-btn ${library.likedTracks.includes(t.id) ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>${allArtistTracks.length > 10 ? `<button class="btn-show-all" onclick="activeArtistShowAllTracks=!activeArtistShowAllTracks;renderArtistPage()">${activeArtistShowAllTracks ? tStr('clear') : `${tStr('allTracks')} (${allArtistTracks.length})`}</button>` : ''}<div class="section-header"><h3 class="editorial-heading">${escapeAttr(tStr('playlists'))}</h3><button class="btn-pill-outline" onclick="openPlaylistCreator()">+ ${escapeAttr(tStr('playlist'))}</button></div><div class="h-scroll">${artistPlaylists.map((pl, idx) => { const plTracks = pl.isAuto ? allArtistTracks : tracks.filter(t => (pl.trackIds || []).includes(t.id)); const covers = plTracks.map(getCover).filter(Boolean); const collageHtml = pl.coverUrl ? `<div style="position:absolute;inset:0;background-size:cover;background-position:center;background-image:url('${escapeAttr(pl.coverUrl)}')"></div>` : buildCollageCellsHtml(covers); return `<div class="playlist-card" onclick="openPlaylistPage(${idx})"><div class="playlist-cover">${collageHtml}<div class="playlist-cover-caption">${escapeAttr(pl.title)}</div></div><div style="font-size:11px;color:var(--text-muted)">${plTracks.length} ${escapeAttr(tStr('relTracks'))}</div></div>`; }).join('')}</div><div class="section-header"><h3 class="editorial-heading">${escapeAttr(tStr('albums'))}</h3><span class="section-sub">${filteredReleases.length}</span></div><div class="chips-row">${filterDefs.map(([raw, lbl]) => `<button class="chip-btn ${activeReleaseFilter === raw ? 'active' : ''}" onclick="activeReleaseFilter='${raw}';renderArtistPage()">${escapeAttr(lbl)}</button>`).join('')}</div>${filteredReleases.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage('${escapeAttr(r.key)}','artist')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700">${escapeAttr(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${escapeAttr(localizeReleaseType(r.type))} • ${r.year} • ${r.count}</div></div></div><button class="btn-pill-outline" onclick="openReleasePage('${escapeAttr(r.key)}','artist')">›</button></div>`).join('')}`;
+            tabHtml = `<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('topChart'))}</h3><span class="section-sub">${topTracks.length} / ${allArtistTracks.length}</span></div><div class="track-list">${topTracks.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(trackIds)}, ${escapeAttr(jsStringLiteral(queueLabel))})">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(trackIds)}, ${escapeAttr(jsStringLiteral(queueLabel))})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="icon-btn ${library.likedTracks.includes(t.id) ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>${allArtistTracks.length > 10 ? `<button class="btn-show-all" onclick="activeArtistShowAllTracks=!activeArtistShowAllTracks;renderArtistPage()">${activeArtistShowAllTracks ? escapeHtml(tStr('clear')) : `${escapeHtml(tStr('allTracks'))} (${allArtistTracks.length})`}</button>` : ''}<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('playlists'))}</h3><button class="btn-pill-outline" onclick="openPlaylistCreator()">+ ${escapeHtml(tStr('playlist'))}</button></div><div class="h-scroll">${artistPlaylists.map((pl, idx) => { const plTracks = pl.isAuto ? allArtistTracks : tracks.filter(t => (pl.trackIds || []).includes(t.id)); const covers = plTracks.map(getCover).filter(Boolean); const collageHtml = pl.coverUrl ? `<div style="position:absolute;inset:0;background-size:cover;background-position:center;background-image:url('${escapeAttr(pl.coverUrl)}')"></div>` : buildCollageCellsHtml(covers); return `<div class="playlist-card" onclick="openPlaylistPage(${idx})"><div class="playlist-cover">${collageHtml}<div class="playlist-cover-caption">${escapeHtml(pl.title)}</div></div><div style="font-size:11px;color:var(--text-muted)">${plTracks.length} ${escapeHtml(tStr('relTracks'))}</div></div>`; }).join('')}</div><div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('albums'))}</h3><span class="section-sub">${filteredReleases.length}</span></div><div class="chips-row">${filterDefs.map(([raw, lbl]) => `<button class="chip-btn ${activeReleaseFilter === raw ? 'active' : ''}" onclick="activeReleaseFilter='${raw}';renderArtistPage()">${escapeHtml(lbl)}</button>`).join('')}</div>${filteredReleases.map(r => `<div class="release-row"><div class="release-row-main" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'artist')"><div class="release-cover" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></div><div style="min-width:0"><div style="font-weight:700">${escapeHtml(r.title)}${isReleasePromoted(r.key) ? '<span class="promo-pill">PROMO</span>' : ''}</div><div class="track-sub">${escapeHtml(localizeReleaseType(r.type))} • ${r.year} • ${r.count}</div></div></div><button class="btn-pill-outline" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'artist')">›</button></div>`).join('')}`;
         } else if (activeArtistTab === 'concerts') {
-            tabHtml = `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${concerts.length}</div><div class="stat-lbl">${escapeAttr(tStr('allTracks'))}</div></div><div class="stat-box"><div class="stat-num">${upcoming.length}</div><div class="stat-lbl">${escapeAttr(tStr('popular'))}</div></div><div class="stat-box"><div class="stat-num">${past.length}</div><div class="stat-lbl">${escapeAttr(tStr('history'))}</div></div></div><div class="chips-row"><button class="chip-btn ${activeConcertFilter === 'Все' ? 'active' : ''}" onclick="activeConcertFilter='Все';renderArtistPage()">${escapeAttr(tStr('filterAll'))}</button><button class="chip-btn ${activeConcertFilter === 'Предстоящие' ? 'active' : ''}" onclick="activeConcertFilter='Предстоящие';renderArtistPage()">${escapeAttr(tStr('popular'))}</button><button class="chip-btn ${activeConcertFilter === 'Прошедшие' ? 'active' : ''}" onclick="activeConcertFilter='Прошедшие';renderArtistPage()">${escapeAttr(tStr('history'))}</button><button class="chip-btn" onclick="openConcertModal()">+ ${escapeAttr(tStr('publish'))}</button></div>` + (filteredConcerts.length ? filteredConcerts.map((c, idx) => `<div class="gig-card"><div><span class="gig-badge">${escapeAttr(c.date || '')}</span><div style="font-weight:700">${escapeAttr(c.city || '')} — ${escapeAttr(c.venue || '')}</div></div><button class="gig-status" onclick="toggleConcertStatus(${idx})">${escapeAttr(c.status || 'Предстоит')}</button></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeAttr(tStr('queueEmpty'))}</p></div>`);
+            tabHtml = `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${concerts.length}</div><div class="stat-lbl">${escapeHtml(tStr('allTracks'))}</div></div><div class="stat-box"><div class="stat-num">${upcoming.length}</div><div class="stat-lbl">${escapeHtml(tStr('popular'))}</div></div><div class="stat-box"><div class="stat-num">${past.length}</div><div class="stat-lbl">${escapeHtml(tStr('history'))}</div></div></div><div class="chips-row"><button class="chip-btn ${activeConcertFilter === 'Все' ? 'active' : ''}" onclick="activeConcertFilter='Все';renderArtistPage()">${escapeHtml(tStr('filterAll'))}</button><button class="chip-btn ${activeConcertFilter === 'Предстоящие' ? 'active' : ''}" onclick="activeConcertFilter='Предстоящие';renderArtistPage()">${escapeHtml(tStr('popular'))}</button><button class="chip-btn ${activeConcertFilter === 'Прошедшие' ? 'active' : ''}" onclick="activeConcertFilter='Прошедшие';renderArtistPage()">${escapeHtml(tStr('history'))}</button><button class="chip-btn" onclick="openConcertModal()">+ ${escapeHtml(tStr('publish'))}</button></div>` + (filteredConcerts.length ? filteredConcerts.map((c, idx) => `<div class="gig-card"><div><span class="gig-badge">${escapeHtml(c.date || '')}</span><div style="font-weight:700">${escapeHtml(c.city || '')} — ${escapeHtml(c.venue || '')}</div></div><button class="gig-status" onclick="toggleConcertStatus(${idx})">${escapeHtml(c.status || 'Предстоит')}</button></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p></div>`);
         } else {
-            tabHtml = `<div class="about-card" onclick="openArtistEditor()"><div class="about-photo" style="${banner ? `background-image:url('${escapeAttr(banner)}');--banner-pos:${escapeAttr(a.bannerPosition || 'center 22%')}` : ''}">${banner ? '' : escapeAttr(a.name[0].toUpperCase())}</div><div class="about-rank-big">${worldRank}</div><div class="about-listeners-big">${effectiveListeners.toLocaleString()}</div><p style="font-size:14px;line-height:1.5;margin-top:8px">${escapeAttr(a.bio || '')}</p><div class="about-breakdown"><div>${escapeAttr(tStr('tracks'))}: ${allArtistTracks.length}</div><div>${escapeAttr(tStr('relStreams'))}: ${getArtistTrackStreams(a).toLocaleString()}</div></div></div>`;
+            tabHtml = `<div class="about-card" onclick="openArtistEditor()"><div class="about-photo" style="${banner ? `background-image:url('${escapeAttr(banner)}');--banner-pos:${escapeAttr(a.bannerPosition || 'center 22%')}` : ''}">${banner ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div class="about-rank-big">${worldRank}</div><div class="about-listeners-big">${effectiveListeners.toLocaleString()}</div><p style="font-size:14px;line-height:1.5;margin-top:8px">${escapeHtml(a.bio || '')}</p><div class="about-breakdown"><div>${escapeHtml(tStr('tracks'))}: ${allArtistTracks.length}</div><div>${escapeHtml(tStr('relStreams'))}: ${getArtistTrackStreams(a).toLocaleString()}</div></div></div>`;
         }
-        wrap.innerHTML = `<div class="artist-hero"><div class="artist-hero-banner" style="${banner ? `background-image:url('${escapeAttr(banner)}');--banner-pos:${escapeAttr(a.bannerPosition || 'center 22%')}` : ''}"></div><div class="artist-hero-scrim"><div class="artist-hero-row"><div class="artist-banner-avatar" style="${avatar ? `background-image:url('${escapeAttr(avatar)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${avatar ? '' : escapeAttr(a.name[0].toUpperCase())}</div><div class="artist-banner-name"><span>${escapeAttr(a.name)}</span>${renderVerifiedBadge(a, { onBanner: true })}</div></div><div class="listeners-meta">${effectiveListeners.toLocaleString()} • ${worldRank}</div><div class="artist-controls"><div class="artist-controls-left"><button class="follow-btn ${a.followed ? 'active' : ''}" onclick="toggleFollowArtist()">${a.followed ? '✓' : '+'} ${escapeAttr(tStr('artists'))}</button>${trackIds.length ? `<button class="shuffle-btn" onclick="playTrack(${trackIds[Math.floor(Math.random() * trackIds.length)]}, ${JSON.stringify(trackIds)}, '${escapeAttr(queueLabel)}')">${SHUFFLE_SVG}</button>` : ''}</div>${trackIds.length ? `<button class="play-circle-lg" onclick="playTrack(${trackIds[0]}, ${JSON.stringify(trackIds)}, '${escapeAttr(queueLabel)}')">▶</button>` : ''}</div></div></div><div class="artist-tabs"><button class="artist-tab ${activeArtistTab === 'music' ? 'active' : ''}" onclick="setArtistTab('music')">${escapeAttr(tStr('tracks'))}</button><button class="artist-tab ${activeArtistTab === 'concerts' ? 'active' : ''}" onclick="setArtistTab('concerts')">${escapeAttr(tStr('chartsShort'))}</button><button class="artist-tab ${activeArtistTab === 'about' ? 'active' : ''}" onclick="setArtistTab('about')">${escapeAttr(tStr('profiles'))}</button></div>${tabHtml}<div class="section-header"><h3 class="editorial-heading">${escapeAttr(tStr('artists'))}</h3><span class="section-sub">${similarArtists.length}</span></div><div class="similar-shelf">${similarArtists.map(s => { const sav = getArtistAvatarFallback(s); return `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${sav ? `background-image:url('${escapeAttr(sav)}');--avatar-pos:${escapeAttr(s.avatarPosition || 'center 20%')}` : ''}">${sav ? '' : escapeAttr(s.name[0].toUpperCase())}</div><div style="font-weight:700;font-size:13px">${escapeAttr(s.name)} ${renderVerifiedBadge(s, { mini: true })}</div></div>`; }).join('')}</div>`;
+        wrap.innerHTML = `<div class="artist-hero"><div class="artist-hero-banner" style="${banner ? `background-image:url('${escapeAttr(banner)}');--banner-pos:${escapeAttr(a.bannerPosition || 'center 22%')}` : ''}"></div><div class="artist-hero-scrim"><div class="artist-hero-row"><div class="artist-banner-avatar" style="${avatar ? `background-image:url('${escapeAttr(avatar)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${avatar ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div class="artist-banner-name"><span>${escapeHtml(a.name)}</span>${renderVerifiedBadge(a, { onBanner: true })}</div></div><div class="listeners-meta">${effectiveListeners.toLocaleString()} • ${worldRank}</div><div class="artist-controls"><div class="artist-controls-left"><button class="follow-btn ${a.followed ? 'active' : ''}" onclick="toggleFollowArtist()">${a.followed ? '✓' : '+'} ${escapeHtml(tStr('artists'))}</button>${trackIds.length ? `<button class="shuffle-btn" onclick="playTrack(${trackIds[Math.floor(Math.random() * trackIds.length)]}, ${JSON.stringify(trackIds)}, ${escapeAttr(jsStringLiteral(queueLabel))})">${SHUFFLE_SVG}</button>` : ''}</div>${trackIds.length ? `<button class="play-circle-lg" onclick="playTrack(${trackIds[0]}, ${JSON.stringify(trackIds)}, ${escapeAttr(jsStringLiteral(queueLabel))})">▶</button>` : ''}</div></div></div><div class="artist-tabs"><button class="artist-tab ${activeArtistTab === 'music' ? 'active' : ''}" onclick="setArtistTab('music')">${escapeHtml(tStr('tracks'))}</button><button class="artist-tab ${activeArtistTab === 'concerts' ? 'active' : ''}" onclick="setArtistTab('concerts')">${escapeHtml(tStr('chartsShort'))}</button><button class="artist-tab ${activeArtistTab === 'about' ? 'active' : ''}" onclick="setArtistTab('about')">${escapeHtml(tStr('profiles'))}</button></div>${tabHtml}<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('artists'))}</h3><span class="section-sub">${similarArtists.length}</span></div><div class="similar-shelf">${similarArtists.map(s => { const sav = getArtistAvatarFallback(s); return `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${sav ? `background-image:url('${escapeAttr(sav)}');--avatar-pos:${escapeAttr(s.avatarPosition || 'center 20%')}` : ''}">${sav ? '' : escapeHtml(s.name[0].toUpperCase())}</div><div style="font-weight:700;font-size:13px">${escapeHtml(s.name)} ${renderVerifiedBadge(s, { mini: true })}</div></div>`; }).join('')}</div>`;
     }
 
     function openPlaylistPage(idx) {
@@ -1982,29 +1377,29 @@
         const list = pl.isAuto ? tracks.filter(t => trackInvolvesArtist(t, a.name)) : tracks.filter(t => (pl.trackIds || []).includes(t.id));
         const isSaved = library.savedPlaylists.includes(`${a.name}::${pl.title}`), ids = list.map(t => t.id), covers = list.map(getCover).filter(Boolean);
         const heroCoverHtml = pl.coverUrl ? `<div style="width:100%;height:100%;background-size:cover;background-position:center;background-image:url('${escapeAttr(pl.coverUrl)}')"></div>` : (buildCollageCellsHtml(covers) || '🍒');
-        document.getElementById('playlist-page-content').innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover">${heroCoverHtml}</div><div style="min-width:0;flex:1"><div style="font-family:var(--serif);font-size:24px;font-weight:700">${escapeAttr(pl.title)}</div><div class="listeners-meta">${escapeAttr(a.name)} • ${list.length}</div></div></div><div class="artist-controls"><div class="artist-controls-left"><button class="follow-btn ${isSaved ? 'active' : ''}" onclick="toggleSavePlaylist(${escapeAttr(jsStringLiteral(a.name))}, ${escapeAttr(jsStringLiteral(pl.title))});openPlaylistPage(${idx})">${isSaved ? escapeAttr(tStr('relSaved')) : escapeAttr(tStr('relSave'))}</button><button class="btn-pill-outline" onclick="openPlaylistEditor(${idx})">${escapeAttr(tStr('edit'))}</button></div>${list.length ? `<button class="play-circle-lg" onclick="playTrack(${list[0].id}, ${JSON.stringify(ids)}, '${escapeAttr(pl.title)}')">▶</button>` : ''}</div></div><div class="track-list">${list.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, '${escapeAttr(pl.title)}')"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div><button class="icon-btn ${library.likedTracks.includes(t.id) ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>`;
+        document.getElementById('playlist-page-content').innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover">${heroCoverHtml}</div><div style="min-width:0;flex:1"><div style="font-family:var(--serif);font-size:24px;font-weight:700">${escapeHtml(pl.title)}</div><div class="listeners-meta">${escapeHtml(a.name)} • ${list.length}</div></div></div><div class="artist-controls"><div class="artist-controls-left"><button class="follow-btn ${isSaved ? 'active' : ''}" onclick="toggleSavePlaylist(${escapeAttr(jsStringLiteral(a.name))}, ${escapeAttr(jsStringLiteral(pl.title))});openPlaylistPage(${idx})">${isSaved ? escapeHtml(tStr('relSaved')) : escapeHtml(tStr('relSave'))}</button><button class="btn-pill-outline" onclick="openPlaylistEditor(${idx})">${escapeHtml(tStr('edit'))}</button></div>${list.length ? `<button class="play-circle-lg" onclick="playTrack(${list[0].id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(pl.title))})">▶</button>` : ''}</div></div><div class="track-list">${list.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(pl.title))})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div><button class="icon-btn ${library.likedTracks.includes(t.id) ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>`;
         showView('playlist');
     }
     function openPlaylistCreator() {
         const a = ensureArtist(activeArtistName), artistTracks = tracks.filter(t => trackInvolvesArtist(t, a.name));
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(tStr('playlist'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('trackTitleLbl'))}</label><input id="pl-new-title"></div><div class="form-group"><label>${escapeAttr(tStr('coverLbl'))}</label><input id="pl-new-cover"><input type="file" id="pl-new-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('pl-new-cover-file','pl-new-cover','pl-new-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="pl-new-cover-status"></span></div></div><div class="form-group">${artistTracks.map(t => `<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="pl-track-chk" value="${t.id}" style="width:auto"><span>${escapeAttr(t.title)}</span></label>`).join('')}</div><button class="btn-cherry" onclick="saveNewPlaylist()">${escapeAttr(tStr('relSave'))}</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('playlist'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('trackTitleLbl'))}</label><input id="pl-new-title"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="pl-new-cover"><input type="file" id="pl-new-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('pl-new-cover-file','pl-new-cover','pl-new-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="pl-new-cover-status"></span></div></div><div class="form-group">${artistTracks.map(t => `<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="pl-track-chk" value="${t.id}" style="width:auto"><span>${escapeHtml(t.title)}</span></label>`).join('')}</div><button class="btn-cherry" onclick="saveNewPlaylist()">${escapeHtml(tStr('relSave'))}</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveNewPlaylist() { const a = ensureArtist(activeArtistName), title = (document.getElementById('pl-new-title').value || '').trim(); if (!title) return alert('Title required.'); let coverUrl = (document.getElementById('pl-new-cover').value || '').trim(); const file = document.getElementById('pl-new-cover-file').files[0]; if (file) { try { coverUrl = await compressImageToDataUrl(file, 480, 0.8); } catch {} } const trackIds = [...document.querySelectorAll('.pl-track-chk:checked')].map(c => Number(c.value)); a.playlists = a.playlists || []; a.playlists.push({ title, isAuto: false, coverUrl, trackIds }); saveData(); await syncCatalogToGitHub(); closeModal(); renderArtistPage(); }
     function openPlaylistEditor(idx) {
         const a = ensureArtist(activeArtistName), pl = (a.playlists || [])[idx]; if (!pl) return;
         const artistTracks = tracks.filter(t => trackInvolvesArtist(t, a.name)), selected = new Set(pl.trackIds || []);
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('trackTitleLbl'))}</label><input id="pl-ed-title" value="${escapeAttr(pl.title)}"></div><div class="form-group"><label>${escapeAttr(tStr('coverLbl'))}</label><input id="pl-ed-cover" value="${escapeAttr(pl.coverUrl || '')}"><input type="file" id="pl-ed-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('pl-ed-cover-file','pl-ed-cover','pl-ed-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="pl-ed-cover-status"></span></div></div>${!pl.isAuto ? `<div class="form-group">${artistTracks.map(t => `<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="pl-ed-chk" value="${t.id}" ${selected.has(t.id) ? 'checked' : ''} style="width:auto"><span>${escapeAttr(t.title)}</span></label>`).join('')}</div>` : ''}<button class="btn-cherry" onclick="savePlaylistEdit(${idx})">${escapeAttr(tStr('relSave'))}</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('trackTitleLbl'))}</label><input id="pl-ed-title" value="${escapeAttr(pl.title)}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="pl-ed-cover" value="${escapeAttr(pl.coverUrl || '')}"><input type="file" id="pl-ed-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('pl-ed-cover-file','pl-ed-cover','pl-ed-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="pl-ed-cover-status"></span></div></div>${!pl.isAuto ? `<div class="form-group">${artistTracks.map(t => `<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="pl-ed-chk" value="${t.id}" ${selected.has(t.id) ? 'checked' : ''} style="width:auto"><span>${escapeHtml(t.title)}</span></label>`).join('')}</div>` : ''}<button class="btn-cherry" onclick="savePlaylistEdit(${idx})">${escapeHtml(tStr('relSave'))}</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function savePlaylistEdit(idx) { const a = ensureArtist(activeArtistName), pl = (a.playlists || [])[idx]; if (!pl) return; pl.title = (document.getElementById('pl-ed-title').value || '').trim() || pl.title; let coverUrl = (document.getElementById('pl-ed-cover').value || '').trim(); const file = document.getElementById('pl-ed-cover-file').files[0]; if (file) { try { coverUrl = await compressImageToDataUrl(file, 480, 0.8); } catch {} } pl.coverUrl = coverUrl; if (!pl.isAuto) pl.trackIds = [...document.querySelectorAll('.pl-ed-chk:checked')].map(c => Number(c.value)); saveData(); await syncCatalogToGitHub(); closeModal(); openPlaylistPage(idx); }
     async function toggleFollowArtist() { const a = ensureArtist(activeArtistName); a.followed = !a.followed; saveData(); await syncCatalogToGitHub(); renderArtistPage(); }
-    function openConcertModal() { document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(tStr('publish'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Date</label><input id="gig-date" placeholder="15 MAY 2027"></div><div class="form-group"><label>City</label><input id="gig-city" placeholder="Moscow"></div><div class="form-group"><label>Venue</label><input id="gig-venue" placeholder="Arena"></div><button class="btn-cherry" onclick="saveConcert()">${escapeAttr(tStr('relSave'))}</button></div>`; document.getElementById('modal-backdrop').classList.add('open'); }
+    function openConcertModal() { document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('publish'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>Date</label><input id="gig-date" placeholder="15 MAY 2027"></div><div class="form-group"><label>City</label><input id="gig-city" placeholder="Moscow"></div><div class="form-group"><label>Venue</label><input id="gig-venue" placeholder="Arena"></div><button class="btn-cherry" onclick="saveConcert()">${escapeHtml(tStr('relSave'))}</button></div>`; document.getElementById('modal-backdrop').classList.add('open'); }
     async function saveConcert() { const a = ensureArtist(activeArtistName); a.concerts = a.concerts || []; a.concerts.unshift({ date: document.getElementById('gig-date').value.trim() || 'TBA', city: document.getElementById('gig-city').value.trim() || 'City', venue: document.getElementById('gig-venue').value.trim() || 'Venue', status: 'Предстоит' }); saveData(); await syncCatalogToGitHub(); closeModal(); renderArtistPage(); }
     async function toggleConcertStatus(idx) { const a = ensureArtist(activeArtistName), c = a.concerts[idx]; if (!c) return; c.status = c.status === 'Предстоит' ? 'Прошёл' : 'Предстоит'; saveData(); await syncCatalogToGitHub(); renderArtistPage(); }
     function openArtistEditor() {
         const a = ensureArtist(activeArtistName), posOpts = ['center top', 'center 20%', 'center 22%', 'center', 'center 75%', 'center bottom'];
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(tStr('editProfile'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeAttr(tStr('artistNameLbl'))}</label><input id="ed-name" value="${escapeAttr(a.name)}"></div><div class="form-group"><label>Avatar URL</label><input id="ed-avatar" value="${escapeAttr(a.avatarUrl || '')}"><input type="file" id="ed-avatar-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('ed-avatar-file','ed-avatar','ed-avatar-status','artist')">⬆ GitHub</button><span class="upload-status" id="ed-avatar-status"></span></div><select id="ed-avatar-pos">${posOpts.map(p => `<option value="${p}" ${(a.avatarPosition || 'center 20%') === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div><div class="form-group"><label>Banner URL</label><input id="ed-banner" value="${escapeAttr(a.bannerUrl || '')}"><input type="file" id="ed-banner-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('ed-banner-file','ed-banner','ed-banner-status','artist')">⬆ GitHub</button><span class="upload-status" id="ed-banner-status"></span></div><select id="ed-banner-pos">${posOpts.map(p => `<option value="${p}" ${(a.bannerPosition || 'center 22%') === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div><div class="form-group"><label>Badge icon URL</label><input id="ed-badge-icon" value="${escapeAttr(a.badgeIconUrl || '')}"></div><div class="form-group"><label>Listeners</label><input type="number" id="ed-listeners" value="${a.monthlyListeners || 0}"></div><div class="form-group"><label>Bio</label><textarea id="ed-bio" rows="3">${escapeAttr(a.bio || '')}</textarea></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ed-verified" ${a.verified ? 'checked' : ''} style="width:auto"><span>Verified</span></label><button class="btn-cherry" onclick="saveArtistEditor()">${escapeAttr(tStr('relSave'))}</button></div>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('editProfile'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="ed-name" value="${escapeAttr(a.name)}"></div><div class="form-group"><label>Avatar URL</label><input id="ed-avatar" value="${escapeAttr(a.avatarUrl || '')}"><input type="file" id="ed-avatar-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('ed-avatar-file','ed-avatar','ed-avatar-status','artist')">⬆ GitHub</button><span class="upload-status" id="ed-avatar-status"></span></div><select id="ed-avatar-pos">${posOpts.map(p => `<option value="${p}" ${(a.avatarPosition || 'center 20%') === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div><div class="form-group"><label>Banner URL</label><input id="ed-banner" value="${escapeAttr(a.bannerUrl || '')}"><input type="file" id="ed-banner-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('ed-banner-file','ed-banner','ed-banner-status','artist')">⬆ GitHub</button><span class="upload-status" id="ed-banner-status"></span></div><select id="ed-banner-pos">${posOpts.map(p => `<option value="${p}" ${(a.bannerPosition || 'center 22%') === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div><div class="form-group"><label>Badge icon URL</label><input id="ed-badge-icon" value="${escapeAttr(a.badgeIconUrl || '')}"></div><div class="form-group"><label>Listeners</label><input type="number" id="ed-listeners" value="${a.monthlyListeners || 0}"></div><div class="form-group"><label>Bio</label><textarea id="ed-bio" rows="3">${escapeHtml(a.bio || '')}</textarea></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ed-verified" ${a.verified ? 'checked' : ''} style="width:auto"><span>Verified</span></label><button class="btn-cherry" onclick="saveArtistEditor()">${escapeHtml(tStr('relSave'))}</button></div>`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
     async function saveArtistEditor() {
@@ -2025,17 +1420,17 @@
         const t = tracks.find(x => x.id === id); if (!t) return;
         const cov = getCover(t), hasAudio = Boolean(sessionLocalAudio[t.id] || t.audioUrl), relKey = `${t.artist}__${(t.album || 'Single').trim()}`;
         document.getElementById('track-edit-top-btn').onclick = () => openTrackEditor(t.id);
-        document.getElementById('track-page-content').innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}">${cov ? '' : '🍷'}</div><div style="min-width:0;flex:1"><div style="font-family:var(--serif);font-size:24px;font-weight:700">${escapeAttr(t.title)}</div><div class="listeners-meta">${renderTrackArtistsHtml(t)} • <span class="artist-link" onclick="openReleasePage('${escapeAttr(relKey)}','track')">${escapeAttr(t.album)}</span></div><div class="listeners-meta">${t.streams.toLocaleString()} ${escapeAttr(tStr('relStreams'))} • ${escapeAttr(localizeReleaseType(t.releaseType))} • ${t.year || 2026}</div></div></div><div class="release-actions-row" style="margin-top:0"><button class="play-circle-lg" style="width:auto;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700" onclick="playTrack(${t.id})">${escapeAttr(tStr('trackPlayBtn'))}</button><button class="follow-btn" onclick="openAddToPlaylistModal(${t.id})">${escapeAttr(tStr('trackAddPl'))}</button><button class="follow-btn" onclick="triggerLocalFileForTrack(${t.id})">${escapeAttr(tStr('trackLocal'))}</button></div></div><div class="note-card"><div class="note-title">${escapeAttr(tStr('lyricsLbl'))}</div><p style="font-size:14px;white-space:pre-line;color:var(--text-dark)">${escapeAttr(t.lyrics || tStr('trackNoLyrics'))}</p>${!hasAudio ? `<div style="margin-top:10px;font-size:12px;color:var(--text-muted)">${escapeAttr(tStr('trackNoAudioBadge'))}</div>` : ''}</div>`;
+        document.getElementById('track-page-content').innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}">${cov ? '' : '🍷'}</div><div style="min-width:0;flex:1"><div style="font-family:var(--serif);font-size:24px;font-weight:700">${escapeHtml(t.title)}</div><div class="listeners-meta">${renderTrackArtistsHtml(t)} • <span class="artist-link" onclick="openReleasePage(${escapeAttr(jsStringLiteral(relKey))},'track')">${escapeHtml(t.album)}</span></div><div class="listeners-meta">${t.streams.toLocaleString()} ${escapeHtml(tStr('relStreams'))} • ${escapeHtml(localizeReleaseType(t.releaseType))} • ${t.year || 2026}</div></div></div><div class="release-actions-row" style="margin-top:0"><button class="play-circle-lg" style="width:auto;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700" onclick="playTrack(${t.id})">${escapeHtml(tStr('trackPlayBtn'))}</button><button class="follow-btn" onclick="openAddToPlaylistModal(${t.id})">${escapeHtml(tStr('trackAddPl'))}</button><button class="follow-btn" onclick="triggerLocalFileForTrack(${t.id})">${escapeHtml(tStr('trackLocal'))}</button></div></div><div class="note-card"><div class="note-title">${escapeHtml(tStr('lyricsLbl'))}</div><p style="font-size:14px;white-space:pre-line;color:var(--text-dark)">${escapeHtml(t.lyrics || tStr('trackNoLyrics'))}</p>${!hasAudio ? `<div style="margin-top:10px;font-size:12px;color:var(--text-muted)">${escapeHtml(tStr('trackNoAudioBadge'))}</div>` : ''}</div>`;
         showView('track');
     }
     function openCurrentTrackPage() { if (currentTrack) openTrackPage(currentTrack.id); }
     function triggerLocalFileForTrack(id) { pendingLocalTrackId = id; document.getElementById('quick-local-picker').click(); }
-    document.getElementById('quick-local-picker').addEventListener('change', e => { const f = e.target.files[0]; if (!f || !pendingLocalTrackId) return; sessionLocalAudio[pendingLocalTrackId] = URL.createObjectURL(f); playTrack(pendingLocalTrackId); e.target.value = ''; });
+    document.getElementById('quick-local-picker').addEventListener('change', e => { const f = e.target.files[0]; if (!f || !pendingLocalTrackId) return; setSessionLocalAudio(pendingLocalTrackId, f); playTrack(pendingLocalTrackId); e.target.value = ''; });
 
     async function addNewTrack() {
         const title = document.getElementById('new-title').value.trim(), artist = document.getElementById('new-artist').value.trim(); if (!title || !artist) return alert('Title & artist required.');
         const album = document.getElementById('new-album').value.trim() || 'Single', releaseType = document.getElementById('new-release-type').value, year = parseInt(document.getElementById('new-year').value, 10) || 2026;
-        const id = Date.now(), audioUrl = normalizeAudioPath(document.getElementById('new-audio').value), localAudio = document.getElementById('new-local-audio').files[0]; if (localAudio) sessionLocalAudio[id] = URL.createObjectURL(localAudio);
+        const id = Date.now(), audioUrl = normalizeAudioPath(document.getElementById('new-audio').value), localAudio = document.getElementById('new-local-audio').files[0]; if (localAudio) setSessionLocalAudio(id, localAudio);
         let coverUrl = document.getElementById('new-cover').value.trim(); const localCover = document.getElementById('new-local-cover').files[0];
         if (localCover) { try { coverUrl = await compressImageToDataUrl(localCover, 720, 0.78); sessionLocalCover[id] = coverUrl; } catch { sessionLocalCover[id] = URL.createObjectURL(localCover); } }
         const streams = parseInt(document.getElementById('new-streams').value, 10) || 0, lyrics = document.getElementById('new-lyrics').value.trim(), featuredArtists = [...collabState.newTrack];
@@ -2056,7 +1451,7 @@
     function openQueueModal() {
         const ids = activeQueueIds.length ? activeQueueIds : [...tracks].sort((a, b) => b.streams - a.streams).map(t => t.id);
         const items = ids.map(id => tracks.find(t => t.id === id)).filter(Boolean);
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><strong style="font-family:var(--serif);font-size:18px">${escapeAttr(tStr('queueTitle'))}</strong><div class="track-sub">${escapeAttr(tStr('queueSource'))}: ${escapeAttr(activeQueueLabel || tStr('topChart'))}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>${items.length ? items.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}" style="margin-bottom:8px"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="closeModal();playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(activeQueueLabel))})"><div class="track-title">${escapeAttr(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div>${currentTrack && currentTrack.id === t.id ? `<span class="peak-pill">${escapeAttr(tStr('playingBadge'))}</span>` : ''}</div>`).join('') : `<p style="color:var(--text-muted)">${escapeAttr(tStr('queueEmpty'))}</p>`}`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('queueTitle'))}</strong><div class="track-sub">${escapeHtml(tStr('queueSource'))}: ${escapeHtml(activeQueueLabel || tStr('topChart'))}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>${items.length ? items.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}" style="margin-bottom:8px"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="closeModal();playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(activeQueueLabel))})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div>${currentTrack && currentTrack.id === t.id ? `<span class="peak-pill">${escapeHtml(tStr('playingBadge'))}</span>` : ''}</div>`).join('') : `<p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p>`}`;
         document.getElementById('modal-backdrop').classList.add('open');
     }
 
