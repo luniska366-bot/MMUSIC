@@ -1,6 +1,6 @@
 {
-  "version": "0.8.3",
-  "lang": "en",
+  "version": "0.8.4",
+  "lang": "ru",
   "glassMode": "on",
   "tracks": [
     {
@@ -265,7 +265,7 @@
       "year": 2024,
       "audioUrl": "assets/audio/1797884827467-magnetic.mp3",
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
-      "streams": 19243156541,
+      "streams": 19243156542,
       "lyrics": "",
       "peakRank": 2,
       "releaseOrder": 1
@@ -648,6 +648,15 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797884841921,
+      "title": "Magnetic",
+      "artist": "ILLIT",
+      "featuredArtists": [],
+      "album": "SUPER REAL ME",
+      "coverUrl": "assets/covers/1797884718635-118816.jpg",
+      "playedAt": "Dec 22, 05:26 PM"
+    },
     {
       "trackId": 1797949307120,
       "title": "My world",
