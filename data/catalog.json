@@ -473,33 +473,33 @@
     },
     {
       "name": "Rana Tana",
-      "avatarUrl": "",
-      "bannerUrl": "",
+      "avatarUrl": "assets/artists/1797948893511-118826.jpg",
+      "bannerUrl": "assets/artists/1797948990310-118813.jpg",
       "badgeIconUrl": "",
       "verified": true,
       "bio": "Исполнитель платформы MMusic.",
-      "monthlyListeners": 0,
-      "followers": 0,
+      "monthlyListeners": 35614237,
+      "followers": 4567189,
       "followed": false,
       "playlists": [
         {
           "id": "this-is",
           "title": "This Is Rana Tana",
           "desc": "Главные треки Rana Tana.",
-          "coverUrl": "",
+          "coverUrl": "assets/artists/1797948893511-118826.jpg",
           "isAuto": true
         },
         {
           "id": "radio",
           "title": "Rana Tana Radio",
           "desc": "Автоподбор по звучанию.",
-          "coverUrl": "",
+          "coverUrl": "assets/artists/1797948893511-118826.jpg",
           "isAuto": true
         }
       ],
       "concerts": [],
       "avatarPosition": "center 20%",
-      "bannerPosition": "center 22%"
+      "bannerPosition": "center 20%"
     },
     {
       "name": "Sara Yah",
