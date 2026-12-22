@@ -473,7 +473,14 @@
           "isAuto": true
         }
       ],
-      "stories": [],
+      "stories": [
+        {
+          "id": 1797956610847,
+          "text": "Hiii guys",
+          "imageUrl": "assets/covers/youseemsad.jpg",
+          "createdAt": "12/22/2026"
+        }
+      ],
       "similar": [],
       "concerts": [],
       "badgeIconUrl": "",
