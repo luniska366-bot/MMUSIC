@@ -265,9 +265,9 @@
       "year": 2024,
       "audioUrl": "assets/audio/1797884827467-magnetic.mp3",
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
-      "streams": 122456184,
+      "streams": 19243156541,
       "lyrics": "",
-      "peakRank": 3
+      "peakRank": 2
     },
     {
       "id": 1797886157148,
@@ -367,9 +367,24 @@
       "releaseOrder": 0,
       "audioUrl": "assets/audio/1797949244802-my-world.mp3",
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
-      "streams": 192414513,
+      "streams": 1924145124,
       "lyrics": "",
-      "peakRank": 4
+      "peakRank": 3
+    },
+    {
+      "id": 1797949406299,
+      "title": "Midnight Fiction",
+      "artist": "ILLIT",
+      "featuredArtists": [],
+      "album": "SUPER REAL ME",
+      "releaseType": "Мини-альбом",
+      "year": 2024,
+      "releaseOrder": 1,
+      "audioUrl": "assets/audio/1797949380551-midnight-fiction.mp3",
+      "coverUrl": "assets/covers/1797884718635-118816.jpg",
+      "streams": 1238156488,
+      "lyrics": "",
+      "peakRank": 5
     }
   ],
   "artists": [
@@ -617,6 +632,15 @@
     "savedPlaylists": []
   },
   "history": [
+    {
+      "trackId": 1797949307120,
+      "title": "My world",
+      "artist": "ILLIT",
+      "featuredArtists": [],
+      "album": "SUPER REAL ME",
+      "coverUrl": "assets/covers/1797884718635-118816.jpg",
+      "playedAt": "Dec 22, 05:22 PM"
+    },
     {
       "trackId": 1797884841921,
       "title": "Magnetic",
