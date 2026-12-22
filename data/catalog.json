@@ -1,6 +1,6 @@
 {
-  "version": "0.8.5",
-  "lang": "ru",
+  "version": "0.8.6",
+  "lang": "en",
   "glassMode": "on",
   "tracks": [
     {
@@ -207,7 +207,7 @@
       "releaseOrder": 9,
       "audioUrl": "assets/audio/1797885906074-olivia-rodrigo---favorite-crime.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 10000131,
+      "streams": 1000113124,
       "lyrics": "",
       "peakRank": 12
     },
@@ -222,7 +222,7 @@
       "releaseOrder": 10,
       "audioUrl": "assets/audio/1797885931744-olivia-rodrigo---hope-ur-ok.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 44521346,
+      "streams": 8941234156,
       "lyrics": "",
       "peakRank": 6
     },
@@ -439,7 +439,8 @@
       "similar": [],
       "avatarPosition": "center 20%",
       "bannerPosition": "center 22%",
-      "concerts": []
+      "concerts": [],
+      "followersCount": 3320493
     },
     {
       "name": "Olivia Rodrigo",
@@ -477,7 +478,8 @@
       "concerts": [],
       "badgeIconUrl": "",
       "avatarPosition": "center 20%",
-      "bannerPosition": "center 20%"
+      "bannerPosition": "center 20%",
+      "followersCount": 323450878
     },
     {
       "name": "Tate Mcrae",
@@ -515,7 +517,8 @@
       "concerts": [],
       "badgeIconUrl": "",
       "avatarPosition": "center 20%",
-      "bannerPosition": "center 22%"
+      "bannerPosition": "center 22%",
+      "followersCount": 4360244
     },
     {
       "name": "Rana Tana",
@@ -545,7 +548,9 @@
       ],
       "concerts": [],
       "avatarPosition": "center 20%",
-      "bannerPosition": "center 20%"
+      "bannerPosition": "center 20%",
+      "followersCount": 12464983,
+      "stories": []
     },
     {
       "name": "Sara Yah",
@@ -575,7 +580,9 @@
       ],
       "concerts": [],
       "avatarPosition": "center 20%",
-      "bannerPosition": "center 22%"
+      "bannerPosition": "center 22%",
+      "followersCount": 120,
+      "stories": []
     },
     {
       "name": "ILLIT",
@@ -605,7 +612,9 @@
           "isAuto": true
         }
       ],
-      "concerts": []
+      "concerts": [],
+      "followersCount": 159650878,
+      "stories": []
     },
     {
       "name": "Queenteer",
@@ -635,7 +644,9 @@
           "isAuto": true
         }
       ],
-      "concerts": []
+      "concerts": [],
+      "followersCount": 120,
+      "stories": []
     }
   ],
   "library": {
