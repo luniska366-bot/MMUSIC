@@ -267,7 +267,8 @@
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
       "streams": 19243156541,
       "lyrics": "",
-      "peakRank": 2
+      "peakRank": 2,
+      "releaseOrder": 1
     },
     {
       "id": 1797886157148,
@@ -379,12 +380,27 @@
       "album": "SUPER REAL ME",
       "releaseType": "Мини-альбом",
       "year": 2024,
-      "releaseOrder": 1,
+      "releaseOrder": 2,
       "audioUrl": "assets/audio/1797949380551-midnight-fiction.mp3",
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
       "streams": 1238156488,
       "lyrics": "",
       "peakRank": 5
+    },
+    {
+      "id": 1797949474599,
+      "title": "Lucky Girl Syndrome",
+      "artist": "ILLIT",
+      "featuredArtists": [],
+      "album": "SUPER REAL ME",
+      "releaseType": "Мини-альбом",
+      "year": 2024,
+      "releaseOrder": 3,
+      "audioUrl": "assets/audio/1797949465119-lucky-girl-syndrome.mp3",
+      "coverUrl": "assets/covers/1797884718635-118816.jpg",
+      "streams": 2345146789,
+      "lyrics": "",
+      "peakRank": 4
     }
   ],
   "artists": [
