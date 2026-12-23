@@ -1,8 +1,9 @@
 {
-  "version": "0.8.9",
+  "version": "0.8.10",
+  "updatedAt": "2026-12-23T16:10:38.208Z",
   "lang": "ru",
   "glassMode": "on",
-  "cherryAccents": "off",
+  "cherryAccents": "on",
   "tracks": [
     {
       "id": 1797638433845,
@@ -791,6 +792,13 @@
       ],
       "stories": [
         {
+          "id": 1798042238103,
+          "text": "Drop deadddd",
+          "mediaType": "video",
+          "mediaUrl": "assets/stories/1798042227914-117447.mp4",
+          "createdAt": "23.12.2026"
+        },
+        {
           "id": 1797959232930,
           "text": "Droop deeead",
           "mediaType": "video",
@@ -801,7 +809,8 @@
           "id": 1797956610847,
           "text": "Hiii guys",
           "imageUrl": "assets/covers/youseemsad.jpg",
-          "createdAt": "12/22/2026"
+          "createdAt": "12/22/2026",
+          "mediaUrl": "assets/covers/youseemsad.jpg"
         }
       ],
       "similar": [],
