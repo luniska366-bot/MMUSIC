@@ -1084,10 +1084,31 @@
             return repoPath;
         } catch (e) { if (statusEl) statusEl.textContent = 'Error'; alert(`GitHub upload failed: ${e.message}`); return ''; }
     }
+    // Картинки, выбранные с телефона, сохраняем отдельными файлами, а не текстом внутри каталога.
+    async function moveInlineImagesToRepo(node, done) {
+        if (!node || typeof node !== 'object') return;
+        for (const k of Object.keys(node)) {
+            const v = node[k];
+            if (typeof v === 'string' && v.startsWith('data:image/')) {
+                if (!done.has(v)) {
+                    const parsed = dataUrlToBytes(v); if (!parsed) continue;
+                    const digest = await crypto.subtle.digest('SHA-256', parsed.bytes);
+                    const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+                    const path = `assets/covers/img-${hex}${parsed.ext}`;
+                    await githubPutFile(path, bytesToBase64(parsed.bytes), `MMusic v${APP_VERSION}: upload ${path}`);
+                    done.set(v, path);
+                }
+                node[k] = done.get(v);
+            } else await moveInlineImagesToRepo(v, done);
+        }
+    }
     async function syncCatalogToGitHub() {
         if (!ghConfig.syncCatalog || !ghConfig.owner || !ghConfig.repo || !ghConfig.token) return;
         try {
             syncPeakRanks();
+            const done = new Map();
+            for (const part of [tracks, artists, historyLog, customPlaylists, promos, uiPrefs]) await moveInlineImagesToRepo(part, done);
+            if (done.size) saveData();
             const payload = JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2);
             await githubPutFile('data/catalog.json', bytesToBase64(new TextEncoder().encode(payload)), `MMusic v${APP_VERSION}: sync data/catalog.json`);
         } catch {}
@@ -1303,9 +1324,39 @@
         if (SUPPORTED_LANGS.includes(data.lang)) applyLanguage(data.lang);
         saveData(); applyHeaderLogo(); applyCelebrateUi(); updateHistoryBadge(); goHome();
     }
+    const KEY_BASE = 'mmusic_catalog_base_v1';
+    function hashText(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; return h.toString(36); }
+    function catalogBase(data) {
+        const map = (list, key) => Object.fromEntries((list || []).map(x => [key(x), hashText(JSON.stringify(x))]));
+        return { tracks: map(data.tracks, x => String(x.id)), artists: map(data.artists, x => x.name), playlists: map(data.customPlaylists, x => String(x.id)), promos: hashText(JSON.stringify(data.promos || {})), ui: hashText(JSON.stringify(data.ui || {})) };
+    }
+    // Берём из репозитория только то, что там изменилось; локальные добавления и правки остаются.
+    function mergeList(local, remote, key, base, keepLocal) {
+        const result = new Map(local.map(x => [key(x), x])), remoteKeys = new Set();
+        (remote || []).forEach(r => {
+            const k = key(r); remoteKeys.add(k);
+            const changed = base ? base[k] !== hashText(JSON.stringify(r)) : !(keepLocal && result.has(k));
+            if (changed) result.set(k, result.has(k) && 'followed' in result.get(k) ? { ...r, followed: result.get(k).followed } : r);
+        });
+        if (base) Object.keys(base).forEach(k => { if (!remoteKeys.has(k)) result.delete(k); });
+        return [...result.values()];
+    }
     async function hydrateFromRepoCatalog() {
-        if (tracks.length || artists.length) return;
-        try { const res = await fetch('data/catalog.json', { cache: 'no-store' }); if (!res.ok) return; applyImportedCatalog(await res.json()); } catch {}
+        try {
+            const res = await fetch('data/catalog.json', { cache: 'no-store' }); if (!res.ok) return;
+            const data = await res.json(), next = catalogBase(data), base = safeJsonParse(localStorage.getItem(KEY_BASE), null);
+            if (!tracks.length && !artists.length) applyImportedCatalog(data);
+            else {
+                const owner = Boolean(ghConfig.token);
+                tracks = mergeList(tracks, data.tracks, x => String(x.id), base && base.tracks, owner).map(t => normalizeTrackReleases({ ...t, audioUrl: normalizeAudioPath(t.audioUrl) }));
+                artists = sanitizeArtistsList(mergeList(artists, data.artists, x => x.name, base && base.artists, owner));
+                customPlaylists = mergeList(customPlaylists, data.customPlaylists, x => String(x.id), base && base.playlists, owner);
+                if (base ? base.promos !== next.promos : !owner) promos = data.promos || {};
+                if (base ? base.ui !== next.ui : !owner) uiPrefs = { ...uiPrefs, ...(data.ui || {}) };
+                saveData(); applyHeaderLogo(); applyLanguage(currentLang);
+            }
+            localStorage.setItem(KEY_BASE, JSON.stringify(next));
+        } catch (e) { console.warn('MMusic: catalog update failed', e); }
     }
     document.getElementById('import-json-input').addEventListener('change', async e => {
         const file = e.target.files[0]; if (!file) return;
