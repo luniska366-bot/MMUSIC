@@ -1,5 +1,5 @@
 {
-  "version": "0.9",
+  "version": "0.8.10",
   "lang": "ru",
   "glassMode": "on",
   "cherryAccents": "on",
@@ -857,9 +857,16 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 46789125421,
+      "streams": 46878249957,
       "lyrics": "",
-      "peakRank": 1
+      "peakRank": 1,
+      "plays": [
+        {
+          "d": "2026-12-28",
+          "p": "d",
+          "n": 89124536
+        }
+      ]
     },
     {
       "id": 1798054534654,
