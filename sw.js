@@ -1,4 +1,4 @@
-const CACHE = 'mmusic-v1';
+const CACHE = 'mmusic-v0.8.10';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon.png', 'assets/logo-header.jpg', 'data/catalog.json'];
 
 self.addEventListener('install', e => {

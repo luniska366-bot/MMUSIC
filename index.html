@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>MMusic v0.8.9</title>
+    <title>MMusic v0.8.10</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
     <style>
@@ -65,7 +65,7 @@
         body[data-glass="off"][data-theme="light"] { --bg-card: #FFFFFF; --bg-card-strong: #FFFFFF; --bg-latte: #F3ECE6; --border-soft: rgba(93, 9, 20, 0.16); --page-bg: #FBF9F7; }
         body[data-glass="off"][data-theme="dark"] { --bg-card: #210C10; --bg-card-strong: #2A1015; --bg-latte: #1D0B0E; --border-soft: rgba(232, 216, 196, 0.18); --page-bg: #120608; }
 
-        /* Cherry accents toggle (v0.8.9) */
+        /* Cherry accents toggle (v0.8.10) */
         body[data-cherry="off"][data-theme="light"] {
             --cherry-soft: rgba(65, 52, 54, 0.08);
             --page-bg:
@@ -283,6 +283,8 @@
         body[data-cherry="off"] .btn-cherry { background: linear-gradient(135deg, rgba(58, 46, 48, 0.94), rgba(28, 22, 24, 0.98)); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
         .lang-switch { display: flex; flex-wrap: wrap; gap: 8px; }
         .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card-strong); color: var(--text-dark); font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--glass-shine); }
+        .drag-handle { padding: 8px 6px; font-size: 18px; color: var(--text-muted); cursor: grab; touch-action: none; flex-shrink: 0; }
+        .track-item.dragging { outline: 2px solid var(--cherry-rich); }
         .lang-btn.active { background: var(--cherry-rich); color: #FFF8F5; border-color: rgba(255,255,255,0.45); }
         body[data-cherry="off"] .lang-btn.active { background: var(--text-dark); color: var(--bg-card-solid); }
         .note-card { background: var(--bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--border-soft); border-radius: 22px; padding: 16px; margin-bottom: 10px; box-shadow: var(--glass-shine); }
@@ -305,7 +307,7 @@
         .ctrl-mini-btn.active { color: #FFF8F5; background: rgba(255,248,245,0.24); }
         .play-btn { width: 38px; height: 38px; border-radius: 50%; background: #FFF8F5; color: var(--cherry-deep); border: none; font-size: 15px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
 
-        /* Fullscreen Now Playing (v0.8.9 dynamic cover palette) */
+        /* Fullscreen Now Playing (v0.8.10 dynamic cover palette) */
         .now-playing-sheet {
             --np-color-1: #9b1124;
             --np-color-2: #5D0914;
@@ -352,7 +354,7 @@
         .dock-item.active { color: var(--text-dark); font-weight: 800; }
         .dock-plus-btn { width: 46px; height: 34px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.4); background: linear-gradient(90deg, var(--cherry-deep) 0%, var(--cherry-rich) 50%, var(--cherry-coffee) 100%); color: #FFF8F5; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; box-shadow: 0 6px 16px rgba(93, 9, 20, 0.34); cursor: pointer; justify-self: center; }
         body[data-cherry="off"] .dock-plus-btn { background: linear-gradient(90deg, #2d2426 0%, #46383b 50%, #2d2426 100%); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24); }
-        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 3, 6, 0.55); backdrop-filter: blur(10px); z-index: 300; align-items: center; justify-content: center; padding: 18px; }
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 3, 6, 0.55); backdrop-filter: blur(10px); z-index: 430; align-items: center; justify-content: center; padding: 18px; }
         .modal-backdrop.open { display: flex; }
         .modal-sheet { background: var(--bg-card-solid); color: var(--text-dark); border-radius: 26px; padding: 20px; max-width: 480px; width: 100%; max-height: 85vh; overflow-y: auto; border: 1px solid var(--border-soft); }
         body[data-glass="on"] .modal-sheet { background: var(--bg-card-strong); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shine); }
@@ -366,7 +368,7 @@
         <img id="splash-logo-img" src="assets/logo-header.jpg" alt="" class="mmusic-splash-img" onerror="this.style.display='none'">
         <div class="mmusic-splash-title" id="mmusic-splash-title"></div>
     </div>
-    <div class="mmusic-splash-sub">🍒 v0.8.9 • 24 langs</div>
+    <div class="mmusic-splash-sub">🍒 v0.8.10 • 26 langs</div>
     <div class="mmusic-splash-bar"><span></span></div>
 </div>
 
@@ -400,7 +402,7 @@
     </div>
     <div class="drawer-section-label" data-i18n="sections">Разделы</div>
     <div class="drawer-nav">
-        <button class="drawer-item" onclick="openDrawerView('inbox')"><span data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.8.9</span></button>
+        <button class="drawer-item" onclick="openDrawerView('inbox')"><span data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.8.10</span></button>
         <button class="drawer-item" onclick="openDrawerView('notifications')"><span data-i18n="notifications">Уведомления</span><span class="drawer-pill">4</span></button>
         <button class="drawer-item" onclick="openDrawerView('history')"><span data-i18n="history">История прослушиваний</span><span class="drawer-pill" id="drawer-history-count">0</span></button>
         <button class="drawer-item" onclick="openDrawerView('charts')"><span data-i18n="charts">Чарты и тренды</span></button>
@@ -413,7 +415,7 @@
         <button class="drawer-item danger" onclick="closeDrawer();clearAllCache()"><span data-i18n="clearCache">Очистить кэш</span></button>
     </div>
     <div class="drawer-footer">
-        <div class="drawer-version">MMusic v0.8.9</div>
+        <div class="drawer-version">MMusic v0.8.10</div>
         <div class="drawer-version-sub" data-i18n="versionSub">Media Session уведомления с метаданными трека, динамический градиент обложки в Now Playing и отключение вишнёвых акцентов.</div>
     </div>
 </aside>
@@ -453,9 +455,9 @@
     </div>
 
     <div id="view-inbox" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="inbox">Входящие</h2><span class="section-sub">v0.8.9</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="inbox">Входящие</h2><span class="section-sub">v0.8.10</span></div>
         <div class="note-card">
-            <div class="note-title">MMusic v0.8.9</div>
+            <div class="note-title">MMusic v0.8.10</div>
             <ul class="note-list">
                 <li data-i18n="inboxFix1"><strong>Media Session:</strong> в уведомлении ОС теперь отображаются название трека, артист, релиз и обложка.</li>
                 <li data-i18n="inboxFix2"><strong>Цвета обложки:</strong> градиент полноэкранного плеера Now Playing подстраивается под палитру обложки.</li>
@@ -466,14 +468,14 @@
 
     <div id="view-notifications" class="page-view">
         <div class="section-header"><h2 class="editorial-heading" data-i18n="notifications">Уведомления</h2><span class="section-sub" data-i18n="feed">Лента</span></div>
-        <div class="note-card"><div class="note-title" data-i18n="notif1Title">Обновление v0.8.9</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif1Body">Метаданные трека в системном уведомлении, градиент по обложке и настройка акцентов.</p></div>
+        <div class="note-card"><div class="note-title" data-i18n="notif1Title">Обновление v0.8.10</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif1Body">Метаданные трека в системном уведомлении, градиент по обложке и настройка акцентов.</p></div>
         <div class="note-card"><div class="note-title" data-i18n="notif2Title">Греческий и норвежский</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif2Body">Добавлены EL и NB, настройки переводятся на все языки.</p></div>
         <div class="note-card"><div class="note-title" data-i18n="notif3Title">Лайки и медиатека</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif3Body">Кнопка лайка снова корректно добавляет новые треки в медиатеку.</p></div>
         <div class="note-card"><div class="note-title" data-i18n="notif4Title">Анимация публикации</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif4Body">Сердечки, вишенки и нотки при добавлении трека можно отключить в настройках.</p></div>
     </div>
 
     <div id="view-settings" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="settings">Настройки</h2><span class="section-sub">v0.8.9</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="settings">Настройки</h2><span class="section-sub">v0.8.10</span></div>
         <div class="form-card" style="margin-bottom:12px">
             <div class="setting-row">
                 <div><div style="font-weight:700;font-size:15px" data-i18n="themeTitle">Тема оформления</div><div style="font-size:12px;color:var(--text-muted)" id="theme-status-label">Светлая тема</div></div>
@@ -518,6 +520,8 @@
                     <button type="button" class="lang-btn" data-lang="bg" onclick="setLanguage('bg')">🇧🇬 Български</button>
                     <button type="button" class="lang-btn" data-lang="hu" onclick="setLanguage('hu')">🇭🇺 Magyar</button>
                     <button type="button" class="lang-btn" data-lang="et" onclick="setLanguage('et')">🇪🇪 Eesti</button>
+                    <button type="button" class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">🇨🇳 中文</button>
+                    <button type="button" class="lang-btn" data-lang="fi" onclick="setLanguage('fi')">🇫🇮 Suomi</button>
                 </div>
             </div>
         </div>
@@ -551,7 +555,7 @@
     </div>
 
     <div id="view-charts" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="charts">Чарты и тренды</h2><span class="section-sub">v0.8.9</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="charts">Чарты и тренды</h2><span class="section-sub">v0.8.10</span></div>
         <div class="chips-row">
             <button class="chip-btn active" id="chart-filter-all" onclick="setChartFilter('all')" data-i18n="allTracks">Все треки</button>
             <button class="chip-btn" id="chart-filter-ost" onclick="setChartFilter('ost')" data-i18n="ostFilter">OST / Саундтреки</button>
@@ -670,7 +674,7 @@
             <div class="player-cover-mini" id="player-cover">🍷</div>
             <div class="track-info">
                 <div class="track-title" id="player-title">Выберите композицию</div>
-                <div class="track-sub" id="player-artist">MMusic v0.8.9</div>
+                <div class="track-sub" id="player-artist">MMusic v0.8.10</div>
             </div>
         </div>
         <div class="player-btns">
@@ -697,7 +701,7 @@
         <div class="np-top">
             <button class="np-chevron" onclick="closeNowPlaying()" aria-label="Minimize">⌄</button>
             <div class="np-source">
-                <div class="np-source-lbl">Источник</div>
+                <div class="np-source-lbl" data-i18n="sourceWord">Источник</div>
                 <div class="np-source-val" id="np-source-val">Top Chart</div>
             </div>
             <button class="np-chevron" id="np-lyrics-toggle" onclick="toggleNowPlayingLyrics()" aria-label="Lyrics">♪</button>
@@ -712,7 +716,7 @@
             <div class="np-meta-row">
                 <div style="min-width:0;flex:1">
                     <div class="np-title" id="np-title">Выберите композицию</div>
-                    <div class="np-artist" id="np-artist">MMusic v0.8.9</div>
+                    <div class="np-artist" id="np-artist">MMusic v0.8.10</div>
                 </div>
                 <button class="np-ctrl-btn" id="np-like-btn" onclick="toggleLikeCurrentTrack()" aria-label="Like">♥</button>
             </div>
@@ -736,10 +740,11 @@
             </div>
 
             <div class="np-bottom-actions">
-                <button class="np-action-chip" onclick="openCurrentTrackFromPlayer()">Подробнее</button>
-                <button class="np-action-chip" onclick="openCurrentArtistFromPlayer()">Артист</button>
-                <button class="np-action-chip" onclick="addCurrentTrackToPlaylist()">+ Плейлист</button>
-                <button class="np-action-chip" onclick="openQueueModal()">Очередь</button>
+                <button class="np-action-chip" onclick="openCurrentTrackFromPlayer()" data-i18n="moreDetailsLbl">Подробнее</button>
+                <button class="np-action-chip" onclick="openCurrentArtistFromPlayer()" data-i18n="artistWord">Артист</button>
+                <button class="np-action-chip" onclick="addCurrentTrackToPlaylist()" data-i18n="trackAddPl">+ Плейлист</button>
+                <button class="np-action-chip" onclick="openQueueModal()" data-i18n="queueTitle">Очередь</button>
+                <button class="np-action-chip" id="np-sleep-btn" onclick="openSleepModal()">⏾</button>
             </div>
         </div>
     </div>
@@ -756,7 +761,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '0.8.9';
+    const APP_VERSION = '0.8.10';
     const KEY_TRACKS = 'mmusic_tracks';
     const KEY_ARTISTS = 'mmusic_artists';
     const KEY_LIBRARY = 'mmusic_library_v1';
@@ -769,18 +774,19 @@
     const KEY_UI = 'mmusic_ui_v1';
     const KEY_PROMOS = 'mmusic_promos_v1';
     const KEY_GH = 'mmusic_github_cfg_v1';
-    const SUPPORTED_LANGS = ['ru', 'en', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ro', 'sv', 'nb', 'el', 'uk', 'ko', 'ja', 'nl', 'tr', 'kk', 'fil', 'th', 'bg', 'hu', 'et'];
+    const SUPPORTED_LANGS = ['ru', 'en', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ro', 'sv', 'nb', 'el', 'uk', 'ko', 'ja', 'nl', 'tr', 'kk', 'fil', 'th', 'bg', 'hu', 'et', 'zh', 'fi'];
 
     function escapeHtml(s = '') { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
     function escapeAttr(s = '') { return escapeHtml(s); }
     function safeJsonParse(raw, fallback) { if (!raw) return fallback; try { return JSON.parse(raw); } catch { return fallback; } }
 
     const RU_BASE = {
+        sleepTimer: 'Таймер сна', sleepOff: 'Выключить таймер', sleepEnd: 'До конца трека', minutesShort: 'мин', artistWord: 'Артист', sourceWord: 'Источник',
         drawerTitle: 'Меню MMusic', drawerSub: 'Разделы и каталог', sections: 'Разделы',
         inbox: 'Входящие', notifications: 'Уведомления', history: 'История прослушиваний',
         charts: 'Чарты и тренды', chartsShort: 'Чарты', settings: 'Настройки',
         catalogBackup: 'Каталог и бэкап', importJson: 'Импорт JSON', exportJson: 'Экспорт catalog.json',
-        clearCache: 'Очистить кэш', versionSub: 'Media Session уведомления с метаданными трека, динамический градиент обложки в Now Playing и отключение вишнёвых акцентов.',
+        clearCache: 'Очистить кэш', versionSub: 'Таймер сна, перетаскивание треков в очереди, китайский и финский языки.',
         searchPlaceholder: 'Поиск треков, альбомов, OST и артистов...', reset: 'Сброс',
         vinylShelf: 'Виниловая полка', popular: 'Популярное', topChart: 'Топ-чарт',
         byStreams: 'По прослушиваниям', artists: 'Артисты', profiles: 'Профили',
@@ -802,10 +808,10 @@
         publishRelease: 'Опубликовать релиз', home: 'Главная', pickTrack: 'Выберите композицию', feed: 'Лента',
         followersLbl: 'Подписчики', listenersLbl: 'Слушатели', exactListenersLbl: 'Точные слушатели',
         storiesLbl: 'Истории', concertsLbl: 'Концерты', moreDetailsLbl: 'Подробнее',
-        inboxFix1: '<strong>Media Session:</strong> в уведомлении ОС теперь отображаются название трека, артист, релиз и обложка.',
-        inboxFix2: '<strong>Цвета обложки:</strong> градиент полноэкранного плеера Now Playing подстраивается под палитру обложки.',
-        inboxFix3: '<strong>Вишнёвые вкрапления:</strong> в настройках добавлено отключение вишнёвых акцентов интерфейса.',
-        notif1Title: 'Обновление v0.8.9', notif1Body: 'Метаданные трека в системном уведомлении, градиент по обложке и настройка акцентов.',
+        inboxFix1: '<strong>Таймер сна:</strong> кнопка на экране плеера.',
+        inboxFix2: '<strong>Очередь:</strong> треки можно перетаскивать за значок ☰.',
+        inboxFix3: '<strong>Языки:</strong> добавлены китайский и финский.',
+        notif1Title: 'Обновление v0.8.10', notif1Body: 'Таймер сна, изменение порядка очереди, китайский и финский языки.',
         notif2Title: 'Греческий и норвежский', notif2Body: 'Добавлены EL и NB, настройки переводятся на все языки.',
         notif3Title: 'Лайки и медиатека', notif3Body: 'Кнопка лайка снова корректно добавляет новые треки в медиатеку.',
         notif4Title: 'Анимация публикации', notif4Body: 'Сердечки, вишенки и нотки при добавлении трека можно отключить в настройках.',
@@ -836,11 +842,12 @@
     };
 
     const EN_BASE = {
+        sleepTimer: 'Sleep timer', sleepOff: 'Turn timer off', sleepEnd: 'End of track', minutesShort: 'min', artistWord: 'Artist', sourceWord: 'Source',
         drawerTitle: 'MMusic Menu', drawerSub: 'Sections & catalog', sections: 'Sections',
         inbox: 'Inbox', notifications: 'Notifications', history: 'Listening history',
         charts: 'Charts & trends', chartsShort: 'Charts', settings: 'Settings',
         catalogBackup: 'Catalog & backup', importJson: 'Import JSON', exportJson: 'Export catalog.json',
-        clearCache: 'Clear cache', versionSub: 'Media Session track metadata, cover-adaptive Now Playing gradient & cherry accent toggle.',
+        clearCache: 'Clear cache', versionSub: 'Sleep timer, drag-and-drop queue, Chinese and Finnish.',
         searchPlaceholder: 'Search tracks, albums, OST & artists...', reset: 'Reset',
         vinylShelf: 'Vinyl shelf', popular: 'Trending', topChart: 'Top chart',
         byStreams: 'By streams', artists: 'Artists', profiles: 'Profiles',
@@ -862,10 +869,10 @@
         publishRelease: 'Publish release', home: 'Home', pickTrack: 'Pick a track', feed: 'Feed',
         followersLbl: 'Followers', listenersLbl: 'Listeners', exactListenersLbl: 'Exact listeners',
         storiesLbl: 'Stories', concertsLbl: 'Concerts', moreDetailsLbl: 'About',
-        inboxFix1: '<strong>Media Session:</strong> OS notifications now display track title, artist, release & artwork.',
-        inboxFix2: '<strong>Cover palette:</strong> Now Playing gradient adapts to the track artwork colors.',
-        inboxFix3: '<strong>Cherry accents:</strong> added a Settings toggle to disable cherry interface accents.',
-        notif1Title: 'Update v0.8.9', notif1Body: 'Media Session metadata, cover-adaptive gradient & accent toggle.',
+        inboxFix1: '<strong>Sleep timer:</strong> button on the Now Playing screen.',
+        inboxFix2: '<strong>Queue:</strong> drag tracks by the ☰ handle.',
+        inboxFix3: '<strong>Languages:</strong> added Chinese and Finnish.',
+        notif1Title: 'Update v0.8.10', notif1Body: 'Sleep timer, queue reordering, Chinese and Finnish.',
         notif2Title: 'Greek & Norwegian', notif2Body: 'Added EL & NB; settings translate across all languages.',
         notif3Title: 'Likes & library', notif3Body: 'Like button now properly adds new tracks to library.',
         notif4Title: 'Publish animation', notif4Body: 'Hearts, cherries & notes can be toggled in Settings.',
@@ -896,6 +903,8 @@
     };
 
     const LANG_OVERRIDES = {
+        zh: {"drawerTitle": "MMusic 菜单", "drawerSub": "栏目与目录", "sections": "栏目", "inbox": "收件箱", "notifications": "通知", "history": "播放历史", "charts": "排行榜与趋势", "chartsShort": "排行榜", "settings": "设置", "catalogBackup": "目录与备份", "importJson": "导入 JSON", "exportJson": "导出 catalog.json", "clearCache": "清除缓存", "versionSub": "睡眠定时器、队列拖动排序、中文与芬兰语。", "searchPlaceholder": "搜索歌曲、专辑、原声带和歌手…", "reset": "重置", "vinylShelf": "黑胶唱片架", "popular": "热门", "topChart": "热门榜单", "byStreams": "按播放量", "artists": "歌手", "profiles": "主页", "clear": "清空", "library": "我的音乐库", "libraryShort": "音乐库", "saved": "已收藏", "tracks": "歌曲", "albums": "专辑", "playlists": "歌单", "playlist": "歌单", "themeTitle": "外观主题", "lightTheme": "浅色主题", "darkTheme": "深色主题", "enableDark": "启用深色", "enableLight": "启用浅色", "glassTitle": "玻璃效果 (Apple Music)", "glassOn": "已开启(最强模糊与高光)", "glassOff": "已关闭(扁平界面)", "disableGlass": "关闭玻璃效果", "enableGlass": "开启玻璃效果", "cherryTitle": "樱桃色点缀", "cherryOn": "已开启(点缀与渐变)", "cherryOff": "已关闭(中性背景)", "disableCherry": "关闭樱桃色", "enableCherry": "开启樱桃色", "celebrateTitle": "发布动画", "celebrateOn": "已开启 (🍒 ♥ ♫ ♪)", "celebrateOff": "已关闭", "disableCelebrate": "关闭动画", "enableCelebrate": "开启动画", "langTitle": "界面语言", "langLabel": "中文 🇨🇳", "allTracks": "全部歌曲", "ostFilter": "原声带", "promoFilter": "📣 推广", "promoteBtn": "📣 推广", "profile": "个人主页", "listenerStats": "收听统计", "downloadBackup": "下载备份 (catalog.json)", "editProfile": "编辑资料", "edit": "编辑", "relMembership": "所属发行", "newRelease": "新发行", "publish": "发布", "publishRelease": "发布作品", "home": "首页", "pickTrack": "选择一首歌曲", "feed": "动态", "followersLbl": "粉丝", "listenersLbl": "听众", "exactListenersLbl": "精确听众数", "storiesLbl": "快拍", "concertsLbl": "演唱会", "moreDetailsLbl": "详情", "inboxFix1": "<strong>睡眠定时器:</strong>按钮位于播放界面。", "inboxFix2": "<strong>播放队列:</strong>按住 ☰ 可拖动歌曲排序。", "inboxFix3": "<strong>语言:</strong>新增中文和芬兰语。", "notif1Title": "v0.8.10 更新", "notif1Body": "睡眠定时器、队列排序、中文与芬兰语。", "notif2Title": "希腊语和挪威语", "notif2Body": "已添加 EL 和 NB,设置支持所有语言。", "notif3Title": "喜欢与音乐库", "notif3Body": "“喜欢”按钮现在可以正确地将歌曲加入音乐库。", "notif4Title": "发布动画", "notif4Body": "爱心、樱桃和音符动画可在设置中关闭。", "headerLogoLabel": "顶栏标志(URL 或仓库路径)", "headerLogoFile": "或从手机选择图片", "saveHeaderLogo": "保存顶栏标志", "ghTitle": "上传到 GitHub(直接存入 assets/)", "ghHint": "令牌仅保存在此浏览器的 localStorage 中。需要具有 Contents: Read & write 权限的 Fine-grained PAT。", "ghBranch": "分支", "ghSync": "发布和修改时自动更新 data/catalog.json", "saveGh": "保存 GitHub 设置", "forgetToken": "删除令牌", "trackTitleLbl": "歌曲名称 *", "artistNameLbl": "歌手名称 *", "releaseNameLbl": "发行名称(专辑 / 单曲 / 原声带)", "extraReleasesLbl": "同时加入其他发行(用逗号分隔:Album, Remix EP)", "releaseTypeLbl": "发行类型", "releaseYearLbl": "发行年份", "audioLbl": "在线音频(GitHub 路径或 URL)", "uploadAudioBtn": "⬆ 上传音频到 assets/audio/", "coverLbl": "封面(GitHub 路径或 URL)", "uploadCoverBtn": "⬆ 上传封面到 assets/covers/", "startStreamsLbl": "初始播放量", "lyricsLbl": "歌词或备注", "relTracks": "首歌曲", "relStreams": "次播放", "relCampaign": "推广活动", "relBoost": "加成", "relSaved": "已在音乐库", "relSave": "收藏", "relNewTrack": "+ 在此发行中添加新歌", "relAttach": "+ 添加现有歌曲", "relPromo": "📣 推广", "relDelete": "删除发行", "relTracklist": "曲目列表", "relNoAudio": "无音频", "relNotFound": "未找到该发行。", "releaseWord": "发行", "trackPlayBtn": "▶ 播放 (+1)", "trackAddPl": "+ 歌单", "trackLocal": "📂 本地文件", "trackNoAudioBadge": "未关联音频", "trackNoLyrics": "暂无歌词或备注。", "queueTitle": "播放队列", "queueSource": "来源", "queueEmpty": "队列为空。", "playingBadge": "播放中", "peakTag": "最高", "playsWord": "次播放", "filterAll": "全部", "filterAlbums": "专辑", "filterSingles": "单曲", "filterEps": "迷你专辑", "filterOst": "原声带", "filterComps": "合辑", "histEmpty": "暂无历史记录。", "statSession": "本次播放", "statHistory": "历史记录", "statLikes": "喜欢", "statLeaders": "收听排行", "statTopTrack": "最常听歌曲", "statTopArtist": "最常听歌手", "statNone": "暂无", "relSingle": "单曲", "relAlbum": "专辑", "relEp": "迷你专辑", "relOst": "原声带", "relComp": "合辑", "ghSavedAlert": "GitHub 设置已保存在本地。", "tokenRemovedAlert": "令牌已删除。", "logoSavedAlert": "顶栏标志已更新。", "clearCacheConfirm": "要清除 MMusic 的本地数据吗?", "importedAlert": "目录已导入!", "sleepTimer": "睡眠定时器", "sleepOff": "关闭定时器", "sleepEnd": "播完当前歌曲", "minutesShort": "分钟", "artistWord": "歌手", "sourceWord": "来源"},
+        fi: {"drawerTitle": "MMusic-valikko", "drawerSub": "Osiot ja katalogi", "sections": "Osiot", "inbox": "Saapuneet", "notifications": "Ilmoitukset", "history": "Kuunteluhistoria", "charts": "Listat ja trendit", "chartsShort": "Listat", "settings": "Asetukset", "catalogBackup": "Katalogi ja varmuuskopio", "importJson": "Tuo JSON", "exportJson": "Vie catalog.json", "clearCache": "Tyhjennä välimuisti", "versionSub": "Uniajastin, jonon järjestäminen raahaamalla, kiina ja suomi.", "searchPlaceholder": "Etsi kappaleita, albumeja, soundtrackeja ja artisteja…", "reset": "Nollaa", "vinylShelf": "Vinyylihylly", "popular": "Suositut", "topChart": "Kärkilista", "byStreams": "Kuuntelukertojen mukaan", "artists": "Artistit", "profiles": "Profiilit", "clear": "Tyhjennä", "library": "Oma kirjasto", "libraryShort": "Kirjasto", "saved": "Tallennetut", "tracks": "Kappaleet", "albums": "Albumit", "playlists": "Soittolistat", "playlist": "Soittolista", "themeTitle": "Ulkoasun teema", "lightTheme": "Vaalea teema", "darkTheme": "Tumma teema", "enableDark": "Käytä tummaa", "enableLight": "Käytä vaaleaa", "glassTitle": "Lasitehoste (Apple Music)", "glassOn": "Käytössä (täysi sumennus ja korostukset)", "glassOff": "Pois käytöstä (litteä käyttöliittymä)", "disableGlass": "Poista lasitehoste", "enableGlass": "Ota lasitehoste käyttöön", "cherryTitle": "Kirsikkakorostukset", "cherryOn": "Käytössä (korostukset ja liukuvärit)", "cherryOff": "Pois käytöstä (neutraali tausta)", "disableCherry": "Poista kirsikkaväri", "enableCherry": "Ota kirsikkaväri käyttöön", "celebrateTitle": "Julkaisuanimaatio", "celebrateOn": "Käytössä (🍒 ♥ ♫ ♪)", "celebrateOff": "Pois käytöstä", "disableCelebrate": "Poista animaatio", "enableCelebrate": "Ota animaatio käyttöön", "langTitle": "Käyttöliittymän kieli", "langLabel": "Suomi 🇫🇮", "allTracks": "Kaikki kappaleet", "ostFilter": "OST / Soundtrackit", "promoFilter": "📣 Mainostetut", "promoteBtn": "📣 Mainosta", "profile": "Profiili", "listenerStats": "Kuuntelutilastot", "downloadBackup": "Lataa varmuuskopio (catalog.json)", "editProfile": "Muokkaa profiilia", "edit": "Muokkaa", "relMembership": "Julkaisut", "newRelease": "Uusi julkaisu", "publish": "Julkaise", "publishRelease": "Julkaise julkaisu", "home": "Etusivu", "pickTrack": "Valitse kappale", "feed": "Syöte", "followersLbl": "Seuraajat", "listenersLbl": "Kuuntelijat", "exactListenersLbl": "Tarkka kuuntelijamäärä", "storiesLbl": "Tarinat", "concertsLbl": "Konsertit", "moreDetailsLbl": "Lisätiedot", "inboxFix1": "<strong>Uniajastin:</strong> painike toistonäkymässä.", "inboxFix2": "<strong>Jono:</strong> raahaa kappaleita ☰-kahvasta.", "inboxFix3": "<strong>Kielet:</strong> lisätty kiina ja suomi.", "notif1Title": "Päivitys v0.8.10", "notif1Body": "Uniajastin, jonon järjestely, kiina ja suomi.", "notif2Title": "Kreikka ja norja", "notif2Body": "EL ja NB lisätty, asetukset käännetty kaikille kielille.", "notif3Title": "Tykkäykset ja kirjasto", "notif3Body": "Tykkäyspainike lisää nyt kappaleet oikein kirjastoon.", "notif4Title": "Julkaisuanimaatio", "notif4Body": "Sydämet, kirsikat ja nuotit voi kytkeä pois asetuksista.", "headerLogoLabel": "Yläpalkin logo (URL tai repon polku)", "headerLogoFile": "Tai valitse kuva laitteelta", "saveHeaderLogo": "Tallenna yläpalkin logo", "ghTitle": "GitHub-lataus (suoraan assets/-kansioon)", "ghHint": "Tunnus säilyy vain tämän selaimen localStoragessa. Tarvitaan Fine-grained PAT, jolla on Contents: Read & write -oikeus.", "ghBranch": "Haara", "ghSync": "Päivitä data/catalog.json automaattisesti julkaistaessa ja muokattaessa", "saveGh": "Tallenna GitHub", "forgetToken": "Unohda tunnus", "trackTitleLbl": "Kappaleen nimi *", "artistNameLbl": "Artistin nimi *", "releaseNameLbl": "Julkaisun nimi (albumi / single / soundtrack)", "extraReleasesLbl": "Lisää myös julkaisuihin (pilkulla erotettuna: Album, Remix EP)", "releaseTypeLbl": "Julkaisun tyyppi", "releaseYearLbl": "Julkaisuvuosi", "audioLbl": "Verkkoääni (GitHub-polku tai URL)", "uploadAudioBtn": "⬆ Lataa ääni kansioon assets/audio/", "coverLbl": "Kansikuva (GitHub-polku tai URL)", "uploadCoverBtn": "⬆ Lataa kansikuva kansioon assets/covers/", "startStreamsLbl": "Kuuntelukerrat alussa", "lyricsLbl": "Sanat tai muistiinpano", "relTracks": "kappale(tta)", "relStreams": "kuuntelua", "relCampaign": "Kampanja", "relBoost": "tehostus", "relSaved": "Kirjastossa", "relSave": "Tallenna", "relNewTrack": "+ Uusi kappale julkaisuun", "relAttach": "+ Liitä olemassa oleva", "relPromo": "📣 Mainosta", "relDelete": "Poista julkaisu", "relTracklist": "Kappalelista", "relNoAudio": "ei ääntä", "relNotFound": "Julkaisua ei löytynyt.", "releaseWord": "Julkaisu", "trackPlayBtn": "▶ Toista (+1)", "trackAddPl": "+ Soittolista", "trackLocal": "📂 Puhelimesta", "trackNoAudioBadge": "ääntä ei liitetty", "trackNoLyrics": "Ei vielä sanoja tai muistiinpanoja.", "queueTitle": "Jono", "queueSource": "Lähde", "queueEmpty": "Jono on tyhjä.", "playingBadge": "Soi nyt", "peakTag": "huippu", "playsWord": "toistoa", "filterAll": "Kaikki", "filterAlbums": "Albumit", "filterSingles": "Singlet", "filterEps": "EP:t", "filterOst": "OST / Soundtrackit", "filterComps": "Kokoelmat", "histEmpty": "Historia on tyhjä.", "statSession": "Tällä kertaa", "statHistory": "Historiassa", "statLikes": "Tykkäykset", "statLeaders": "Kuunnelluimmat", "statTopTrack": "Suosikkikappale", "statTopArtist": "Suosikkiartisti", "statNone": "Ei vielä", "relSingle": "Single", "relAlbum": "Albumi", "relEp": "EP", "relOst": "OST / Soundtrack", "relComp": "Kokoelma", "ghSavedAlert": "GitHub-asetukset tallennettu laitteelle.", "tokenRemovedAlert": "Tunnus poistettu selaimesta.", "logoSavedAlert": "Yläpalkin logo päivitetty.", "clearCacheConfirm": "Tyhjennetäänkö MMusicin paikalliset tiedot?", "importedAlert": "Katalogi tuotu!", "sleepTimer": "Uniajastin", "sleepOff": "Sammuta ajastin", "sleepEnd": "Kappaleen loppuun", "minutesShort": "min", "artistWord": "Artisti", "sourceWord": "Lähde"},
         es: { langLabel: 'Español 🇪🇸', settings: 'Ajustes', themeTitle: 'Tema', lightTheme: 'Tema claro', darkTheme: 'Tema oscuro', enableDark: 'Activar oscuro', enableLight: 'Activar claro', glassTitle: 'Efecto cristal', disableGlass: 'Desactivar cristal', enableGlass: 'Activar cristal', cherryTitle: 'Acentos cereza', disableCherry: 'Desactivar cereza', enableCherry: 'Activar cereza', celebrateTitle: 'Animación al publicar', disableCelebrate: 'Desactivar animación', enableCelebrate: 'Activar animación', langTitle: 'Idioma', publishRelease: 'Publicar lanzamiento', home: 'Inicio', chartsShort: 'Listas', libraryShort: 'Biblioteca', profile: 'Perfil', followersLbl: 'Seguidores', listenersLbl: 'Oyentes', exactListenersLbl: 'Oyentes exactos', storiesLbl: 'Historias', concertsLbl: 'Conciertos', moreDetailsLbl: 'Acerca de' },
         'pt-BR': { langLabel: 'Português (BR) 🇧🇷', settings: 'Configurações', themeTitle: 'Tema', enableDark: 'Ativar escuro', enableLight: 'Ativar claro', glassTitle: 'Efeito vidro', cherryTitle: 'Acentos cereja', langTitle: 'Idioma', publishRelease: 'Publicar lançamento', home: 'Início', chartsShort: 'Paradas', libraryShort: 'Biblioteca', profile: 'Perfil', followersLbl: 'Seguidores', listenersLbl: 'Ouvintes', storiesLbl: 'Histórias', concertsLbl: 'Shows', moreDetailsLbl: 'Sobre' },
         'pt-PT': { langLabel: 'Português (PT) 🇵🇹', settings: 'Definições', themeTitle: 'Tema', glassTitle: 'Efeito vidro', cherryTitle: 'Acentos cereja', langTitle: 'Idioma', publishRelease: 'Publicar lançamento', home: 'Início', chartsShort: 'Tabelas', libraryShort: 'Biblioteca', profile: 'Perfil', followersLbl: 'Seguidores', listenersLbl: 'Ouvintes', storiesLbl: 'Histórias', concertsLbl: 'Concertos', moreDetailsLbl: 'Sobre' },
@@ -963,6 +972,7 @@
         applyCherryAccents(document.body.dataset.cherry || 'on');
         applyCelebrateUi();
         syncNowPlayingUi();
+        updateSleepUi();
         if (document.getElementById('view-artist').classList.contains('active') && activeArtistName) renderArtistPage();
         if (document.getElementById('view-release').classList.contains('active') && activeReleaseKey) renderReleasePage();
         if (document.getElementById('view-track').classList.contains('active') && currentTrack) openTrackPage(currentTrack.id);
@@ -1107,9 +1117,9 @@
         try {
             syncPeakRanks();
             const done = new Map();
-            for (const part of [tracks, artists, historyLog, customPlaylists, promos, uiPrefs]) await moveInlineImagesToRepo(part, done);
+            for (const part of [tracks, artists, customPlaylists, promos, uiPrefs]) await moveInlineImagesToRepo(part, done);
             if (done.size) saveData();
-            const payload = JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2);
+            const payload = JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, customPlaylists, ui: uiPrefs, promos }, null, 2);
             await githubPutFile('data/catalog.json', bytesToBase64(new TextEncoder().encode(payload)), `MMusic v${APP_VERSION}: sync data/catalog.json`);
         } catch {}
     }
@@ -1125,8 +1135,8 @@
             particlesEl.innerHTML = items.map((it, idx) => `<span class="mmusic-particle" style="left:${it.left};--size:${it.size};--dur:${it.dur};--delay:${it.delay}">${glyphs[idx % glyphs.length]}</span>`).join('');
         }
         const hide = () => { splash.classList.add('hide'); setTimeout(() => splash.remove(), 700); };
-        if (sessionStorage.getItem('mmusic_v089_splash_done')) { splash.remove(); return; }
-        sessionStorage.setItem('mmusic_v089_splash_done', '1');
+        if (sessionStorage.getItem('mmusic_v0810_splash_done')) { splash.remove(); return; }
+        sessionStorage.setItem('mmusic_v0810_splash_done', '1');
         setTimeout(hide, 2200); setTimeout(hide, 4200);
     }
 
@@ -1873,7 +1883,7 @@
     function triggerLocalFileForTrack(id) { pendingLocalTrackId = Number(id); document.getElementById('quick-local-picker').click(); }
     document.getElementById('quick-local-picker').addEventListener('change', e => { const f = e.target.files[0]; if (!f || !pendingLocalTrackId) return; setSessionLocalAudio(pendingLocalTrackId, f); playTrack(pendingLocalTrackId); e.target.value = ''; });
 
-    /* Media Session API (v0.8.9 fix) */
+    /* Media Session API (v0.8.10 fix) */
     function syncMediaSession(track) {
         if (!('mediaSession' in navigator)) return;
         try {
@@ -1932,7 +1942,7 @@
         Object.entries(handlers).forEach(([action, fn]) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch {} });
     }
 
-    /* Dynamic Cover Palette for Now Playing (v0.8.9 fix) */
+    /* Dynamic Cover Palette for Now Playing (v0.8.10 fix) */
     function resetNowPlayingPalette() {
         const sheet = document.getElementById('now-playing-sheet');
         if (!sheet) return;
@@ -1999,10 +2009,60 @@
 
     function toggleShuffleMode() { shuffleMode = !shuffleMode; syncNowPlayingUi(); }
     function toggleRepeatMode() { repeatMode = repeatMode === 'off' ? 'all' : repeatMode === 'all' ? 'one' : 'off'; syncNowPlayingUi(); }
-    function openQueueModal() {
-        const list = (activeQueueIds.length ? activeQueueIds : tracks.map(t => t.id)).map(id => tracks.find(t => t.id === id)).filter(Boolean);
-        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('queueTitle'))}</strong><div class="track-sub">${escapeHtml(tStr('queueSource'))}: ${escapeHtml(activeQueueLabel)}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>` + (list.length ? `<div class="track-list">${list.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="closeModal();playTrack(${t.id}, ${JSON.stringify(list.map(x => x.id))}, ${escapeAttr(jsStringLiteral(activeQueueLabel))})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div>${currentTrack && currentTrack.id === t.id ? `<span class="peak-pill">${escapeHtml(tStr('playingBadge'))}</span>` : ''}</div>`).join('')}</div>` : `<p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p>`);
+    let sleepDeadline = 0, sleepAtTrackEnd = false;
+    function updateSleepUi() {
+        const btn = document.getElementById('np-sleep-btn'); if (!btn) return;
+        const left = sleepDeadline ? Math.max(0, Math.ceil((sleepDeadline - Date.now()) / 1000)) : 0;
+        btn.textContent = `⏾ ${sleepAtTrackEnd ? tStr('sleepEnd') : left ? fmtTime(left) : tStr('sleepTimer')}`;
+        btn.classList.toggle('active', Boolean(left || sleepAtTrackEnd));
+    }
+    function checkSleepTimer() {
+        if (sleepDeadline && Date.now() >= sleepDeadline) { sleepDeadline = 0; audioEl.pause(); }
+        updateSleepUi();
+    }
+    function setSleepTimer(value) {
+        sleepAtTrackEnd = value === 'end';
+        sleepDeadline = typeof value === 'number' && value > 0 ? Date.now() + value * 60000 : 0;
+        updateSleepUi(); closeModal();
+    }
+    function openSleepModal() {
+        const item = (label, value) => `<button class="btn-show-all" onclick="setSleepTimer(${value})">${escapeHtml(label)}</button>`;
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('sleepTimer'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>` + [5, 15, 30, 45, 60].map(m => item(`${m} ${tStr('minutesShort')}`, m)).join('') + item(tStr('sleepEnd'), "'end'") + (sleepDeadline || sleepAtTrackEnd ? item(tStr('sleepOff'), 0) : '');
         document.getElementById('modal-backdrop').classList.add('open');
+    }
+    // Перетаскивание треков в очереди за значок ☰
+    function enableQueueDrag() {
+        const listEl = document.querySelector('#modal-sheet .queue-list'); if (!listEl) return;
+        listEl.querySelectorAll('.drag-handle').forEach(handle => handle.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            const row = handle.closest('.track-item'), sheet = document.getElementById('modal-sheet');
+            row.classList.add('dragging'); handle.setPointerCapture(e.pointerId);
+            const move = ev => {
+                const box = sheet.getBoundingClientRect();
+                if (ev.clientY < box.top + 50) sheet.scrollTop -= 12; else if (ev.clientY > box.bottom - 50) sheet.scrollTop += 12;
+                const next = [...listEl.children].find(el => { if (el === row) return false; const r = el.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
+                if ((next || null) !== row.nextElementSibling) {
+                    // двигаем соседей, а не саму строку, чтобы не потерять захват пальца
+                    const rows = [...listEl.children], from = rows.indexOf(row), to = next ? rows.indexOf(next) : rows.length;
+                    if (to < from) rows.slice(to, from).reverse().forEach(el => listEl.insertBefore(el, row.nextElementSibling));
+                    else rows.slice(from + 1, to).forEach(el => listEl.insertBefore(el, row));
+                }
+            };
+            const end = () => {
+                handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', end); handle.removeEventListener('pointercancel', end);
+                activeQueueIds = [...listEl.children].map(el => Number(el.dataset.id));
+                openQueueModal();
+            };
+            handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+        }));
+    }
+    function openQueueModal() {
+        const scrollBefore = document.getElementById('modal-sheet').querySelector('.queue-list') ? document.getElementById('modal-sheet').scrollTop : 0;
+        const list = (activeQueueIds.length ? activeQueueIds : tracks.map(t => t.id)).map(id => tracks.find(t => t.id === id)).filter(Boolean);
+        document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('queueTitle'))}</strong><div class="track-sub">${escapeHtml(tStr('queueSource'))}: ${escapeHtml(activeQueueLabel)}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>` + (list.length ? `<div class="track-list queue-list">${list.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}" data-id="${t.id}"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="closeModal();playTrack(${t.id}, activeQueueIds.length ? null : ${JSON.stringify(list.map(x => x.id))}, ${escapeAttr(jsStringLiteral(activeQueueLabel))})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)}</div></div>${currentTrack && currentTrack.id === t.id ? `<span class="peak-pill">${escapeHtml(tStr('playingBadge'))}</span>` : ''}<span class="drag-handle" aria-label="Move">☰</span></div>`).join('')}</div>` : `<p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p>`);
+        document.getElementById('modal-backdrop').classList.add('open');
+        document.getElementById('modal-sheet').scrollTop = scrollBefore;
+        enableQueueDrag();
     }
 
     function syncNowPlayingUi() {
@@ -2084,7 +2144,10 @@
         document.getElementById('seek-bar').value = pct; document.getElementById('np-seek-bar').value = pct;
         document.getElementById('time-current').textContent = fmtTime(audioEl.currentTime); document.getElementById('np-time-current').textContent = fmtTime(audioEl.currentTime);
     });
+    audioEl.addEventListener('timeupdate', checkSleepTimer);
+    setInterval(checkSleepTimer, 1000);
     audioEl.addEventListener('ended', () => {
+        if (sleepAtTrackEnd) { sleepAtTrackEnd = false; updateSleepUi(); return; }
         if (repeatMode === 'one' && currentTrack) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); return; }
         const pool = activeQueueIds.length ? activeQueueIds : tracks.map(t => t.id), idx = currentTrack ? pool.indexOf(currentTrack.id) : -1;
         if (repeatMode === 'all' || idx < pool.length - 1) nextTrack();
