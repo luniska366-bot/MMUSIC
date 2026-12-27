@@ -1,0 +1,18 @@
+LANG_OVERRIDES["ro"] = {
+    langLabel: "Română 🇷🇴",
+    settings: "Setări",
+    themeTitle: "Temă",
+    glassTitle: "Efect sticlă",
+    cherryTitle: "Accente vișinii",
+    langTitle: "Limbă",
+    publishRelease: "Publică lansarea",
+    home: "Acasă",
+    chartsShort: "Topuri",
+    libraryShort: "Bibliotecă",
+    profile: "Profil",
+    followersLbl: "Urmăritori",
+    listenersLbl: "Ascultători",
+    storiesLbl: "Povești",
+    concertsLbl: "Concerte",
+    moreDetailsLbl: "Detalii",
+};

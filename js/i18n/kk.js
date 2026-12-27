@@ -1,0 +1,18 @@
+LANG_OVERRIDES["kk"] = {
+    langLabel: "Қазақша 🇰🇿",
+    settings: "Баптаулар",
+    themeTitle: "Тақырып",
+    glassTitle: "Шыны эффекті",
+    cherryTitle: "Шие екпіндері",
+    langTitle: "Тіл",
+    publishRelease: "Релизді жариялау",
+    home: "Басты",
+    chartsShort: "Чарттар",
+    libraryShort: "Кітапхана",
+    profile: "Профиль",
+    followersLbl: "Жазылушылар",
+    listenersLbl: "Тыңдармандар",
+    storiesLbl: "Оқиғалар",
+    concertsLbl: "Концерттер",
+    moreDetailsLbl: "Толығырақ",
+};

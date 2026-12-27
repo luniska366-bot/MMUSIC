@@ -1,0 +1,18 @@
+LANG_OVERRIDES["it"] = {
+    langLabel: "Italiano 🇮🇹",
+    settings: "Impostazioni",
+    themeTitle: "Tema",
+    glassTitle: "Effetto vetro",
+    cherryTitle: "Accenti ciliegia",
+    langTitle: "Lingua",
+    publishRelease: "Pubblica uscita",
+    home: "Home",
+    chartsShort: "Classifiche",
+    libraryShort: "Libreria",
+    profile: "Profilo",
+    followersLbl: "Follower",
+    listenersLbl: "Ascoltatori",
+    storiesLbl: "Storie",
+    concertsLbl: "Concerti",
+    moreDetailsLbl: "Info",
+};

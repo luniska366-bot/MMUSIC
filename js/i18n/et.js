@@ -1,0 +1,18 @@
+LANG_OVERRIDES["et"] = {
+    langLabel: "Eesti 🇪🇪",
+    settings: "Seaded",
+    themeTitle: "Teema",
+    glassTitle: "Klaasiefekt",
+    cherryTitle: "Kirsitoonid",
+    langTitle: "Keel",
+    publishRelease: "Avalda väljalase",
+    home: "Avaleht",
+    chartsShort: "Edetabelid",
+    libraryShort: "Kogu",
+    profile: "Profiil",
+    followersLbl: "Jälgijad",
+    listenersLbl: "Kuulajad",
+    storiesLbl: "Lood",
+    concertsLbl: "Kontserdid",
+    moreDetailsLbl: "Lähemalt",
+};

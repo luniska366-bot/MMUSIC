@@ -1,0 +1,18 @@
+LANG_OVERRIDES["th"] = {
+    langLabel: "ไทย 🇹🇭",
+    settings: "การตั้งค่า",
+    themeTitle: "ธีม",
+    glassTitle: "เอฟเฟกต์กระจก",
+    cherryTitle: "โทนเชอร์รี",
+    langTitle: "ภาษา",
+    publishRelease: "เผยแพร่ผลงาน",
+    home: "หน้าหลัก",
+    chartsShort: "ชาร์ต",
+    libraryShort: "คลังเพลง",
+    profile: "โปรไฟล์",
+    followersLbl: "ผู้ติดตาม",
+    listenersLbl: "ผู้ฟัง",
+    storiesLbl: "สตอรี่",
+    concertsLbl: "คอนเสิร์ต",
+    moreDetailsLbl: "เพิ่มเติม",
+};

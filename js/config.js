@@ -1,0 +1,18 @@
+const APP_VERSION = '0.8.10';
+const KEY_TRACKS = 'mmusic_tracks';
+const KEY_ARTISTS = 'mmusic_artists';
+const KEY_LIBRARY = 'mmusic_library_v1';
+const KEY_THEME = 'mmusic_theme';
+const KEY_GLASS = 'mmusic_glass_v1';
+const KEY_CHERRY = 'mmusic_cherry_accents_v1';
+const KEY_LANG = 'mmusic_lang_v1';
+const KEY_HISTORY = 'mmusic_history_v1';
+const KEY_CUSTOM_PLAYLISTS = 'mmusic_custom_playlists_v1';
+const KEY_UI = 'mmusic_ui_v1';
+const KEY_PROMOS = 'mmusic_promos_v1';
+const KEY_GH = 'mmusic_github_cfg_v1';
+const SUPPORTED_LANGS = ['ru', 'en', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ro', 'sv', 'nb', 'el', 'uk', 'ko', 'ja', 'nl', 'tr', 'kk', 'fil', 'th', 'bg', 'hu', 'et', 'zh', 'fi'];
+
+function escapeHtml(s = '') { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function escapeAttr(s = '') { return escapeHtml(s); }
+function safeJsonParse(raw, fallback) { if (!raw) return fallback; try { return JSON.parse(raw); } catch { return fallback; } }

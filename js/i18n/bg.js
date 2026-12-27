@@ -1,0 +1,18 @@
+LANG_OVERRIDES["bg"] = {
+    langLabel: "Български 🇧🇬",
+    settings: "Настройки",
+    themeTitle: "Тема",
+    glassTitle: "Стъклен ефект",
+    cherryTitle: "Черешови акценти",
+    langTitle: "Език",
+    publishRelease: "Публикувай издание",
+    home: "Начало",
+    chartsShort: "Класации",
+    libraryShort: "Библиотека",
+    profile: "Профил",
+    followersLbl: "Последователи",
+    listenersLbl: "Слушатели",
+    storiesLbl: "Истории",
+    concertsLbl: "Концерти",
+    moreDetailsLbl: "Подробности",
+};

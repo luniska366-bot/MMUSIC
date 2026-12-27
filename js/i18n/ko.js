@@ -1,0 +1,18 @@
+LANG_OVERRIDES["ko"] = {
+    langLabel: "한국어 🇰🇷",
+    settings: "설정",
+    themeTitle: "테마",
+    glassTitle: "글래스 효과",
+    cherryTitle: "체리 포인트",
+    langTitle: "언어",
+    publishRelease: "릴리스 공개",
+    home: "홈",
+    chartsShort: "차트",
+    libraryShort: "보관함",
+    profile: "프로필",
+    followersLbl: "팔로워",
+    listenersLbl: "리스너",
+    storiesLbl: "스토리",
+    concertsLbl: "콘서트",
+    moreDetailsLbl: "정보",
+};

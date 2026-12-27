@@ -1,0 +1,18 @@
+LANG_OVERRIDES["sv"] = {
+    langLabel: "Svenska 🇸🇪",
+    settings: "Inställningar",
+    themeTitle: "Tema",
+    glassTitle: "Glaseffekt",
+    cherryTitle: "Körsbärsaccenter",
+    langTitle: "Språk",
+    publishRelease: "Publicera släpp",
+    home: "Hem",
+    chartsShort: "Topplistor",
+    libraryShort: "Bibliotek",
+    profile: "Profil",
+    followersLbl: "Följare",
+    listenersLbl: "Lyssnare",
+    storiesLbl: "Händelser",
+    concertsLbl: "Konserter",
+    moreDetailsLbl: "Om",
+};

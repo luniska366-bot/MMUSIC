@@ -1,0 +1,18 @@
+LANG_OVERRIDES["ja"] = {
+    langLabel: "日本語 🇯🇵",
+    settings: "設定",
+    themeTitle: "テーマ",
+    glassTitle: "グラス効果",
+    cherryTitle: "チェリーアクセント",
+    langTitle: "言語",
+    publishRelease: "リリース公開",
+    home: "ホーム",
+    chartsShort: "チャート",
+    libraryShort: "ライブラリ",
+    profile: "プロフィール",
+    followersLbl: "フォロワー",
+    listenersLbl: "リスナー",
+    storiesLbl: "ストーリー",
+    concertsLbl: "ライブ",
+    moreDetailsLbl: "詳細",
+};

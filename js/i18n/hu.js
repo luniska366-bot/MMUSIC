@@ -1,0 +1,18 @@
+LANG_OVERRIDES["hu"] = {
+    langLabel: "Magyar 🇭🇺",
+    settings: "Beállítások",
+    themeTitle: "Téma",
+    glassTitle: "Üveghatás",
+    cherryTitle: "Cseresznye hangsúlyok",
+    langTitle: "Nyelv",
+    publishRelease: "Megjelenés közzététele",
+    home: "Főoldal",
+    chartsShort: "Listák",
+    libraryShort: "Könyvtár",
+    profile: "Profil",
+    followersLbl: "Követők",
+    listenersLbl: "Hallgatók",
+    storiesLbl: "Történetek",
+    concertsLbl: "Koncertek",
+    moreDetailsLbl: "Részletek",
+};

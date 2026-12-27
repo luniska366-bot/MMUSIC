@@ -1,0 +1,18 @@
+LANG_OVERRIDES["fil"] = {
+    langLabel: "Filipino 🇵🇭",
+    settings: "Mga Setting",
+    themeTitle: "Tema",
+    glassTitle: "Glass effect",
+    cherryTitle: "Cherry accents",
+    langTitle: "Wika",
+    publishRelease: "I-publish ang release",
+    home: "Home",
+    chartsShort: "Charts",
+    libraryShort: "Library",
+    profile: "Profile",
+    followersLbl: "Followers",
+    listenersLbl: "Listeners",
+    storiesLbl: "Stories",
+    concertsLbl: "Concerts",
+    moreDetailsLbl: "Higit pa",
+};
