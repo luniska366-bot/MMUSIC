@@ -12,6 +12,7 @@
 | `js/i18n/` | словари, по файлу на язык |
 | `js/state.js`, `js/data.js` | состояние приложения и работа с данными |
 | `js/catalog.js`, `js/github.js` | загрузка каталога и сохранение на GitHub |
+| `js/plays.js` | прослушивания за день, неделю и месяц |
 | `js/player.js`, `js/media.js` | воспроизведение, очередь, таймер сна, уведомление |
 | `js/artists.js`, `js/releases.js`, `js/library.js`, `js/pages.js` | страницы приложения |
 | `js/settings.js`, `js/appearance.js`, `js/navigation.js` | настройки, оформление, переходы |

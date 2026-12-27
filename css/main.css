@@ -52,7 +52,7 @@ body[data-glass="off"] { --glass-blur: none; --glass-shine: none; --nav-bg: var(
 body[data-glass="off"][data-theme="light"] { --bg-card: #FFFFFF; --bg-card-strong: #FFFFFF; --bg-latte: #F3ECE6; --border-soft: rgba(93, 9, 20, 0.16); --page-bg: #FBF9F7; }
 body[data-glass="off"][data-theme="dark"] { --bg-card: #210C10; --bg-card-strong: #2A1015; --bg-latte: #1D0B0E; --border-soft: rgba(232, 216, 196, 0.18); --page-bg: #120608; }
 
-/* Cherry accents toggle (v0.8.10) */
+/* Cherry accents toggle (v0.9) */
 body[data-cherry="off"][data-theme="light"] {
     --cherry-soft: rgba(65, 52, 54, 0.08);
     --page-bg:
@@ -269,6 +269,9 @@ body[data-cherry="off"] .about-card { background: linear-gradient(160deg, rgba(5
 .btn-cherry { background: linear-gradient(135deg, rgba(160, 12, 32, 0.92), rgba(93, 9, 20, 0.96)); color: #FFF8F5; border: 1px solid rgba(255, 255, 255, 0.35); padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 8px 22px rgba(93, 9, 20, 0.28); }
 body[data-cherry="off"] .btn-cherry { background: linear-gradient(135deg, rgba(58, 46, 48, 0.94), rgba(28, 22, 24, 0.98)); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
 .lang-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.plays-input { width: 116px; flex-shrink: 0; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-card-solid); color: var(--text-dark); font-size: 14px; text-align: right; }
+.plays-save { width: 100%; margin: 12px 0; position: sticky; bottom: 0; }
+.period-row { flex-wrap: wrap; align-items: center; }
 .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card-strong); color: var(--text-dark); font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--glass-shine); }
 .drag-handle { padding: 8px 6px; font-size: 18px; color: var(--text-muted); cursor: grab; touch-action: none; flex-shrink: 0; }
 .track-item.dragging { outline: 2px solid var(--cherry-rich); }

@@ -1,4 +1,4 @@
-const APP_VERSION = '0.8.10';
+const APP_VERSION = '0.9';
 const KEY_TRACKS = 'mmusic_tracks';
 const KEY_ARTISTS = 'mmusic_artists';
 const KEY_LIBRARY = 'mmusic_library_v1';
