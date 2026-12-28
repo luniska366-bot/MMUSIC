@@ -1169,7 +1169,7 @@
       "year": 2026,
       "releaseOrder": 0,
       "audioUrl": "",
-      "coverUrl": "assets/covers/1798490254520-119109.jpg",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
       "streams": 18794125453,
       "lyrics": "",
       "peakRank": 9
@@ -1181,13 +1181,14 @@
       "featuredArtists": [],
       "album": "Need to dance with you",
       "releaseKeys": [
-        "Karolina G__Need to dance with you"
+        "Karolina G__Need to dance with you",
+        "Karolina G__The Dance Melody"
       ],
-      "releaseType": "Сингл",
+      "releaseType": "Альбом",
       "year": 2026,
-      "releaseOrder": 0,
+      "releaseOrder": 5,
       "audioUrl": "",
-      "coverUrl": "assets/covers/1798490437908-119109.jpg",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
       "streams": 5936125788,
       "lyrics": "",
       "peakRank": 32
@@ -1205,7 +1206,7 @@
       "year": 2026,
       "releaseOrder": 1,
       "audioUrl": "",
-      "coverUrl": "assets/covers/1798490254520-119109.jpg",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
       "streams": 3948125364,
       "lyrics": "",
       "peakRank": 36
@@ -1223,7 +1224,7 @@
       "year": 2026,
       "releaseOrder": 2,
       "audioUrl": "",
-      "coverUrl": "assets/covers/1798490655324-119116.jpg",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
       "streams": 2998125543,
       "lyrics": "",
       "peakRank": 39
@@ -1241,10 +1242,46 @@
       "year": 2026,
       "releaseOrder": 3,
       "audioUrl": "",
-      "coverUrl": "assets/covers/1798490254520-119109.jpg",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
       "streams": 1204156789,
       "lyrics": "",
       "peakRank": 54
+    },
+    {
+      "id": 1798491508689,
+      "title": "Omg",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "releaseOrder": 4,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 1316245417,
+      "lyrics": "",
+      "peakRank": 50
+    },
+    {
+      "id": 1798491566150,
+      "title": "Wow",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "releaseOrder": 6,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 1116457171,
+      "lyrics": "",
+      "peakRank": 57
     }
   ],
   "artists": [
@@ -1594,7 +1631,7 @@
           "title": "The Dance Melody",
           "type": "Альбом",
           "year": 2026,
-          "cover": "assets/covers/1798490254520-119109.jpg"
+          "cover": "assets/covers/1798491532937-119116.jpg"
         }
       ]
     }
