@@ -42,6 +42,7 @@ async function uploadInputToGitHub(fileInputId, targetInputId, statusId, kind) {
         const repoPath = `${folder}/${slugFileName(fileName, fallbackExt)}`;
         await githubPutFile(repoPath, bytesToBase64(bytes), `MMusic v${APP_VERSION}: upload ${repoPath}`);
         if (targetInput) targetInput.value = repoPath;
+        if (fileInput) fileInput.value = '';
         if (statusEl) statusEl.textContent = `OK: ${repoPath}`;
         return repoPath;
     } catch (e) { if (statusEl) statusEl.textContent = 'Error'; alert(`GitHub upload failed: ${e.message}`); return ''; }

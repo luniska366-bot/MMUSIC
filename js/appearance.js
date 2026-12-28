@@ -9,8 +9,8 @@ function runSplash() {
         particlesEl.innerHTML = items.map((it, idx) => `<span class="mmusic-particle" style="left:${it.left};--size:${it.size};--dur:${it.dur};--delay:${it.delay}">${glyphs[idx % glyphs.length]}</span>`).join('');
     }
     const hide = () => { splash.classList.add('hide'); setTimeout(() => splash.remove(), 700); };
-    if (sessionStorage.getItem('mmusic_v091_splash_done')) { splash.remove(); return; }
-    sessionStorage.setItem('mmusic_v091_splash_done', '1');
+    if (sessionStorage.getItem('mmusic_v092_splash_done')) { splash.remove(); return; }
+    sessionStorage.setItem('mmusic_v092_splash_done', '1');
     setTimeout(hide, 2200); setTimeout(hide, 4200);
 }
 

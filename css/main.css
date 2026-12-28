@@ -72,7 +72,7 @@ body[data-cherry="off"] .story-card { border-color: var(--border-soft); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--sans); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
-html, body { min-height: 100vh; background: var(--page-bg); background-attachment: fixed; color: var(--text-dark); overflow-x: hidden; transition: background-color 0.2s ease, color 0.2s ease; }
+html, body { min-height: 100vh; background: var(--page-bg); background-attachment: fixed; color: var(--text-dark); overflow-x: clip; transition: background-color 0.2s ease, color 0.2s ease; }
 body { padding-bottom: calc(236px + env(safe-area-inset-bottom)); }
 .mmusic-splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; overflow: hidden; background: radial-gradient(circle at 50% 32%, #9b1124 0%, var(--cherry-rich) 42%, var(--cherry-dark) 78%, #120205 100%); color: #FFF8F5; transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
 .mmusic-splash.hide { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
@@ -100,11 +100,11 @@ body { padding-bottom: calc(236px + env(safe-area-inset-bottom)); }
     100% { opacity: 0; transform: translateY(-92vh) translateX(var(--dx, 24px)) scale(1.22) rotate(var(--rot, 18deg)); }
 }
 
-header { position: sticky; top: 0; background: linear-gradient(135deg, rgba(116, 7, 14, 0.42) 0%, rgba(255, 255, 255, 0.24) 100%); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text-dark); padding: calc(12px + env(safe-area-inset-top)) 16px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 100; border-bottom: 1px solid var(--border-soft); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 10px 28px rgba(59, 4, 11, 0.14); }
-body[data-theme="dark"] header { background: linear-gradient(135deg, rgba(116, 7, 14, 0.56) 0%, rgba(30, 8, 13, 0.46) 100%); color: #FFF8F5; }
-body[data-glass="off"] header { background: linear-gradient(135deg, var(--cherry-deep) 0%, var(--cherry-rich) 100%); backdrop-filter: none; -webkit-backdrop-filter: none; color: #FFF8F5; }
-body[data-cherry="off"] header { background: var(--nav-bg); color: var(--text-dark); }
-body[data-cherry="off"][data-theme="dark"] header { color: #FFF8F5; }
+header { position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: calc(100% - 24px); max-width: 796px; margin: calc(8px + env(safe-area-inset-top)) auto 0; padding: 7px 18px 7px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.28); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); color: var(--text-dark); border: 1px solid var(--border-soft); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 24px rgba(59, 4, 11, 0.14); }
+body[data-theme="dark"] header { background: rgba(30, 8, 13, 0.4); color: #FFF8F5; box-shadow: inset 0 1px 0 rgba(255, 236, 240, 0.2), 0 8px 24px rgba(0, 0, 0, 0.4); }
+body[data-glass="off"] header { background: var(--bg-card-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+header .menu-btn { border-radius: 50%; }
+body[data-glass="off"] header .menu-btn { background: var(--bg-card-strong); color: var(--text-dark); border-color: var(--border-soft); }
 .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .menu-btn { width: 38px; height: 38px; border-radius: 13px; background: var(--bg-card-strong); border: 1px solid var(--border-soft); color: var(--text-dark); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: var(--glass-shine); }
 body[data-glass="off"] .menu-btn { background: rgba(255, 248, 245, 0.16); color: #FFF8F5; border-color: rgba(255, 248, 245, 0.32); }
@@ -196,7 +196,7 @@ body[data-cherry="off"] .icon-btn.liked { background: var(--text-dark); color: v
 .circle-back-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-card-strong); backdrop-filter: var(--glass-blur); color: var(--text-dark); border: 1px solid var(--border-soft); font-size: 20px; cursor: pointer; flex-shrink: 0; box-shadow: var(--glass-shine); }
 .artist-hero { position: relative; isolation: isolate; min-height: 265px; border-radius: 28px; overflow: hidden; margin-bottom: 14px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); box-shadow: var(--glass-shine), 0 16px 36px rgba(35, 9, 12, 0.28); display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--border-soft); }
 .artist-hero-banner { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: var(--banner-pos, center 22%); background-repeat: no-repeat; opacity: 1; filter: none; }
-.artist-hero-scrim { position: relative; z-index: 2; padding: 54px 20px 20px; background: linear-gradient(180deg, rgba(20, 3, 6, 0.04) 0%, rgba(26, 5, 9, 0.56) 54%, rgba(18, 3, 6, 0.86) 100%); color: #FFF8F5; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.artist-hero-scrim { position: relative; z-index: 2; padding: 54px 20px 20px; background: linear-gradient(180deg, rgba(20, 3, 6, 0.04) 0%, rgba(26, 5, 9, 0.56) 54%, rgba(18, 3, 6, 0.86) 100%); color: #FFF8F5; }
 .artist-hero-row { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 10px; }
 .artist-banner-avatar { width: 78px; height: 78px; border-radius: 50%; background: var(--cherry-deep); background-size: cover; background-position: var(--avatar-pos, center 20%); background-repeat: no-repeat; border: 2.5px solid rgba(255, 248, 245, 0.9); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 30px; flex-shrink: 0; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
 .artist-banner-name { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1.05; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
