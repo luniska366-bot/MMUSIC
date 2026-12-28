@@ -1089,11 +1089,12 @@
       "featuredArtists": [],
       "album": "La Candy",
       "releaseKeys": [
-        "Karolina G__La Candy"
+        "Karolina G__La Candy",
+        "Karolina G__Espa"
       ],
-      "releaseType": "Мини-альбом",
+      "releaseType": "Сингл",
       "year": 2025,
-      "releaseOrder": 1,
+      "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
       "streams": 2349521478,
@@ -1484,7 +1485,13 @@
           "title": "Espa",
           "type": "Сингл",
           "year": 2025,
-          "cover": "assets/covers/1798490146948-119115.jpg"
+          "cover": "assets/covers/1798489926590-119115.jpg"
+        },
+        {
+          "title": "Party",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798490254520-119109.jpg"
         }
       ]
     }
