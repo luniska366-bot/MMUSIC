@@ -1,5 +1,5 @@
 {
-  "version": "0.8.10",
+  "version": "0.9.1",
   "lang": "ru",
   "glassMode": "on",
   "cherryAccents": "on",
@@ -1333,6 +1333,29 @@
           "title": "NewShoes — Best",
           "isAuto": true,
           "coverUrl": "assets/covers/img-2cdb87881e729148.jpg",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Karolina G",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 0,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Karolina G — Best",
+          "isAuto": true,
+          "coverUrl": "",
           "trackIds": []
         }
       ]
