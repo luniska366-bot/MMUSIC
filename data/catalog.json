@@ -1063,6 +1063,24 @@
       "streams": 924153246,
       "lyrics": "",
       "peakRank": 54
+    },
+    {
+      "id": 1798489951874,
+      "title": "Candy",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "La Candy",
+      "releaseKeys": [
+        "Karolina G__La Candy"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2025,
+      "releaseOrder": 0,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798489926590-119115.jpg",
+      "streams": 1236145294,
+      "lyrics": "",
+      "peakRank": 47
     }
   ],
   "artists": [
@@ -1388,7 +1406,7 @@
           "title": "La Candy",
           "type": "Мини-альбом",
           "year": 2025,
-          "cover": "assets/covers/1798489875119-119115.jpg"
+          "cover": "assets/covers/1798489926590-119115.jpg"
         }
       ]
     }
