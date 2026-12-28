@@ -1081,6 +1081,60 @@
       "streams": 1236145294,
       "lyrics": "",
       "peakRank": 47
+    },
+    {
+      "id": 1798489981303,
+      "title": "Espa",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "La Candy",
+      "releaseKeys": [
+        "Karolina G__La Candy"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2025,
+      "releaseOrder": 1,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798489926590-119115.jpg",
+      "streams": 2349521478,
+      "lyrics": "",
+      "peakRank": 38
+    },
+    {
+      "id": 1798490005175,
+      "title": "Go",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "La Candy",
+      "releaseKeys": [
+        "Karolina G__La Candy"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2025,
+      "releaseOrder": 2,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798489926590-119115.jpg",
+      "streams": 987124155,
+      "lyrics": "",
+      "peakRank": 56
+    },
+    {
+      "id": 1798490046768,
+      "title": "Le boy",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "La Candy",
+      "releaseKeys": [
+        "Karolina G__La Candy"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2025,
+      "releaseOrder": 3,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798489926590-119115.jpg",
+      "streams": 983124567,
+      "lyrics": "",
+      "peakRank": 57
     }
   ],
   "artists": [
