@@ -1339,15 +1339,15 @@
     },
     {
       "name": "Karolina G",
-      "avatarUrl": "",
-      "bannerUrl": "",
+      "avatarUrl": "assets/covers/img-6a3b55ad64854e52.jpg",
+      "bannerUrl": "assets/covers/img-6551cc03ced1e8c6.jpg",
       "avatarPosition": "center 20%",
       "bannerPosition": "center 22%",
       "badgeIconUrl": "",
       "bio": "",
       "verified": true,
-      "monthlyListeners": 0,
-      "followersCount": 0,
+      "monthlyListeners": 277128456,
+      "followersCount": 44125346,
       "followed": false,
       "concerts": [],
       "stories": [],
@@ -1355,7 +1355,7 @@
         {
           "title": "Karolina G — Best",
           "isAuto": true,
-          "coverUrl": "",
+          "coverUrl": "assets/covers/img-6a3b55ad64854e52.jpg",
           "trackIds": []
         }
       ]
