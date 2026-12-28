@@ -1282,6 +1282,42 @@
       "streams": 1116457171,
       "lyrics": "",
       "peakRank": 57
+    },
+    {
+      "id": 1798491587750,
+      "title": "Just hit.",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "releaseOrder": 7,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 2344255321,
+      "lyrics": "",
+      "peakRank": 44
+    },
+    {
+      "id": 1798491666439,
+      "title": "Dance floor",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "releaseOrder": 8,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 1236144678,
+      "lyrics": "",
+      "peakRank": 55
     }
   ],
   "artists": [
