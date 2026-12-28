@@ -1162,9 +1162,10 @@
       "featuredArtists": [],
       "album": "Party",
       "releaseKeys": [
-        "Karolina G__Party"
+        "Karolina G__Party",
+        "Karolina G__The Dance Melody"
       ],
-      "releaseType": "Сингл",
+      "releaseType": "Альбом",
       "year": 2026,
       "releaseOrder": 0,
       "audioUrl": "",
@@ -1190,6 +1191,24 @@
       "streams": 5936125788,
       "lyrics": "",
       "peakRank": 32
+    },
+    {
+      "id": 1798490645730,
+      "title": "Dance Queen",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "releaseOrder": 1,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798490254520-119109.jpg",
+      "streams": 3948125364,
+      "lyrics": "",
+      "peakRank": 36
     }
   ],
   "artists": [
@@ -1539,7 +1558,7 @@
           "title": "The Dance Melody",
           "type": "Альбом",
           "year": 2026,
-          "cover": "assets/covers/1798490575426-119116.jpg"
+          "cover": "assets/covers/1798490254520-119109.jpg"
         }
       ]
     }
