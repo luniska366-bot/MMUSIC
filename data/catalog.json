@@ -1172,6 +1172,24 @@
       "streams": 18794125453,
       "lyrics": "",
       "peakRank": 9
+    },
+    {
+      "id": 1798490470025,
+      "title": "Need to dance with you",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "Need to dance with you",
+      "releaseKeys": [
+        "Karolina G__Need to dance with you"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "releaseOrder": 0,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798490437908-119109.jpg",
+      "streams": 5936125788,
+      "lyrics": "",
+      "peakRank": 32
     }
   ],
   "artists": [
@@ -1516,6 +1534,12 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798490437908-119109.jpg"
+        },
+        {
+          "title": "The Dance Melody",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "assets/covers/1798490575426-119116.jpg"
         }
       ]
     }
