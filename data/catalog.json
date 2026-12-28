@@ -1045,6 +1045,24 @@
       "streams": 8969123456,
       "lyrics": "",
       "peakRank": 25
+    },
+    {
+      "id": 1798489699429,
+      "title": "Girl's Kiss",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "Girl's Kiss",
+      "releaseKeys": [
+        "Karolina G__Girl's Kiss"
+      ],
+      "releaseType": "Сингл",
+      "year": 2025,
+      "releaseOrder": 0,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798489642433-119110.jpg",
+      "streams": 924153246,
+      "lyrics": "",
+      "peakRank": 54
     }
   ],
   "artists": [
@@ -1365,6 +1383,12 @@
           "type": "Сингл",
           "year": 2025,
           "cover": "assets/covers/1798489642433-119110.jpg"
+        },
+        {
+          "title": "La Candy",
+          "type": "Мини-альбом",
+          "year": 2025,
+          "cover": "assets/covers/1798489875119-119115.jpg"
         }
       ]
     }
