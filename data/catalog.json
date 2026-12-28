@@ -1209,6 +1209,42 @@
       "streams": 3948125364,
       "lyrics": "",
       "peakRank": 36
+    },
+    {
+      "id": 1798490698437,
+      "title": "Song",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "releaseOrder": 2,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798490655324-119116.jpg",
+      "streams": 2998125543,
+      "lyrics": "",
+      "peakRank": 39
+    },
+    {
+      "id": 1798491487042,
+      "title": "Pop",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "releaseOrder": 3,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798490254520-119109.jpg",
+      "streams": 1204156789,
+      "lyrics": "",
+      "peakRank": 54
     }
   ],
   "artists": [
