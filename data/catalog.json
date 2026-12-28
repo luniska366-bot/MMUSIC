@@ -1154,6 +1154,24 @@
       "streams": 764123456,
       "lyrics": "",
       "peakRank": 59
+    },
+    {
+      "id": 1798490327050,
+      "title": "Party",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "Party",
+      "releaseKeys": [
+        "Karolina G__Party"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "releaseOrder": 0,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798490254520-119109.jpg",
+      "streams": 18794125453,
+      "lyrics": "",
+      "peakRank": 9
     }
   ],
   "artists": [
@@ -1492,6 +1510,12 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798490254520-119109.jpg"
+        },
+        {
+          "title": "Need to dance with you",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798490437908-119109.jpg"
         }
       ]
     }
