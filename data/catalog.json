@@ -1135,6 +1135,24 @@
       "streams": 983124567,
       "lyrics": "",
       "peakRank": 57
+    },
+    {
+      "id": 1798490085761,
+      "title": "The Sun",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "La Candy",
+      "releaseKeys": [
+        "Karolina G__La Candy"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2025,
+      "releaseOrder": 4,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798489926590-119115.jpg",
+      "streams": 764123456,
+      "lyrics": "",
+      "peakRank": 59
     }
   ],
   "artists": [
@@ -1461,6 +1479,12 @@
           "type": "Мини-альбом",
           "year": 2025,
           "cover": "assets/covers/1798489926590-119115.jpg"
+        },
+        {
+          "title": "Espa",
+          "type": "Сингл",
+          "year": 2025,
+          "cover": "assets/covers/1798490146948-119115.jpg"
         }
       ]
     }
