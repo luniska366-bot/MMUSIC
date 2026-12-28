@@ -98,7 +98,7 @@ function playTrack(id, queueIds = null, queueLabel = null) {
     if (Array.isArray(queueIds) && queueIds.length) activeQueueIds = queueIds.map(Number);
     else if (!activeQueueIds.length) activeQueueIds = tracks.map(x => x.id);
     if (queueLabel) activeQueueLabel = queueLabel;
-    currentTrack = t; addPlays(t, 'd', 1, true); saveData(); recordHistory(t); renderCharts(); renderVinylShelf();
+    currentTrack = t; addPlays(t, 'd', 1, { auto: 1 }); saveData(); recordHistory(t); renderCharts(); renderVinylShelf();
     const feats = getTrackFeats(t), artistText = feats.length ? `${t.artist} feat. ${feats.join(', ')}` : t.artist;
     document.getElementById('player-title').textContent = t.title; document.getElementById('player-artist').textContent = artistText;
     const cov = getCover(t), mini = document.getElementById('player-cover');

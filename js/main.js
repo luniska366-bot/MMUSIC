@@ -24,5 +24,7 @@ applyCherryAccents(localStorage.getItem(KEY_CHERRY) || 'on');
 resetNowPlayingPalette();
 applyHeaderLogo(); applyCelebrateUi(); loadGitHubInputs(); updateHistoryBadge(); applyLanguage(currentLang);
 renderVinylShelf(); renderCharts(); renderArtistsGrid();
-hydrateFromRepoCatalog().then(() => { renderVinylShelf(); renderCharts(); renderArtistsGrid(); updateHistoryBadge(); });
+hydrateFromRepoCatalog().then(() => { runGrowth(); renderVinylShelf(); renderCharts(); renderArtistsGrid(); updateHistoryBadge(); });
+setInterval(runGrowth, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) runGrowth(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

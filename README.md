@@ -33,3 +33,5 @@ python3 -m http.server
 ```
 
 Затем откройте http://localhost:8000. Если просто открыть `index.html` двойным щелчком, каталог не загрузится.
+
+При выпуске новой версии меняйте `?v=` у файлов в `index.html`, `APP_VERSION` в `js/config.js` и имя `CACHE` в `sw.js`.

@@ -1,19 +1,52 @@
-// Прослушивания по периодам. Запись: { d: дата, p: 'd' | 'w' | 'm', n: число, auto?: 1 }.
-const PERIOD_DAYS = { w: 7, m: 30 };
+// Прослушивания по периодам. Запись: { d: дата, p: 'd' | 'w' | 'm' | 'y', n: число,
+// auto: настоящий запуск трека, g: автоматическая дневная прибавка, r: вошла в дневную норму }.
+// Авто-прибавка: track.growth = { rate: сколько в день, step: убывание, unit: 'pct' | 'abs', last: дата }.
+const PERIOD_DAYS = { w: 7, m: 30, y: 365 };
 let chartPeriod = 'all', playsModalPeriod = 'd';
 
-function dayKey(daysAgo = 0) {
-    const d = new Date(); d.setDate(d.getDate() - daysAgo);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function toDayKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function dayKey(daysAgo = 0) { const d = new Date(); d.setDate(d.getDate() - daysAgo); return toDayKey(d); }
+function nextDayKey(key) { const [y, m, d] = key.split('-').map(Number); return toDayKey(new Date(y, m - 1, d + 1)); }
+function showDay(key) { return key.split('-').reverse().join('.'); }
+
+// Записи старше месяца складываются по месяцам (нужны только для «Года»), старше года удаляются.
+function compactPlays(list) {
+    const recent = dayKey(PERIOD_DAYS.m + 1), oldest = dayKey(PERIOD_DAYS.y), months = new Map(), result = [];
+    list.forEach(e => {
+        if (e.d > recent) { result.push(e); return; }
+        if (e.d <= oldest) return;
+        const key = e.d.slice(0, 7), sum = months.get(key);
+        if (sum) { sum.n += e.n; if (e.d > sum.d) sum.d = e.d; } else months.set(key, { d: e.d, p: 'y', n: e.n });
+    });
+    return [...months.values(), ...result];
 }
-function addPlays(t, period, n, auto = false) {
-    const oldest = dayKey(PERIOD_DAYS.m), today = dayKey();
-    const list = (Array.isArray(t.plays) ? t.plays : []).filter(e => e.d > oldest);
-    const same = list.find(e => e.d === today && e.p === period && Boolean(e.auto) === auto);
-    if (same) same.n += n; else list.push(auto ? { d: today, p: period, n, auto: 1 } : { d: today, p: period, n });
-    t.plays = list; t.streams = (Number(t.streams) || 0) + n;
+function addPlays(t, period, n, flags = {}, date = dayKey()) {
+    const list = Array.isArray(t.plays) ? t.plays : [];
+    const same = list.find(e => e.d === date && e.p === period && Boolean(e.auto) === Boolean(flags.auto) && Boolean(e.g) === Boolean(flags.g) && Boolean(e.r) === Boolean(flags.r));
+    if (same) same.n += n; else list.push({ d: date, p: period, n, ...flags });
+    t.plays = compactPlays(list); t.streams = (Number(t.streams) || 0) + n;
 }
-// «День» — последний день за неделю, для которого вносили дневные цифры, иначе сегодня.
+
+// Начисляет дневные прибавки за все пропущенные дни. Считается одинаково на всех устройствах.
+function applyGrowth() {
+    const today = dayKey(); let changed = false;
+    tracks.forEach(t => {
+        const g = t.growth; if (!g) return;
+        for (let i = 0; i < 400 && g.last < today; i++) {
+            g.last = nextDayKey(g.last); changed = true;
+            g.rate = Math.max(0, Math.round(g.unit === 'pct' ? g.rate * (1 - g.step / 100) : g.rate - g.step));
+            if (!g.rate) { delete t.growth; break; }
+            addPlays(t, 'd', g.rate, { g: 1 }, g.last);
+        }
+    });
+    return changed;
+}
+function runGrowth() {
+    if (!applyGrowth()) return;
+    saveData(); refreshChartViews(); renderVinylShelf(); renderArtistsGrid();
+}
+
+// «День» — последний день за неделю, для которого есть дневные цифры, иначе сегодня.
 function chartDay() {
     const from = dayKey(PERIOD_DAYS.w), today = dayKey();
     let last = '';
@@ -23,7 +56,7 @@ function chartDay() {
 function periodPlays(t, period = chartPeriod, day = chartDay()) {
     if (period === 'all') return Number(t.streams) || 0;
     const from = period === 'd' ? '' : dayKey(PERIOD_DAYS[period]);
-    const fits = e => period === 'd' ? e.p === 'd' && e.d === day : e.d > from && (e.p === 'd' || e.p === 'w' || period === 'm');
+    const fits = e => period === 'd' ? e.p === 'd' && e.d === day : e.d > from && (period === 'y' || e.p === 'd' || e.p === 'w' || (period === 'm' && e.p === 'm'));
     return (t.plays || []).reduce((s, e) => s + (fits(e) ? e.n : 0), 0);
 }
 function rankByPeriod(list) {
@@ -31,8 +64,8 @@ function rankByPeriod(list) {
     return list.map(t => [t, periodPlays(t, chartPeriod, day)]).filter(x => chartPeriod === 'all' || x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
 function periodChipsHtml() {
-    const items = [['all', 'periodAll'], ['d', 'periodDay'], ['w', 'periodWeek'], ['m', 'periodMonth']];
-    const day = chartPeriod === 'd' ? `<span class="section-sub">${escapeHtml(chartDay().split('-').reverse().join('.'))}</span>` : '';
+    const items = [['all', 'periodAll'], ['d', 'periodDay'], ['w', 'periodWeek'], ['m', 'periodMonth'], ['y', 'periodYear']];
+    const day = chartPeriod === 'd' ? `<span class="section-sub">${escapeHtml(showDay(chartDay()))}</span>` : '';
     return items.map(([k, key]) => `<button class="chip-btn ${chartPeriod === k ? 'active' : ''}" onclick="setChartPeriod('${k}')">${escapeHtml(tStr(key))}</button>`).join('') + day;
 }
 function periodEmptyHtml() { return `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('periodEmpty'))}</p></div>`; }
@@ -43,35 +76,93 @@ function refreshChartViews() {
 }
 function setChartPeriod(p) { chartPeriod = p; refreshChartViews(); }
 
-// Окно «Добавить прослушивания»: для всех треков сразу или для одного.
+// Окно «Добавить прослушивания»: для всех треков артиста или для одного трека.
 function openPlaysModal(trackId = null) {
-    const list = trackId ? tracks.filter(t => t.id === trackId) : [...tracks].sort((a, b) => b.streams - a.streams);
-    const periods = [['d', 'periodDay'], ['w', 'periodWeek'], ['m', 'periodMonth']];
-    const history = trackId && list[0] ? (list[0].plays || []).map((e, i) => [e, i]).filter(([e]) => !e.auto).reverse() : [];
-    const names = { d: 'periodDay', w: 'periodWeek', m: 'periodMonth' };
+    const list = trackId ? tracks.filter(t => t.id === trackId) : tracks.filter(t => trackInvolvesArtist(t, activeArtistName)).sort((a, b) => b.streams - a.streams);
+    const periods = { d: 'periodDay', w: 'periodWeek', m: 'periodMonth', y: 'periodYear' };
+    const history = trackId && list[0] ? (list[0].plays || []).map((e, i) => [e, i]).filter(([e]) => !e.auto && !e.g && e.p !== 'y').reverse() : [];
+    const growing = list.find(t => t.growth), g = growing && growing.growth;
+    const growthLine = t => t.growth ? `<div class="form-hint">↻ ${t.growth.rate.toLocaleString()} ${escapeHtml(tStr('perDay'))} · −${t.growth.step.toLocaleString()}${t.growth.unit === 'pct' ? '%' : ''} <button type="button" class="chip-btn" onclick="event.preventDefault();stopGrowth(${t.id}, ${trackId})">${escapeHtml(tStr('stopGrowth'))}</button></div>` : '';
     document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('addPlays'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>`
-        + `<div class="chips-row" id="plays-periods">${periods.map(([k, key]) => `<button class="chip-btn ${playsModalPeriod === k ? 'active' : ''}" data-p="${k}" onclick="setPlaysModalPeriod('${k}')">${escapeHtml(tStr(key))}</button>`).join('')}</div>`
-        + list.map(t => `<label class="release-row" style="gap:8px"><div style="flex:1;min-width:0"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${escapeHtml(t.artist)}</div></div><input class="plays-input" data-id="${t.id}" inputmode="numeric" placeholder="+0"></label>`).join('')
-        + `<button class="btn-cherry plays-save" onclick="savePlays()">${escapeHtml(tStr('relSave'))}</button>`
-        + history.map(([e, i]) => `<div class="release-row"><div style="flex:1">+${e.n.toLocaleString()} <span class="track-sub">${escapeHtml(tStr(names[e.p]))} • ${escapeHtml(e.d.split('-').reverse().join('.'))}</span></div><button class="icon-btn" onclick="removePlays(${trackId}, ${i})">✕</button></div>`).join('');
+        + `<div class="chips-row period-row" id="plays-periods">${Object.entries(periods).map(([k, key]) => `<button class="chip-btn ${playsModalPeriod === k ? 'active' : ''}" data-p="${k}" onclick="setPlaysModalPeriod('${k}')">${escapeHtml(tStr(key))}</button>`).join('')}</div>`
+        + `<div id="plays-daily" class="plays-daily" style="display:${playsModalPeriod === 'd' ? 'flex' : 'none'}"><label><input type="checkbox" id="plays-repeat" ${g ? 'checked' : ''}> ${escapeHtml(tStr('repeatDaily'))}</label><div class="plays-decline"><span>${escapeHtml(tStr('declinePerDay'))}</span><input class="plays-input" id="plays-step" inputmode="decimal" placeholder="0"><select id="plays-unit"><option value="pct" ${!g || g.unit === 'pct' ? 'selected' : ''}>%</option><option value="abs" ${g && g.unit === 'abs' ? 'selected' : ''}>${escapeHtml(tStr('unitPlays'))}</option></select></div></div>`
+        + (list.length > 1 ? `<label class="release-row" style="gap:8px"><strong style="flex:1">${escapeHtml(tStr('eachTrack'))}</strong><input class="plays-input" id="plays-all" inputmode="numeric" placeholder="+0"></label>` : '')
+        + list.map(t => `<label class="release-row" style="gap:8px"><div style="flex:1;min-width:0"><div class="track-title">${escapeHtml(t.title)}</div>${growthLine(t)}</div><input class="plays-input plays-track" data-id="${t.id}" inputmode="numeric" placeholder="+0"></label>`).join('')
+        + (list.length ? `<button class="btn-cherry plays-save" onclick="savePlays()">${escapeHtml(tStr('relSave'))}</button>` : `<p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p>`)
+        + history.map(([e, i]) => `<div class="release-row"><div style="flex:1">+${e.n.toLocaleString()} <span class="track-sub">${escapeHtml(tStr(periods[e.p]))} • ${escapeHtml(showDay(e.d))}</span></div><button class="icon-btn" onclick="removePlays(${trackId}, ${i})">✕</button></div>`).join('');
     document.getElementById('modal-backdrop').classList.add('open');
 }
-function setPlaysModalPeriod(p) { playsModalPeriod = p; document.querySelectorAll('#plays-periods .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.p === p)); }
+function setPlaysModalPeriod(p) {
+    playsModalPeriod = p;
+    document.querySelectorAll('#plays-periods .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.p === p));
+    document.getElementById('plays-daily').style.display = p === 'd' ? 'flex' : 'none';
+}
 async function afterPlaysChange() {
     saveData(); refreshChartViews(); renderVinylShelf(); renderArtistsGrid();
     if (document.getElementById('view-track').classList.contains('active') && currentViewedTrackId) openTrackPage(currentViewedTrackId);
     await syncCatalogToGitHub();
 }
 async function savePlays() {
+    const digits = el => el ? parseInt(el.value.replace(/\D/g, ''), 10) || 0 : 0;
+    const each = digits(document.getElementById('plays-all'));
+    const repeat = playsModalPeriod === 'd' && document.getElementById('plays-repeat').checked;
+    const stepText = document.getElementById('plays-step').value.trim().replace(',', '.'), unit = document.getElementById('plays-unit').value;
+    let step = Math.max(0, parseFloat(stepText) || 0); if (unit === 'pct') step = Math.min(100, step);
+    applyGrowth();
     let changed = false;
-    document.querySelectorAll('#modal-sheet .plays-input').forEach(inp => {
-        const n = parseInt(inp.value.replace(/\D/g, ''), 10), t = tracks.find(x => x.id === Number(inp.dataset.id));
-        if (t && n > 0) { addPlays(t, playsModalPeriod, n); changed = true; }
+    document.querySelectorAll('#modal-sheet .plays-track').forEach(inp => {
+        const n = each + digits(inp), t = tracks.find(x => x.id === Number(inp.dataset.id));
+        if (!t) return;
+        // Новое убывание можно задать и без новых прослушиваний.
+        if (repeat && t.growth && stepText) { t.growth.step = step; t.growth.unit = unit; changed = true; }
+        if (!n) return;
+        addPlays(t, playsModalPeriod, n, repeat ? { r: 1 } : {}); changed = true;
+        if (!repeat) return;
+        if (t.growth) t.growth.rate += n; else t.growth = { rate: n, step, unit, last: dayKey() };
     });
     closeModal(); if (changed) await afterPlaysChange();
+}
+async function stopGrowth(id, modalTrackId) {
+    const t = tracks.find(x => x.id === id); if (!t) return;
+    delete t.growth; openPlaysModal(modalTrackId); await afterPlaysChange();
 }
 async function removePlays(trackId, index) {
     const t = tracks.find(x => x.id === trackId), e = t && (t.plays || [])[index]; if (!e) return;
     t.plays.splice(index, 1); t.streams = Math.max(0, (Number(t.streams) || 0) - e.n);
+    if (e.r && t.growth) { t.growth.rate -= e.n; if (t.growth.rate <= 0) delete t.growth; }
     openPlaysModal(trackId); await afterPlaysChange();
+}
+
+// Новый артист без релизов.
+function openNewArtistModal() {
+    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('newArtist'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="na-name"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="na-photo"><input type="file" id="na-photo-file" accept="image/*"></div><button class="btn-cherry" onclick="saveNewArtist()">${escapeHtml(tStr('createBtn'))}</button></div>`;
+    document.getElementById('modal-backdrop').classList.add('open');
+}
+async function saveNewArtist() {
+    const name = document.getElementById('na-name').value.trim(); if (!name) return;
+    if (artists.some(a => a.name.toLowerCase() === name.toLowerCase())) return alert(tStr('artistExists'));
+    let photo = document.getElementById('na-photo').value.trim(); const file = document.getElementById('na-photo-file').files[0];
+    if (file) { try { photo = await compressImageToDataUrl(file, 540, 0.8); } catch {} }
+    const a = ensureArtist(name, photo); a.followersCount = 0;
+    saveData(); closeModal(); renderArtistsGrid(); openArtistPage(name);
+    await syncCatalogToGitHub();
+}
+
+// Новый релиз из профиля артиста: хранится у артиста, пока в нём нет треков.
+function openNewReleaseModal() {
+    const types = ['Альбом', 'Сингл', 'Мини-альбом', 'OST / Саундтрек', 'Сборник'];
+    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('newRelease'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="nr-title"></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="nr-type">${types.map(v => `<option value="${v}">${escapeHtml(localizeReleaseType(v))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="nr-year" value="${new Date().getFullYear()}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="nr-cover"><input type="file" id="nr-cover-file" accept="image/*"></div><button class="btn-cherry" onclick="saveNewRelease()">${escapeHtml(tStr('createBtn'))}</button></div>`;
+    document.getElementById('modal-backdrop').classList.add('open');
+}
+async function saveNewRelease() {
+    const a = ensureArtist(activeArtistName), title = document.getElementById('nr-title').value.trim(); if (!title) return;
+    const key = `${a.name}__${title}`;
+    if (!getAllReleasesMap().has(key)) {
+        let cover = document.getElementById('nr-cover').value.trim(); const file = document.getElementById('nr-cover-file').files[0];
+        if (file) { try { cover = await compressImageToDataUrl(file, 720, 0.78); } catch {} }
+        a.releases = [...(a.releases || []), { title, type: document.getElementById('nr-type').value, year: parseInt(document.getElementById('nr-year').value, 10) || new Date().getFullYear(), cover }];
+        saveData();
+    }
+    closeModal(); openReleasePage(key, 'artist');
+    await syncCatalogToGitHub();
 }

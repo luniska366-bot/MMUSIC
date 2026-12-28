@@ -1,4 +1,4 @@
-const CACHE = 'mmusic-v0.9';
+const CACHE = 'mmusic-v0.9.1';
 const SHELL = [
     './',
     'index.html',
@@ -62,7 +62,7 @@ self.addEventListener('activate', e => {
 });
 
 async function fromNetwork(req) {
-    const res = await fetch(req);
+    const res = await fetch(req, { cache: 'no-cache' });
     if (res.status === 200) { const cache = await caches.open(CACHE); await cache.put(req, res.clone()); }
     return res;
 }

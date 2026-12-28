@@ -14,7 +14,7 @@ function setSessionLocalAudio(id, file) {
 let currentTrack = null, isPlaying = false, shuffleMode = false, repeatMode = 'off', sessionPlays = 0;
 let activeQueueIds = [], activeQueueLabel = 'Top Chart';
 let activeArtistName = null, activePlaylistIdx = null, activeReleaseKey = null, activeReleaseBack = 'artist';
-let activeArtistTab = 'music', activeArtistShowAllTracks = false, activeReleaseFilter = 'Все', activeConcertFilter = 'Все', activeLibraryTab = 'artists', activeChartFilter = 'all', activeSearchFilter = 'all', pendingLocalTrackId = null;
+let activeArtistTab = 'music', activeArtistShowAllTracks = false, activeArtistShowAllReleases = false, activeReleaseFilter = 'Все', activeConcertFilter = 'Все', activeLibraryTab = 'artists', activeChartFilter = 'all', activeSearchFilter = 'all', pendingLocalTrackId = null;
 let npLyricsOpen = false, npTouchStartY = 0, paletteRequestToken = 0;
 const audioEl = document.getElementById('real-audio');
 const collabState = { newTrack: [], releaseNew: [], trackEdit: [], releaseEdit: [] }, collabOpenPicker = {};

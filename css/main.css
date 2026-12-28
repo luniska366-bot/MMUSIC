@@ -272,6 +272,11 @@ body[data-cherry="off"] .btn-cherry { background: linear-gradient(135deg, rgba(5
 .plays-input { width: 116px; flex-shrink: 0; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-card-solid); color: var(--text-dark); font-size: 14px; text-align: right; }
 .plays-save { width: 100%; margin: 12px 0; position: sticky; bottom: 0; }
 .period-row { flex-wrap: wrap; align-items: center; }
+.plays-daily { flex-direction: column; gap: 8px; margin: 8px 0 12px; font-size: 13px; font-weight: 600; }
+.plays-decline { display: flex; align-items: center; gap: 8px; }
+.plays-decline span { flex: 1; }
+.plays-decline .plays-input { width: 80px; }
+.plays-decline select { padding: 9px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--bg-card-solid); color: var(--text-dark); }
 .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card-strong); color: var(--text-dark); font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--glass-shine); }
 .drag-handle { padding: 8px 6px; font-size: 18px; color: var(--text-muted); cursor: grab; touch-action: none; flex-shrink: 0; }
 .track-item.dragging { outline: 2px solid var(--cherry-rich); }
