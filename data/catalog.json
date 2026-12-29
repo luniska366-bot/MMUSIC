@@ -1962,6 +1962,40 @@
       "streams": 1819422357,
       "lyrics": "",
       "peakRank": 63
+    },
+    {
+      "id": 1798573741054,
+      "title": "Music",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 1245367859,
+      "lyrics": "",
+      "peakRank": 73
+    },
+    {
+      "id": 1798573778799,
+      "title": "The Melody",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 4679823456,
+      "lyrics": "",
+      "peakRank": 37
     }
   ],
   "artists": [
@@ -2520,7 +2554,9 @@
             1798491729339,
             1798573644749,
             1798573678140,
-            1798573711707
+            1798573711707,
+            1798573741054,
+            1798573778799
           ]
         }
       ]
