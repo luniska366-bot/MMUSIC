@@ -1702,6 +1702,40 @@
       "streams": 1893453756,
       "lyrics": "",
       "peakRank": 56
+    },
+    {
+      "id": 1798560267215,
+      "title": "Hahaha",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 1976895125,
+      "lyrics": "",
+      "peakRank": 54
+    },
+    {
+      "id": 1798560304598,
+      "title": "Blur",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 1942539257,
+      "lyrics": "",
+      "peakRank": 55
     }
   ],
   "artists": [
@@ -2394,9 +2428,11 @@
             1798560028107,
             1798560076517,
             1798560119049,
+            1798560233511,
             1798559662168,
+            1798560267215,
             1798559866622,
-            1798560233511
+            1798560304598
           ]
         }
       ]
