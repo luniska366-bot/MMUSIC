@@ -1362,7 +1362,8 @@
       "featuredArtists": [],
       "album": "For me",
       "releaseKeys": [
-        "Sana__For me"
+        "Sana__For me",
+        "Sana__Pretty, So Pretty"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1440,6 +1441,23 @@
       "streams": 811243569,
       "lyrics": "",
       "peakRank": 74
+    },
+    {
+      "id": 1798558557909,
+      "title": "Little pink",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Pretty, So Pretty",
+      "releaseKeys": [
+        "Sana__Pretty, So Pretty"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558285351-119129.jpg",
+      "streams": 648127459,
+      "lyrics": "",
+      "peakRank": 76
     }
   ],
   "artists": [
@@ -2048,7 +2066,9 @@
             1798558023001,
             1798558231084,
             1798558362688,
-            1798558471608
+            1798558471608,
+            1798558136209,
+            1798558557909
           ]
         }
       ]
