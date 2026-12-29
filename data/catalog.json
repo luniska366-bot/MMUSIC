@@ -1668,6 +1668,40 @@
       "streams": 1926148569,
       "lyrics": "",
       "peakRank": 53
+    },
+    {
+      "id": 1798560119049,
+      "title": "Cute&Pretty",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 2143269986,
+      "lyrics": "",
+      "peakRank": 53
+    },
+    {
+      "id": 1798560233511,
+      "title": "Tears",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 1893453756,
+      "lyrics": "",
+      "peakRank": 56
     }
   ],
   "artists": [
@@ -2358,9 +2392,11 @@
           "order": [
             1798559529100,
             1798560028107,
+            1798560076517,
+            1798560119049,
             1798559662168,
             1798559866622,
-            1798560076517
+            1798560233511
           ]
         }
       ]
