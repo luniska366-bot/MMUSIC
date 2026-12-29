@@ -1883,6 +1883,29 @@
           "cover": "assets/covers/1798491532937-119116.jpg"
         }
       ]
+    },
+    {
+      "name": "Sana",
+      "avatarUrl": "assets/artists/1798557750492-119124.jpg",
+      "bannerUrl": "assets/artists/1798557750492-119124.jpg",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 0,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Sana — Best",
+          "isAuto": true,
+          "coverUrl": "assets/artists/1798557750492-119124.jpg",
+          "trackIds": []
+        }
+      ]
     }
   ],
   "library": {
