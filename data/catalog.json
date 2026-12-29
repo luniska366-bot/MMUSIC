@@ -1370,6 +1370,23 @@
       "streams": 941256341,
       "lyrics": "",
       "peakRank": 69
+    },
+    {
+      "id": 1798558231084,
+      "title": "Cute",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Cute",
+      "releaseKeys": [
+        "Sana__Cute"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558202264-119128.jpg",
+      "streams": 1104256345,
+      "lyrics": "",
+      "peakRank": 61
     }
   ],
   "artists": [
@@ -1964,6 +1981,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798558202264-119128.jpg",
+          "order": [
+            1798558231084
+          ]
+        },
+        {
+          "title": "Pretty, So Pretty",
+          "type": "Мини-альбом",
+          "year": 2026,
+          "cover": "assets/covers/1798558285351-119129.jpg",
           "order": []
         }
       ]
