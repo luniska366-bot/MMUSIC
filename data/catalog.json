@@ -1996,6 +1996,40 @@
       "streams": 4679823456,
       "lyrics": "",
       "peakRank": 37
+    },
+    {
+      "id": 1798574111465,
+      "title": "Hello, boy",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 6489523146,
+      "lyrics": "",
+      "peakRank": 33
+    },
+    {
+      "id": 1798574137342,
+      "title": "The lover",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 984562344,
+      "lyrics": "",
+      "peakRank": 94
     }
   ],
   "artists": [
@@ -2737,6 +2771,18 @@
           "isAuto": true,
           "coverUrl": "assets/artists/1798574057117-119140.jpg",
           "trackIds": []
+        }
+      ],
+      "releases": [
+        {
+          "title": "Hello, boy",
+          "type": "Альбом",
+          "year": 2014,
+          "cover": "assets/covers/1798574087898-119139.jpg",
+          "order": [
+            1798574111465,
+            1798574137342
+          ]
         }
       ]
     }
