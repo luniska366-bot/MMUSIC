@@ -1404,9 +1404,23 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 6781249365,
+      "streams": 6792676933,
       "lyrics": "",
-      "peakRank": 31
+      "peakRank": 31,
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 11427568,
+          "r": 1
+        }
+      ],
+      "growth": {
+        "rate": 11427568,
+        "step": 3.5,
+        "unit": "pct",
+        "last": "2026-12-29"
+      }
     },
     {
       "id": 1798558362688,
@@ -1509,9 +1523,23 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558982428-119133.jpg",
-      "streams": 3421568453,
+      "streams": 3434022108,
       "lyrics": "",
-      "peakRank": 40
+      "peakRank": 40,
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 12453655,
+          "r": 1
+        }
+      ],
+      "growth": {
+        "rate": 12453655,
+        "step": 3.5,
+        "unit": "pct",
+        "last": "2026-12-29"
+      }
     },
     {
       "id": 1798559138439,
@@ -1595,9 +1623,23 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559491111-119135.jpg",
-      "streams": 8963125489,
+      "streams": 8987695270,
       "lyrics": "",
-      "peakRank": 27
+      "peakRank": 26,
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 24569781,
+          "r": 1
+        }
+      ],
+      "growth": {
+        "rate": 24569781,
+        "step": 3.5,
+        "unit": "pct",
+        "last": "2026-12-29"
+      }
     },
     {
       "id": 1798559662168,
@@ -1648,9 +1690,23 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3421569794,
+      "streams": 3454139575,
       "lyrics": "",
-      "peakRank": 41
+      "peakRank": 41,
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 32569781,
+          "r": 1
+        }
+      ],
+      "growth": {
+        "rate": 32569781,
+        "step": 3.5,
+        "unit": "pct",
+        "last": "2026-12-29"
+      }
     },
     {
       "id": 1798560076517,
@@ -1767,9 +1823,40 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3265891455,
+      "streams": 3295569877,
       "lyrics": "",
-      "peakRank": 43
+      "peakRank": 43,
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 29678422,
+          "r": 1
+        }
+      ],
+      "growth": {
+        "rate": 29678422,
+        "step": 3.5,
+        "unit": "pct",
+        "last": "2026-12-29"
+      }
+    },
+    {
+      "id": 1798560449762,
+      "title": "Confused",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 1456777412,
+      "lyrics": "",
+      "peakRank": 63
     }
   ],
   "artists": [
@@ -2468,7 +2555,8 @@
             1798560304598,
             1798560350965,
             1798559866622,
-            1798560391523
+            1798560391523,
+            1798560449762
           ]
         }
       ]
