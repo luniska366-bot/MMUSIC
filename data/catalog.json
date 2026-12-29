@@ -2716,6 +2716,29 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Noa Kri",
+      "avatarUrl": "assets/artists/1798574057117-119140.jpg",
+      "bannerUrl": "assets/artists/1798574057117-119140.jpg",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 0,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Noa Kri — Best",
+          "isAuto": true,
+          "coverUrl": "assets/artists/1798574057117-119140.jpg",
+          "trackIds": []
+        }
+      ]
     }
   ],
   "library": {
