@@ -10,6 +10,7 @@ function applyLanguage(lang) {
     currentLang = SUPPORTED_LANGS.includes(lang) ? lang : 'ru';
     localStorage.setItem(KEY_LANG, currentLang);
     document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.dataset.i18n;
         if (k === 'inboxFix1' || k === 'inboxFix2' || k === 'inboxFix3') el.innerHTML = tStr(k);
@@ -30,6 +31,7 @@ function applyLanguage(lang) {
     applyCelebrateUi();
     syncNowPlayingUi();
     updateSleepUi();
+    if (document.getElementById('view-home').classList.contains('active')) renderCharts();
     if (document.getElementById('view-artist').classList.contains('active') && activeArtistName) renderArtistPage();
     if (document.getElementById('view-release').classList.contains('active') && activeReleaseKey) renderReleasePage();
     if (document.getElementById('view-track').classList.contains('active') && currentTrack) openTrackPage(currentTrack.id);

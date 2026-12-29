@@ -1,4 +1,4 @@
-/* Media Session API (v0.9.2 fix) */
+/* Media Session API (v0.9.3 fix) */
 function syncMediaSession(track) {
     if (!('mediaSession' in navigator)) return;
     try {
@@ -57,7 +57,7 @@ function setupMediaSessionHandlers() {
     Object.entries(handlers).forEach(([action, fn]) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch {} });
 }
 
-/* Dynamic Cover Palette for Now Playing (v0.9.2 fix) */
+/* Dynamic Cover Palette for Now Playing (v0.9.3 fix) */
 function resetNowPlayingPalette() {
     const sheet = document.getElementById('now-playing-sheet');
     if (!sheet) return;
