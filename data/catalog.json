@@ -1580,6 +1580,23 @@
       "streams": 871245168,
       "lyrics": "",
       "peakRank": 43
+    },
+    {
+      "id": 1798559529100,
+      "title": "july",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "july",
+      "releaseKeys": [
+        "Sana__july"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559491111-119135.jpg",
+      "streams": 8963125489,
+      "lyrics": "",
+      "peakRank": 27
     }
   ],
   "artists": [
@@ -2240,6 +2257,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798559491111-119135.jpg",
+          "order": [
+            1798559529100
+          ]
+        },
+        {
+          "title": "Morning",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798559606727-119134.jpg",
           "order": []
         }
       ]
