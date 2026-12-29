@@ -1336,6 +1336,23 @@
       "streams": 987156244,
       "lyrics": "",
       "peakRank": 65
+    },
+    {
+      "id": 1798558023001,
+      "title": "Just my type",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Just my type",
+      "releaseKeys": [
+        "Sana__Just my type"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798557979996-119126.jpg",
+      "streams": 2239164542,
+      "lyrics": "",
+      "peakRank": 45
     }
   ],
   "artists": [
@@ -1912,6 +1929,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798557979996-119126.jpg",
+          "order": [
+            1798558023001
+          ]
+        },
+        {
+          "title": "For me",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798558112191-119127.jpg",
           "order": []
         }
       ]
