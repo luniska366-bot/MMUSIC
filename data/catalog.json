@@ -1353,6 +1353,23 @@
       "streams": 2239164542,
       "lyrics": "",
       "peakRank": 45
+    },
+    {
+      "id": 1798558136209,
+      "title": "For me",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "For me",
+      "releaseKeys": [
+        "Sana__For me"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558112191-119127.jpg",
+      "streams": 941256341,
+      "lyrics": "",
+      "peakRank": 69
     }
   ],
   "artists": [
@@ -1938,6 +1955,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798558112191-119127.jpg",
+          "order": [
+            1798558136209
+          ]
+        },
+        {
+          "title": "Cute",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798558202264-119128.jpg",
           "order": []
         }
       ]
