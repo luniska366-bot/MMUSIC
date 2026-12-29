@@ -1588,7 +1588,8 @@
       "featuredArtists": [],
       "album": "july",
       "releaseKeys": [
-        "Sana__july"
+        "Sana__july",
+        "Sana__Sad Midnights"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1605,7 +1606,8 @@
       "featuredArtists": [],
       "album": "Morning",
       "releaseKeys": [
-        "Sana__Morning"
+        "Sana__Morning",
+        "Sana__Sad Midnights"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1622,7 +1624,8 @@
       "featuredArtists": [],
       "album": "Don't cry",
       "releaseKeys": [
-        "Sana__Don't cry"
+        "Sana__Don't cry",
+        "Sana__Sad Midnights"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1631,6 +1634,40 @@
       "streams": 1451236788,
       "lyrics": "",
       "peakRank": 55
+    },
+    {
+      "id": 1798560028107,
+      "title": "Midnight",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 3421569794,
+      "lyrics": "",
+      "peakRank": 41
+    },
+    {
+      "id": 1798560076517,
+      "title": "Are u stupid?",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 1926148569,
+      "lyrics": "",
+      "peakRank": 53
     }
   ],
   "artists": [
@@ -2318,7 +2355,13 @@
           "type": "Альбом",
           "year": 2026,
           "cover": "assets/covers/1798559969853-119122.jpg",
-          "order": []
+          "order": [
+            1798559529100,
+            1798560028107,
+            1798559662168,
+            1798559866622,
+            1798560076517
+          ]
         }
       ]
     }
