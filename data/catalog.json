@@ -1,7 +1,7 @@
 {
   "version": "0.9.4",
   "lang": "ru",
-  "glassMode": "off",
+  "glassMode": "on",
   "cherryAccents": "on",
   "tracks": [
     {
@@ -1375,7 +1375,18 @@
       "avatarPosition": "center 20%",
       "bannerPosition": "center 22%",
       "concerts": [],
-      "followersCount": 3320493
+      "followersCount": 3320493,
+      "releases": [
+        {
+          "title": "Espresso",
+          "type": "Сингл",
+          "year": 2024,
+          "cover": "assets/covers/espresso.jpg",
+          "order": [
+            1797638433845
+          ]
+        }
+      ]
     },
     {
       "name": "Olivia Rodrigo",
@@ -1417,13 +1428,6 @@
           "createdAt": "23.12.2026"
         },
         {
-          "id": 1797959232930,
-          "text": "Droop deeead",
-          "mediaType": "video",
-          "mediaUrl": "",
-          "createdAt": "22.12.2026"
-        },
-        {
           "id": 1797956610847,
           "text": "Hiii guys",
           "imageUrl": "assets/covers/youseemsad.jpg",
@@ -1436,7 +1440,48 @@
       "badgeIconUrl": "",
       "avatarPosition": "center 20%",
       "bannerPosition": "center 20%",
-      "followersCount": 323450878
+      "followersCount": 323450878,
+      "releases": [
+        {
+          "title": "SOUR",
+          "type": "Альбом",
+          "year": 2021,
+          "cover": "assets/covers/sour.jpg",
+          "order": [
+            1797638559521,
+            1797702957701,
+            1797706045367,
+            1797877990532,
+            1797878012946,
+            1797878053549,
+            1797878078450,
+            1797878596207,
+            1797878627582,
+            1797878646744,
+            1797878689995
+          ]
+        },
+        {
+          "title": "GUTS",
+          "type": "Альбом",
+          "year": 2023,
+          "cover": "assets/covers/guts.jpg",
+          "order": [
+            1797880543834,
+            1797880392130
+          ]
+        },
+        {
+          "title": "you seem pretty sad for a girl so in love",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "assets/covers/img-6b50d76f48cc86ae.jpg",
+          "order": [
+            1797886158771,
+            1797886157148
+          ]
+        }
+      ]
     },
     {
       "name": "Tate Mcrae",
@@ -1475,7 +1520,18 @@
       "badgeIconUrl": "",
       "avatarPosition": "center 20%",
       "bannerPosition": "center 22%",
-      "followersCount": 4360244
+      "followersCount": 4360244,
+      "releases": [
+        {
+          "title": "Housewife",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/housewife.jpg",
+          "order": [
+            1797638707154
+          ]
+        }
+      ]
     },
     {
       "name": "Rana Tana",
@@ -1507,7 +1563,28 @@
       "avatarPosition": "center 20%",
       "bannerPosition": "center 20%",
       "followersCount": 44464983,
-      "stories": []
+      "stories": [],
+      "releases": [
+        {
+          "title": "The choices of life",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "assets/covers/img-e15e3ee2b9922ccb.jpg",
+          "order": [
+            1797944426877,
+            1797873938648,
+            1797944428841,
+            1797948798170,
+            1797956787936,
+            1797956809826,
+            1797956827847,
+            1797956871576,
+            1797956907027,
+            1797956956104,
+            1797956982440
+          ]
+        }
+      ]
     },
     {
       "name": "Sara Yah",
@@ -1539,7 +1616,18 @@
       "avatarPosition": "center 20%",
       "bannerPosition": "center 22%",
       "followersCount": 120,
-      "stories": []
+      "stories": [],
+      "releases": [
+        {
+          "title": "It's me",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "",
+          "order": [
+            1797873989495
+          ]
+        }
+      ]
     },
     {
       "name": "ILLIT",
@@ -1571,7 +1659,21 @@
       ],
       "concerts": [],
       "followersCount": 159650878,
-      "stories": []
+      "stories": [],
+      "releases": [
+        {
+          "title": "SUPER REAL ME",
+          "type": "Мини-альбом",
+          "year": 2024,
+          "cover": "assets/covers/1797884718635-118816.jpg",
+          "order": [
+            1797949307120,
+            1797884841921,
+            1797949406299,
+            1797949474599
+          ]
+        }
+      ]
     },
     {
       "name": "Queenteer",
@@ -1603,7 +1705,18 @@
       ],
       "concerts": [],
       "followersCount": 120,
-      "stories": []
+      "stories": [],
+      "releases": [
+        {
+          "title": "Strawberry Letters",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "assets/covers/img-ee19c7781334d395.jpg",
+          "order": [
+            1797886436411
+          ]
+        }
+      ]
     },
     {
       "name": "NewShoes",
@@ -1625,6 +1738,88 @@
           "isAuto": true,
           "coverUrl": "assets/covers/img-2cdb87881e729148.jpg",
           "trackIds": []
+        }
+      ],
+      "releases": [
+        {
+          "title": "My Shoes",
+          "type": "Сингл",
+          "year": 2025,
+          "cover": "assets/covers/img-f016605b74c48c2f.jpg",
+          "order": [
+            1797958928378
+          ]
+        },
+        {
+          "title": "My kitty",
+          "type": "Мини-альбом",
+          "year": 2026,
+          "cover": "assets/covers/img-c65a04c04a4c2987.jpg",
+          "order": [
+            1797959389150,
+            1797959621811,
+            1797959662288,
+            1797959721978,
+            1797959754628
+          ]
+        },
+        {
+          "title": "My core",
+          "type": "Мини-альбом",
+          "year": 2026,
+          "cover": "assets/covers/img-1d0cbfe875bd90aa.jpg",
+          "order": [
+            1798053730668,
+            1798053850102,
+            1798053882655,
+            1798053915623,
+            1798053943867
+          ]
+        },
+        {
+          "title": "My emoji",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/img-2368ade3a7a3380e.jpg",
+          "order": [
+            1798054098103
+          ]
+        },
+        {
+          "title": "My dreams",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "assets/covers/img-ba0159797cb2f160.jpg",
+          "order": [
+            1798054380766,
+            1798054293243,
+            1798114671229,
+            1798054534654,
+            1798054561230,
+            1798054594315,
+            1798054621997,
+            1798114544064,
+            1798114581607,
+            1798114613336
+          ]
+        },
+        {
+          "title": "Cute Clouds from «The Card Home: Part 3»",
+          "type": "OST / Саундтрек",
+          "year": 2026,
+          "cover": "assets/covers/img-caeeba9e03fff761.jpg",
+          "order": [
+            1798115081444
+          ]
+        },
+        {
+          "title": "Pretty Christmas",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/img-0af32fa6fe4086aa.jpg",
+          "order": [
+            1798117817032
+          ]
         }
       ]
     },
@@ -1717,6 +1912,5 @@
   "ui": {
     "headerLogoUrl": "assets/logo-header.jpg",
     "celebrateOnAdd": true
-  },
-  "promos": {}
+  }
 }
