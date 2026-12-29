@@ -2030,6 +2030,57 @@
       "streams": 984562344,
       "lyrics": "",
       "peakRank": 94
+    },
+    {
+      "id": 1798574163415,
+      "title": "Joke",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 873459677,
+      "lyrics": "",
+      "peakRank": 99
+    },
+    {
+      "id": 1798574181735,
+      "title": "Little heart",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 755644533,
+      "lyrics": "",
+      "peakRank": 103
+    },
+    {
+      "id": 1798574199591,
+      "title": "Name",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 648522349,
+      "lyrics": "",
+      "peakRank": 104
     }
   ],
   "artists": [
@@ -2781,7 +2832,10 @@
           "cover": "assets/covers/1798574087898-119139.jpg",
           "order": [
             1798574111465,
-            1798574137342
+            1798574137342,
+            1798574163415,
+            1798574181735,
+            1798574199591
           ]
         }
       ]
