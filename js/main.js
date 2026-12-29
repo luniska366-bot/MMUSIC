@@ -23,6 +23,7 @@ applyGlass(localStorage.getItem(KEY_GLASS) || 'on');
 applyCherryAccents(localStorage.getItem(KEY_CHERRY) || 'on');
 resetNowPlayingPalette();
 applyHeaderLogo(); applyCelebrateUi(); loadGitHubInputs(); updateHistoryBadge(); applyLanguage(currentLang);
+ensureReleaseRecords();
 renderVinylShelf(); renderCharts(); renderArtistsGrid();
 hydrateFromRepoCatalog().then(() => { runGrowth(); renderVinylShelf(); renderCharts(); renderArtistsGrid(); updateHistoryBadge(); });
 setInterval(runGrowth, 60000);

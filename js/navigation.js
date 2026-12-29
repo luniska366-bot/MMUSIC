@@ -18,14 +18,14 @@ function compressImageToDataUrl(file, maxSize = 720, quality = 0.78) {
 }
 function clearAllCache() {
     if (!confirm(tStr('clearCacheConfirm'))) return;
-    [KEY_TRACKS, KEY_ARTISTS, KEY_LIBRARY, KEY_HISTORY, KEY_CUSTOM_PLAYLISTS, KEY_UI, KEY_PROMOS].forEach(k => localStorage.removeItem(k));
-    tracks = []; artists = []; library = { likedTracks: [], savedAlbums: [], savedPlaylists: [] }; historyLog = []; customPlaylists = []; uiPrefs = { headerLogoUrl: 'assets/logo-header.jpg', celebrateOnAdd: true }; promos = {};
+    [KEY_TRACKS, KEY_ARTISTS, KEY_LIBRARY, KEY_HISTORY, KEY_CUSTOM_PLAYLISTS, KEY_UI, 'mmusic_promos_v1'].forEach(k => localStorage.removeItem(k));
+    tracks = []; artists = []; library = { likedTracks: [], savedAlbums: [], savedPlaylists: [] }; historyLog = []; customPlaylists = []; uiPrefs = { headerLogoUrl: 'assets/logo-header.jpg', celebrateOnAdd: true };
     currentTrack = null; activeQueueIds = []; audioEl.pause(); applyHeaderLogo(); applyCelebrateUi(); updateHistoryBadge(); syncMediaSession(null); syncNowPlayingUi(); goHome();
 }
 function exportData() {
     syncPeakRanks();
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs, promos }, null, 2)], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs }, null, 2)], { type: 'application/json' }));
     a.download = 'catalog.json'; a.click();
 }
 function setDockActive(tab) { document.querySelectorAll('.dock-item').forEach(el => el.classList.remove('active')); document.getElementById('dock-' + tab)?.classList.add('active'); }
@@ -48,15 +48,13 @@ function setChartFilter(mode) {
     activeChartFilter = mode;
     document.getElementById('chart-filter-all').classList.toggle('active', mode === 'all');
     document.getElementById('chart-filter-ost').classList.toggle('active', mode === 'ost');
-    document.getElementById('chart-filter-promo').classList.toggle('active', mode === 'promo');
     renderChartsTab();
 }
 function renderChartsTab() {
     syncPeakRanks();
     let list = rankByPeriod(tracks);
     if (activeChartFilter === 'ost') list = list.filter(t => t.releaseType === 'OST / Саундтрек');
-    if (activeChartFilter === 'promo') list = list.filter(isTrackPromoted);
     const ids = list.map(t => t.id), label = tStr('charts');
     document.getElementById('charts-periods').innerHTML = periodChipsHtml();
-    document.getElementById('charts-tab-list').innerHTML = !list.length && chartPeriod !== 'all' ? periodEmptyHtml() : list.length ? list.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})"><div class="track-title">${escapeHtml(t.title)}${isTrackPromoted(t) ? '<span class="promo-pill">PROMO</span>' : ''}${chartPeriod === 'all' ? `<span class="peak-pill">${escapeHtml(tStr('peakTag'))} #${t.peakRank || (i + 1)}</span>` : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeHtml(localizeReleaseType(t.releaseType))}</div></div><div class="streams-count">${periodPlays(t).toLocaleString()}</div></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p></div>`;
+    document.getElementById('charts-tab-list').innerHTML = !list.length && chartPeriod !== 'all' ? periodEmptyHtml() : list.length ? list.map((t, i) => `<div class="track-item"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${getCover(t) ? `background-image:url('${escapeAttr(getCover(t))}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">${getCover(t) ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})"><div class="track-title">${escapeHtml(t.title)}${chartPeriod === 'all' ? `<span class="peak-pill">${escapeHtml(tStr('peakTag'))} #${t.peakRank || (i + 1)}</span>` : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeHtml(localizeReleaseType(t.releaseType))}</div></div><div class="streams-count">${periodPlays(t).toLocaleString()}</div></div>`).join('') : `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('queueEmpty'))}</p></div>`;
 }

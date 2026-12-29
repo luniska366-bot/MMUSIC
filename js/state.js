@@ -5,7 +5,6 @@ let library = safeJsonParse(localStorage.getItem(KEY_LIBRARY), null) || { likedT
 library.likedTracks = (library.likedTracks || []).map(Number).filter(Boolean);
 let historyLog = safeJsonParse(localStorage.getItem(KEY_HISTORY), []);
 let customPlaylists = safeJsonParse(localStorage.getItem(KEY_CUSTOM_PLAYLISTS), []);
-let promos = safeJsonParse(localStorage.getItem(KEY_PROMOS), {});
 const sessionLocalAudio = {}, sessionLocalCover = {}, sessionStoryMedia = {}, coverPaletteCache = new Map();
 function setSessionLocalAudio(id, file) {
     if (sessionLocalAudio[id] && sessionLocalAudio[id].startsWith('blob:')) URL.revokeObjectURL(sessionLocalAudio[id]);

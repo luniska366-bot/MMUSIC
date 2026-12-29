@@ -9,8 +9,8 @@ function runSplash() {
         particlesEl.innerHTML = items.map((it, idx) => `<span class="mmusic-particle" style="left:${it.left};--size:${it.size};--dur:${it.dur};--delay:${it.delay}">${glyphs[idx % glyphs.length]}</span>`).join('');
     }
     const hide = () => { splash.classList.add('hide'); setTimeout(() => splash.remove(), 700); };
-    if (sessionStorage.getItem('mmusic_v093_splash_done')) { splash.remove(); return; }
-    sessionStorage.setItem('mmusic_v093_splash_done', '1');
+    if (sessionStorage.getItem('mmusic_v094_splash_done')) { splash.remove(); return; }
+    sessionStorage.setItem('mmusic_v094_splash_done', '1');
     setTimeout(hide, 2200); setTimeout(hide, 4200);
 }
 
@@ -32,7 +32,7 @@ function renderVerifiedBadge(artist, opts = {}) {
     if (!artist || !artist.verified) return '';
     const cls = ['verified-badge', opts.onBanner ? 'on-banner' : '', opts.mini ? 'mini' : ''].filter(Boolean).join(' ');
     const customLogo = (artist.badgeIconUrl || '').trim();
-    const label = opts.mini ? '' : (currentLang === 'ru' ? 'Подтверждён' : 'Verified');
+    const label = opts.mini ? '' : tStr('verifiedLbl');
     const icon = customLogo ? `<img class="badge-logo-img" src="${escapeAttr(customLogo)}" alt="">` : VERIFIED_BADGE_SVG;
     return `<span class="${cls}">${icon}${label ? `<span>${escapeHtml(label)}</span>` : ''}</span>`;
 }

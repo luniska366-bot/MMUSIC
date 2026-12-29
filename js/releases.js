@@ -1,22 +1,39 @@
+// Релиз — самостоятельная запись у артиста (artist.releases): свои название, тип, год, обложка и порядок.
+// Трек только «входит» в релизы через releaseKeys.
+function splitReleaseKey(key) { const i = key.indexOf('__'); return i < 0 ? ['', key] : [key.slice(0, i), key.slice(i + 2)]; }
+function findReleaseRecord(key) {
+    const [artist, title] = splitReleaseKey(key), a = artists.find(x => x.name.toLowerCase() === artist.toLowerCase());
+    return a ? (a.releases || []).find(r => r.title === title) : null;
+}
+function sortReleaseTracks(list, rec) {
+    const order = (rec && rec.order) || [], pos = t => { const i = order.indexOf(t.id); return i < 0 ? order.length + getReleaseTrackOrder(t) : i; };
+    return [...list].sort((a, b) => pos(a) - pos(b) || b.streams - a.streams);
+}
+function mostCommon(values) {
+    const count = new Map(); values.forEach(v => count.set(v, (count.get(v) || 0) + 1));
+    return [...count].sort((a, b) => b[1] - a[1]).map(x => x[0])[0];
+}
+function getReleaseMembers() {
+    const members = new Map();
+    tracks.forEach(t => getTrackReleaseKeys(t).forEach(k => { if (!members.has(k)) members.set(k, []); members.get(k).push(t); }));
+    return members;
+}
+// Перенос старых данных: у каждого релиза появляется своя запись.
+function ensureReleaseRecords() {
+    getReleaseMembers().forEach((list, key) => {
+        const [artist, title] = splitReleaseKey(key); if (!artist || !title || findReleaseRecord(key)) return;
+        const a = ensureArtist(artist, ''), own = list.filter(t => `${t.artist}__${t.album}` === key), src = own.length ? own : list;
+        a.releases = [...(a.releases || []), { title, type: mostCommon(src.map(t => t.releaseType || 'Сингл')), year: mostCommon(src.map(t => t.year || 2026)), cover: mostCommon(src.map(t => t.coverUrl || '').filter(Boolean)) || '', order: sortReleaseTracks(list).map(t => t.id) }];
+    });
+}
 function getAllReleasesMap() {
     const map = new Map();
-    tracks.forEach(t => {
-        const keys = getTrackReleaseKeys(t);
-        keys.forEach(key => {
-            const parts = key.split('__');
-            const artist = parts[0] || t.artist;
-            const title = parts.slice(1).join('__') || (t.album || 'Single').trim();
-            if (!map.has(key)) map.set(key, { key, artist, title, type: t.releaseType || 'Сингл', year: t.year || 2026, cover: getCover(t), tracks: [] });
-            const r = map.get(key);
-            if (!r.tracks.some(x => x.id === t.id)) r.tracks.push(t);
-            if (!r.cover && getCover(t)) r.cover = getCover(t);
-        });
-    });
-    artists.forEach(a => (a.releases || []).forEach(r => {
-        const key = `${a.name}__${r.title}`;
-        if (!map.has(key)) map.set(key, { key, artist: a.name, title: r.title, type: r.type, year: r.year, cover: r.cover, tracks: [] });
-        else if (!map.get(key).cover) map.get(key).cover = r.cover;
-    }));
+    const add = (key, list, rec) => {
+        const [artist, title] = splitReleaseKey(key), first = list[0] || {}, sorted = sortReleaseTracks(list, rec);
+        map.set(key, { key, artist, title, type: (rec && rec.type) || first.releaseType || 'Сингл', year: (rec && rec.year) || first.year || 2026, cover: (rec && rec.cover) || (sorted.map(getCover).find(Boolean)) || '', tracks: sorted });
+    };
+    getReleaseMembers().forEach((list, key) => add(key, list, findReleaseRecord(key)));
+    artists.forEach(a => (a.releases || []).forEach(r => { const key = `${a.name}__${r.title}`; if (!map.has(key)) add(key, [], r); }));
     return map;
 }
 function openReleasePage(key, backTo = 'artist') { activeReleaseKey = key; activeReleaseBack = backTo; renderReleasePage(); showView('release'); }
@@ -27,14 +44,49 @@ function backFromRelease() {
     else if (activeArtistName) { renderArtistPage(); showView('artist'); }
     else goHome();
 }
+function mediaHeroHtml(cover, emptyIcon, kicker, title, metaHtml, subline) {
+    const bg = cover ? `style="background-image:url('${escapeAttr(cover)}')"` : '';
+    return `<div class="media-hero"><div class="media-hero-bg" ${bg}></div><div class="media-hero-body"><div class="media-hero-cover" ${bg}>${cover ? '' : emptyIcon}</div><span class="media-kicker">${kicker}</span><h2 class="media-title">${title}</h2><div class="media-meta">${metaHtml}</div>${subline ? `<div class="media-sub">${subline}</div>` : ''}</div></div>`;
+}
+function uiIcon(name) {
+    const d = {
+        play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', heart: '<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3"/>',
+        list: '<path d="M4 6h11M4 12h11M4 18h7M18 14v7M14.5 17.5h7"/>', chart: '<path d="M5 20v-7M12 20V4M19 20v-11"/>', file: '<path d="M4 6h6l2 2h8v11H4z"/>',
+        disc: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', minus: '<path d="M5 12h14"/>'
+    }[name];
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+}
+function roundAction(icon, label, onclick, cls = '') {
+    return `<button class="round-action ${cls}" onclick="${onclick}"><span class="round-action-ico">${uiIcon(icon)}</span><span class="round-action-lbl">${escapeHtml(label)}</span></button>`;
+}
+function openSheet(title, body) {
+    document.getElementById('modal-sheet').innerHTML = `<div class="sheet-head"><strong>${escapeHtml(title)}</strong><button class="drawer-close" onclick="closeModal()">✕</button></div>${body}`;
+    document.getElementById('modal-backdrop').classList.add('open');
+}
+function sheetItem(icon, label, onclick, cls = '') {
+    return `<button class="drawer-item ${cls}" onclick="${onclick}"><span class="drawer-ico">${uiIcon(icon)}</span><span class="drawer-item-text">${escapeHtml(label)}</span></button>`;
+}
 function renderReleasePage() {
     const rel = getAllReleasesMap().get(activeReleaseKey), wrap = document.getElementById('release-page-content');
     if (!rel) { wrap.innerHTML = `<div class="artist-card"><p style="color:var(--text-muted)">${escapeHtml(tStr('relNotFound'))}</p></div>`; return; }
     activeArtistName = rel.artist;
-    const list = [...rel.tracks].sort((a, b) => getReleaseTrackOrder(a) - getReleaseTrackOrder(b) || b.streams - a.streams);
-    const totalStreams = list.reduce((s, t) => s + (Number(t.streams) || 0), 0), isSaved = library.savedAlbums.includes(rel.key), promo = promos[rel.key];
-    const ids = list.map(t => t.id), label = `${tStr('releaseWord')}: ${rel.title}`;
-    wrap.innerHTML = `<div class="playlist-hero"><div class="playlist-hero-top"><div class="playlist-hero-cover" style="${rel.cover ? `background-image:url('${escapeAttr(rel.cover)}')` : ''}">${rel.cover ? '' : '💿'}</div><div style="min-width:0;flex:1"><div style="font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">${escapeHtml(localizeReleaseType(rel.type))} • ${rel.year}${promo && promo.active ? '<span class="promo-pill">PROMO</span>' : ''}</div><div style="font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.1">${escapeHtml(rel.title)}</div><div class="listeners-meta" style="margin:6px 0 0">${renderArtistLink(rel.artist)}</div><div class="listeners-meta" style="margin:4px 0 0">${list.length} ${escapeHtml(tStr('relTracks'))} • ${totalStreams.toLocaleString()} ${escapeHtml(tStr('relStreams'))}</div>${promo && promo.active ? `<div style="font-size:11px;opacity:.9;margin-top:6px">${escapeHtml(tStr('relCampaign'))}: ${escapeHtml(promo.campaign || 'Active')} • ${escapeHtml(tStr('relBoost'))} +${(promo.totalBoost || 0).toLocaleString()}</div>` : ''}</div></div><div class="artist-controls"><div class="artist-controls-left">${list.length ? `<button class="shuffle-btn" onclick="playTrack(${list[Math.floor(Math.random() * list.length)].id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">${SHUFFLE_SVG}</button>` : ''}<button class="follow-btn ${isSaved ? 'active' : ''}" onclick="toggleSaveAlbum(${escapeAttr(jsStringLiteral(rel.key))}, true)">${isSaved ? escapeHtml(tStr('relSaved')) : escapeHtml(tStr('relSave'))}</button></div>${list.length ? `<button class="play-circle-lg" onclick="playTrack(${list[0].id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">▶</button>` : ''}</div></div><div class="release-actions-row"><button class="btn-cherry" onclick="openCreateTrackInReleaseModal()">${escapeHtml(tStr('relNewTrack'))}</button><button class="btn-pill-outline" onclick="openAttachTrackModal()">${escapeHtml(tStr('relAttach'))}</button><button class="btn-pill-outline" onclick="openReleasePromoModal()">${escapeHtml(tStr('relPromo'))}</button><button class="btn-pill-danger" onclick="deleteCurrentRelease()">${escapeHtml(tStr('relDelete'))}</button></div><div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('relTracklist'))}</h3><span class="section-sub">${list.length}</span></div><div class="track-list">${list.map((t, i) => `<div class="track-item ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})"><div class="track-title">${escapeHtml(t.title)}${!(sessionLocalAudio[t.id] || t.audioUrl) ? ` <span class="peak-pill">${escapeHtml(tStr('relNoAudio'))}</span>` : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="icon-btn" onclick="openTrackEditor(${t.id})">✎</button><button class="icon-btn" onclick="moveReleaseTrack(${t.id}, -1)">↑</button><button class="icon-btn" onclick="moveReleaseTrack(${t.id}, 1)">↓</button><button class="icon-btn ${library.likedTracks.includes(Number(t.id)) ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button></div>`).join('')}</div>`;
+    const list = rel.tracks, total = list.reduce((s, t) => s + (Number(t.streams) || 0), 0), isSaved = library.savedAlbums.includes(rel.key);
+    const ids = JSON.stringify(list.map(t => t.id)), label = escapeAttr(jsStringLiteral(`${tStr('releaseWord')}: ${rel.title}`));
+    const hero = mediaHeroHtml(rel.cover, '💿', `${escapeHtml(localizeReleaseType(rel.type))} • ${rel.year}`, escapeHtml(rel.title), renderArtistLink(rel.artist), `${list.length} ${escapeHtml(tStr('relTracks'))} • ${total.toLocaleString()} ${escapeHtml(tStr('relStreams'))}`);
+    const playRow = list.length ? `<div class="media-play-row"><button class="media-play" onclick="playTrack(${list[0].id}, ${ids}, ${label})">${uiIcon('play')}<span>${escapeHtml(tStr('playLbl'))}</span></button><button class="media-shuffle" aria-label="Shuffle" onclick="playTrack(${list[Math.floor(Math.random() * list.length)].id}, ${ids}, ${label})">${SHUFFLE_SVG}</button></div>` : '';
+    const actions = `<div class="round-actions">${roundAction('heart', tStr(isSaved ? 'relSaved' : 'relSave'), `toggleSaveAlbum(${escapeAttr(jsStringLiteral(rel.key))}, true)`, isSaved ? 'active' : '')}${roundAction('plus', tStr('tracks'), 'openReleaseAddSheet()')}${roundAction('edit', tStr('edit'), 'openReleaseEditor()')}${roundAction('trash', tStr('deleteLbl'), 'deleteCurrentRelease()', 'danger')}</div>`;
+    const rows = list.map((t, i) => { const cov = getCover(t); return `<div class="group-row ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><span class="group-num">${i + 1}</span><div class="group-thumb" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}">${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${ids}, ${label})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}${!(sessionLocalAudio[t.id] || t.audioUrl) ? ` • ${escapeHtml(tStr('relNoAudio'))}` : ''}</div></div><button class="more-btn" aria-label="Menu" onclick="openReleaseTrackSheet(${t.id})">⋯</button></div>`; }).join('');
+    wrap.innerHTML = `${hero}${playRow}${actions}<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('relTracklist'))}</h3><span class="section-sub">${list.length}</span></div>${list.length ? `<div class="group-card">${rows}</div>` : ''}`;
+}
+function openReleaseAddSheet() {
+    const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
+    openSheet(rel.title, `<div class="drawer-nav">${sheetItem('plus', tStr('relNewTrack').replace(/^\+\s*/, ''), 'openCreateTrackInReleaseModal()')}${sheetItem('list', tStr('relAttach').replace(/^\+\s*/, ''), 'openAttachTrackModal()')}</div>`);
+}
+function openReleaseTrackSheet(id) {
+    const t = tracks.find(x => x.id === Number(id)); if (!t) return;
+    const liked = library.likedTracks.includes(t.id);
+    openSheet(t.title, `<div class="drawer-nav">${sheetItem('disc', tStr('moreDetailsLbl'), `closeModal();openTrackPage(${t.id})`)}${sheetItem('heart', tStr('statLikes') + (liked ? ' ✓' : ''), `toggleLikeTrack(${t.id});closeModal()`)}${sheetItem('up', tStr('moveUp'), `closeModal();moveReleaseTrack(${t.id}, -1)`)}${sheetItem('down', tStr('moveDown'), `closeModal();moveReleaseTrack(${t.id}, 1)`)}${sheetItem('edit', tStr('edit'), `openTrackEditor(${t.id})`)}${sheetItem('minus', tStr('removeFromRelease'), `removeTrackFromRelease(${t.id})`, 'danger')}</div>`);
 }
 
 function openCreateTrackInReleaseModal() {
@@ -49,57 +101,55 @@ async function saveNewTrackInRelease() {
     const id = Date.now(), audioUrl = normalizeAudioPath(document.getElementById('rel-new-audio').value), localAudio = document.getElementById('rel-new-local-audio').files[0];
     if (localAudio) setSessionLocalAudio(id, localAudio);
     const coverUrl = (document.getElementById('rel-new-cover').value || '').trim() || rel.cover || '', streams = Math.max(0, parseInt(document.getElementById('rel-new-streams').value, 10) || 1), lyrics = (document.getElementById('rel-new-lyrics').value || '').trim();
-    const maxOrder = rel.tracks.reduce((m, t) => Math.max(m, Number.isFinite(Number(t.releaseOrder)) ? Number(t.releaseOrder) : -1), -1);
     const featuredArtists = [...collabState.releaseNew];
-    tracks.push({ id, title, artist: rel.artist, featuredArtists, album: rel.title, releaseKeys: [rel.key], releaseType: rel.type, year: rel.year, releaseOrder: maxOrder + 1, audioUrl, coverUrl, streams, lyrics });
-    ensureArtist(rel.artist, coverUrl); featuredArtists.forEach(f => ensureArtist(f, ''));
+    tracks.push({ id, title, artist: rel.artist, featuredArtists, album: rel.title, releaseKeys: [rel.key], releaseType: rel.type, year: rel.year, audioUrl, coverUrl, streams, lyrics });
+    appendToReleaseOrder(rel, id); ensureArtist(rel.artist, coverUrl); featuredArtists.forEach(f => ensureArtist(f, ''));
     saveData(); await syncCatalogToGitHub(); closeModal(); triggerPublishCelebration(); renderReleasePage(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
 }
 function openReleaseEditor() {
     const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
     const commonFeats = rel.tracks.length && rel.tracks.every(t => JSON.stringify(getTrackFeats(t)) === JSON.stringify(getTrackFeats(rel.tracks[0]))) ? [...getTrackFeats(rel.tracks[0])] : [];
     collabState.releaseEdit = commonFeats; collabOpenPicker.releaseEdit = false;
-    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeHtml(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="rel-title" value="${escapeAttr(rel.title)}"></div><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="rel-artist" value="${escapeAttr(rel.artist)}"></div><div id="rel-ed-collab-host">${renderCollabPickerHtml('releaseEdit')}</div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-feats" style="width:auto"><label for="rel-apply-feats" style="margin:0">feat.</label></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="rel-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${escapeHtml(localizeReleaseType(tp))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="rel-year" value="${escapeAttr(rel.year || 2026)}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="rel-cover" value="${escapeAttr(rel.cover || '')}"><input type="file" id="rel-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-cover-file','rel-cover','rel-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="rel-cover-status"></span></div></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-all" checked style="width:auto"><label for="rel-apply-all" style="margin:0">${escapeHtml(tStr('coverLbl'))}</label></div><button class="btn-cherry" onclick="saveReleaseEditor()">${escapeHtml(tStr('relSave'))}</button></div>`;
+    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeHtml(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="rel-title" value="${escapeAttr(rel.title)}"></div><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="rel-artist" value="${escapeAttr(rel.artist)}"></div><div id="rel-ed-collab-host">${renderCollabPickerHtml('releaseEdit')}</div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-feats" style="width:auto"><label for="rel-apply-feats" style="margin:0">feat.</label></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="rel-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${rel.type === tp ? 'selected' : ''}>${escapeHtml(localizeReleaseType(tp))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="rel-year" value="${escapeAttr(rel.year || 2026)}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="rel-cover" value="${escapeAttr(rel.cover || '')}"><input type="file" id="rel-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('rel-cover-file','rel-cover','rel-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="rel-cover-status"></span></div></div><div class="form-group" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rel-apply-all" style="width:auto"><label for="rel-apply-all" style="margin:0">${escapeHtml(tStr('applyCoverTracks'))}</label></div><button class="btn-cherry" onclick="saveReleaseEditor()">${escapeHtml(tStr('relSave'))}</button></div>`;
     document.getElementById('modal-backdrop').classList.add('open');
 }
 async function saveReleaseEditor() {
     const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
-    const newTitle = (document.getElementById('rel-title').value || '').trim() || rel.title, newArtist = (document.getElementById('rel-artist').value || '').trim() || rel.artist, newType = document.getElementById('rel-type').value, newYear = parseInt(document.getElementById('rel-year').value, 10) || rel.year || 2026;
-    let newCover = (document.getElementById('rel-cover').value || '').trim();
-    const coverFile = document.getElementById('rel-cover-file').files[0], applyAll = document.getElementById('rel-apply-all').checked, applyFeats = document.getElementById('rel-apply-feats').checked, chosenFeats = [...collabState.releaseEdit];
-    if (coverFile) { try { newCover = await compressImageToDataUrl(coverFile, 720, 0.78); } catch {} }
+    const val = id => (document.getElementById(id).value || '').trim();
+    const newTitle = val('rel-title') || rel.title, newArtist = val('rel-artist') || rel.artist, newType = val('rel-type'), newYear = parseInt(val('rel-year'), 10) || rel.year || 2026;
     const oldKey = rel.key, newKey = `${newArtist}__${newTitle}`;
-    rel.tracks.forEach((t, idx) => {
-        const keys = getTrackReleaseKeys(t).map(k => k === oldKey ? newKey : k);
-        t.releaseKeys = [...new Set(keys)];
-        if (t.album === rel.title || `${t.artist}__${t.album}` === oldKey) { t.album = newTitle; t.artist = newArtist; }
-        t.releaseType = newType; t.year = newYear;
-        if (!Number.isFinite(Number(t.releaseOrder))) t.releaseOrder = idx;
+    if (newKey !== oldKey && getAllReleasesMap().has(newKey)) return alert(tStr('releaseExists'));
+    let newCover = val('rel-cover');
+    const coverFile = document.getElementById('rel-cover-file').files[0], applyCover = document.getElementById('rel-apply-all').checked, applyFeats = document.getElementById('rel-apply-feats').checked, chosenFeats = [...collabState.releaseEdit];
+    if (coverFile) { try { newCover = await compressImageToDataUrl(coverFile, 720, 0.78); } catch {} }
+    const order = rel.tracks.map(t => t.id);
+    rel.tracks.forEach(t => {
+        const wasPrimary = `${t.artist}__${t.album}` === oldKey;
+        t.releaseKeys = [...new Set(getTrackReleaseKeys(t).map(k => k === oldKey ? newKey : k))];
+        if (wasPrimary) { t.album = newTitle; t.artist = newArtist; }
         if (applyFeats) t.featuredArtists = [...chosenFeats];
-        if (newCover && (applyAll || !t.coverUrl)) { t.coverUrl = newCover; sessionLocalCover[t.id] = newCover; }
+        if (newCover && applyCover) { t.coverUrl = newCover; sessionLocalCover[t.id] = newCover; }
     });
-    if (oldKey !== newKey) {
-        const savedIdx = library.savedAlbums.indexOf(oldKey);
-        if (savedIdx >= 0) { library.savedAlbums.splice(savedIdx, 1); if (!library.savedAlbums.includes(newKey)) library.savedAlbums.push(newKey); }
-        if (promos[oldKey]) { promos[newKey] = promos[oldKey]; delete promos[oldKey]; }
+    const rec = findReleaseRecord(oldKey);
+    if (rec) { const owner = ensureArtist(rel.artist, ''); owner.releases = owner.releases.filter(r => r !== rec); }
+    const target = ensureArtist(newArtist, newCover || '');
+    target.releases = [...(target.releases || []), { title: newTitle, type: newType, year: newYear, cover: newCover, order }];
+    if (newKey !== oldKey) {
+        library.savedAlbums = [...new Set(library.savedAlbums.map(k => k === oldKey ? newKey : k))];
         activeReleaseKey = newKey;
     }
-    const owner = artists.find(a => a.name === rel.artist), stored = owner && (owner.releases || []).find(r => r.title === rel.title);
-    if (stored) {
-        owner.releases = owner.releases.filter(r => r !== stored);
-        const target = ensureArtist(newArtist, '');
-        target.releases = [...(target.releases || []), { title: newTitle, type: newType, year: newYear, cover: newCover || stored.cover }];
-    }
-    ensureArtist(newArtist, newCover || ''); if (applyFeats) chosenFeats.forEach(f => ensureArtist(f, ''));
-    saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); renderArtistsGrid();
+    if (applyFeats) chosenFeats.forEach(f => ensureArtist(f, ''));
+    saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); renderVinylShelf(); renderArtistsGrid();
+}
+function appendToReleaseOrder(rel, trackId) {
+    const rec = findReleaseRecord(rel.key);
+    if (rec) rec.order = [...rel.tracks.map(t => t.id).filter(id => id !== trackId), trackId];
 }
 async function moveReleaseTrack(trackId, delta) {
-    const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
-    const ordered = [...rel.tracks].sort((a, b) => getReleaseTrackOrder(a) - getReleaseTrackOrder(b) || b.streams - a.streams);
-    ordered.forEach((t, i) => { t.releaseOrder = i; });
-    const idx = ordered.findIndex(t => t.id === trackId), targetIdx = idx + delta;
-    if (idx < 0 || targetIdx < 0 || targetIdx >= ordered.length) return;
-    const tmp = ordered[idx].releaseOrder; ordered[idx].releaseOrder = ordered[targetIdx].releaseOrder; ordered[targetIdx].releaseOrder = tmp;
+    const rel = getAllReleasesMap().get(activeReleaseKey), rec = rel && findReleaseRecord(rel.key); if (!rec) return;
+    const ids = rel.tracks.map(t => t.id), idx = ids.indexOf(trackId), target = idx + delta;
+    if (idx < 0 || target < 0 || target >= ids.length) return;
+    [ids[idx], ids[target]] = [ids[target], ids[idx]]; rec.order = ids;
     saveData(); await syncCatalogToGitHub(); renderReleasePage();
 }
 function openAttachTrackModal() {
@@ -110,69 +160,68 @@ function openAttachTrackModal() {
 }
 async function attachTrackToRelease(trackId) {
     const rel = getAllReleasesMap().get(activeReleaseKey), t = tracks.find(x => x.id === trackId); if (!rel || !t) return;
-    const keys = getTrackReleaseKeys(t);
-    if (!keys.includes(rel.key)) keys.push(rel.key);
-    t.releaseKeys = keys;
-    t.releaseOrder = rel.tracks.length;
+    t.releaseKeys = [...new Set([...getTrackReleaseKeys(t), rel.key])];
+    appendToReleaseOrder(rel, t.id);
     if (!t.coverUrl && rel.cover) t.coverUrl = rel.cover;
     saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts();
 }
-async function deleteCurrentRelease() {
-    const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
-    if (!confirm(`${tStr('relDelete')} "${rel.title}"?`)) return;
-    const orphanIds = new Set();
-    tracks.forEach(t => {
-        const keys = getTrackReleaseKeys(t).filter(k => k !== rel.key);
-        if (!keys.length) orphanIds.add(t.id);
-        else {
-            t.releaseKeys = keys;
-            if (`${t.artist}__${t.album}` === rel.key) {
-                const nextParts = keys[0].split('__');
-                t.album = nextParts.slice(1).join('__') || 'Single';
-            }
-        }
-    });
-    tracks = tracks.filter(t => !orphanIds.has(t.id));
-    artists.forEach(a => { if (a.releases) a.releases = a.releases.filter(r => `${a.name}__${r.title}` !== rel.key); });
-    library.likedTracks = library.likedTracks.filter(id => !orphanIds.has(id));
-    library.savedAlbums = library.savedAlbums.filter(k => k !== rel.key);
-    customPlaylists.forEach(pl => { pl.trackIds = pl.trackIds.filter(id => !orphanIds.has(id)); });
-    delete promos[rel.key];
-    if (currentTrack && orphanIds.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = tStr('pickTrack'); document.getElementById('play-pause-btn').textContent = '▶'; syncMediaSession(null); syncNowPlayingUi(); }
-    saveData(); await syncCatalogToGitHub(); goHome();
+function forgetTracks(ids) {
+    tracks = tracks.filter(t => !ids.has(t.id));
+    library.likedTracks = library.likedTracks.filter(id => !ids.has(id));
+    customPlaylists.forEach(pl => { pl.trackIds = pl.trackIds.filter(id => !ids.has(id)); });
+    if (currentTrack && ids.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = tStr('pickTrack'); document.getElementById('play-pause-btn').textContent = '▶'; syncMediaSession(null); syncNowPlayingUi(); }
 }
-function openReleasePromoModal() {
-    const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
-    const p = promos[rel.key] || { active: false, campaign: 'Home & Top Chart', boostPerTrack: 1500, totalBoost: 0 };
-    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">📣 ${escapeHtml(rel.title)}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('relCampaign'))}</label><select id="promo-campaign"><option value="Home Banner">${escapeHtml(tStr('home'))}</option><option value="Chart Push">${escapeHtml(tStr('charts'))}</option><option value="Fan Target">${escapeHtml(tStr('artists'))}</option></select></div><div class="form-group"><label>${escapeHtml(tStr('relBoost'))}</label><input type="number" id="promo-boost" value="${p.boostPerTrack || 1500}" min="0" step="100"></div><button class="btn-cherry" onclick="launchReleasePromo()">${escapeHtml(tStr('promoteBtn'))}</button>${p.active ? `<button class="btn-pill-danger" onclick="stopReleasePromo()">${escapeHtml(tStr('clear'))}</button>` : ''}</div>`;
-    document.getElementById('modal-backdrop').classList.add('open');
+// Убирает трек из одного релиза, остальные релизы не трогает.
+function detachTrack(t, key) {
+    const keys = getTrackReleaseKeys(t).filter(k => k !== key);
+    if (`${t.artist}__${t.album}` === key) {
+        const own = keys.find(k => splitReleaseKey(k)[0] === t.artist);
+        t.album = own ? splitReleaseKey(own)[1] : 'Single';
+    }
+    t.releaseKeys = keys;
+    const rec = findReleaseRecord(key); if (rec && rec.order) rec.order = rec.order.filter(id => id !== t.id);
 }
-async function launchReleasePromo() {
-    const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
-    const campaign = document.getElementById('promo-campaign').value, boost = Math.max(0, parseInt(document.getElementById('promo-boost').value, 10) || 0);
-    rel.tracks.forEach(t => { t.streams = (Number(t.streams) || 0) + boost; });
-    const prevBoost = (promos[rel.key] && promos[rel.key].totalBoost) || 0;
-    promos[rel.key] = { active: true, campaign, boostPerTrack: boost, totalBoost: prevBoost + boost * rel.tracks.length, updatedAt: new Date().toLocaleDateString(currentLang) };
+async function removeTrackFromRelease(trackId) {
+    const t = tracks.find(x => x.id === Number(trackId)), key = activeReleaseKey; if (!t || !key) return;
+    if (getTrackReleaseKeys(t).length < 2) {
+        if (!confirm(`${tStr('orphanWarn')}\n${t.title}`)) return;
+        forgetTracks(new Set([t.id]));
+    } else detachTrack(t, key);
     saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); renderVinylShelf();
 }
-async function stopReleasePromo() { if (!activeReleaseKey || !promos[activeReleaseKey]) return; promos[activeReleaseKey].active = false; saveData(); await syncCatalogToGitHub(); closeModal(); renderReleasePage(); renderCharts(); }
+async function deleteCurrentRelease() {
+    const rel = getAllReleasesMap().get(activeReleaseKey); if (!rel) return;
+    const orphans = rel.tracks.filter(t => getTrackReleaseKeys(t).length < 2);
+    const warn = orphans.length ? `\n\n${tStr('orphanWarn')}\n${orphans.map(t => t.title).join(', ')}` : '';
+    if (!confirm(`${tStr('relDelete')} "${rel.title}"?${warn}`)) return;
+    const orphanIds = new Set(orphans.map(t => t.id));
+    rel.tracks.forEach(t => { if (!orphanIds.has(t.id)) detachTrack(t, rel.key); });
+    forgetTracks(orphanIds);
+    artists.forEach(a => { if (a.releases) a.releases = a.releases.filter(r => `${a.name}__${r.title}` !== rel.key); });
+    library.savedAlbums = library.savedAlbums.filter(k => k !== rel.key);
+    saveData(); await syncCatalogToGitHub(); goHome();
+}
+
+
+
 
 function openTrackReleasesModal(trackId) {
     const t = tracks.find(x => x.id === Number(trackId)); if (!t) return;
-    const currentKeys = new Set(getTrackReleaseKeys(t));
-    const allRels = [...getAllReleasesMap().values()];
-    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(t.title)} — ${escapeHtml(tStr('relMembership'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent">${allRels.map(r => `<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" class="tr-rel-chk" value="${escapeAttr(r.key)}" ${currentKeys.has(r.key) ? 'checked' : ''} style="width:auto"><span>${escapeHtml(r.title)} <span style="opacity:.65">(${escapeHtml(r.artist)})</span></span></label>`).join('')}<div class="form-group" style="margin-top:8px"><label>${escapeHtml(tStr('extraReleasesLbl'))}</label><input id="tr-new-rel-names" placeholder="Album, Remix EP"></div><button class="btn-cherry" onclick="saveTrackReleases(${t.id})">${escapeHtml(tStr('relSave'))}</button></div>`;
-    document.getElementById('modal-backdrop').classList.add('open');
+    const current = new Set(getTrackReleaseKeys(t));
+    const all = [...getAllReleasesMap().values()].sort((a, b) => (current.has(b.key) - current.has(a.key)) || ((b.artist === t.artist) - (a.artist === t.artist)));
+    openSheet(tStr('relMembership'), `<button class="btn-cherry sheet-wide" onclick="openNewReleaseModal(${t.id})">+ ${escapeHtml(tStr('newRelease'))}</button><div class="drawer-nav">${all.map(r => `<label class="pick-row"><span class="group-thumb" style="${r.cover ? `background-image:url('${escapeAttr(r.cover)}')` : ''}"></span><span class="pick-text"><b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))} • ${r.year}</small></span><input type="checkbox" class="tr-rel-chk" value="${escapeAttr(r.key)}" ${current.has(r.key) ? 'checked' : ''}></label>`).join('')}</div><button class="btn-cherry sheet-wide" onclick="saveTrackReleases(${t.id})">${escapeHtml(tStr('relSave'))}</button>`);
 }
 async function saveTrackReleases(trackId) {
     const t = tracks.find(x => x.id === Number(trackId)); if (!t) return;
     const selected = [...document.querySelectorAll('.tr-rel-chk:checked')].map(c => c.value);
-    const extra = (document.getElementById('tr-new-rel-names')?.value || '').split(',').map(s => s.trim()).filter(Boolean).map(name => `${t.artist}__${name}`);
-    const merged = [...new Set([...selected, ...extra])];
-    const primary = `${t.artist}__${(t.album || 'Single').trim()}`;
-    if (!merged.includes(primary)) merged.unshift(primary);
-    t.releaseKeys = merged;
-    saveData(); await syncCatalogToGitHub(); closeModal();
+    const primary = `${t.artist}__${t.album}`;
+    if (!selected.includes(primary)) {
+        const own = selected.find(k => splitReleaseKey(k)[0] === t.artist);
+        if (own) t.album = splitReleaseKey(own)[1];
+        else selected.unshift(primary); // у трека всегда остаётся хотя бы один релиз своего артиста
+    }
+    t.releaseKeys = [...new Set(selected)];
+    saveData(); await syncCatalogToGitHub(); closeModal(); renderCharts(); renderVinylShelf();
     if (document.getElementById('view-track').classList.contains('active')) openTrackPage(t.id);
     if (document.getElementById('view-release').classList.contains('active')) renderReleasePage();
 }
@@ -180,17 +229,15 @@ async function saveTrackReleases(trackId) {
 function openTrackEditor(id) {
     const t = tracks.find(x => x.id === Number(id)); if (!t) return;
     collabState.trackEdit = [...getTrackFeats(t)]; collabOpenPicker.trackEdit = false;
-    const extraNames = getTrackReleaseKeys(t).filter(k => k !== `${t.artist}__${(t.album || 'Single').trim()}`).map(k => k.split('__').slice(1).join('__'));
-    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeHtml(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('trackTitleLbl'))}</label><input id="tr-title" value="${escapeAttr(t.title)}"></div><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="tr-artist" value="${escapeAttr(t.artist)}"></div><div id="tr-collab-host">${renderCollabPickerHtml('trackEdit')}</div><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="tr-album" value="${escapeAttr(t.album || 'Single')}"></div><div class="form-group"><label>${escapeHtml(tStr('extraReleasesLbl'))}</label><input id="tr-extra-rels" value="${escapeAttr(extraNames.join(', '))}"></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="tr-type">${['Сингл','Альбом','Мини-альбом','OST / Саундтрек','Сборник'].map(tp => `<option value="${tp}" ${(t.releaseType || 'Сингл') === tp ? 'selected' : ''}>${escapeHtml(localizeReleaseType(tp))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="tr-year" value="${escapeAttr(t.year || 2026)}"></div><div class="form-group"><label>${escapeHtml(tStr('relStreams'))}</label><input type="number" id="tr-streams" value="${escapeAttr(t.streams || 0)}"></div><div class="form-group"><label>${escapeHtml(tStr('audioLbl'))}</label><input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}"><input type="file" id="tr-audio-file" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-audio-file','tr-audio','tr-audio-status','audio')">⬆ GitHub</button><span class="upload-status" id="tr-audio-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}"><input type="file" id="tr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-cover-file','tr-cover','tr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="tr-cover-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('lyricsLbl'))}</label><textarea id="tr-lyrics" rows="3">${escapeHtml(t.lyrics || '')}</textarea></div><button class="btn-cherry" onclick="saveTrackEditor(${t.id})">${escapeHtml(tStr('relSave'))}</button></div>`;
+    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px;color:var(--text-dark)">${escapeHtml(tStr('edit'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('trackTitleLbl'))}</label><input id="tr-title" value="${escapeAttr(t.title)}"></div><div class="form-group"><label>${escapeHtml(tStr('artistNameLbl'))}</label><input id="tr-artist" value="${escapeAttr(t.artist)}"></div><div id="tr-collab-host">${renderCollabPickerHtml('trackEdit')}</div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="tr-year" value="${escapeAttr(t.year || 2026)}"></div><div class="form-group"><label>${escapeHtml(tStr('relStreams'))}</label><input type="number" id="tr-streams" value="${escapeAttr(t.streams || 0)}"></div><div class="form-group"><label>${escapeHtml(tStr('audioLbl'))}</label><input id="tr-audio" value="${escapeAttr(t.audioUrl || '')}"><input type="file" id="tr-audio-file" accept="audio/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-audio-file','tr-audio','tr-audio-status','audio')">⬆ GitHub</button><span class="upload-status" id="tr-audio-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="tr-cover" value="${escapeAttr(t.coverUrl || '')}"><input type="file" id="tr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('tr-cover-file','tr-cover','tr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="tr-cover-status"></span></div></div><div class="form-group"><label>${escapeHtml(tStr('lyricsLbl'))}</label><textarea id="tr-lyrics" rows="3">${escapeHtml(t.lyrics || '')}</textarea></div><button class="btn-cherry" onclick="saveTrackEditor(${t.id})">${escapeHtml(tStr('relSave'))}</button></div>`;
     document.getElementById('modal-backdrop').classList.add('open');
 }
 async function saveTrackEditor(id) {
     const t = tracks.find(x => x.id === Number(id)); if (!t) return;
-    t.title = (document.getElementById('tr-title').value || '').trim() || t.title; t.artist = (document.getElementById('tr-artist').value || '').trim() || t.artist; t.featuredArtists = [...collabState.trackEdit];
-    t.album = (document.getElementById('tr-album').value || '').trim() || 'Single';
-    const extra = (document.getElementById('tr-extra-rels').value || '').split(',').map(s => s.trim()).filter(Boolean).map(n => `${t.artist}__${n}`);
-    t.releaseKeys = [...new Set([`${t.artist}__${t.album}`, ...extra])];
-    t.releaseType = document.getElementById('tr-type').value; t.year = parseInt(document.getElementById('tr-year').value, 10) || t.year || 2026;
+    t.title = (document.getElementById('tr-title').value || '').trim() || t.title; t.featuredArtists = [...collabState.trackEdit];
+    const newArtist = (document.getElementById('tr-artist').value || '').trim() || t.artist;
+    if (newArtist !== t.artist) renameTrackArtist(t, newArtist);
+    t.year = parseInt(document.getElementById('tr-year').value, 10) || t.year || 2026;
     t.streams = Math.max(0, parseInt(document.getElementById('tr-streams').value, 10) || 0); t.audioUrl = normalizeAudioPath(document.getElementById('tr-audio').value); t.lyrics = document.getElementById('tr-lyrics').value.trim();
     const audioFile = document.getElementById('tr-audio-file').files[0]; if (audioFile) setSessionLocalAudio(t.id, audioFile);
     let coverUrl = (document.getElementById('tr-cover').value || '').trim(); const coverFile = document.getElementById('tr-cover-file').files[0];
@@ -201,4 +248,15 @@ async function saveTrackEditor(id) {
     if (document.getElementById('view-track').classList.contains('active')) openTrackPage(t.id);
     if (document.getElementById('view-release').classList.contains('active')) renderReleasePage();
     if (document.getElementById('view-artist').classList.contains('active')) renderArtistPage();
+}
+
+// Смена артиста у трека: его основной релиз переезжает к новому артисту.
+function renameTrackArtist(t, newArtist) {
+    const oldKey = `${t.artist}__${t.album}`, newKey = `${newArtist}__${t.album}`, rec = findReleaseRecord(oldKey);
+    t.releaseKeys = [...new Set(getTrackReleaseKeys(t).map(k => k === oldKey ? newKey : k))];
+    const oldArtist = t.artist; t.artist = newArtist;
+    if (rec && !tracks.some(x => trackInRelease(x, oldKey))) {
+        const from = ensureArtist(oldArtist, ''); from.releases = from.releases.filter(r => r !== rec);
+        if (!findReleaseRecord(newKey)) { const to = ensureArtist(newArtist, ''); to.releases = [...(to.releases || []), rec]; }
+    }
 }

@@ -6,7 +6,6 @@ function applyImportedCatalog(data) {
     if (Array.isArray(data.history)) historyLog = data.history;
     if (Array.isArray(data.customPlaylists)) customPlaylists = data.customPlaylists;
     if (data.ui) uiPrefs = { ...uiPrefs, ...data.ui };
-    if (data.promos) promos = data.promos;
     if (data.glassMode === 'off' || data.glassMode === 'on') applyGlass(data.glassMode);
     if (data.cherryAccents === 'off' || data.cherryAccents === 'on') applyCherryAccents(data.cherryAccents);
     if (SUPPORTED_LANGS.includes(data.lang)) applyLanguage(data.lang);
@@ -16,7 +15,7 @@ const KEY_BASE = 'mmusic_catalog_base_v1';
 function hashText(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; return h.toString(36); }
 function catalogBase(data) {
     const map = (list, key) => Object.fromEntries((list || []).map(x => [key(x), hashText(JSON.stringify(x))]));
-    return { tracks: map(data.tracks, x => String(x.id)), artists: map(data.artists, x => x.name), playlists: map(data.customPlaylists, x => String(x.id)), promos: hashText(JSON.stringify(data.promos || {})), ui: hashText(JSON.stringify(data.ui || {})) };
+    return { tracks: map(data.tracks, x => String(x.id)), artists: map(data.artists, x => x.name), playlists: map(data.customPlaylists, x => String(x.id)), ui: hashText(JSON.stringify(data.ui || {})) };
 }
 // Берём из репозитория только то, что там изменилось; локальные добавления и правки остаются.
 function mergeList(local, remote, key, base, keepLocal) {
@@ -39,7 +38,6 @@ async function hydrateFromRepoCatalog() {
             tracks = mergeList(tracks, data.tracks, x => String(x.id), base && base.tracks, owner).map(t => normalizeTrackReleases({ ...t, audioUrl: normalizeAudioPath(t.audioUrl) }));
             artists = sanitizeArtistsList(mergeList(artists, data.artists, x => x.name, base && base.artists, owner));
             customPlaylists = mergeList(customPlaylists, data.customPlaylists, x => String(x.id), base && base.playlists, owner);
-            if (base ? base.promos !== next.promos : !owner) promos = data.promos || {};
             if (base ? base.ui !== next.ui : !owner) uiPrefs = { ...uiPrefs, ...(data.ui || {}) };
             saveData(); applyHeaderLogo(); applyLanguage(currentLang);
         }

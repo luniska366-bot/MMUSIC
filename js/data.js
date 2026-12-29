@@ -18,9 +18,9 @@ function jsStringLiteral(s = '') { return JSON.stringify(String(s)); }
 function renderArtistLink(name) { const clean = String(name || '').trim(); return `<span class="artist-link" onclick="event.stopPropagation();openArtistPage(${escapeAttr(jsStringLiteral(clean))})">${escapeHtml(clean)}</span>`; }
 function renderTrackArtistsHtml(t) { const feats = getTrackFeats(t); return feats.length ? `${renderArtistLink(t.artist)} <span style="opacity:.78">feat.</span> ${feats.map(renderArtistLink).join(', ')}` : renderArtistLink(t.artist); }
 function renderCollabPickerHtml(scopeKey, labelText = null) {
-    const lbl = labelText || (currentLang === 'ru' ? 'Коллаборация (feat.)' : 'Collaboration (feat.)');
+    const lbl = labelText || tStr('collabLbl');
     const list = collabState[scopeKey] || [], isOpen = Boolean(collabOpenPicker[scopeKey]);
-    return `<div class="collab-box" id="collab-box-${scopeKey}"><div class="collab-header"><span style="font-size:12px;font-weight:700;color:var(--text-dark)">${escapeHtml(lbl)}</span><button type="button" class="collab-add-btn" onclick="toggleCollabPicker('${scopeKey}')">+</button></div><div class="collab-chips">${list.length ? list.map((name, idx) => `<span class="collab-chip">${escapeHtml(name)}<button type="button" onclick="removeCollabArtist('${scopeKey}',${idx})">×</button></span>`).join('') : `<span class="form-hint">${currentLang === 'ru' ? 'Без фитов' : 'No features yet'}</span>`}</div>${isOpen ? `<div class="collab-picker"><input type="text" id="collab-search-${scopeKey}" placeholder="${currentLang === 'ru' ? 'Найти артиста...' : 'Search artist...'}" oninput="renderCollabResults('${scopeKey}')" autofocus><div class="collab-results" id="collab-results-${scopeKey}"></div></div>` : ''}</div>`;
+    return `<div class="collab-box" id="collab-box-${scopeKey}"><div class="collab-header"><span style="font-size:12px;font-weight:700;color:var(--text-dark)">${escapeHtml(lbl)}</span><button type="button" class="collab-add-btn" onclick="toggleCollabPicker('${scopeKey}')">+</button></div><div class="collab-chips">${list.length ? list.map((name, idx) => `<span class="collab-chip">${escapeHtml(name)}<button type="button" onclick="removeCollabArtist('${scopeKey}',${idx})">×</button></span>`).join('') : `<span class="form-hint">${escapeHtml(tStr('noFeats'))}</span>`}</div>${isOpen ? `<div class="collab-picker"><input type="text" id="collab-search-${scopeKey}" placeholder="${escapeAttr(tStr('findArtist'))}" oninput="renderCollabResults('${scopeKey}')" autofocus><div class="collab-results" id="collab-results-${scopeKey}"></div></div>` : ''}</div>`;
 }
 function toggleCollabPicker(scopeKey) { collabOpenPicker[scopeKey] = !collabOpenPicker[scopeKey]; refreshCollabHost(scopeKey); if (collabOpenPicker[scopeKey]) { document.getElementById(`collab-search-${scopeKey}`)?.focus(); renderCollabResults(scopeKey); } }
 function refreshCollabHost(scopeKey) { const hostMap = { newTrack: 'new-collab-host', releaseNew: 'rel-new-collab-host', trackEdit: 'tr-collab-host', releaseEdit: 'rel-ed-collab-host' }; const host = document.getElementById(hostMap[scopeKey]); if (host) host.innerHTML = renderCollabPickerHtml(scopeKey); }
@@ -36,8 +36,8 @@ function renderCollabResults(scopeKey) {
     const q = inp.value.trim(), qLower = q.toLowerCase(), mainLower = getMainArtistInputValue(scopeKey).toLowerCase(), selectedLower = new Set((collabState[scopeKey] || []).map(x => x.toLowerCase()));
     const matches = artists.filter(a => { const nLower = a.name.toLowerCase(); return nLower !== mainLower && !selectedLower.has(nLower) && (!qLower || nLower.includes(qLower)); });
     const exactExists = artists.some(a => a.name.toLowerCase() === qLower);
-    const rows = matches.map(a => `<button type="button" class="collab-option" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(a.name))}, false)"><span>${escapeHtml(a.name)}</span><span class="peak-pill">${currentLang === 'ru' ? 'в базе' : 'catalog'}</span></button>`);
-    if (q && !exactExists && qLower !== mainLower) rows.push(`<button type="button" class="collab-option create" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(q))}, true)"><span>+ ${escapeHtml(q)}</span><span>${currentLang === 'ru' ? 'новый' : 'new'}</span></button>`);
+    const rows = matches.map(a => `<button type="button" class="collab-option" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(a.name))}, false)"><span>${escapeHtml(a.name)}</span><span class="peak-pill">${escapeHtml(tStr('inCatalog'))}</span></button>`);
+    if (q && !exactExists && qLower !== mainLower) rows.push(`<button type="button" class="collab-option create" onclick="selectCollabArtist('${scopeKey}', ${escapeAttr(jsStringLiteral(q))}, true)"><span>+ ${escapeHtml(q)}</span><span>${escapeHtml(tStr('newWord'))}</span></button>`);
     box.innerHTML = rows.join('');
 }
 function selectCollabArtist(scopeKey, name, createIfMissing = false) {
@@ -48,16 +48,13 @@ function selectCollabArtist(scopeKey, name, createIfMissing = false) {
 }
 function removeCollabArtist(scopeKey, idx) { collabState[scopeKey].splice(idx, 1); refreshCollabHost(scopeKey); }
 function getReleaseTrackOrder(t) { return Number.isFinite(Number(t.releaseOrder)) ? Number(t.releaseOrder) : 999999; }
-function isReleasePromoted(key) { return Boolean(promos[key] && promos[key].active); }
-function isTrackPromoted(t) { return getTrackReleaseKeys(t).some(k => isReleasePromoted(k)); }
 function syncPeakRanks() { [...tracks].sort((a, b) => b.streams - a.streams).forEach((t, i) => { const rank = i + 1; if (!t.peakRank || rank < t.peakRank) t.peakRank = rank; }); }
 function saveData() {
     try {
-        syncPeakRanks();
+        ensureReleaseRecords(); syncPeakRanks();
         localStorage.setItem(KEY_TRACKS, JSON.stringify(tracks)); localStorage.setItem(KEY_ARTISTS, JSON.stringify(artists));
         localStorage.setItem(KEY_LIBRARY, JSON.stringify(library)); localStorage.setItem(KEY_HISTORY, JSON.stringify(historyLog.slice(0, 120)));
         localStorage.setItem(KEY_CUSTOM_PLAYLISTS, JSON.stringify(customPlaylists)); localStorage.setItem(KEY_UI, JSON.stringify(uiPrefs));
-        localStorage.setItem(KEY_PROMOS, JSON.stringify(promos));
     } catch {}
 }
 function updateHistoryBadge() { const el = document.getElementById('drawer-history-count'); if (el) el.textContent = String(historyLog.length); }

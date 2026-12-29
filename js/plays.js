@@ -149,20 +149,22 @@ async function saveNewArtist() {
 }
 
 // Новый релиз из профиля артиста: хранится у артиста, пока в нём нет треков.
-function openNewReleaseModal() {
-    const types = ['Альбом', 'Сингл', 'Мини-альбом', 'OST / Саундтрек', 'Сборник'];
-    document.getElementById('modal-sheet').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong style="font-family:var(--serif);font-size:18px">${escapeHtml(tStr('newRelease'))}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="nr-title"></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="nr-type">${types.map(v => `<option value="${v}">${escapeHtml(localizeReleaseType(v))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="nr-year" value="${new Date().getFullYear()}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="nr-cover"><input type="file" id="nr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('nr-cover-file','nr-cover','nr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="nr-cover-status"></span></div></div><button class="btn-cherry" onclick="saveNewRelease()">${escapeHtml(tStr('createBtn'))}</button></div>`;
-    document.getElementById('modal-backdrop').classList.add('open');
+function openNewReleaseModal(trackId = null) {
+    const source = trackId ? tracks.find(t => t.id === trackId) : null, artist = source ? source.artist : activeArtistName;
+    const types = source ? ['Сингл', 'Альбом', 'Мини-альбом', 'OST / Саундтрек', 'Сборник'] : ['Альбом', 'Сингл', 'Мини-альбом', 'OST / Саундтрек', 'Сборник'];
+    const mine = tracks.filter(t => trackInvolvesArtist(t, artist)).sort((a, b) => (b.id === trackId) - (a.id === trackId) || b.streams - a.streams);
+    const picks = mine.map(t => { const cov = getCover(t); return `<label class="pick-row"><span class="group-thumb" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}"></span><span class="pick-text"><b>${escapeHtml(t.title)}</b><small>${escapeHtml(t.album)}</small></span><input type="checkbox" class="nr-track" value="${t.id}" ${t.id === trackId ? 'checked' : ''}></label>`; }).join('');
+    openSheet(tStr('newRelease'), `<div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="nr-title" value="${escapeAttr(source ? source.title : '')}"></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="nr-type">${types.map(v => `<option value="${v}">${escapeHtml(localizeReleaseType(v))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="nr-year" value="${new Date().getFullYear()}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="nr-cover"><input type="file" id="nr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('nr-cover-file','nr-cover','nr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="nr-cover-status"></span></div></div>${mine.length ? `<div class="form-group"><label>${escapeHtml(tStr('tracks'))}</label><div class="drawer-nav pick-list">${picks}</div></div>` : ''}<button class="btn-cherry" onclick="saveNewRelease(${escapeAttr(jsStringLiteral(artist))})">${escapeHtml(tStr('createBtn'))}</button></div>`);
 }
-async function saveNewRelease() {
-    const a = ensureArtist(activeArtistName), title = document.getElementById('nr-title').value.trim(); if (!title) return;
+async function saveNewRelease(artistName) {
+    const a = ensureArtist(artistName), title = document.getElementById('nr-title').value.trim(); if (!title) return;
     const key = `${a.name}__${title}`;
-    if (!getAllReleasesMap().has(key)) {
-        let cover = document.getElementById('nr-cover').value.trim(); const file = document.getElementById('nr-cover-file').files[0];
-        if (file) { try { cover = await compressImageToDataUrl(file, 720, 0.78); } catch {} }
-        a.releases = [...(a.releases || []), { title, type: document.getElementById('nr-type').value, year: parseInt(document.getElementById('nr-year').value, 10) || new Date().getFullYear(), cover }];
-        saveData();
-    }
-    closeModal(); openReleasePage(key, 'artist');
+    if (getAllReleasesMap().has(key)) return alert(tStr('releaseExists'));
+    let cover = document.getElementById('nr-cover').value.trim(); const file = document.getElementById('nr-cover-file').files[0];
+    if (file) { try { cover = await compressImageToDataUrl(file, 720, 0.78); } catch {} }
+    const order = [...document.querySelectorAll('.nr-track:checked')].map(c => Number(c.value));
+    a.releases = [...(a.releases || []), { title, type: document.getElementById('nr-type').value, year: parseInt(document.getElementById('nr-year').value, 10) || new Date().getFullYear(), cover, order }];
+    tracks.forEach(t => { if (order.includes(t.id)) t.releaseKeys = [...new Set([...getTrackReleaseKeys(t), key])]; });
+    saveData(); closeModal(); activeArtistName = a.name; openReleasePage(key, 'artist');
     await syncCatalogToGitHub();
 }

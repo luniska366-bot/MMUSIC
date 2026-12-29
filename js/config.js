@@ -1,4 +1,4 @@
-const APP_VERSION = '0.9.3';
+const APP_VERSION = '0.9.4';
 const KEY_TRACKS = 'mmusic_tracks';
 const KEY_ARTISTS = 'mmusic_artists';
 const KEY_LIBRARY = 'mmusic_library_v1';
@@ -9,7 +9,6 @@ const KEY_LANG = 'mmusic_lang_v1';
 const KEY_HISTORY = 'mmusic_history_v1';
 const KEY_CUSTOM_PLAYLISTS = 'mmusic_custom_playlists_v1';
 const KEY_UI = 'mmusic_ui_v1';
-const KEY_PROMOS = 'mmusic_promos_v1';
 const KEY_GH = 'mmusic_github_cfg_v1';
 const SUPPORTED_LANGS = ['ru', 'en', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ro', 'sv', 'nb', 'el', 'uk', 'ko', 'ja', 'nl', 'tr', 'kk', 'fil', 'th', 'bg', 'hu', 'et', 'zh', 'fi', 'lv', 'da', 'ga', 'ar'];
 
