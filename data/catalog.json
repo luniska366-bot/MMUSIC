@@ -1512,6 +1512,40 @@
       "streams": 3421568453,
       "lyrics": "",
       "peakRank": 40
+    },
+    {
+      "id": 1798559138439,
+      "title": "cozy room",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Cozy, Smile, Summer",
+      "releaseKeys": [
+        "Sana__Cozy, Smile, Summer"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559099234-119132.jpg",
+      "streams": 2453156478,
+      "lyrics": "",
+      "peakRank": 43
+    },
+    {
+      "id": 1798559173481,
+      "title": "Omg",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Cozy, Smile, Summer",
+      "releaseKeys": [
+        "Sana__Cozy, Smile, Summer"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559099234-119132.jpg",
+      "streams": 1144567891,
+      "lyrics": "",
+      "peakRank": 63
     }
   ],
   "artists": [
@@ -2158,9 +2192,11 @@
           "year": 2026,
           "cover": "assets/covers/1798559099234-119132.jpg",
           "order": [
+            1798559138439,
             1798559010859,
+            1798558849655,
             1798558761992,
-            1798558849655
+            1798559173481
           ]
         }
       ]
