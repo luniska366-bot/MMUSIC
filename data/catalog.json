@@ -1344,7 +1344,8 @@
       "featuredArtists": [],
       "album": "Just my type",
       "releaseKeys": [
-        "Sana__Just my type"
+        "Sana__Just my type",
+        "Sana__Pretty, So Pretty"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1378,7 +1379,8 @@
       "featuredArtists": [],
       "album": "Cute",
       "releaseKeys": [
-        "Sana__Cute"
+        "Sana__Cute",
+        "Sana__Pretty, So Pretty"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1387,6 +1389,40 @@
       "streams": 1104256345,
       "lyrics": "",
       "peakRank": 61
+    },
+    {
+      "id": 1798558318884,
+      "title": "Pretty Girl",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Pretty, So Pretty",
+      "releaseKeys": [
+        "Sana__Pretty, So Pretty"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558285351-119129.jpg",
+      "streams": 6781249365,
+      "lyrics": "",
+      "peakRank": 31
+    },
+    {
+      "id": 1798558362688,
+      "title": "Small Boy",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Pretty, So Pretty",
+      "releaseKeys": [
+        "Sana__Pretty, So Pretty"
+      ],
+      "releaseType": "Мини-альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558285351-119129.jpg",
+      "streams": 1293144745,
+      "lyrics": "",
+      "peakRank": 54
     }
   ],
   "artists": [
@@ -1990,7 +2026,12 @@
           "type": "Мини-альбом",
           "year": 2026,
           "cover": "assets/covers/1798558285351-119129.jpg",
-          "order": []
+          "order": [
+            1798558318884,
+            1798558023001,
+            1798558231084,
+            1798558362688
+          ]
         }
       ]
     }
