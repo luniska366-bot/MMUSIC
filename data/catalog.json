@@ -1466,7 +1466,8 @@
       "featuredArtists": [],
       "album": "interesting",
       "releaseKeys": [
-        "Sana__interesting"
+        "Sana__interesting",
+        "Sana__Cozy, Smile, Summer"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1483,7 +1484,8 @@
       "featuredArtists": [],
       "album": "Smile with me",
       "releaseKeys": [
-        "Sana__Smile with me"
+        "Sana__Smile with me",
+        "Sana__Cozy, Smile, Summer"
       ],
       "releaseType": "Сингл",
       "year": 2026,
@@ -1492,6 +1494,24 @@
       "streams": 929341475,
       "lyrics": "",
       "peakRank": 74
+    },
+    {
+      "id": 1798559010859,
+      "title": "Call me this Summer",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Call me this Summer",
+      "releaseKeys": [
+        "Sana__Call me this Summer",
+        "Sana__Cozy, Smile, Summer"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558982428-119133.jpg",
+      "streams": 3421568453,
+      "lyrics": "",
+      "peakRank": 40
     }
   ],
   "artists": [
@@ -2128,7 +2148,20 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798558982428-119133.jpg",
-          "order": []
+          "order": [
+            1798559010859
+          ]
+        },
+        {
+          "title": "Cozy, Smile, Summer",
+          "type": "Мини-альбом",
+          "year": 2026,
+          "cover": "assets/covers/1798559099234-119132.jpg",
+          "order": [
+            1798559010859,
+            1798558761992,
+            1798558849655
+          ]
         }
       ]
     }
