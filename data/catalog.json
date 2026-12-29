@@ -1475,6 +1475,23 @@
       "streams": 983124567,
       "lyrics": "",
       "peakRank": 72
+    },
+    {
+      "id": 1798558849655,
+      "title": "Smile with me",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Smile with me",
+      "releaseKeys": [
+        "Sana__Smile with me"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558823756-119130.jpg",
+      "streams": 929341475,
+      "lyrics": "",
+      "peakRank": 74
     }
   ],
   "artists": [
@@ -2102,6 +2119,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798558823756-119130.jpg",
+          "order": [
+            1798558849655
+          ]
+        },
+        {
+          "title": "Call me this Summer",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798558982428-119133.jpg",
           "order": []
         }
       ]
