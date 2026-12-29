@@ -1458,6 +1458,23 @@
       "streams": 648127459,
       "lyrics": "",
       "peakRank": 76
+    },
+    {
+      "id": 1798558761992,
+      "title": "interesting",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "interesting",
+      "releaseKeys": [
+        "Sana__interesting"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798558731116-119131.jpg",
+      "streams": 983124567,
+      "lyrics": "",
+      "peakRank": 72
     }
   ],
   "artists": [
@@ -2076,6 +2093,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798558731116-119131.jpg",
+          "order": [
+            1798558761992
+          ]
+        },
+        {
+          "title": "Smile with me",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798558823756-119130.jpg",
           "order": []
         }
       ]
