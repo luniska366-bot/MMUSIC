@@ -2132,6 +2132,74 @@
       "streams": 431255789,
       "lyrics": "",
       "peakRank": 107
+    },
+    {
+      "id": 1798574323717,
+      "title": "Lalala",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 235678459,
+      "lyrics": "",
+      "peakRank": 110
+    },
+    {
+      "id": 1798574350312,
+      "title": "Magazine",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 567894233,
+      "lyrics": "",
+      "peakRank": 107
+    },
+    {
+      "id": 1798574366209,
+      "title": "Hug me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 788254123,
+      "lyrics": "",
+      "peakRank": 102
+    },
+    {
+      "id": 1798574387827,
+      "title": "Something",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 139765823,
+      "lyrics": "",
+      "peakRank": 113
     }
   ],
   "artists": [
@@ -2889,7 +2957,11 @@
             1798574199591,
             1798574226532,
             1798574244452,
-            1798574307722
+            1798574307722,
+            1798574323717,
+            1798574350312,
+            1798574366209,
+            1798574387827
           ]
         }
       ]
