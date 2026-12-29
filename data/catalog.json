@@ -30,13 +30,21 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 2456178245,
+      "streams": 2456178247,
       "lyrics": "",
       "peakRank": 3,
       "releaseOrder": 0,
       "featuredArtists": [],
       "releaseKeys": [
         "Olivia Rodrigo__SOUR"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 2,
+          "auto": 1
+        }
       ]
     },
     {
@@ -174,12 +182,20 @@
       "releaseOrder": 5,
       "audioUrl": "assets/audio/1797885729536-olivia-rodrigo---good-4-u.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 6419521346,
+      "streams": 6419521348,
       "lyrics": "",
       "peakRank": 3,
       "featuredArtists": [],
       "releaseKeys": [
         "Olivia Rodrigo__SOUR"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 2,
+          "auto": 1
+        }
       ]
     },
     {
@@ -229,11 +245,19 @@
       "releaseOrder": 8,
       "audioUrl": "assets/audio/1797885703102-olivia-rodrigo---jealousy-jealou.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 9128345176,
+      "streams": 9128345177,
       "lyrics": "",
       "peakRank": 3,
       "releaseKeys": [
         "Olivia Rodrigo__SOUR"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 1,
+          "auto": 1
+        }
       ]
     },
     {
@@ -300,11 +324,19 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/guts.jpg",
-      "streams": 89236147,
+      "streams": 89236148,
       "lyrics": "",
       "peakRank": 1,
       "releaseKeys": [
         "Olivia Rodrigo__GUTS"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 1,
+          "auto": 1
+        }
       ]
     },
     {
@@ -317,12 +349,20 @@
       "year": 2024,
       "audioUrl": "assets/audio/1797884827467-magnetic.mp3",
       "coverUrl": "assets/covers/1797884718635-118816.jpg",
-      "streams": 19243156555,
+      "streams": 19243156556,
       "lyrics": "",
       "peakRank": 2,
       "releaseOrder": 1,
       "releaseKeys": [
         "ILLIT__SUPER REAL ME"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 1,
+          "auto": 1
+        }
       ]
     },
     {
@@ -335,11 +375,19 @@
       "year": 2026,
       "audioUrl": "assets/audio/1797886178903-01-olivia-rodrigo---drop-dead.mp3",
       "coverUrl": "assets/covers/img-6b50d76f48cc86ae.jpg",
-      "streams": 124153457,
+      "streams": 124153458,
       "lyrics": "",
       "peakRank": 3,
       "releaseKeys": [
         "Olivia Rodrigo__you seem pretty sad for a girl so in love"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 1,
+          "auto": 1
+        }
       ]
     },
     {
@@ -1623,7 +1671,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559491111-119135.jpg",
-      "streams": 8987695270,
+      "streams": 8987695271,
       "lyrics": "",
       "peakRank": 26,
       "plays": [
@@ -1632,6 +1680,12 @@
           "p": "d",
           "n": 24569781,
           "r": 1
+        },
+        {
+          "d": "2026-12-29",
+          "p": "d",
+          "n": 1,
+          "auto": 1
         }
       ],
       "growth": {
@@ -1857,6 +1911,23 @@
       "streams": 1456777412,
       "lyrics": "",
       "peakRank": 63
+    },
+    {
+      "id": 1798573644749,
+      "title": "España",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 3459146755,
+      "lyrics": "",
+      "peakRank": 40
     }
   ],
   "artists": [
@@ -2401,7 +2472,20 @@
           "title": "The Dance Melody",
           "type": "Альбом",
           "year": 2026,
-          "cover": "assets/covers/1798491532937-119116.jpg"
+          "cover": "assets/covers/1798491532937-119116.jpg",
+          "order": [
+            1798490327050,
+            1798490645730,
+            1798490698437,
+            1798491487042,
+            1798491508689,
+            1798490470025,
+            1798491566150,
+            1798491587750,
+            1798491666439,
+            1798491729339,
+            1798573644749
+          ]
         }
       ]
     },
