@@ -2251,6 +2251,57 @@
       "streams": 829364547,
       "lyrics": "",
       "peakRank": 103
+    },
+    {
+      "id": 1798574649229,
+      "title": "Missis",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 756123894,
+      "lyrics": "",
+      "peakRank": 107
+    },
+    {
+      "id": 1798574666291,
+      "title": "Violin",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 946523125,
+      "lyrics": "",
+      "peakRank": 98
+    },
+    {
+      "id": 1798574684678,
+      "title": "Don't need boys",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 816253465,
+      "lyrics": "",
+      "peakRank": 105
     }
   ],
   "artists": [
@@ -3023,7 +3074,10 @@
           "order": [
             1798574566976,
             1798574591837,
-            1798574611838
+            1798574611838,
+            1798574649229,
+            1798574666291,
+            1798574684678
           ]
         }
       ]
