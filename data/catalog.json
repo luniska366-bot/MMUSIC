@@ -2200,6 +2200,57 @@
       "streams": 139765823,
       "lyrics": "",
       "peakRank": 113
+    },
+    {
+      "id": 1798574566976,
+      "title": "Amazing Girl",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 12453236788,
+      "lyrics": "",
+      "peakRank": 14
+    },
+    {
+      "id": 1798574591837,
+      "title": "Love or hate me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 1239456719,
+      "lyrics": "",
+      "peakRank": 77
+    },
+    {
+      "id": 1798574611838,
+      "title": "Funny",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 829364547,
+      "lyrics": "",
+      "peakRank": 103
     }
   ],
   "artists": [
@@ -2969,7 +3020,11 @@
           "type": "Альбом",
           "year": 2015,
           "cover": "assets/covers/1798574542182-119141.jpg",
-          "order": []
+          "order": [
+            1798574566976,
+            1798574591837,
+            1798574611838
+          ]
         }
       ]
     }
