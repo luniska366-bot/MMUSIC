@@ -2081,6 +2081,57 @@
       "streams": 648522349,
       "lyrics": "",
       "peakRank": 104
+    },
+    {
+      "id": 1798574226532,
+      "title": "New",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 344256171,
+      "lyrics": "",
+      "peakRank": 107
+    },
+    {
+      "id": 1798574244452,
+      "title": "Goals",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 236459764,
+      "lyrics": "",
+      "peakRank": 108
+    },
+    {
+      "id": 1798574307722,
+      "title": "Like me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Hello, boy",
+      "releaseKeys": [
+        "Noa Kri__Hello, boy"
+      ],
+      "releaseType": "Альбом",
+      "year": 2014,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574087898-119139.jpg",
+      "streams": 431255789,
+      "lyrics": "",
+      "peakRank": 107
     }
   ],
   "artists": [
@@ -2835,7 +2886,10 @@
             1798574137342,
             1798574163415,
             1798574181735,
-            1798574199591
+            1798574199591,
+            1798574226532,
+            1798574244452,
+            1798574307722
           ]
         }
       ]
