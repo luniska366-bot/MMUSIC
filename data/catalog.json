@@ -1614,6 +1614,23 @@
       "streams": 1084136748,
       "lyrics": "",
       "peakRank": 71
+    },
+    {
+      "id": 1798559866622,
+      "title": "Don't cry",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Don't cry",
+      "releaseKeys": [
+        "Sana__Don't cry"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559840315-119125.jpg",
+      "streams": 1451236788,
+      "lyrics": "",
+      "peakRank": 55
     }
   ],
   "artists": [
@@ -2292,6 +2309,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798559840315-119125.jpg",
+          "order": [
+            1798559866622
+          ]
+        },
+        {
+          "title": "Sad Midnights",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "assets/covers/1798559969853-119122.jpg",
           "order": []
         }
       ]
