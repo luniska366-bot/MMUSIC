@@ -1928,6 +1928,40 @@
       "streams": 3459146755,
       "lyrics": "",
       "peakRank": 40
+    },
+    {
+      "id": 1798573678140,
+      "title": "Tango",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 5609123456,
+      "lyrics": "",
+      "peakRank": 35
+    },
+    {
+      "id": 1798573711707,
+      "title": "Sweetheart",
+      "artist": "Karolina G",
+      "featuredArtists": [],
+      "album": "The Dance Melody",
+      "releaseKeys": [
+        "Karolina G__The Dance Melody"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798491532937-119116.jpg",
+      "streams": 1819422357,
+      "lyrics": "",
+      "peakRank": 63
     }
   ],
   "artists": [
@@ -2484,7 +2518,9 @@
             1798491587750,
             1798491666439,
             1798491729339,
-            1798573644749
+            1798573644749,
+            1798573678140,
+            1798573711707
           ]
         }
       ]
@@ -2657,7 +2693,8 @@
       1797949474599
     ],
     "savedAlbums": [
-      "Olivia Rodrigo__SOUR"
+      "Olivia Rodrigo__SOUR",
+      "Karolina G__The Dance Melody"
     ],
     "savedPlaylists": []
   },
