@@ -1597,6 +1597,23 @@
       "streams": 8963125489,
       "lyrics": "",
       "peakRank": 27
+    },
+    {
+      "id": 1798559662168,
+      "title": "Morning",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Morning",
+      "releaseKeys": [
+        "Sana__Morning"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559606727-119134.jpg",
+      "streams": 1084136748,
+      "lyrics": "",
+      "peakRank": 71
     }
   ],
   "artists": [
@@ -2266,6 +2283,15 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798559606727-119134.jpg",
+          "order": [
+            1798559662168
+          ]
+        },
+        {
+          "title": "Don't cry",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798559840315-119125.jpg",
           "order": []
         }
       ]
