@@ -1736,6 +1736,40 @@
       "streams": 1942539257,
       "lyrics": "",
       "peakRank": 55
+    },
+    {
+      "id": 1798560350965,
+      "title": "Merry and Kind",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 2014786569,
+      "lyrics": "",
+      "peakRank": 54
+    },
+    {
+      "id": 1798560391523,
+      "title": "Japan",
+      "artist": "Sana",
+      "featuredArtists": [],
+      "album": "Sad Midnights",
+      "releaseKeys": [
+        "Sana__Sad Midnights"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798559969853-119122.jpg",
+      "streams": 3265891455,
+      "lyrics": "",
+      "peakRank": 43
     }
   ],
   "artists": [
@@ -2431,8 +2465,10 @@
             1798560233511,
             1798559662168,
             1798560267215,
+            1798560304598,
+            1798560350965,
             1798559866622,
-            1798560304598
+            1798560391523
           ]
         }
       ]
