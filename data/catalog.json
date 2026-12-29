@@ -1905,6 +1905,15 @@
           "coverUrl": "assets/artists/1798557750492-119124.jpg",
           "trackIds": []
         }
+      ],
+      "releases": [
+        {
+          "title": "Just my type",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798557979996-119126.jpg",
+          "order": []
+        }
       ]
     }
   ],
