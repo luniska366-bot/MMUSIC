@@ -2986,6 +2986,57 @@
       "streams": 1236459782,
       "lyrics": "",
       "peakRank": 86
+    },
+    {
+      "id": 1798666025894,
+      "title": "Like a star",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 814256345,
+      "lyrics": "",
+      "peakRank": 128
+    },
+    {
+      "id": 1798666049781,
+      "title": "Not a boy",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 756324155,
+      "lyrics": "",
+      "peakRank": 135
+    },
+    {
+      "id": 1798666066387,
+      "title": "Hate you",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 954126534,
+      "lyrics": "",
+      "peakRank": 114
     }
   ],
   "artists": [
@@ -3818,7 +3869,10 @@
             1798665951663,
             1798665966763,
             1798665986866,
-            1798666002044
+            1798666002044,
+            1798666025894,
+            1798666049781,
+            1798666066387
           ],
           "genres": [
             "Pop"
