@@ -2354,6 +2354,23 @@
       "streams": 816253465,
       "lyrics": "",
       "peakRank": 105
+    },
+    {
+      "id": 1798650276239,
+      "title": "Idiot",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 625364122,
+      "lyrics": "",
+      "peakRank": 114
     }
   ],
   "artists": [
@@ -3129,7 +3146,8 @@
             1798574611838,
             1798574649229,
             1798574666291,
-            1798574684678
+            1798574684678,
+            1798650276239
           ]
         }
       ]
