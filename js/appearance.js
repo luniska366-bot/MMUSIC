@@ -38,16 +38,17 @@ function renderVerifiedBadge(artist, opts = {}) {
 }
 function currentTheme() { return localStorage.getItem(KEY_THEME) || 'light'; }
 function applyTheme(theme) {
-    const name = theme === 'dark' || theme === 'xmas' || theme === 'autumn' ? theme : 'light';
-    // Christmas и Autumn — тёмные темы со своими цветами, поэтому все тёмные стили продолжают работать.
+    const name = theme === 'dark' || theme === 'xmas' || theme === 'autumn' || theme === 'summer' ? theme : 'light';
+    // Christmas, Autumn и Summer — тёмные темы со своими цветами, поэтому все тёмные стили продолжают работать.
     document.body.dataset.theme = name === 'light' ? 'light' : 'dark';
-    document.body.dataset.season = name === 'xmas' || name === 'autumn' ? name : '';
+    document.body.dataset.season = name === 'xmas' || name === 'autumn' || name === 'summer' ? name : '';
     renderLeaves();
+    renderConfetti();
     localStorage.setItem(KEY_THEME, name);
     const label = document.getElementById('theme-status-label');
-    if (label) label.textContent = name === 'xmas' ? XMAS_THEME_NAME : name === 'autumn' ? AUTUMN_THEME_NAME : tStr(name === 'dark' ? 'darkTheme' : 'lightTheme');
+    if (label) label.textContent = name === 'xmas' ? XMAS_THEME_NAME : name === 'autumn' ? AUTUMN_THEME_NAME : name === 'summer' ? SUMMER_THEME_NAME : tStr(name === 'dark' ? 'darkTheme' : 'lightTheme');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', { light: '#5D0914', dark: '#120608', xmas: '#16392c', autumn: '#12100E' }[name]);
+    if (metaTheme) metaTheme.setAttribute('content', { light: '#5D0914', dark: '#120608', xmas: '#16392c', autumn: '#12100E', summer: '#071E18' }[name]);
 }
 // Редкий едва заметный листопад, только в теме Autumn.
 function renderLeaves() {
@@ -58,6 +59,17 @@ function renderLeaves() {
     layer.innerHTML = Array.from({ length: 12 }, (_, i) => {
         const dur = 16 + (i * 7) % 13;
         return `<span style="left:${(i * 31.3) % 96}%;--s:${13 + (i * 5) % 12}px;--o:${(0.22 + ((i * 11) % 22) / 100).toFixed(2)};--dx:${(i % 2 ? 1 : -1) * (24 + (i % 4) * 14)}px;background-image:url('assets/autumn/leaf-${kinds[i % 3]}.svg');animation-duration:${dur}s;animation-delay:-${(i * 19) % dur}s"></span>`;
+    }).join('');
+}
+// Лёгкое карнавальное конфетти, только в теме Summer.
+function renderConfetti() {
+    const layer = document.getElementById('confetti-layer'); if (!layer) return;
+    if (document.body.dataset.season !== 'summer') { layer.innerHTML = ''; return; }
+    if (layer.children.length) return;
+    const colors = ['#FFDF00', '#FFCC00', '#FFE98A', '#FFCC00', '#00B84D'];
+    layer.innerHTML = Array.from({ length: 26 }, (_, i) => {
+        const dur = 14 + (i * 7) % 12, size = 4 + (i * 3) % 4, round = i % 3 === 0;
+        return `<span style="left:${(i * 37.7) % 98}%;--s:${size}px;--h:${round ? size : size * 2}px;--r:${round ? '50%' : '1px'};--c:${colors[i % colors.length]};--o:${(0.3 + ((i * 11) % 35) / 100).toFixed(2)};--dx:${(i % 2 ? 1 : -1) * (14 + (i % 4) * 10)}px;animation-duration:${dur}s;animation-delay:-${(i * 19) % dur}s"></span>`;
     }).join('');
 }
 async function toggleTheme() { applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); await syncCatalogToGitHub(); }

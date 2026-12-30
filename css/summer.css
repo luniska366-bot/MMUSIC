@@ -1,0 +1,100 @@
+/* Тема Summer 2026 «Бразильское лето / Rio Vibe»: тропики, солнце и океан.
+   Все правила действуют только при data-season="summer". */
+
+html:has(body[data-season="summer"]) { background: radial-gradient(ellipse 95% 48% at 50% 108%, rgba(255,204,0,0.24), transparent 70%), radial-gradient(circle at 6% 4%, rgba(0,184,77,0.24), transparent 44%), radial-gradient(circle at 98% 28%, rgba(197,214,40,0.13), transparent 42%), linear-gradient(172deg, #071E18, #0A2633) fixed; }
+
+/* Палитра (перекрывает акцентный цвет, не меняя его настройку) */
+body[data-season="summer"][data-theme="dark"][data-theme][data-theme] { background: transparent; --br-green: #009C3B; --br-leaf: #00B84D; --br-yellow: #FFDF00; --br-gold: #FFCC00; --br-blue: #002776; --br-white: #FFFDF5; --br-soft: #BFE3CB; --br-card: linear-gradient(155deg, #123D30, #0E3328 70%); --br-sun: linear-gradient(180deg, #FFF06A, #FFDF00 55%, #F5B800); --bg-card: #0E3328; --bg-card-strong: #123D30; --bg-card-solid: #0E3328; --bg-latte: #123D30; --bg-cream: #071E18; --bg-sand: #1B5240; --text-dark: #FFFDF5; --text-muted: #BFE3CB; --border-soft: #FFCC00; --verified-bg: #1B5240; --cherry-soft: rgba(255,223,0,0.16); --nav-bg: #0E3328; --accent-bright: #FFDF00; --cherry-rich: #00B84D; --cherry-deep: #007A30; --cherry-dark: #00471E; --cherry-coffee: #0A5C55; --dock-shadow: rgba(0,0,0,0.55); --glass-blur: none; --glass-shine: inset 0 1px 0 rgba(255,253,245,0.14), inset 0 -3px 10px rgba(0,0,0,0.22), 0 8px 20px rgba(0,0,0,0.45), 0 0 14px rgba(255,204,0,0.12); color: var(--br-white); }
+
+/* Тропические карточки с солнечной рамкой */
+body[data-season="summer"][data-theme="dark"] :is(.track-item, .release-row, .vinyl-card, .artist-card, .similar-card, .playlist-card, .note-card, .form-card, .group-card, .round-actions, .artist-quick-strip, .artist-tabs, .stat-box, .gig-card, .collab-box, .lyrics-card, .search-box, .drawer-nav, .drawer-head) { background: var(--br-card); color: var(--br-white); border: 1.5px solid var(--br-gold); box-shadow: var(--glass-shine); }
+body[data-season="summer"][data-theme="dark"] :is(.track-item, .release-row, .note-card, .form-card, .gig-card) { margin-bottom: 8px; }
+body[data-season="summer"][data-theme="dark"] .track-list { gap: 6px; }
+body[data-season="summer"][data-theme="dark"] .artist-quick-strip .stat-box { background: none; border: 0; box-shadow: none; margin: 0; }
+body[data-season="summer"][data-theme="dark"] .track-item.active { background: linear-gradient(115deg, #0B6B38, #123D30); box-shadow: var(--glass-shine), 0 0 18px rgba(255,223,0,0.4); }
+body[data-season="summer"][data-theme="dark"] .track-item.active .track-rank { color: var(--br-yellow); }
+body[data-season="summer"][data-theme="dark"] .story-card { border: 2px solid var(--br-gold); }
+body[data-season="summer"][data-theme="dark"] :is(.side-drawer, .tiktok-dock, .modal-sheet) { background: var(--br-card); color: var(--br-white); border: 1.5px solid var(--br-gold); box-shadow: var(--glass-shine); }
+body[data-season="summer"][data-theme="dark"] :is(.form-card, .modal-sheet, .search-box) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="search"]):not([type="range"]), textarea, select), body[data-season="summer"][data-theme="dark"] .plays-input, body[data-season="summer"][data-theme="dark"] .plays-decline select { background: #061C17; color: var(--br-white); border: 1px solid #2F8F63; box-shadow: inset 0 2px 5px rgba(0,0,0,0.4); }
+body[data-season="summer"][data-theme="dark"] :is(input, textarea)::placeholder { color: #86B39A; }
+body[data-season="summer"][data-theme="dark"] :is(.drawer-ico, .round-action-ico, .icon-btn, .more-btn, .btn-pill-outline, .btn-show-all, .chip-btn, .lang-btn, .circle-back-btn, .media-shuffle, .drawer-close, .search-clear-btn, .artist-tab) { background: #17503D; color: var(--br-white); border: 1px solid var(--br-gold); box-shadow: inset 0 1px 0 rgba(255,253,245,0.16), 0 2px 0 #06231A; }
+body[data-season="summer"][data-theme="dark"] :is(.drawer-item.danger, .round-action.danger, .btn-pill-danger) { color: #FF9C86; }
+
+/* Заголовки разделов с каймой набережной */
+body[data-season="summer"][data-theme="dark"] :is(.section-header, .set-head) .editorial-heading { color: var(--br-white); text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+body[data-season="summer"][data-theme="dark"] .section-header { position: relative; padding-bottom: 12px; }
+body[data-season="summer"][data-theme="dark"] .section-header::after { content: ""; position: absolute; left: 0; bottom: 0; width: 120px; height: 9px; background: url("../assets/summer/calcada.svg") left center / 31px 9px repeat-x; opacity: 0.75; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); pointer-events: none; }
+
+/* Шапка — бразильская лента */
+body[data-season="summer"][data-theme="dark"] header { background: linear-gradient(105deg, #009C3B 0%, #009C3B 38%, #7FC01F 70%, #FFDF00 100%); color: var(--br-white); border: 2px solid var(--br-gold); border-radius: 18px; box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -5px 0 var(--br-blue), 0 3px 0 #7A5A00, 0 10px 24px rgba(0,0,0,0.45), 0 0 20px rgba(255,223,0,0.25); text-shadow: 0 2px 0 var(--br-blue), 0 0 8px rgba(0,39,118,0.6); }
+body[data-season="summer"][data-theme="dark"] header .menu-btn { background: var(--br-blue); color: var(--br-yellow); border: 1.5px solid var(--br-gold); box-shadow: 0 2px 0 #00123A; }
+body[data-season="summer"][data-theme="dark"] header .logo-dot { width: 40px; height: 40px; margin: -5px 0; border-radius: 0; opacity: 1; box-shadow: none; background: url("../assets/summer/toucan.svg") center / contain no-repeat; }
+body[data-season="summer"][data-theme="dark"] header .logo-dot::after { content: none; }
+body[data-season="summer"][data-theme="dark"] header::after { content: ""; position: absolute; right: 14px; top: 2px; width: 44px; height: 42px; background: url("../assets/summer/palm.svg") center / contain no-repeat; pointer-events: none; }
+
+/* Солнечные кнопки с объёмным нажатием */
+body[data-season="summer"][data-theme="dark"] :is(.play-btn, .np-play-lg, .play-circle-lg, .media-play, .btn-cherry, .dock-plus-btn, .chip-btn.active, .lang-btn.active, .artist-tab.active) { background: var(--br-sun); color: var(--br-blue); border: 1.5px solid #FFF6A8; box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 3px 0 #9C7400, 0 0 16px rgba(255,223,0,0.5); text-shadow: none; }
+body[data-season="summer"][data-theme="dark"] :is(.collab-add-btn, .follow-btn.active, .media-shuffle.active, .round-action.active .round-action-ico) { background: linear-gradient(180deg, #17D267, #00B84D 55%, #008F3C); color: var(--br-white); border: 1.5px solid var(--br-gold); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 0 #005A26, 0 0 14px rgba(0,184,77,0.45); }
+body[data-season="summer"][data-theme="dark"] :is(.play-btn, .np-play-lg, .play-circle-lg, .media-play, .btn-cherry, .dock-plus-btn, .chip-btn, .lang-btn, .artist-tab, .btn-pill-outline, .icon-btn):active { translate: 0 2px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.35), 0 1px 0 #7A5A00; }
+body[data-season="summer"][data-theme="dark"] .icon-btn.liked { background: linear-gradient(180deg, #FF6FA0, #E2306B); color: var(--br-white); border-color: var(--br-gold); }
+body[data-season="summer"][data-theme="dark"] .dock-item { color: var(--text-muted); }
+body[data-season="summer"][data-theme="dark"][data-theme][data-theme] .dock-item.active { color: var(--br-yellow); }
+body[data-season="summer"][data-theme="dark"] .dock-item.active svg { background: var(--br-sun); color: var(--br-blue); border-radius: 9px; padding: 2px; box-sizing: content-box; box-shadow: 0 0 12px rgba(255,223,0,0.6); }
+body[data-season="summer"][data-theme="dark"] .switch.switch { background: #2A4A40; box-shadow: inset 0 2px 4px rgba(0,0,0,0.4), 0 0 0 1px var(--br-gold); }
+body[data-season="summer"][data-theme="dark"] .switch.switch[aria-checked="true"] { background: var(--br-leaf); }
+body[data-season="summer"][data-theme="dark"] .theme-card.active { border-color: var(--br-yellow); background: rgba(255,223,0,0.16); }
+body[data-season="summer"][data-theme="dark"] input[type="checkbox"] { accent-color: var(--br-leaf); }
+
+/* Мини-плеер: тропическая карточка с каймой Копакабаны и листьями в углу */
+body[data-season="summer"][data-theme="dark"] .player-bar { overflow: visible; padding-bottom: 15px; background: url("../assets/summer/calcada.svg") left 0 bottom 3px / 34px 10px repeat-x padding-box, var(--br-card); color: var(--br-white); border: 1.5px solid var(--br-gold); box-shadow: inset 0 1px 0 rgba(255,253,245,0.16), 0 14px 34px rgba(0,0,0,0.6), 0 0 22px rgba(255,204,0,0.25); }
+body[data-season="summer"][data-theme="dark"] .player-bar::before { content: ""; position: absolute; top: -40px; right: -2px; width: 86px; height: 53px; background: url("../assets/summer/tropic.svg") center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55)); pointer-events: none; }
+body[data-season="summer"][data-theme="dark"] .player-bar-art { display: none; }
+body[data-season="summer"][data-theme="dark"] .player-bar .track-title { color: var(--br-white); }
+body[data-season="summer"][data-theme="dark"] .player-bar :is(.track-sub, .time-text, .ctrl-mini-btn) { color: var(--br-soft); }
+body[data-season="summer"][data-theme="dark"] .player-btns .ctrl-mini-btn { color: var(--br-yellow); }
+body[data-season="summer"][data-theme="dark"] .player-cover-mini { background-color: #0B6B38; color: var(--br-white); border: 1.5px solid var(--br-gold); }
+body[data-season="summer"][data-theme="dark"] .ctrl-mini-btn.active.active { background: var(--br-yellow) !important; color: var(--br-blue); box-shadow: 0 0 10px rgba(255,223,0,0.6); }
+
+/* Полноэкранный плеер */
+body[data-season="summer"][data-theme="dark"] .now-playing-sheet { background: url("../assets/summer/calcada.svg") left bottom / 48px 14px repeat-x, radial-gradient(ellipse 100% 50% at 50% 105%, rgba(255,204,0,0.3), transparent 70%), linear-gradient(180deg, #0B4A36, #071E18 55%, #0A2633); }
+body[data-season="summer"][data-theme="dark"] .np-bg-blur { opacity: 0.22; }
+body[data-season="summer"][data-theme="dark"] .np-art { position: relative; border: 2px solid var(--br-gold); }
+body[data-season="summer"][data-theme="dark"] .np-art::before { content: ""; position: absolute; top: -28px; right: -20px; width: 78px; height: 74px; background: url("../assets/summer/mango.svg") center / contain no-repeat; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.5)); pointer-events: none; }
+body[data-season="summer"][data-theme="dark"] .np-art::after { content: ""; position: absolute; bottom: -20px; left: -26px; width: 104px; height: 64px; background: url("../assets/summer/tropic.svg") center / contain no-repeat; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.5)); pointer-events: none; }
+body[data-season="summer"][data-theme="dark"] .np-bottom-actions { background: var(--br-card); border: 1.5px solid var(--br-gold); box-shadow: var(--glass-shine); }
+body[data-season="summer"][data-theme="dark"] .np-action-chip { color: var(--br-white); }
+body[data-season="summer"][data-theme="dark"] :is(.np-action-chip.active, .np-ctrl-btn#np-shuffle-btn.active, .np-ctrl-btn#np-repeat-btn.active, .np-chevron.active).active { background: var(--br-yellow) !important; color: var(--br-blue); box-shadow: 0 0 14px rgba(255,223,0,0.6); }
+
+/* Ползунок: зелёно-жёлтая полоска и бегунок-солнце */
+body[data-season="summer"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, transparent var(--p), #24564A var(--p)), linear-gradient(90deg, #009C3B, #FFDF00); box-shadow: 0 0 9px rgba(255,223,0,0.4); }
+body[data-season="summer"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, transparent var(--p), #24564A var(--p)), linear-gradient(90deg, #009C3B, #FFDF00); box-shadow: 0 0 9px rgba(255,223,0,0.4); }
+body[data-season="summer"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-webkit-slider-thumb { width: 23px; height: 23px; margin-top: -9px; border: 0; border-radius: 50%; background: url("../assets/summer/sun.svg") center / contain no-repeat; box-shadow: 0 0 10px rgba(255,204,0,0.85); }
+body[data-season="summer"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-moz-range-thumb { width: 23px; height: 23px; border: 0; border-radius: 50%; background: url("../assets/summer/sun.svg") center / contain no-repeat; box-shadow: 0 0 10px rgba(255,204,0,0.85); }
+body[data-season="summer"][data-theme="dark"] input[type="range"].seek-bar { height: 26px; }
+
+/* Кокос в профиле */
+body[data-season="summer"][data-theme="dark"] #profile-stats-content { position: relative; }
+body[data-season="summer"][data-theme="dark"] #view-profile .section-header { padding-inline-end: 72px; }
+body[data-season="summer"][data-theme="dark"] #view-profile #profile-stats-content::after { content: ""; position: absolute; top: -50px; right: -6px; width: 68px; height: 68px; background: url("../assets/summer/coconut.svg") center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); pointer-events: none; z-index: 2; }
+
+/* Золотое карнавальное конфетти */
+.confetti-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.confetti-layer span { position: absolute; top: -20px; width: var(--s); height: var(--h); background: var(--c); border-radius: var(--r); opacity: var(--o); box-shadow: 0 0 6px var(--c); animation: confettiFall linear infinite; }
+@keyframes confettiFall { 0% { transform: translate(0, 0) rotate(0deg) scaleX(1); } 25% { transform: translate(var(--dx), 28vh) rotate(120deg) scaleX(0.35); } 50% { transform: translate(0, 56vh) rotate(240deg) scaleX(1); } 75% { transform: translate(var(--dx), 84vh) rotate(360deg) scaleX(0.35); } 100% { transform: translate(0, 112vh) rotate(480deg) scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .confetti-layer { display: none; } }
+
+/* Превью темы в настройках */
+.preview-summer { background: radial-gradient(ellipse at 50% 112%, rgba(255,204,0,0.45), transparent 65%), linear-gradient(170deg, #071E18, #0A2633); --pv-card: #123D30; }
+.preview-summer i { outline: 1px solid #FFCC00; }
+.preview-summer .pv-head { background: linear-gradient(90deg, #009C3B 35%, #FFDF00); }
+.preview-summer .pv-player { background: url("../assets/summer/calcada.svg") left bottom / 20px 6px repeat-x, #0E3328; }
+.preview-summer .pv-player b { background: #FFDF00; box-shadow: 0 0 7px #FFDF00; }
+.preview-summer u { position: absolute; z-index: 2; display: block; background: center / contain no-repeat; }
+.preview-summer u:nth-of-type(1) { right: 2%; top: 0; width: 28px; height: 28px; background-image: url("../assets/summer/toucan.svg"); }
+.preview-summer u:nth-of-type(2) { right: 3%; bottom: 25px; width: 44px; height: 27px; background-image: url("../assets/summer/tropic.svg"); }
+.preview-summer u:nth-of-type(3) { left: 2%; bottom: 26px; width: 25px; height: 25px; background-image: url("../assets/summer/coconut.svg"); }
+
+/* Пластинки на виниловой полке — в цветах Бразилии */
+body[data-season="summer"][data-theme="dark"] .vinyl-disc.vinyl-disc { background: radial-gradient(circle at center, #002776 0 16%, #FFDF00 17% 24%, #06231A 25% 38%, #009C3B 39% 40%, #051D16 41% 55%, #FFCC00 56% 57%, #04160F 58%); }
+/* Превью тёмной и светлой тем сохраняют свои цвета */
+body[data-season="summer"] :is(.preview-dark, .preview-light) { --cherry-rich: #74070E; --cherry-dark: #3B040B; }

@@ -86,7 +86,8 @@ function renderCustomUi() {
     themes.innerHTML = card(theme === 'dark', "setThemeChoice('dark')", themePreview('dark'), tStr('darkTheme'))
         + card(theme === 'light', "setThemeChoice('light')", themePreview('light'), tStr('lightTheme'))
         + card(theme === 'xmas', "setThemeChoice('xmas')", themePreview('xmas', '<em>❄</em><em>❄</em><em>🎄</em>'), XMAS_THEME_NAME)
-        + card(theme === 'autumn', "setThemeChoice('autumn')", themePreview('autumn', '<u></u><u></u>'), AUTUMN_THEME_NAME);
+        + card(theme === 'autumn', "setThemeChoice('autumn')", themePreview('autumn', '<u></u><u></u>'), AUTUMN_THEME_NAME)
+        + card(theme === 'summer', "setThemeChoice('summer')", themePreview('summer', '<u></u><u></u><u></u>'), SUMMER_THEME_NAME);
     document.getElementById('style-cards').innerHTML = card(style !== 'festive', "setUiStyle('standard')", themePreview('standard'), tStr('uiStandard'))
         + card(style === 'festive', "setUiStyle('festive')", themePreview('festive', '<u></u><em>🎁</em>'), tStr('uiFestive'));
     document.getElementById('accent-grid').innerHTML = Object.entries(ACCENTS).map(([name, color]) => {

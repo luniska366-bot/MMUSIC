@@ -1,4 +1,4 @@
-const CACHE = 'mmusic-v0.9.5-4';
+const CACHE = 'mmusic-v0.9.5-5';
 const SHELL = [
     './',
     'index.html',
@@ -12,6 +12,14 @@ const SHELL = [
     'css/themes.css',
     'css/xmas.css',
     'css/autumn.css',
+    'css/summer.css',
+    'assets/summer/calcada.svg',
+    'assets/summer/coconut.svg',
+    'assets/summer/mango.svg',
+    'assets/summer/palm.svg',
+    'assets/summer/sun.svg',
+    'assets/summer/toucan.svg',
+    'assets/summer/tropic.svg',
     'assets/autumn/crate.svg',
     'assets/autumn/honey.svg',
     'assets/autumn/cocoa.svg',
