@@ -2663,6 +2663,74 @@
       "streams": 655323645,
       "lyrics": "",
       "peakRank": 119
+    },
+    {
+      "id": 1798665510329,
+      "title": "Years",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 956122453,
+      "lyrics": "",
+      "peakRank": 101
+    },
+    {
+      "id": 1798665530922,
+      "title": "Fearless",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 877569488,
+      "lyrics": "",
+      "peakRank": 109
+    },
+    {
+      "id": 1798665547528,
+      "title": "Little girls",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 2386599452,
+      "lyrics": "",
+      "peakRank": 55
+    },
+    {
+      "id": 1798665565848,
+      "title": "Bye bye",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 1219455361,
+      "lyrics": "",
+      "peakRank": 86
     }
   ],
   "artists": [
@@ -3460,7 +3528,11 @@
             1798665422269,
             1798665461397,
             1798665477769,
-            1798665494599
+            1798665494599,
+            1798665510329,
+            1798665530922,
+            1798665547528,
+            1798665565848
           ],
           "genres": [
             "Pop"
