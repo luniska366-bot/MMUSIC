@@ -56,13 +56,21 @@
       "year": 2026,
       "audioUrl": "assets/45e65ef9_a9d9_42f5_917b_21ad71a4dbd4Housewife_140_audio_only_m.m4a",
       "coverUrl": "assets/covers/housewife.jpg",
-      "streams": 21453127456,
+      "streams": 21453127457,
       "lyrics": "",
       "peakRank": 1,
       "releaseOrder": 0,
       "featuredArtists": [],
       "releaseKeys": [
         "Tate Mcrae__Housewife"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-30",
+          "p": "d",
+          "n": 1,
+          "auto": 1
+        }
       ]
     },
     {
@@ -1683,7 +1691,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559491111-119135.jpg",
-      "streams": 9011405111,
+      "streams": 9011405112,
       "lyrics": "",
       "peakRank": 26,
       "plays": [
@@ -1708,7 +1716,7 @@
         {
           "d": "2026-12-30",
           "p": "d",
-          "n": 1,
+          "n": 2,
           "auto": 1
         }
       ],
