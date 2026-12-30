@@ -2481,6 +2481,40 @@
       "streams": 485627436,
       "lyrics": "",
       "peakRank": 117
+    },
+    {
+      "id": 1798664801700,
+      "title": "Only me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 786599423,
+      "lyrics": "",
+      "peakRank": 108
+    },
+    {
+      "id": 1798664819115,
+      "title": "I am",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 231455796,
+      "lyrics": "",
+      "peakRank": 124
     }
   ],
   "artists": [
@@ -3260,7 +3294,24 @@
             1798650276239,
             1798650283593,
             1798664686773,
-            1798664780274
+            1798664780274,
+            1798664801700,
+            1798664819115
+          ]
+        },
+        {
+          "title": "Break my heart",
+          "type": "Альбом",
+          "year": 2017,
+          "cover": "assets/covers/img-a84e883a43dfe6d1.jpg",
+          "order": [],
+          "genres": [
+            "Pop"
+          ],
+          "moods": [
+            "fearless",
+            "sad",
+            "heartbreak"
           ]
         }
       ]
@@ -3297,7 +3348,8 @@
       "cute",
       "happy",
       "rookie",
-      "fearless"
+      "fearless",
+      "heartbreak"
     ]
   },
   "ui": {
