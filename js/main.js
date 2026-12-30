@@ -9,7 +9,7 @@ async function addNewTrack() {
     let coverUrl = document.getElementById('new-cover').value.trim(); const localCover = document.getElementById('new-local-cover').files[0];
     if (localCover) { try { coverUrl = await compressImageToDataUrl(localCover, 720, 0.78); sessionLocalCover[id] = coverUrl; } catch { sessionLocalCover[id] = URL.createObjectURL(localCover); } }
     const streams = Math.max(0, parseInt(document.getElementById('new-streams').value, 10) || 1), lyrics = document.getElementById('new-lyrics').value.trim(), featuredArtists = [...collabState.newTrack];
-    tracks.push({ id, title, artist, featuredArtists, album, releaseKeys, releaseType, year, audioUrl, coverUrl, streams, lyrics });
+    tracks.push(applyTags('newTrack', { id, title, artist, featuredArtists, album, releaseKeys, releaseType, year, audioUrl, coverUrl, streams, lyrics }));
     ensureArtist(artist, coverUrl); featuredArtists.forEach(f => ensureArtist(f, ''));
     collabState.newTrack = []; collabOpenPicker.newTrack = false;
     saveData(); await syncCatalogToGitHub(); triggerPublishCelebration(); goHome();

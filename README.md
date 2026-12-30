@@ -7,12 +7,13 @@
 | Путь | Что внутри |
 | --- | --- |
 | `index.html` | разметка экранов и подключение файлов |
-| `css/` | стили: общие (`main.css`), плеер и мини-плеер (`player.css`), профиль артиста (`artist.css`), новогодняя тема (`xmas.css`), осенняя тема (`autumn.css`), летняя тема Rio Vibe (`summer.css`) |
+| `css/` | стили: общие (`main.css`), плеер и мини-плеер (`player.css`), профиль артиста (`artist.css`), новогодняя тема (`xmas.css`), осенняя тема (`autumn.css`), летняя тема Rio Vibe (`summer.css`), жанры и теги (`tags.css`) |
 | `js/config.js` | версия, ключи хранения, список языков |
 | `js/i18n/` | словари, по файлу на язык |
 | `js/state.js`, `js/data.js` | состояние приложения и работа с данными |
 | `js/catalog.js`, `js/github.js` | загрузка каталога и сохранение на GitHub |
 | `js/plays.js` | прослушивания за день, неделю и месяц |
+| `js/tags.js` | жанры и теги настроения треков, релизов и артистов |
 | `js/player.js`, `js/media.js` | воспроизведение, очередь, таймер сна, уведомление |
 | `js/artists.js`, `js/releases.js`, `js/library.js`, `js/pages.js` | страницы приложения |
 | `js/settings.js`, `js/appearance.js`, `js/navigation.js` | настройки, оформление, переходы |

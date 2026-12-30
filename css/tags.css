@@ -1,0 +1,12 @@
+/* Жанры и теги. Цвета берутся из текста вокруг, поэтому плашки подходят к любой теме. */
+.tag-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.tag-chip { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sans); font-size: 11px; font-weight: 700; line-height: 1.3; padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.tag-chip.genre { background: color-mix(in srgb, currentColor 18%, transparent); }
+.tag-chip.mood { background: color-mix(in srgb, currentColor 6%, transparent); opacity: 0.92; }
+.media-hero-body .tag-chips { justify-content: center; }
+.artist-hero-scrim > .tag-chips { margin: -8px 0 16px; }
+
+.tag-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-options .tag-opt { padding: 5px 11px; font-size: 12px; white-space: nowrap; }
+.tag-add-row { display: flex; align-items: center; gap: 8px; }
+.tag-add-row input { flex: 1; min-width: 0; }
