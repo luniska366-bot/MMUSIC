@@ -16,6 +16,7 @@ const KEY_SNOW = 'mmusic_snow_v1';
 const XMAS_THEME_NAME = 'Christmas · New Year 2026';
 const AUTUMN_THEME_NAME = 'Autumn 2026';
 const SUMMER_THEME_NAME = 'Summer 2026';
+const VALENTINE_THEME_NAME = 'Valentine 2026';
 const KEY_GH = 'mmusic_github_cfg_v1';
 const SUPPORTED_LANGS = ['ru', 'en', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'it', 'pl', 'ro', 'sv', 'nb', 'el', 'uk', 'ko', 'ja', 'nl', 'tr', 'kk', 'fil', 'th', 'bg', 'hu', 'et', 'zh', 'fi', 'lv', 'da', 'ga', 'ar'];
 

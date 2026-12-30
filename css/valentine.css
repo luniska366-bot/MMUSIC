@@ -1,0 +1,101 @@
+/* Тема Valentine 2026: вишнёвый бархат и розовое золото.
+   Все правила действуют только при data-season="valentine". */
+
+html:has(body[data-season="valentine"]) { background: radial-gradient(ellipse 90% 46% at 50% 104%, rgba(230,53,102,0.30), transparent 70%), radial-gradient(circle at 4% 6%, rgba(217,54,100,0.26), transparent 44%), radial-gradient(circle at 100% 34%, rgba(229,140,158,0.16), transparent 42%), linear-gradient(172deg, #180710, #290B1B) fixed; }
+
+/* Палитра (перекрывает акцентный цвет, не меняя его настройку) */
+body[data-season="valentine"][data-theme="dark"][data-theme][data-theme] { background: transparent; --va-cream: #FFF0F5; --va-soft: #E9BCCB; --va-gold: #E58C9E; --va-gold-light: #F2B5C4; --va-pink: #E63566; --va-card: linear-gradient(155deg, #381227, #2D0E1F 72%); --va-btn: linear-gradient(180deg, #FF5C85, #E63566 55%, #C41E50); --bg-card: #2D0E1F; --bg-card-strong: #381227; --bg-card-solid: #2D0E1F; --bg-latte: #381227; --bg-cream: #180710; --bg-sand: #4C1A35; --text-dark: #FFF0F5; --text-muted: #E9BCCB; --border-soft: #E58C9E; --verified-bg: #4C1A35; --cherry-soft: rgba(230,53,102,0.22); --nav-bg: #2D0E1F; --accent-bright: #FF5C85; --cherry-rich: #E63566; --cherry-deep: #A81842; --cherry-dark: #5A0B25; --cherry-coffee: #8C2A52; --dock-shadow: rgba(0,0,0,0.55); --glass-blur: none; --glass-shine: inset 0 1px 0 rgba(255,240,245,0.14), inset 0 -3px 10px rgba(0,0,0,0.22), 0 8px 20px rgba(0,0,0,0.45), 0 0 16px rgba(229,140,158,0.18); color: var(--va-cream); }
+
+/* Бархатные карточки с рамкой розового золота */
+body[data-season="valentine"][data-theme="dark"] :is(.track-item, .release-row, .vinyl-card, .artist-card, .similar-card, .playlist-card, .note-card, .form-card, .group-card, .round-actions, .artist-quick-strip, .artist-tabs, .stat-box, .gig-card, .collab-box, .lyrics-card, .search-box, .drawer-nav, .drawer-head) { background: var(--va-card); color: var(--va-cream); border: 1.5px solid var(--va-gold); box-shadow: var(--glass-shine); }
+body[data-season="valentine"][data-theme="dark"] :is(.track-item, .release-row, .note-card, .form-card, .gig-card) { margin-bottom: 8px; }
+body[data-season="valentine"][data-theme="dark"] .track-list { gap: 6px; }
+body[data-season="valentine"][data-theme="dark"] .artist-quick-strip .stat-box { background: none; border: 0; box-shadow: none; margin: 0; }
+body[data-season="valentine"][data-theme="dark"] .track-item.active { background: linear-gradient(115deg, #7C1238, #381227); box-shadow: var(--glass-shine), 0 0 20px rgba(230,53,102,0.55); }
+body[data-season="valentine"][data-theme="dark"] .track-item.active .track-rank { color: var(--va-gold-light); }
+body[data-season="valentine"][data-theme="dark"] .story-card { border: 2px solid var(--va-gold); }
+body[data-season="valentine"][data-theme="dark"] :is(.side-drawer, .tiktok-dock, .modal-sheet) { background: var(--va-card); color: var(--va-cream); border: 1.5px solid var(--va-gold); box-shadow: var(--glass-shine); }
+body[data-season="valentine"][data-theme="dark"] :is(.form-card, .modal-sheet, .search-box) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="search"]):not([type="range"]), textarea, select), body[data-season="valentine"][data-theme="dark"] .plays-input, body[data-season="valentine"][data-theme="dark"] .plays-decline select { background: #1C0813; color: var(--va-cream); border: 1px solid #8C3A56; box-shadow: inset 0 2px 5px rgba(0,0,0,0.4); }
+body[data-season="valentine"][data-theme="dark"] :is(input, textarea)::placeholder { color: #B9849A; }
+body[data-season="valentine"][data-theme="dark"] :is(.drawer-ico, .round-action-ico, .icon-btn, .more-btn, .btn-pill-outline, .btn-show-all, .chip-btn, .lang-btn, .circle-back-btn, .media-shuffle, .drawer-close, .search-clear-btn, .artist-tab) { background: #4C1A35; color: var(--va-cream); border: 1px solid var(--va-gold); box-shadow: inset 0 1px 0 rgba(255,240,245,0.16), 0 2px 0 #1C0611; }
+body[data-season="valentine"][data-theme="dark"] :is(.drawer-item.danger, .round-action.danger, .btn-pill-danger) { color: #FF9C9C; }
+
+/* Заголовки разделов с кружевной каймой */
+body[data-season="valentine"][data-theme="dark"] :is(.section-header, .set-head) .editorial-heading { color: var(--va-cream); text-shadow: 0 0 12px rgba(230,53,102,0.55), 0 2px 4px rgba(0,0,0,0.5); }
+body[data-season="valentine"][data-theme="dark"] .section-header { position: relative; padding-bottom: 12px; }
+body[data-season="valentine"][data-theme="dark"] .section-header::after { content: ""; position: absolute; left: 0; bottom: 0; width: 120px; height: 8px; background: url("../assets/valentine/lace.svg") left top / 19px 8px repeat-x; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); pointer-events: none; }
+
+/* Шапка: рубиновая атласная лента */
+body[data-season="valentine"][data-theme="dark"] header { background: linear-gradient(180deg, rgba(255,255,255,0.18), transparent 45%), linear-gradient(105deg, #A81842, #D93664 62%, #A81842); color: var(--va-cream); border: 2px solid var(--va-gold-light); border-radius: 18px; box-shadow: inset 0 0 0 3px rgba(122,12,46,0.75), inset 0 0 0 4px rgba(242,181,196,0.55), 0 3px 0 #6A0E2C, 0 10px 24px rgba(0,0,0,0.45), 0 0 22px rgba(230,53,102,0.45); text-shadow: 0 2px 3px #5A0B25; }
+body[data-season="valentine"][data-theme="dark"] header .menu-btn { background: #5A0B25; color: var(--va-cream); border: 1.5px solid var(--va-gold-light); box-shadow: 0 2px 0 #32051A; }
+body[data-season="valentine"][data-theme="dark"] header .logo-dot { width: 40px; height: 31px; margin: -4px 0; border-radius: 0; opacity: 1; box-shadow: none; background: url("../assets/valentine/envelope.svg") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(255,194,209,0.85)); }
+body[data-season="valentine"][data-theme="dark"] header .logo-dot::after { content: none; }
+body[data-season="valentine"][data-theme="dark"] header::after { content: ""; position: absolute; left: auto; right: 14px; top: 3px; width: 54px; height: 38px; background: url("../assets/valentine/bow.svg") center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.4)); animation: none; pointer-events: none; }
+
+/* Малиновые кнопки и активные вкладки с неоновым сиянием */
+body[data-season="valentine"][data-theme="dark"] :is(.play-btn, .np-play-lg, .play-circle-lg, .media-play, .btn-cherry, .dock-plus-btn, .chip-btn.active, .lang-btn.active, .artist-tab.active, .collab-add-btn, .follow-btn.active, .media-shuffle.active, .round-action.active .round-action-ico) { background: var(--va-btn); color: var(--va-cream); border: 1.5px solid #F8C9B8; box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 3px 0 #7D0F33, 0 0 16px rgba(230,53,102,0.75); text-shadow: 0 1px 2px #5A0B25; }
+body[data-season="valentine"][data-theme="dark"] :is(.play-btn, .np-play-lg, .play-circle-lg, .media-play, .btn-cherry, .dock-plus-btn, .chip-btn, .lang-btn, .artist-tab, .btn-pill-outline, .icon-btn):active { translate: 0 2px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.4), 0 1px 0 #7D0F33; }
+body[data-season="valentine"][data-theme="dark"] .icon-btn.liked { background: var(--va-btn); color: var(--va-cream); border-color: #F8C9B8; }
+body[data-season="valentine"][data-theme="dark"] .dock-item { color: var(--text-muted); }
+body[data-season="valentine"][data-theme="dark"][data-theme][data-theme] .dock-item.active { color: var(--va-gold-light); }
+body[data-season="valentine"][data-theme="dark"] .dock-item.active svg { background: var(--va-btn); color: var(--va-cream); border-radius: 9px; padding: 2px; box-sizing: content-box; box-shadow: 0 0 0 1px #F8C9B8, 0 0 12px rgba(230,53,102,0.85); }
+body[data-season="valentine"][data-theme="dark"] .switch.switch { background: #54293C; box-shadow: inset 0 2px 4px rgba(0,0,0,0.4), 0 0 0 1px var(--va-gold); }
+body[data-season="valentine"][data-theme="dark"] .switch.switch[aria-checked="true"] { background: var(--va-pink); }
+body[data-season="valentine"][data-theme="dark"] .theme-card.active { border-color: var(--va-pink); background: rgba(230,53,102,0.22); }
+body[data-season="valentine"][data-theme="dark"] input[type="checkbox"] { accent-color: var(--va-pink); }
+
+/* Мини-плеер: бархатная карточка с розовой пластинкой и сердцами на углу */
+body[data-season="valentine"][data-theme="dark"] .player-bar { overflow: visible; padding-bottom: 15px; background: url("../assets/valentine/lace.svg") left 14px bottom 0 / 19px 8px repeat-x padding-box, var(--va-card); color: var(--va-cream); border: 1.5px solid var(--va-gold); box-shadow: inset 0 1px 0 rgba(255,240,245,0.16), 0 14px 34px rgba(0,0,0,0.6), 0 0 24px rgba(230,53,102,0.4); }
+body[data-season="valentine"][data-theme="dark"] .player-bar::before { content: ""; position: absolute; top: -34px; right: 6px; width: 52px; height: 52px; background: url("../assets/valentine/vinyl.svg") center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55)); pointer-events: none; }
+body[data-season="valentine"][data-theme="dark"] .player-bar::after { content: ""; position: absolute; top: -26px; right: 36px; left: auto; width: 50px; height: 38px; background: url("../assets/valentine/twin.svg") center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55)); animation: none; pointer-events: none; }
+body[data-season="valentine"][data-theme="dark"] .player-bar-art { display: none; }
+body[data-season="valentine"][data-theme="dark"] .player-bar .track-title { color: var(--va-cream); }
+body[data-season="valentine"][data-theme="dark"] .player-bar :is(.track-sub, .time-text, .ctrl-mini-btn) { color: var(--va-soft); }
+body[data-season="valentine"][data-theme="dark"] .player-btns .ctrl-mini-btn { color: var(--va-gold-light); }
+body[data-season="valentine"][data-theme="dark"] .player-cover-mini { background-color: #7C1238; color: var(--va-cream); border: 1.5px solid var(--va-gold); }
+body[data-season="valentine"][data-theme="dark"] .ctrl-mini-btn.active.active { background: var(--va-pink) !important; color: var(--va-cream); box-shadow: 0 0 12px rgba(230,53,102,0.8); }
+
+/* Полноэкранный плеер */
+body[data-season="valentine"][data-theme="dark"] .now-playing-sheet { background: radial-gradient(ellipse 100% 50% at 50% 105%, rgba(230,53,102,0.38), transparent 70%), linear-gradient(180deg, #5A0F2E, #290B1B 55%, #180710); }
+body[data-season="valentine"][data-theme="dark"] .np-bg-blur { opacity: 0.2; }
+body[data-season="valentine"][data-theme="dark"] .np-art { position: relative; border: 2px solid var(--va-gold-light); }
+body[data-season="valentine"][data-theme="dark"] .np-art::before { content: ""; position: absolute; top: -24px; right: -18px; width: 80px; height: 80px; background: url("../assets/valentine/rose.svg") center / contain no-repeat; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.5)); pointer-events: none; }
+body[data-season="valentine"][data-theme="dark"] .np-art::after { content: ""; position: absolute; bottom: -18px; left: -22px; right: auto; width: 92px; height: 70px; background: url("../assets/valentine/envelope.svg") center / contain no-repeat; transform: rotate(-9deg); filter: drop-shadow(0 5px 8px rgba(0,0,0,0.5)); pointer-events: none; }
+body[data-season="valentine"][data-theme="dark"] .np-bottom-actions { background: var(--va-card); border: 1.5px solid var(--va-gold); box-shadow: var(--glass-shine); }
+body[data-season="valentine"][data-theme="dark"] .np-action-chip { color: var(--va-cream); }
+body[data-season="valentine"][data-theme="dark"] :is(.np-action-chip.active, .np-ctrl-btn#np-shuffle-btn.active, .np-ctrl-btn#np-repeat-btn.active, .np-chevron.active).active { background: var(--va-pink) !important; color: var(--va-cream); box-shadow: 0 0 14px rgba(230,53,102,0.8); }
+
+/* Ползунок: розовая полоска и бегунок: рубиновое сердечко */
+body[data-season="valentine"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, transparent var(--p), #5A2A40 var(--p)), linear-gradient(90deg, #FF4778, #FFA3BE); box-shadow: 0 0 9px rgba(255,71,120,0.55); }
+body[data-season="valentine"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, transparent var(--p), #5A2A40 var(--p)), linear-gradient(90deg, #FF4778, #FFA3BE); box-shadow: 0 0 9px rgba(255,71,120,0.55); }
+body[data-season="valentine"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; border: 0; border-radius: 0; box-shadow: none; background: url("../assets/valentine/ruby.svg") center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255,71,120,0.95)); }
+body[data-season="valentine"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 0; box-shadow: none; background: url("../assets/valentine/ruby.svg") center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255,71,120,0.95)); }
+body[data-season="valentine"][data-theme="dark"] input[type="range"].seek-bar { height: 26px; }
+
+/* Конверт и сердца в профиле */
+body[data-season="valentine"][data-theme="dark"] #profile-stats-content { position: relative; }
+body[data-season="valentine"][data-theme="dark"] #view-profile .section-header { padding-inline-end: 84px; }
+body[data-season="valentine"][data-theme="dark"] #view-profile #profile-stats-content::after { content: ""; position: absolute; top: -50px; right: -4px; width: 70px; height: 54px; background: url("../assets/valentine/envelope.svg") center / contain no-repeat; transform: rotate(8deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); pointer-events: none; z-index: 2; }
+body[data-season="valentine"][data-theme="dark"] #view-profile #profile-stats-content::before { content: ""; position: absolute; top: -26px; right: 46px; width: 44px; height: 34px; background: url("../assets/valentine/twin.svg") center / contain no-repeat; pointer-events: none; z-index: 3; }
+
+/* Лепестки роз и сердечки */
+.petal-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.petal-layer span { position: absolute; top: -40px; width: var(--s); height: var(--s); background: center / contain no-repeat; opacity: var(--o); animation: petalFall linear infinite; }
+@keyframes petalFall { 0% { transform: translate(0, 0) rotate(-20deg); } 25% { transform: translate(var(--dx), 28vh) rotate(35deg); } 50% { transform: translate(0, 56vh) rotate(-25deg); } 75% { transform: translate(var(--dx), 84vh) rotate(30deg); } 100% { transform: translate(0, 112vh) rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .petal-layer { display: none; } }
+
+/* Превью темы в настройках */
+.preview-valentine { background: radial-gradient(ellipse at 50% 112%, rgba(230,53,102,0.55), transparent 65%), linear-gradient(170deg, #180710, #290B1B); --pv-card: #381227; }
+.preview-valentine i { outline: 1px solid #E58C9E; }
+.preview-valentine .pv-head { background: linear-gradient(90deg, #A81842, #D93664); outline-color: #F2B5C4; }
+.preview-valentine .pv-player { background: #2D0E1F; }
+.preview-valentine .pv-player b { background: #E63566; box-shadow: 0 0 7px #FF4778; }
+.preview-valentine u { position: absolute; z-index: 2; display: block; background: center / contain no-repeat; }
+.preview-valentine u:nth-of-type(1) { right: 2%; top: 3px; width: 34px; height: 24px; background-image: url("../assets/valentine/bow.svg"); }
+.preview-valentine u:nth-of-type(2) { right: 4%; bottom: 25px; width: 27px; height: 27px; background-image: url("../assets/valentine/vinyl.svg"); }
+.preview-valentine u:nth-of-type(3) { left: 2%; bottom: 25px; width: 34px; height: 26px; background-image: url("../assets/valentine/twin.svg"); }
+
+/* Пластинки на виниловой полке: розовый винил */
+body[data-season="valentine"][data-theme="dark"] .vinyl-disc.vinyl-disc { background: radial-gradient(circle at center, #5A0B25 0 16%, #FFC2D1 17% 24%, #7D0F33 25% 38%, #D93664 39% 40%, #650C2B 41% 55%, #E58C9E 56% 57%, #4A0820 58%); }
+/* Превью тёмной и светлой тем сохраняют свои цвета */
+body[data-season="valentine"] :is(.preview-dark, .preview-light) { --cherry-rich: #74070E; --cherry-dark: #3B040B; }
