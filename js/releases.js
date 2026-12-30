@@ -169,7 +169,7 @@ function forgetTracks(ids) {
     tracks = tracks.filter(t => !ids.has(t.id));
     library.likedTracks = library.likedTracks.filter(id => !ids.has(id));
     customPlaylists.forEach(pl => { pl.trackIds = pl.trackIds.filter(id => !ids.has(id)); });
-    if (currentTrack && ids.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = tStr('pickTrack'); document.getElementById('play-pause-btn').textContent = '▶'; syncMediaSession(null); syncNowPlayingUi(); }
+    if (currentTrack && ids.has(currentTrack.id)) { currentTrack = null; isPlaying = false; audioEl.pause(); document.getElementById('player-title').textContent = tStr('pickTrack'); document.getElementById('player-bar-art').style.backgroundImage = ''; setPlayUi(); syncMediaSession(null); syncNowPlayingUi(); }
 }
 // Убирает трек из одного релиза, остальные релизы не трогает.
 function detachTrack(t, key) {

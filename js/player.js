@@ -4,7 +4,7 @@ let sleepDeadline = 0, sleepAtTrackEnd = false;
 function updateSleepUi() {
     const btn = document.getElementById('np-sleep-btn'); if (!btn) return;
     const left = sleepDeadline ? Math.max(0, Math.ceil((sleepDeadline - Date.now()) / 1000)) : 0;
-    btn.textContent = `⏾ ${sleepAtTrackEnd ? tStr('sleepEnd') : left ? fmtTime(left) : tStr('sleepTimer')}`;
+    btn.querySelector('span').textContent = sleepAtTrackEnd ? tStr('sleepEnd') : left ? fmtTime(left) : tStr('sleepTimer');
     btn.classList.toggle('active', Boolean(left || sleepAtTrackEnd));
 }
 function checkSleepTimer() {
@@ -64,20 +64,22 @@ function syncNowPlayingUi() {
     repMini?.classList.toggle('active', repeatMode !== 'off'); repNp?.classList.toggle('active', repeatMode !== 'off');
     document.querySelectorAll('#repeat-icon').forEach(ic => { ic.innerHTML = repeatMode === 'one' ? '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><text x="12" y="15.5" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" stroke="none">1</text>' : '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'; });
     sheet?.classList.toggle('playing', isPlaying);
+    setPlayUi();
     if (!currentTrack) return;
     const cov = getCover(currentTrack), feats = getTrackFeats(currentTrack), artistText = feats.length ? `${currentTrack.artist} feat. ${feats.join(', ')}` : currentTrack.artist;
     const liked = library.likedTracks.includes(Number(currentTrack.id));
     document.getElementById('np-source-val').textContent = activeQueueLabel || tStr('topChart');
     document.getElementById('np-title').textContent = currentTrack.title;
     document.getElementById('np-artist').textContent = artistText;
-    document.getElementById('np-play-btn').textContent = isPlaying ? '❚❚' : '▶';
-    const likeBtn = document.getElementById('np-like-btn'); if (likeBtn) { likeBtn.classList.toggle('active', liked); likeBtn.textContent = liked ? '♥' : '♡'; }
+    const likeBtn = document.getElementById('np-like-btn'); if (likeBtn) { likeBtn.classList.toggle('active', liked); likeBtn.setAttribute('aria-pressed', liked); }
     const art = document.getElementById('np-art'), bg = document.getElementById('np-bg-blur');
     if (cov) { art.style.backgroundImage = `url('${cov}')`; art.textContent = ''; if (bg) { bg.style.backgroundImage = `url('${cov}')`; bg.style.opacity = '0.62'; } }
-    else { art.style.backgroundImage = ''; art.textContent = '🍷'; if (bg) { bg.style.backgroundImage = ''; bg.style.opacity = '0'; } }
+    else { art.style.backgroundImage = ''; art.textContent = '♪'; if (bg) { bg.style.backgroundImage = ''; bg.style.opacity = '0'; } }
     applyNowPlayingPalette(cov);
+    if (art.dataset.track !== String(currentTrack.id)) { art.dataset.track = currentTrack.id; restartAnimation(document.querySelector('.np-inner')); }
     document.getElementById('np-lyrics-box').textContent = currentTrack.lyrics || tStr('trackNoLyrics');
     document.getElementById('np-lyrics-toggle').classList.toggle('active', npLyricsOpen);
+    document.getElementById('np-stage').classList.toggle('lyrics', npLyricsOpen);
     document.getElementById('np-art').style.display = npLyricsOpen ? 'none' : 'flex';
     document.getElementById('np-lyrics-box').style.display = npLyricsOpen ? 'block' : 'none';
 }
@@ -89,9 +91,33 @@ function openCurrentArtistFromPlayer() { if (!currentTrack) return; closeNowPlay
 function addCurrentTrackToPlaylist() { if (!currentTrack) return; openAddToPlaylistModal(currentTrack.id); }
 function toggleLikeCurrentTrack() { if (!currentTrack) return; toggleLikeTrack(currentTrack.id); }
 
+// Иконки play/pause переключаются одним классом на body.
+function setPlayUi() { document.body.classList.toggle('is-playing', isPlaying); }
+function restartAnimation(el) { if (!el) return; el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+function setSeekProgress(pct) {
+    ['seek-bar', 'np-seek-bar'].forEach(id => { const bar = document.getElementById(id); bar.value = pct; bar.style.setProperty('--p', `${pct}%`); });
+}
+
+// Свайп вниз: лист плеера идёт за пальцем и закрывается, если протянуть достаточно.
 const npSheetEl = document.getElementById('now-playing-sheet');
-npSheetEl.addEventListener('touchstart', e => { if (e.target.closest('input[type="range"]')) return; npTouchStartY = e.touches[0].clientY; }, { passive: true });
-npSheetEl.addEventListener('touchend', e => { if (e.target.closest('input[type="range"]')) return; if (e.changedTouches[0].clientY - npTouchStartY > 110 && npSheetEl.scrollTop <= 4) closeNowPlaying(); }, { passive: true });
+let npDragY = 0;
+npSheetEl.addEventListener('touchstart', e => {
+    npTouchStartY = e.target.closest('input[type="range"], .np-lyrics-box') || npSheetEl.scrollTop > 4 ? null : e.touches[0].clientY;
+    npDragY = 0;
+}, { passive: true });
+npSheetEl.addEventListener('touchmove', e => {
+    if (npTouchStartY === null) return;
+    npDragY = Math.max(0, e.touches[0].clientY - npTouchStartY);
+    npSheetEl.classList.toggle('dragging', npDragY > 0);
+    npSheetEl.style.transform = npDragY ? `translateY(${npDragY}px)` : '';
+}, { passive: true });
+function endNpDrag(close) {
+    npSheetEl.classList.remove('dragging'); npSheetEl.style.transform = '';
+    if (close) closeNowPlaying();
+    npDragY = 0;
+}
+npSheetEl.addEventListener('touchend', () => endNpDrag(npDragY > 110), { passive: true });
+npSheetEl.addEventListener('touchcancel', () => endNpDrag(false), { passive: true });
 
 function playTrack(id, queueIds = null, queueLabel = null) {
     const t = tracks.find(x => x.id === Number(id)); if (!t) return;
@@ -102,10 +128,12 @@ function playTrack(id, queueIds = null, queueLabel = null) {
     const feats = getTrackFeats(t), artistText = feats.length ? `${t.artist} feat. ${feats.join(', ')}` : t.artist;
     document.getElementById('player-title').textContent = t.title; document.getElementById('player-artist').textContent = artistText;
     const cov = getCover(t), mini = document.getElementById('player-cover');
-    if (cov) { mini.style.backgroundImage = `url('${cov}')`; mini.textContent = ''; } else { mini.style.backgroundImage = ''; mini.textContent = '🍷'; }
+    if (cov) { mini.style.backgroundImage = `url('${cov}')`; mini.textContent = ''; } else { mini.style.backgroundImage = ''; mini.textContent = '♪'; }
+    document.getElementById('player-bar-art').style.backgroundImage = cov ? `url('${cov}')` : '';
+    setSeekProgress(0); restartAnimation(document.querySelector('.player-track'));
     const src = sessionLocalAudio[t.id] || normalizeAudioPath(t.audioUrl);
-    if (src) { audioEl.src = src; audioEl.play().then(() => { isPlaying = true; document.getElementById('play-pause-btn').textContent = '❚❚'; renderVinylShelf(); syncNowPlayingUi(); syncMediaSession(t); }).catch(() => { isPlaying = false; document.getElementById('play-pause-btn').textContent = '▶'; syncNowPlayingUi(); syncMediaSession(t); }); }
-    else { audioEl.removeAttribute('src'); isPlaying = false; document.getElementById('play-pause-btn').textContent = '▶'; syncNowPlayingUi(); syncMediaSession(t); }
+    if (src) { audioEl.src = src; audioEl.play().then(() => { isPlaying = true; setPlayUi(); renderVinylShelf(); syncNowPlayingUi(); syncMediaSession(t); }).catch(() => { isPlaying = false; setPlayUi(); syncNowPlayingUi(); syncMediaSession(t); }); }
+    else { audioEl.removeAttribute('src'); isPlaying = false; setPlayUi(); syncNowPlayingUi(); syncMediaSession(t); }
     syncMediaSession(t);
     syncNowPlayingUi();
 }
@@ -123,16 +151,16 @@ function pickNextTrackId(step) {
 }
 function prevTrack() { const id = pickNextTrackId(-1); if (id != null) playTrack(id); }
 function nextTrack() { const id = pickNextTrackId(1); if (id != null) playTrack(id); }
-function seekAudio(v) { if (audioEl.duration) { audioEl.currentTime = (v / 100) * audioEl.duration; updateMediaSessionPosition(); } }
+function seekAudio(v) { setSeekProgress(Number(v)); if (audioEl.duration) { audioEl.currentTime = (v / 100) * audioEl.duration; updateMediaSessionPosition(); } }
 function fmtTime(s) { if (!Number.isFinite(s) || s < 0) return '0:00'; return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; }
 
-audioEl.addEventListener('play', () => { isPlaying = true; document.getElementById('play-pause-btn').textContent = '❚❚'; renderVinylShelf(); syncNowPlayingUi(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; updateMediaSessionPosition(); });
-audioEl.addEventListener('pause', () => { isPlaying = false; document.getElementById('play-pause-btn').textContent = '▶'; renderVinylShelf(); syncNowPlayingUi(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; updateMediaSessionPosition(); });
+audioEl.addEventListener('play', () => { isPlaying = true; setPlayUi(); renderVinylShelf(); syncNowPlayingUi(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; updateMediaSessionPosition(); });
+audioEl.addEventListener('pause', () => { isPlaying = false; setPlayUi(); renderVinylShelf(); syncNowPlayingUi(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; updateMediaSessionPosition(); });
 audioEl.addEventListener('loadedmetadata', () => { document.getElementById('time-total').textContent = fmtTime(audioEl.duration); document.getElementById('np-time-total').textContent = fmtTime(audioEl.duration); updateMediaSessionPosition(); });
 audioEl.addEventListener('timeupdate', () => {
     if (!audioEl.duration) return;
     const pct = (audioEl.currentTime / audioEl.duration) * 100;
-    document.getElementById('seek-bar').value = pct; document.getElementById('np-seek-bar').value = pct;
+    setSeekProgress(pct);
     document.getElementById('time-current').textContent = fmtTime(audioEl.currentTime); document.getElementById('np-time-current').textContent = fmtTime(audioEl.currentTime);
 });
 audioEl.addEventListener('timeupdate', checkSleepTimer);
@@ -142,5 +170,5 @@ audioEl.addEventListener('ended', () => {
     if (repeatMode === 'one' && currentTrack) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); return; }
     const pool = activeQueueIds.length ? activeQueueIds : tracks.map(t => t.id), idx = currentTrack ? pool.indexOf(currentTrack.id) : -1;
     if (repeatMode === 'all' || idx < pool.length - 1) nextTrack();
-    else { isPlaying = false; document.getElementById('play-pause-btn').textContent = '▶'; renderVinylShelf(); syncNowPlayingUi(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; }
+    else { isPlaying = false; setPlayUi(); renderVinylShelf(); syncNowPlayingUi(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; }
 });
