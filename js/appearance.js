@@ -46,7 +46,7 @@ function applyTheme(theme) {
     const label = document.getElementById('theme-status-label');
     if (label) label.textContent = name === 'xmas' ? XMAS_THEME_NAME : tStr(name === 'dark' ? 'darkTheme' : 'lightTheme');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', { light: '#5D0914', dark: '#120608', xmas: '#0b1f2a' }[name]);
+    if (metaTheme) metaTheme.setAttribute('content', { light: '#5D0914', dark: '#120608', xmas: '#16392c' }[name]);
 }
 async function toggleTheme() { applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); await syncCatalogToGitHub(); }
 
