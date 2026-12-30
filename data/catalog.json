@@ -2578,6 +2578,40 @@
       "streams": 1235164789,
       "lyrics": "",
       "peakRank": 83
+    },
+    {
+      "id": 1798665395261,
+      "title": "Paper clip",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 8995674881,
+      "lyrics": "",
+      "peakRank": 29
+    },
+    {
+      "id": 1798665422269,
+      "title": "Red",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 9412556784,
+      "lyrics": "",
+      "peakRank": 25
     }
   ],
   "artists": [
@@ -3370,7 +3404,9 @@
           "order": [
             1798665295515,
             1798665332959,
-            1798665360713
+            1798665360713,
+            1798665395261,
+            1798665422269
           ],
           "genres": [
             "Pop"
