@@ -3085,9 +3085,60 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 8765326742,
+      "streams": 876532674,
       "lyrics": "",
       "peakRank": 33
+    },
+    {
+      "id": 1798666163870,
+      "title": "Run",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 655321459,
+      "lyrics": "",
+      "peakRank": 145
+    },
+    {
+      "id": 1798666189732,
+      "title": "Fool",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 1451239785,
+      "lyrics": "",
+      "peakRank": 77
+    },
+    {
+      "id": 1798666221653,
+      "title": "Powder",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 1113456279,
+      "lyrics": "",
+      "peakRank": 101
     }
   ],
   "artists": [
@@ -3926,7 +3977,10 @@
             1798666066387,
             1798666086994,
             1798666107378,
-            1798666134996
+            1798666134996,
+            1798666163870,
+            1798666189732,
+            1798666221653
           ],
           "genres": [
             "Pop"
