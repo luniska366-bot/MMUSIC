@@ -172,12 +172,20 @@
       "releaseOrder": 4,
       "audioUrl": "assets/audio/1797885674982-olivia-rodrigo---deja-vu.mp3",
       "coverUrl": "assets/covers/sour.jpg",
-      "streams": 11958714274,
+      "streams": 11958714275,
       "lyrics": "",
       "peakRank": 2,
       "featuredArtists": [],
       "releaseKeys": [
         "Olivia Rodrigo__SOUR"
+      ],
+      "plays": [
+        {
+          "d": "2026-12-30",
+          "p": "d",
+          "n": 1,
+          "auto": 1
+        }
       ]
     },
     {
