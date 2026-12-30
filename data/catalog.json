@@ -2592,7 +2592,7 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 8995674881,
+      "streams": 899567488,
       "lyrics": "",
       "peakRank": 29
     },
@@ -2609,9 +2609,60 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 9412556784,
+      "streams": 941255678,
       "lyrics": "",
       "peakRank": 25
+    },
+    {
+      "id": 1798665461397,
+      "title": "Make me pink",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 744567899,
+      "lyrics": "",
+      "peakRank": 117
+    },
+    {
+      "id": 1798665477769,
+      "title": "Something old",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 897456782,
+      "lyrics": "",
+      "peakRank": 107
+    },
+    {
+      "id": 1798665494599,
+      "title": "Don't touch me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 655323645,
+      "lyrics": "",
+      "peakRank": 119
     }
   ],
   "artists": [
@@ -3406,7 +3457,10 @@
             1798665332959,
             1798665360713,
             1798665395261,
-            1798665422269
+            1798665422269,
+            1798665461397,
+            1798665477769,
+            1798665494599
           ],
           "genres": [
             "Pop"
