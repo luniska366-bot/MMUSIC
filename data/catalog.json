@@ -1490,7 +1490,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 6803704536,
+      "streams": 6814346173,
       "lyrics": "",
       "peakRank": 31,
       "plays": [
@@ -1505,13 +1505,19 @@
           "p": "d",
           "n": 11027603,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 10641637,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 11027603,
+        "rate": 10641637,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-30"
+        "last": "2026-12-31"
       }
     },
     {
@@ -1615,7 +1621,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558982428-119133.jpg",
-      "streams": 3446039885,
+      "streams": 3457637040,
       "lyrics": "",
       "peakRank": 40,
       "plays": [
@@ -1630,13 +1636,19 @@
           "p": "d",
           "n": 12017777,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 11597155,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 12017777,
+        "rate": 11597155,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-30"
+        "last": "2026-12-31"
       }
     },
     {
@@ -1721,7 +1733,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559491111-119135.jpg",
-      "streams": 9011405112,
+      "streams": 9034285107,
       "lyrics": "",
       "peakRank": 26,
       "plays": [
@@ -1748,13 +1760,19 @@
           "p": "d",
           "n": 2,
           "auto": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 22879995,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 23709839,
+        "rate": 22879995,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-30"
+        "last": "2026-12-31"
       }
     },
     {
@@ -1806,7 +1824,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3485569414,
+      "streams": 3515899209,
       "lyrics": "",
       "peakRank": 41,
       "plays": [
@@ -1821,13 +1839,19 @@
           "p": "d",
           "n": 31429839,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 30329795,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 31429839,
+        "rate": 30329795,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-30"
+        "last": "2026-12-31"
       }
     },
     {
@@ -1945,7 +1969,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3324209554,
+      "streams": 3351846842,
       "lyrics": "",
       "peakRank": 43,
       "plays": [
@@ -1960,13 +1984,19 @@
           "p": "d",
           "n": 28639677,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 27637288,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 28639677,
+        "rate": 27637288,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-30"
+        "last": "2026-12-31"
       }
     },
     {
@@ -2409,6 +2439,30 @@
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
       "streams": 436589134,
       "lyrics": "",
+      "peakRank": 115
+    },
+    {
+      "id": 1798664686773,
+      "title": "Solo",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 568789126,
+      "lyrics": "",
+      "genres": [
+        "Pop"
+      ],
+      "moods": [
+        "party",
+        "fearless"
+      ],
       "peakRank": 115
     }
   ],
@@ -3186,7 +3240,9 @@
             1798574649229,
             1798574666291,
             1798574684678,
-            1798650276239
+            1798650276239,
+            1798650283593,
+            1798664686773
           ]
         }
       ]
@@ -3222,7 +3278,8 @@
     "moods": [
       "cute",
       "happy",
-      "rookie"
+      "rookie",
+      "fearless"
     ]
   },
   "ui": {
