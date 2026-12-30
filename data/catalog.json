@@ -3037,6 +3037,57 @@
       "streams": 954126534,
       "lyrics": "",
       "peakRank": 114
+    },
+    {
+      "id": 1798666086994,
+      "title": "Stop!",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 895236477,
+      "lyrics": "",
+      "peakRank": 124
+    },
+    {
+      "id": 1798666107378,
+      "title": "Bathroom",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 1453269812,
+      "lyrics": "",
+      "peakRank": 76
+    },
+    {
+      "id": 1798666134996,
+      "title": "Wash the floor",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 8765326742,
+      "lyrics": "",
+      "peakRank": 33
     }
   ],
   "artists": [
@@ -3872,7 +3923,10 @@
             1798666002044,
             1798666025894,
             1798666049781,
-            1798666066387
+            1798666066387,
+            1798666086994,
+            1798666107378,
+            1798666134996
           ],
           "genres": [
             "Pop"
