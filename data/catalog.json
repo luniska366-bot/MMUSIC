@@ -2918,6 +2918,74 @@
       "streams": 1789563452,
       "lyrics": "",
       "peakRank": 71
+    },
+    {
+      "id": 1798665951663,
+      "title": "Shock",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 1018456398,
+      "lyrics": "",
+      "peakRank": 103
+    },
+    {
+      "id": 1798665966763,
+      "title": "Hair",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 989563124,
+      "lyrics": "",
+      "peakRank": 105
+    },
+    {
+      "id": 1798665986866,
+      "title": "Glasses",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 786532146,
+      "lyrics": "",
+      "peakRank": 131
+    },
+    {
+      "id": 1798666002044,
+      "title": "Lipstick",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 1236459782,
+      "lyrics": "",
+      "peakRank": 86
     }
   ],
   "artists": [
@@ -3746,7 +3814,11 @@
           "order": [
             1798665889251,
             1798665907639,
-            1798665933401
+            1798665933401,
+            1798665951663,
+            1798665966763,
+            1798665986866,
+            1798666002044
           ],
           "genres": [
             "Pop"
