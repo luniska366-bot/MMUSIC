@@ -2515,6 +2515,29 @@
       "streams": 231455796,
       "lyrics": "",
       "peakRank": 124
+    },
+    {
+      "id": 1798665295515,
+      "title": "Break my heart",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 9286744568,
+      "lyrics": "",
+      "genres": [
+        "Pop"
+      ],
+      "moods": [
+        "heartbreak"
+      ],
+      "peakRank": 25
     }
   ],
   "artists": [
@@ -3303,8 +3326,10 @@
           "title": "Break my heart",
           "type": "Альбом",
           "year": 2017,
-          "cover": "assets/covers/img-a84e883a43dfe6d1.jpg",
-          "order": [],
+          "cover": "assets/covers/1798665229823-119165.jpg",
+          "order": [
+            1798665295515
+          ],
           "genres": [
             "Pop"
           ],
