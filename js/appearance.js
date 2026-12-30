@@ -38,15 +38,27 @@ function renderVerifiedBadge(artist, opts = {}) {
 }
 function currentTheme() { return localStorage.getItem(KEY_THEME) || 'light'; }
 function applyTheme(theme) {
-    const name = theme === 'dark' || theme === 'xmas' ? theme : 'light';
-    // Christmas — тёмная тема с праздничными цветами, поэтому все тёмные стили продолжают работать.
+    const name = theme === 'dark' || theme === 'xmas' || theme === 'autumn' ? theme : 'light';
+    // Christmas и Autumn — тёмные темы со своими цветами, поэтому все тёмные стили продолжают работать.
     document.body.dataset.theme = name === 'light' ? 'light' : 'dark';
-    document.body.dataset.season = name === 'xmas' ? 'xmas' : '';
+    document.body.dataset.season = name === 'xmas' || name === 'autumn' ? name : '';
+    renderLeaves();
     localStorage.setItem(KEY_THEME, name);
     const label = document.getElementById('theme-status-label');
-    if (label) label.textContent = name === 'xmas' ? XMAS_THEME_NAME : tStr(name === 'dark' ? 'darkTheme' : 'lightTheme');
+    if (label) label.textContent = name === 'xmas' ? XMAS_THEME_NAME : name === 'autumn' ? AUTUMN_THEME_NAME : tStr(name === 'dark' ? 'darkTheme' : 'lightTheme');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', { light: '#5D0914', dark: '#120608', xmas: '#16392c' }[name]);
+    if (metaTheme) metaTheme.setAttribute('content', { light: '#5D0914', dark: '#120608', xmas: '#16392c', autumn: '#12100E' }[name]);
+}
+// Редкий едва заметный листопад, только в теме Autumn.
+function renderLeaves() {
+    const layer = document.getElementById('leaf-layer'); if (!layer) return;
+    if (document.body.dataset.season !== 'autumn') { layer.innerHTML = ''; return; }
+    if (layer.children.length) return;
+    const kinds = ['red', 'orange', 'gold'];
+    layer.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const dur = 16 + (i * 7) % 13;
+        return `<span style="left:${(i * 31.3) % 96}%;--s:${13 + (i * 5) % 12}px;--o:${(0.22 + ((i * 11) % 22) / 100).toFixed(2)};--dx:${(i % 2 ? 1 : -1) * (24 + (i % 4) * 14)}px;background-image:url('assets/autumn/leaf-${kinds[i % 3]}.svg');animation-duration:${dur}s;animation-delay:-${(i * 19) % dur}s"></span>`;
+    }).join('');
 }
 async function toggleTheme() { applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); await syncCatalogToGitHub(); }
 

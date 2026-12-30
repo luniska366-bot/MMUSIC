@@ -1,0 +1,95 @@
+/* Тема Autumn 2026 «Тёмный осенний уют»: орех, кожа, терракота, янтарь.
+   Все правила действуют только при data-season="autumn". */
+
+html:has(body[data-season="autumn"]) { background: radial-gradient(ellipse 90% 45% at 50% 108%, rgba(217,119,36,0.22), transparent 70%), radial-gradient(circle at 8% 4%, rgba(166,58,36,0.16), transparent 42%), radial-gradient(circle at 96% 30%, rgba(224,142,53,0.09), transparent 40%), #12100E fixed; }
+
+
+/* Палитра (перекрывает акцентный цвет, не меняя его настройку) */
+body[data-season="autumn"][data-theme="dark"][data-theme][data-theme] { background: transparent; --au-card: #231A14; --au-card-2: #2C2018; --au-copper: #8C5327; --au-rim: #D98236; --au-amber: #D97724; --au-honey: #E08E35; --au-terra: #A63A24; --au-milk: #F7EAD9; --au-wood: repeating-linear-gradient(93deg, rgba(255,210,160,0.028) 0 2px, transparent 2px 7px, rgba(0,0,0,0.07) 7px 9px, transparent 9px 17px), linear-gradient(160deg, #2C2018, #231A14); --au-amber-bg: linear-gradient(180deg, #E8983F, #D97724 60%, #B95D16); --bg-card: #231A14; --bg-card-strong: #2C2018; --bg-card-solid: #231A14; --bg-latte: #2C2018; --bg-cream: #12100E; --bg-sand: #3A281C; --text-dark: #F7EAD9; --text-muted: #C4A88E; --border-soft: #8C5327; --verified-bg: #3A281C; --cherry-soft: rgba(224,142,53,0.16); --nav-bg: #231A14; --accent-bright: #E08E35; --cherry-rich: #D97724; --cherry-deep: #8A2F1C; --cherry-dark: #4A1C10; --cherry-coffee: #6B3A1E; --dock-shadow: rgba(0,0,0,0.6); --glass-blur: none; --glass-shine: inset 0 1px 0 rgba(255,214,170,0.13), inset 0 -3px 8px rgba(0,0,0,0.28), 0 8px 20px rgba(0,0,0,0.5); color: var(--au-milk); }
+
+/* Карточки из ореха и кожи */
+body[data-season="autumn"][data-theme="dark"] :is(.track-item, .release-row, .vinyl-card, .artist-card, .similar-card, .playlist-card, .note-card, .form-card, .group-card, .round-actions, .artist-quick-strip, .artist-tabs, .stat-box, .gig-card, .collab-box, .lyrics-card, .search-box, .drawer-nav, .drawer-head) { background: var(--au-wood); color: var(--au-milk); border: 1.5px solid var(--au-copper); box-shadow: var(--glass-shine); }
+body[data-season="autumn"][data-theme="dark"] :is(.track-item, .release-row, .note-card, .form-card, .gig-card) { margin-bottom: 8px; }
+body[data-season="autumn"][data-theme="dark"] .track-list { gap: 6px; }
+body[data-season="autumn"][data-theme="dark"] .artist-quick-strip .stat-box { background: none; border: 0; box-shadow: none; margin: 0; }
+body[data-season="autumn"][data-theme="dark"] .track-item.active { border-color: var(--au-honey); background: linear-gradient(115deg, #4A2C16, #2C2018); box-shadow: var(--glass-shine), 0 0 16px rgba(224,142,53,0.3); }
+body[data-season="autumn"][data-theme="dark"] .track-item.active .track-rank { color: var(--au-honey); }
+body[data-season="autumn"][data-theme="dark"] .story-card { border: 2px solid var(--au-rim); }
+body[data-season="autumn"][data-theme="dark"] :is(.side-drawer, .tiktok-dock, .modal-sheet) { background: var(--au-wood); color: var(--au-milk); border: 1.5px solid var(--au-copper); box-shadow: var(--glass-shine); }
+body[data-season="autumn"][data-theme="dark"] :is(.form-card, .modal-sheet, .search-box) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="search"]):not([type="range"]), textarea, select), body[data-season="autumn"][data-theme="dark"] .plays-input, body[data-season="autumn"][data-theme="dark"] .plays-decline select { background: #17110D; color: var(--au-milk); border: 1px solid var(--au-copper); box-shadow: inset 0 2px 5px rgba(0,0,0,0.45); }
+body[data-season="autumn"][data-theme="dark"] :is(input, textarea)::placeholder { color: #9C8069; }
+body[data-season="autumn"][data-theme="dark"] :is(.drawer-ico, .round-action-ico, .icon-btn, .more-btn, .btn-pill-outline, .btn-show-all, .chip-btn, .lang-btn, .circle-back-btn, .media-shuffle, .drawer-close, .search-clear-btn, .artist-tab) { background: #35251A; color: var(--au-milk); border: 1px solid var(--au-copper); box-shadow: inset 0 1px 0 rgba(255,214,170,0.14), 0 2px 0 #140D09; }
+body[data-season="autumn"][data-theme="dark"] :is(.section-header, .set-head) .editorial-heading { color: var(--au-milk); text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+body[data-season="autumn"][data-theme="dark"] :is(.drawer-item.danger, .round-action.danger, .btn-pill-danger) { color: #FF8A6E; }
+
+/* Шапка — терракотовая керамика в крапинку с медной окантовкой */
+body[data-season="autumn"][data-theme="dark"] header { background: radial-gradient(circle 1.3px at 7px 9px, rgba(255,226,196,0.6) 98%, transparent) 0 0 / 31px 23px, radial-gradient(circle 1px at 19px 4px, rgba(255,226,196,0.45) 98%, transparent) 0 0 / 23px 29px, radial-gradient(circle .8px at 3px 14px, rgba(70,16,8,0.6) 98%, transparent) 0 0 / 17px 19px, linear-gradient(180deg, #BE4A2F, #A63A24 55%, #7F2918); color: #FFF4E6; border: 2px solid var(--au-rim); border-radius: 18px; box-shadow: inset 0 2px 0 rgba(255,220,190,0.28), inset 0 -4px 8px rgba(60,12,4,0.4), 0 3px 0 #5A2413, 0 10px 24px rgba(0,0,0,0.5); text-shadow: 0 2px 0 rgba(60,12,4,0.5); }
+body[data-season="autumn"][data-theme="dark"] header .menu-btn { background: #5E2113; color: #FFF4E6; border: 1.5px solid var(--au-rim); box-shadow: 0 2px 0 #3C130A; }
+body[data-season="autumn"][data-theme="dark"] header .logo-dot { width: 36px; height: 34px; border-radius: 0; opacity: 1; box-shadow: none; background: url("../assets/autumn/crate.svg") center / contain no-repeat; }
+body[data-season="autumn"][data-theme="dark"] header .logo-dot::after { content: none; }
+
+/* Янтарно-медовые кнопки с мягким свечением */
+body[data-season="autumn"][data-theme="dark"] :is(.play-btn, .np-play-lg, .play-circle-lg, .media-play, .btn-cherry, .dock-plus-btn, .chip-btn.active, .lang-btn.active, .artist-tab.active, .collab-add-btn, .follow-btn.active, .media-shuffle.active, .round-action.active .round-action-ico) { background: var(--au-amber-bg); color: #241206; border: 1.5px solid #F0AE5C; box-shadow: inset 0 1px 0 rgba(255,236,200,0.55), 0 3px 0 #7A3C0E, 0 0 16px rgba(224,142,53,0.45); }
+body[data-season="autumn"][data-theme="dark"] :is(.play-btn, .np-play-lg, .play-circle-lg, .media-play, .btn-cherry, .dock-plus-btn, .chip-btn, .lang-btn, .artist-tab, .btn-pill-outline, .icon-btn):active { translate: 0 2px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.35), 0 1px 0 #7A3C0E; }
+body[data-season="autumn"][data-theme="dark"] .icon-btn.liked { background: linear-gradient(180deg, #C0502F, #A63A24); color: #FFF4E6; border-color: var(--au-rim); }
+body[data-season="autumn"][data-theme="dark"] .dock-item { color: var(--text-muted); }
+body[data-season="autumn"][data-theme="dark"][data-theme][data-theme] .dock-item.active { color: var(--au-honey); }
+body[data-season="autumn"][data-theme="dark"] .dock-item.active svg { background: var(--au-amber-bg); color: #241206; border-radius: 9px; padding: 2px; box-sizing: content-box; box-shadow: 0 0 12px rgba(224,142,53,0.55); }
+body[data-season="autumn"][data-theme="dark"] .switch.switch { background: #4A382B; box-shadow: inset 0 2px 4px rgba(0,0,0,0.4), 0 0 0 1px var(--au-copper); }
+body[data-season="autumn"][data-theme="dark"] .switch.switch[aria-checked="true"] { background: var(--au-amber); }
+body[data-season="autumn"][data-theme="dark"] .theme-card.active { border-color: var(--au-honey); background: rgba(224,142,53,0.16); }
+body[data-season="autumn"][data-theme="dark"] input[type="checkbox"] { accent-color: var(--au-amber); }
+
+/* Мини-плеер — кожаная табличка с баночкой мёда */
+body[data-season="autumn"][data-theme="dark"] .player-bar { overflow: visible; background: var(--au-wood); color: var(--au-milk); border: 1.5px solid var(--au-copper); box-shadow: inset 0 1px 0 rgba(255,214,170,0.16), inset 0 0 0 4px #231A14, inset 0 0 0 5px rgba(217,130,54,0.3), 0 14px 34px rgba(0,0,0,0.65), 0 0 22px rgba(217,119,36,0.16); }
+body[data-season="autumn"][data-theme="dark"] .player-bar::before { content: ""; position: absolute; top: -34px; right: 14px; width: 50px; height: 44px; background: url("../assets/autumn/honey.svg") center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); pointer-events: none; }
+body[data-season="autumn"][data-theme="dark"] .player-bar-art { display: none; }
+body[data-season="autumn"][data-theme="dark"] .player-bar .track-title { color: var(--au-milk); }
+body[data-season="autumn"][data-theme="dark"] .player-bar :is(.track-sub, .time-text, .ctrl-mini-btn) { color: #C4A88E; }
+body[data-season="autumn"][data-theme="dark"] .player-btns .ctrl-mini-btn { color: var(--au-honey); }
+body[data-season="autumn"][data-theme="dark"] .player-cover-mini { background-color: #4A2C16; color: var(--au-milk); border: 1.5px solid var(--au-rim); }
+body[data-season="autumn"][data-theme="dark"] .ctrl-mini-btn.active.active { background: var(--au-amber) !important; color: #241206; box-shadow: 0 0 10px rgba(224,142,53,0.6); }
+
+/* Полноэкранный плеер */
+body[data-season="autumn"][data-theme="dark"] .now-playing-sheet { background: radial-gradient(ellipse 100% 50% at 50% 105%, rgba(217,119,36,0.3), transparent 70%), linear-gradient(180deg, #2C1A10, #17110D 55%, #12100E); }
+body[data-season="autumn"][data-theme="dark"] .np-bg-blur { opacity: 0.22; }
+body[data-season="autumn"][data-theme="dark"] .np-art { position: relative; border: 2px solid var(--au-rim); }
+body[data-season="autumn"][data-theme="dark"] .np-art::before { content: ""; position: absolute; top: -30px; right: -18px; width: 72px; height: 72px; background: url("../assets/autumn/cocoa.svg") center / contain no-repeat; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.55)); pointer-events: none; }
+body[data-season="autumn"][data-theme="dark"] .np-bottom-actions { background: var(--au-wood); border: 1.5px solid var(--au-copper); box-shadow: var(--glass-shine); }
+body[data-season="autumn"][data-theme="dark"] .np-action-chip { color: var(--au-milk); }
+body[data-season="autumn"][data-theme="dark"] :is(.np-action-chip.active, .np-ctrl-btn#np-shuffle-btn.active, .np-ctrl-btn#np-repeat-btn.active, .np-chevron.active).active { background: var(--au-amber) !important; color: #241206; box-shadow: 0 0 14px rgba(224,142,53,0.6); }
+
+/* Ползунок: медовая полоска и бегунок-огонёк */
+body[data-season="autumn"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, transparent var(--p), #3D2C20 var(--p)), linear-gradient(90deg, #B95D16, #E08E35 50%, #FFC05C); box-shadow: 0 0 9px rgba(224,142,53,0.5); }
+body[data-season="autumn"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, transparent var(--p), #3D2C20 var(--p)), linear-gradient(90deg, #B95D16, #E08E35 50%, #FFC05C); box-shadow: 0 0 9px rgba(224,142,53,0.5); }
+body[data-season="autumn"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-webkit-slider-thumb { width: 20px; height: 25px; border: 0; border-radius: 0; background: url("../assets/autumn/flame.svg") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 0 5px rgba(255,160,50,0.9)); margin-top: -13px; }
+body[data-season="autumn"][data-theme="dark"] input[type="range"].seek-bar.seek-bar::-moz-range-thumb { width: 20px; height: 25px; border: 0; border-radius: 0; background: url("../assets/autumn/flame.svg") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 0 5px rgba(255,160,50,0.9)); }
+body[data-season="autumn"][data-theme="dark"] input[type="range"].seek-bar { height: 26px; }
+
+/* Ветка с листьями в углу профиля */
+body[data-season="autumn"][data-theme="dark"] #profile-stats-content { position: relative; }
+body[data-season="autumn"][data-theme="dark"] #view-profile .section-header { padding-inline-end: 76px; }
+body[data-season="autumn"][data-theme="dark"] #view-profile #profile-stats-content::after { content: ""; position: absolute; top: -52px; right: -10px; width: 84px; height: 62px; background: url("../assets/autumn/branch.svg") center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55)); pointer-events: none; z-index: 2; }
+
+/* Листопад */
+.leaf-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.leaf-layer span { position: absolute; top: -30px; width: var(--s); height: var(--s); background: center / contain no-repeat; opacity: var(--o); animation: leafFall linear infinite; }
+@keyframes leafFall { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(var(--dx), 55vh) rotate(160deg); } 100% { transform: translate(0, 112vh) rotate(340deg); } }
+@media (prefers-reduced-motion: reduce) { .leaf-layer { display: none; } }
+
+/* Превью темы в настройках */
+.preview-autumn { background: radial-gradient(ellipse at 50% 110%, rgba(217,119,36,0.45), transparent 65%), #12100E; --pv-card: #2C2018; }
+.preview-autumn i { outline: 1px solid #8C5327; }
+.preview-autumn .pv-head { background: #A63A24; outline-color: #D98236; }
+.preview-autumn .pv-player { background: #231A14; }
+.preview-autumn .pv-player b { background: #E08E35; box-shadow: 0 0 6px #E08E35; }
+.preview-autumn u { position: absolute; z-index: 2; display: block; width: 24px; height: 22px; background: center / contain no-repeat; }
+.preview-autumn u:nth-of-type(1) { left: 4%; top: 1px; background-image: url("../assets/autumn/leaf-orange.svg"); transform: rotate(-20deg); }
+.preview-autumn u:nth-of-type(2) { right: 4%; bottom: 25px; background-image: url("../assets/autumn/honey.svg"); }
+
+/* Пластинки на виниловой полке — в тон дерева и янтаря */
+body[data-season="autumn"][data-theme="dark"] .vinyl-disc.vinyl-disc { background: radial-gradient(circle at center, #1A120D 0 16%, #5A3319 17% 24%, #24170F 25% 38%, #6B3F1F 39% 40%, #21150E 41% 55%, #5A3319 56% 57%, #1A110B 58%); }
+/* Превью тёмной и светлой тем сохраняют свои цвета */
+body[data-season="autumn"] :is(.preview-dark, .preview-light) { --cherry-rich: #74070E; --cherry-dark: #3B040B; }
+/* Четыре темы — сеткой 2 × 2 */
+#theme-cards { grid-template-columns: repeat(2, 1fr); }
