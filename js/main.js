@@ -22,6 +22,7 @@ applyTheme(localStorage.getItem(KEY_THEME) || 'light');
 applyGlass(localStorage.getItem(KEY_GLASS) || 'on');
 applyCherryAccents(localStorage.getItem(KEY_CHERRY) || 'on');
 resetNowPlayingPalette();
+initCustomUi();
 applyHeaderLogo(); applyCelebrateUi(); loadGitHubInputs(); updateHistoryBadge(); applyLanguage(currentLang);
 ensureReleaseRecords();
 renderVinylShelf(); renderCharts(); renderArtistsGrid();

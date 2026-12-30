@@ -62,13 +62,13 @@ function resetNowPlayingPalette() {
     const sheet = document.getElementById('now-playing-sheet');
     if (!sheet) return;
     const isCherry = document.body.dataset.cherry !== 'off';
-    sheet.style.setProperty('--np-color-1', isCherry ? '#9b1124' : '#58484c');
-    sheet.style.setProperty('--np-color-2', isCherry ? '#5D0914' : '#2d2427');
+    sheet.style.setProperty('--np-color-1', isCherry ? 'var(--accent-bright)' : '#58484c');
+    sheet.style.setProperty('--np-color-2', isCherry ? 'var(--cherry-deep)' : '#2d2427');
     sheet.style.setProperty('--np-color-dark', isCherry ? '#170306' : '#110d0e');
 }
 function extractCoverPalette(coverUrl) {
     return new Promise(resolve => {
-        const fallback = { c1: '#9b1124', c2: '#5D0914', dark: '#170306' };
+        const fallback = { c1: 'var(--accent-bright)', c2: 'var(--cherry-deep)', dark: '#170306' };
         if (!coverUrl) return resolve(fallback);
         if (coverPaletteCache.has(coverUrl)) return resolve(coverPaletteCache.get(coverUrl));
         const img = new Image();

@@ -38,7 +38,7 @@ function showView(view) {
     if (view === 'history') renderHistory();
     if (view === 'charts') renderChartsTab();
     if (view === 'profile') renderProfileStats();
-    if (view === 'settings') { applyHeaderLogo(); applyCherryAccents(document.body.dataset.cherry || 'on'); applyCelebrateUi(); loadGitHubInputs(); applyLanguage(currentLang); }
+    if (view === 'settings') { openSettingsSection(''); applyHeaderLogo(); applyCherryAccents(document.body.dataset.cherry || 'on'); applyCelebrateUi(); loadGitHubInputs(); applyLanguage(currentLang); }
     window.scrollTo(0, 0);
 }
 function switchDock(tab) { tab === 'home' ? goHome() : showView(tab); }

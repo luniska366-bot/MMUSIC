@@ -10,9 +10,10 @@
     <title>MMusic v0.9.5</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
-    <link rel="stylesheet" href="css/main.css?v=0.9.5">
-    <link rel="stylesheet" href="css/player.css?v=0.9.5">
-    <link rel="stylesheet" href="css/artist.css?v=0.9.5">
+    <link rel="stylesheet" href="css/main.css?v=0.9.5-2">
+    <link rel="stylesheet" href="css/player.css?v=0.9.5-2">
+    <link rel="stylesheet" href="css/artist.css?v=0.9.5-2">
+    <link rel="stylesheet" href="css/themes.css?v=0.9.5-2">
 </head>
 <body>
 
@@ -26,6 +27,7 @@
     <div class="mmusic-splash-bar"><span></span></div>
 </div>
 
+<div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
 <div id="celebrate-layer" class="celebrate-layer" aria-hidden="true"></div>
 
 <header>
@@ -58,7 +60,7 @@
     <div class="drawer-scroll">
         <div class="drawer-section-label" data-i18n="sections">Разделы</div>
         <div class="drawer-nav">
-            <button class="drawer-item" onclick="openDrawerView('inbox')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></span><span class="drawer-item-text" data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.9.5</span></button>
+            <button class="drawer-item" onclick="openAbout()"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></span><span class="drawer-item-text" data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.9.5</span></button>
             <button class="drawer-item" onclick="openDrawerView('notifications')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><span class="drawer-item-text" data-i18n="notifications">Уведомления</span><span class="drawer-pill">4</span></button>
             <button class="drawer-item" onclick="openDrawerView('history')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="drawer-item-text" data-i18n="history">История прослушиваний</span><span class="drawer-pill" id="drawer-history-count">0</span></button>
             <button class="drawer-item" onclick="openDrawerView('charts')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></span><span class="drawer-item-text" data-i18n="charts">Чарты и тренды</span></button>
@@ -71,8 +73,7 @@
             <button class="drawer-item danger" onclick="closeDrawer();clearAllCache()"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3"/></svg></span><span class="drawer-item-text" data-i18n="clearCache">Очистить кэш</span></button>
         </div>
         <div class="drawer-footer">
-            <div class="drawer-version">MMusic v0.9.5</div>
-            <div class="drawer-version-sub" data-i18n="versionSub">Новое круглое меню и 4 новых языка.</div>
+            <button type="button" class="drawer-version" onclick="openAbout()">MMusic v0.9.5</button>
         </div>
     </div>
 </aside>
@@ -112,18 +113,6 @@
         <div id="library-content"></div>
     </div>
 
-    <div id="view-inbox" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="inbox">Входящие</h2><span class="section-sub">v0.9.4</span></div>
-        <div class="note-card">
-            <div class="note-title">MMusic v0.9.4</div>
-            <ul class="note-list">
-                <li data-i18n="inboxFix1"><strong>Media Session:</strong> в уведомлении ОС теперь отображаются название трека, артист, релиз и обложка.</li>
-                <li data-i18n="inboxFix2"><strong>Цвета обложки:</strong> градиент полноэкранного плеера Now Playing подстраивается под палитру обложки.</li>
-                <li data-i18n="inboxFix3"><strong>Вишнёвые вкрапления:</strong> в настройках добавлено отключение вишнёвых акцентов интерфейса.</li>
-            </ul>
-        </div>
-    </div>
-
     <div id="view-notifications" class="page-view">
         <div class="section-header"><h2 class="editorial-heading" data-i18n="notifications">Уведомления</h2><span class="section-sub" data-i18n="feed">Лента</span></div>
         <div class="note-card"><div class="note-title" data-i18n="notif1Title">Обновление v0.9.4</div><p style="font-size:13px;color:var(--text-muted)" data-i18n="notif1Body">Метаданные трека в системном уведомлении, градиент по обложке и настройка акцентов.</p></div>
@@ -133,26 +122,59 @@
     </div>
 
     <div id="view-settings" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="settings">Настройки</h2><span class="section-sub">v0.9.5</span></div>
-        <div class="form-card" style="margin-bottom:12px">
-            <div class="setting-row">
-                <div><div style="font-weight:700;font-size:15px" data-i18n="themeTitle">Тема оформления</div><div style="font-size:12px;color:var(--text-muted)" id="theme-status-label">Светлая тема</div></div>
-                <button class="btn-cherry" id="theme-toggle-btn" onclick="toggleTheme()">Включить тёмную</button>
+        <div class="set-root">
+            <div class="section-header"><h2 class="editorial-heading" data-i18n="settings">Настройки</h2></div>
+            <div class="drawer-nav set-menu">
+            <button class="drawer-item" onclick="openSettingsSection('appearance')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></span><span class="drawer-item-text" data-i18n="secAppearance">Внешний вид</span><span class="group-chevron">›</span></button>
+            <button class="drawer-item" onclick="openSettingsSection('custom')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="9.500" cy="17" r="2.500"/></svg></span><span class="drawer-item-text" data-i18n="secCustom">Кастомизация</span><span class="group-chevron">›</span></button>
+            <button class="drawer-item" onclick="openSettingsSection('general')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg></span><span class="drawer-item-text" data-i18n="secGeneral">Основные</span><span class="group-chevron">›</span></button>
+            <button class="drawer-item" onclick="openSettingsSection('publish')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></span><span class="drawer-item-text" data-i18n="secPublish">Каталог и GitHub</span><span class="group-chevron">›</span></button>
+            <button class="drawer-item" onclick="openSettingsSection('about')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></span><span class="drawer-item-text" data-i18n="secAbout">О приложении</span><span class="drawer-pill">v0.9.5</span><span class="group-chevron">›</span></button>
             </div>
-            <div class="setting-row" style="padding-top:10px;border-top:1px solid var(--border-soft)">
+        </div>
+        <section class="set-page" data-sec="appearance">
+            <div class="set-head"><button class="circle-back-btn" onclick="openSettingsSection('')" aria-label="Back">‹</button><h2 class="editorial-heading" data-i18n="secAppearance">Внешний вид</h2></div>
+            <div class="form-card set-card">
+                <div><div class="set-title" data-i18n="themeTitle">Тема оформления</div><div class="set-note" id="theme-status-label"></div></div>
+                <div class="theme-cards" id="theme-cards"></div>
+                <div class="set-switch-row" id="snow-row"><span class="set-title" data-i18n="snowTitle">Падающий снег</span><button type="button" class="switch" id="snow-switch" role="switch" onclick="toggleSnow()"></button></div>
+            </div>
+            <div class="form-card set-card">
+                <div class="set-title" data-i18n="accentTitle">Акцентный цвет</div>
+                <div class="accent-grid" id="accent-grid"></div>
+            </div>
+            <div class="form-card set-card">
+                <div class="setting-row">
                 <div><div style="font-weight:700;font-size:15px" data-i18n="glassTitle">Эффект стекла (Apple Music)</div><div style="font-size:12px;color:var(--text-muted)" id="glass-status-label">Включён (максимальный блюр и блики)</div></div>
                 <button class="btn-pill-outline" id="glass-toggle-btn" onclick="toggleGlass()">Отключить стекло</button>
             </div>
-            <div class="setting-row" style="padding-top:10px;border-top:1px solid var(--border-soft)">
+                <div class="setting-row" style="padding-top:10px;border-top:1px solid var(--border-soft)">
                 <div><div style="font-weight:700;font-size:15px" data-i18n="cherryTitle">Вишнёвые вкрапления</div><div style="font-size:12px;color:var(--text-muted)" id="cherry-status-label">Включены</div></div>
                 <button class="btn-pill-outline" id="cherry-toggle-btn" onclick="toggleCherryAccents()">Отключить вишнёвые</button>
             </div>
-            <div class="setting-row" style="padding-top:10px;border-top:1px solid var(--border-soft)">
+            </div>
+        </section>
+        <section class="set-page" data-sec="custom">
+            <div class="set-head"><button class="circle-back-btn" onclick="openSettingsSection('')" aria-label="Back">‹</button><h2 class="editorial-heading" data-i18n="secCustom">Кастомизация</h2></div>
+            <div class="form-card set-card">
+                <div class="set-title" data-i18n="uiStyleTitle">Тема интерфейса</div>
+                <div class="theme-cards two" id="style-cards"></div>
+            </div>
+            <div class="form-card set-card">
+                <div class="set-title" data-i18n="buttonsTitle">Кнопки на экране</div>
+                <div id="button-toggles"></div>
+            </div>
+            <div class="form-card set-card">
+                <div class="setting-row">
                 <div><div style="font-weight:700;font-size:15px" data-i18n="celebrateTitle">Анимация при добавлении трека</div><div style="font-size:12px;color:var(--text-muted)" id="celebrate-status-label">Включена (🍒 ♥ ♫ ♪)</div></div>
                 <button class="btn-pill-outline" id="celebrate-toggle-btn" onclick="toggleCelebrateAnim()">Отключить анимацию</button>
             </div>
-            <div class="setting-row" style="padding-top:10px;border-top:1px solid var(--border-soft);align-items:flex-start">
-                <div style="margin-bottom:6px"><div style="font-weight:700;font-size:15px" data-i18n="langTitle">Язык интерфейса</div><div style="font-size:12px;color:var(--text-muted)" id="lang-status-label">Русский 🇷🇺</div></div>
+            </div>
+        </section>
+        <section class="set-page" data-sec="general">
+            <div class="set-head"><button class="circle-back-btn" onclick="openSettingsSection('')" aria-label="Back">‹</button><h2 class="editorial-heading" data-i18n="secGeneral">Основные</h2></div>
+            <div class="form-card set-card">
+                <div><div class="set-title" data-i18n="langTitle">Язык интерфейса</div><div class="set-note" id="lang-status-label">Русский 🇷🇺</div></div>
                 <div class="lang-switch" id="lang-switch-grid">
                     <button type="button" class="lang-btn active" data-lang="ru" onclick="setLanguage('ru')">🇷🇺 Русский</button>
                     <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
@@ -186,8 +208,10 @@
                     <button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">🇸🇦 العربية</button>
                 </div>
             </div>
-        </div>
-        <div class="form-card" style="margin-bottom:12px">
+        </section>
+        <section class="set-page" data-sec="publish">
+            <div class="set-head"><button class="circle-back-btn" onclick="openSettingsSection('')" aria-label="Back">‹</button><h2 class="editorial-heading" data-i18n="secPublish">Каталог и GitHub</h2></div>
+            <div class="form-card" style="margin-bottom:12px">
             <div class="form-group">
                 <label data-i18n="headerLogoLabel">Логотип в шапке (URL или путь в репозитории)</label>
                 <input type="text" id="setting-header-logo" placeholder="assets/logo-header.jpg">
@@ -199,7 +223,7 @@
             </div>
             <button class="btn-cherry" onclick="saveHeaderLogoSettings()" data-i18n="saveHeaderLogo">Сохранить логотип шапки</button>
         </div>
-        <div class="form-card">
+            <div class="form-card">
             <div style="font-family:var(--serif);font-size:17px;font-weight:700" data-i18n="ghTitle">GitHub Upload (прямо в assets/)</div>
             <div class="form-hint" data-i18n="ghHint">Токен хранится только в localStorage этого браузера. Нужен Fine-grained PAT с правами Contents: Read &amp; write.</div>
             <div class="form-group"><label>Owner</label><input type="text" id="gh-owner" placeholder="luniska366-bot"></div>
@@ -215,10 +239,29 @@
                 <button class="btn-pill-outline" onclick="clearGitHubToken()" data-i18n="forgetToken">Забыть токен</button>
             </div>
         </div>
+        </section>
+        <section class="set-page" data-sec="about">
+            <div class="set-head"><button class="circle-back-btn" onclick="openSettingsSection('')" aria-label="Back">‹</button><h2 class="editorial-heading" data-i18n="secAbout">О приложении</h2></div>
+            <div class="form-card set-card about-app">
+                <img src="assets/logo-header.jpg" alt="" onerror="this.style.display='none'">
+                <div class="media-title">MMusic</div>
+                <div class="set-note">v0.9.5</div>
+            </div>
+            <div class="section-header"><h3 class="editorial-heading" data-i18n="changelogTitle">Что нового</h3></div>
+            <div class="note-card"><div class="note-title">MMusic v0.9.5</div><ul class="note-list"><li data-i18n="new1"></li><li data-i18n="new2"></li><li data-i18n="new3"></li></ul></div>
+            <div class="note-card">
+            <div class="note-title">MMusic v0.9.4</div>
+            <ul class="note-list">
+                <li data-i18n="inboxFix1"><strong>Media Session:</strong> в уведомлении ОС теперь отображаются название трека, артист, релиз и обложка.</li>
+                <li data-i18n="inboxFix2"><strong>Цвета обложки:</strong> градиент полноэкранного плеера Now Playing подстраивается под палитру обложки.</li>
+                <li data-i18n="inboxFix3"><strong>Вишнёвые вкрапления:</strong> в настройках добавлено отключение вишнёвых акцентов интерфейса.</li>
+            </ul>
+        </div>
+        </section>
     </div>
 
     <div id="view-charts" class="page-view">
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="charts">Чарты и тренды</h2><span class="section-sub">v0.9.5</span></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="charts">Чарты и тренды</h2></div>
         <div class="chips-row">
             <button class="chip-btn active" id="chart-filter-all" onclick="setChartFilter('all')" data-i18n="allTracks">Все треки</button>
             <button class="chip-btn" id="chart-filter-ost" onclick="setChartFilter('ost')" data-i18n="ostFilter">OST / Саундтреки</button>
@@ -415,53 +458,55 @@
     </nav>
 </div>
 
-<script src="js/config.js?v=0.9.5"></script>
-<script src="js/i18n/ru.js?v=0.9.5"></script>
-<script src="js/i18n/en.js?v=0.9.5"></script>
-<script src="js/i18n/languages.js?v=0.9.5"></script>
-<script src="js/i18n/zh.js?v=0.9.5"></script>
-<script src="js/i18n/fi.js?v=0.9.5"></script>
-<script src="js/i18n/es.js?v=0.9.5"></script>
-<script src="js/i18n/pt-BR.js?v=0.9.5"></script>
-<script src="js/i18n/pt-PT.js?v=0.9.5"></script>
-<script src="js/i18n/fr.js?v=0.9.5"></script>
-<script src="js/i18n/de.js?v=0.9.5"></script>
-<script src="js/i18n/it.js?v=0.9.5"></script>
-<script src="js/i18n/pl.js?v=0.9.5"></script>
-<script src="js/i18n/ro.js?v=0.9.5"></script>
-<script src="js/i18n/sv.js?v=0.9.5"></script>
-<script src="js/i18n/nb.js?v=0.9.5"></script>
-<script src="js/i18n/el.js?v=0.9.5"></script>
-<script src="js/i18n/uk.js?v=0.9.5"></script>
-<script src="js/i18n/ko.js?v=0.9.5"></script>
-<script src="js/i18n/ja.js?v=0.9.5"></script>
-<script src="js/i18n/nl.js?v=0.9.5"></script>
-<script src="js/i18n/tr.js?v=0.9.5"></script>
-<script src="js/i18n/kk.js?v=0.9.5"></script>
-<script src="js/i18n/fil.js?v=0.9.5"></script>
-<script src="js/i18n/th.js?v=0.9.5"></script>
-<script src="js/i18n/bg.js?v=0.9.5"></script>
-<script src="js/i18n/hu.js?v=0.9.5"></script>
-<script src="js/i18n/et.js?v=0.9.5"></script>
-<script src="js/i18n/lv.js?v=0.9.5"></script>
-<script src="js/i18n/da.js?v=0.9.5"></script>
-<script src="js/i18n/ga.js?v=0.9.5"></script>
-<script src="js/i18n/ar.js?v=0.9.5"></script>
-<script src="js/i18n/index.js?v=0.9.5"></script>
-<script src="js/settings.js?v=0.9.5"></script>
-<script src="js/github.js?v=0.9.5"></script>
-<script src="js/appearance.js?v=0.9.5"></script>
-<script src="js/state.js?v=0.9.5"></script>
-<script src="js/data.js?v=0.9.5"></script>
-<script src="js/plays.js?v=0.9.5"></script>
-<script src="js/catalog.js?v=0.9.5"></script>
-<script src="js/navigation.js?v=0.9.5"></script>
-<script src="js/releases.js?v=0.9.5"></script>
-<script src="js/library.js?v=0.9.5"></script>
-<script src="js/artists.js?v=0.9.5"></script>
-<script src="js/pages.js?v=0.9.5"></script>
-<script src="js/media.js?v=0.9.5"></script>
-<script src="js/player.js?v=0.9.5"></script>
-<script src="js/main.js?v=0.9.5"></script>
+<script src="js/config.js?v=0.9.5-2"></script>
+<script src="js/i18n/ru.js?v=0.9.5-2"></script>
+<script src="js/i18n/en.js?v=0.9.5-2"></script>
+<script src="js/i18n/languages.js?v=0.9.5-2"></script>
+<script src="js/i18n/zh.js?v=0.9.5-2"></script>
+<script src="js/i18n/fi.js?v=0.9.5-2"></script>
+<script src="js/i18n/es.js?v=0.9.5-2"></script>
+<script src="js/i18n/pt-BR.js?v=0.9.5-2"></script>
+<script src="js/i18n/pt-PT.js?v=0.9.5-2"></script>
+<script src="js/i18n/fr.js?v=0.9.5-2"></script>
+<script src="js/i18n/de.js?v=0.9.5-2"></script>
+<script src="js/i18n/it.js?v=0.9.5-2"></script>
+<script src="js/i18n/pl.js?v=0.9.5-2"></script>
+<script src="js/i18n/ro.js?v=0.9.5-2"></script>
+<script src="js/i18n/sv.js?v=0.9.5-2"></script>
+<script src="js/i18n/nb.js?v=0.9.5-2"></script>
+<script src="js/i18n/el.js?v=0.9.5-2"></script>
+<script src="js/i18n/uk.js?v=0.9.5-2"></script>
+<script src="js/i18n/ko.js?v=0.9.5-2"></script>
+<script src="js/i18n/ja.js?v=0.9.5-2"></script>
+<script src="js/i18n/nl.js?v=0.9.5-2"></script>
+<script src="js/i18n/tr.js?v=0.9.5-2"></script>
+<script src="js/i18n/kk.js?v=0.9.5-2"></script>
+<script src="js/i18n/fil.js?v=0.9.5-2"></script>
+<script src="js/i18n/th.js?v=0.9.5-2"></script>
+<script src="js/i18n/bg.js?v=0.9.5-2"></script>
+<script src="js/i18n/hu.js?v=0.9.5-2"></script>
+<script src="js/i18n/et.js?v=0.9.5-2"></script>
+<script src="js/i18n/lv.js?v=0.9.5-2"></script>
+<script src="js/i18n/da.js?v=0.9.5-2"></script>
+<script src="js/i18n/ga.js?v=0.9.5-2"></script>
+<script src="js/i18n/ar.js?v=0.9.5-2"></script>
+<script src="js/i18n/index.js?v=0.9.5-2"></script>
+<script src="js/i18n/v095.js?v=0.9.5-2"></script>
+<script src="js/settings.js?v=0.9.5-2"></script>
+<script src="js/github.js?v=0.9.5-2"></script>
+<script src="js/appearance.js?v=0.9.5-2"></script>
+<script src="js/state.js?v=0.9.5-2"></script>
+<script src="js/data.js?v=0.9.5-2"></script>
+<script src="js/plays.js?v=0.9.5-2"></script>
+<script src="js/catalog.js?v=0.9.5-2"></script>
+<script src="js/navigation.js?v=0.9.5-2"></script>
+<script src="js/releases.js?v=0.9.5-2"></script>
+<script src="js/library.js?v=0.9.5-2"></script>
+<script src="js/artists.js?v=0.9.5-2"></script>
+<script src="js/pages.js?v=0.9.5-2"></script>
+<script src="js/media.js?v=0.9.5-2"></script>
+<script src="js/player.js?v=0.9.5-2"></script>
+<script src="js/custom.js?v=0.9.5-2"></script>
+<script src="js/main.js?v=0.9.5-2"></script>
 </body>
 </html>

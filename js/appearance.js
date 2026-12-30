@@ -36,15 +36,17 @@ function renderVerifiedBadge(artist, opts = {}) {
     const icon = customLogo ? `<img class="badge-logo-img" src="${escapeAttr(customLogo)}" alt="">` : VERIFIED_BADGE_SVG;
     return `<span class="${cls}">${icon}${label ? `<span>${escapeHtml(label)}</span>` : ''}</span>`;
 }
+function currentTheme() { return localStorage.getItem(KEY_THEME) || 'light'; }
 function applyTheme(theme) {
-    const isDark = theme === 'dark';
-    document.body.dataset.theme = isDark ? 'dark' : 'light';
-    localStorage.setItem(KEY_THEME, isDark ? 'dark' : 'light');
-    const label = document.getElementById('theme-status-label'), btn = document.getElementById('theme-toggle-btn');
-    if (label) label.textContent = isDark ? tStr('darkTheme') : tStr('lightTheme');
-    if (btn) btn.textContent = isDark ? tStr('enableLight') : tStr('enableDark');
+    const name = theme === 'dark' || theme === 'xmas' ? theme : 'light';
+    // Christmas — тёмная тема с праздничными цветами, поэтому все тёмные стили продолжают работать.
+    document.body.dataset.theme = name === 'light' ? 'light' : 'dark';
+    document.body.dataset.season = name === 'xmas' ? 'xmas' : '';
+    localStorage.setItem(KEY_THEME, name);
+    const label = document.getElementById('theme-status-label');
+    if (label) label.textContent = name === 'xmas' ? XMAS_THEME_NAME : tStr(name === 'dark' ? 'darkTheme' : 'lightTheme');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#120608' : '#5D0914');
+    if (metaTheme) metaTheme.setAttribute('content', { light: '#5D0914', dark: '#120608', xmas: '#0b1f2a' }[name]);
 }
 async function toggleTheme() { applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'); await syncCatalogToGitHub(); }
 

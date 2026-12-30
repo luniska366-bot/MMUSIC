@@ -83,3 +83,4 @@ function renderProfileStats() {
 function openDrawer() { updateHistoryBadge(); document.getElementById('drawer-backdrop').classList.add('open'); document.getElementById('side-drawer').classList.add('open'); }
 function closeDrawer() { document.getElementById('drawer-backdrop').classList.remove('open'); document.getElementById('side-drawer').classList.remove('open'); }
 function openDrawerView(view) { closeDrawer(); showView(view); }
+function openAbout() { openDrawerView('settings'); openSettingsSection('about'); }

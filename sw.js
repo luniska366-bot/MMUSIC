@@ -1,4 +1,4 @@
-const CACHE = 'mmusic-v0.9.5';
+const CACHE = 'mmusic-v0.9.5-2';
 const SHELL = [
     './',
     'index.html',
@@ -9,6 +9,7 @@ const SHELL = [
     'css/main.css',
     'css/player.css',
     'css/artist.css',
+    'css/themes.css',
     'js/config.js',
     'js/i18n/ru.js',
     'js/i18n/en.js',
@@ -42,6 +43,7 @@ const SHELL = [
     'js/i18n/hu.js',
     'js/i18n/et.js',
     'js/i18n/index.js',
+    'js/i18n/v095.js',
     'js/settings.js',
     'js/github.js',
     'js/appearance.js',
@@ -56,6 +58,7 @@ const SHELL = [
     'js/pages.js',
     'js/media.js',
     'js/player.js',
+    'js/custom.js',
     'js/main.js',
 ];
 

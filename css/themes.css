@@ -1,0 +1,127 @@
+/* Акцентные цвета, темы, праздничный стиль и экран настроек (v0.9.5) */
+
+/* --- Акценты: из одного цвета --ac строится вся палитра --- */
+body[data-accent="rose"] { --ac: #b0145a; }
+body[data-accent="violet"] { --ac: #6d28d9; }
+body[data-accent="blue"] { --ac: #1d4ed8; }
+body[data-accent="teal"] { --ac: #0f6e6e; }
+body[data-accent="emerald"] { --ac: #17693a; }
+body[data-accent="amber"] { --ac: #a84b0c; }
+body[data-accent="graphite"] { --ac: #3b4a5f; }
+body[data-accent] {
+    --cherry-rich: var(--ac);
+    --cherry-deep: color-mix(in srgb, var(--ac) 78%, #000);
+    --cherry-dark: color-mix(in srgb, var(--ac) 45%, #000);
+    --cherry-coffee: color-mix(in srgb, var(--ac) 65%, #333);
+    --accent-bright: color-mix(in srgb, var(--ac) 85%, #fff);
+}
+body[data-accent][data-cherry="on"][data-theme="light"] {
+    --cherry-soft: color-mix(in srgb, var(--ac) 12%, transparent);
+    --text-dark: color-mix(in srgb, var(--ac) 22%, #0c0c0e);
+    --text-muted: color-mix(in srgb, var(--ac) 18%, #5c5c62);
+    --page-bg: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--ac) 28%, transparent) 0%, transparent 45%), radial-gradient(circle at 80% 75%, color-mix(in srgb, var(--ac) 20%, transparent) 0%, transparent 50%), linear-gradient(165deg, color-mix(in srgb, var(--ac) 4%, #fff) 0%, color-mix(in srgb, var(--ac) 14%, #f3f0ee) 100%);
+}
+body[data-accent][data-cherry="on"][data-theme="dark"]:not([data-season="xmas"]) {
+    --bg-card: color-mix(in srgb, color-mix(in srgb, var(--ac) 22%, #101012) 55%, transparent);
+    --bg-card-strong: color-mix(in srgb, color-mix(in srgb, var(--ac) 32%, #121214) 68%, transparent);
+    --bg-card-solid: color-mix(in srgb, var(--ac) 18%, #121214);
+    --nav-bg: color-mix(in srgb, color-mix(in srgb, var(--ac) 18%, #0c0c0e) 62%, transparent);
+    --text-muted: color-mix(in srgb, var(--ac) 20%, #c4c4ca);
+    --page-bg: radial-gradient(circle at 14% 10%, color-mix(in srgb, var(--ac) 45%, transparent) 0%, transparent 46%), radial-gradient(circle at 86% 20%, color-mix(in srgb, var(--ac) 30%, transparent) 0%, transparent 50%), linear-gradient(170deg, color-mix(in srgb, var(--ac) 14%, #0b0b0d) 0%, #08080a 100%);
+}
+body[data-accent][data-cherry="on"] .dock-item.active { color: var(--ac); }
+body[data-accent][data-cherry="on"][data-theme="dark"] .dock-item.active { color: color-mix(in srgb, var(--ac) 45%, #fff); }
+.np-ctrl-btn#np-shuffle-btn.active, .np-ctrl-btn#np-repeat-btn.active, .ctrl-mini-btn.active, .np-action-chip.active { background: var(--accent-bright); color: #fff; }
+body[data-cherry="off"] :is(.np-ctrl-btn.active, .ctrl-mini-btn.active, .np-action-chip.active) { background: rgba(255,255,255,0.26) !important; color: #fff; }
+
+/* --- Тема Christmas / New Year --- */
+html:has(body[data-season="xmas"]) { background: radial-gradient(circle at 15% 8%, rgba(190,30,50,0.45), transparent 42%), radial-gradient(circle at 90% 18%, rgba(20,120,85,0.45), transparent 45%), radial-gradient(circle at 50% 105%, rgba(230,180,90,0.22), transparent 50%), linear-gradient(170deg, #0b1f2a 0%, #08141f 55%, #070d17 100%) fixed; }
+body[data-season="xmas"][data-theme="dark"] {
+    background: transparent;
+    --bg-card: rgba(22, 52, 62, 0.55); --bg-card-strong: rgba(32, 68, 76, 0.68); --bg-card-solid: #10242e; --bg-latte: rgba(22, 52, 62, 0.6); --bg-cream: #0b1a22;
+    --nav-bg: rgba(10, 28, 38, 0.66); --text-dark: #fff8ec; --text-muted: #b9cfd0; --border-soft: rgba(255, 215, 150, 0.24); --verified-bg: #17343c; --cherry-soft: rgba(255, 215, 150, 0.16);
+}
+body[data-season="xmas"] header { background: rgba(10, 30, 40, 0.6); }
+body[data-season="xmas"][data-glass="off"] header { background: var(--bg-card-solid); }
+.snow-layer { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.snow-layer span { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o); box-shadow: 0 0 6px rgba(255,255,255,0.8); animation: snowFall linear infinite; }
+@keyframes snowFall { to { transform: translate(var(--dx), 108vh); } }
+
+/* --- Стиль интерфейса «Новогодний»: гирлянды, снежные шапки, золото --- */
+body[data-ui="festive"] header::after, body[data-ui="festive"] .artist-hero::after, body[data-ui="festive"] .now-playing-sheet::before {
+    content: ""; position: absolute; height: 14px; pointer-events: none;
+    background:
+        radial-gradient(ellipse 4px 6px at 12px 8px, #ff5468 90%, transparent) 0 0 / 96px 14px,
+        radial-gradient(ellipse 4px 6px at 36px 9px, #ffd166 90%, transparent) 0 0 / 96px 14px,
+        radial-gradient(ellipse 4px 6px at 60px 8px, #4ade80 90%, transparent) 0 0 / 96px 14px,
+        radial-gradient(ellipse 4px 6px at 84px 9px, #60c8ff 90%, transparent) 0 0 / 96px 14px,
+        linear-gradient(rgba(255,215,150,0.75), rgba(255,215,150,0.75)) 0 1px / 100% 1.5px no-repeat;
+    filter: drop-shadow(0 0 4px rgba(255,220,160,0.9)); animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+body[data-ui="festive"] header::after { left: 30px; right: 30px; bottom: -11px; }
+body[data-ui="festive"] .artist-hero::after { left: 0; right: 0; top: 0; z-index: 3; }
+body[data-ui="festive"] .now-playing-sheet::before { left: 0; right: 0; top: env(safe-area-inset-top); z-index: 2; }
+body[data-ui="festive"] .logo-dot { width: auto; height: auto; background: none; box-shadow: none; opacity: 1; }
+body[data-ui="festive"] .logo-dot::after { content: "🎄"; font-size: 19px; }
+body[data-ui="festive"] .editorial-heading::before { content: "❄"; margin-inline-end: 7px; font-size: 0.75em; color: #d99a26; }
+body[data-ui="festive"] :is(.track-item, .release-row, .vinyl-card, .artist-card, .artist-quick-strip, .artist-tabs, .note-card, .form-card, .search-box, .group-card, .tiktok-dock, header) { border-color: rgba(222, 170, 70, 0.65); }
+body[data-ui="festive"] .player-bar { border-color: rgba(255, 214, 140, 0.7); padding-top: 14px; }
+body[data-ui="festive"] .player-bar::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 11px; pointer-events: none; background: radial-gradient(ellipse 13px 8px at 50% 0, #fff 96%, transparent) 0 2px / 25px 11px repeat-x, linear-gradient(#fff, #fff) 0 0 / 100% 3px no-repeat; opacity: 0.92; }
+body[data-ui="festive"] :is(.play-btn, .np-play-lg, .play-circle-lg) { box-shadow: 0 0 0 3px #e8b85a, 0 0 18px rgba(255, 200, 100, 0.75); }
+body[data-ui="festive"] .dock-plus-btn { background: repeating-linear-gradient(45deg, #c4122f 0 7px, #fff4ea 7px 10px, #c4122f 10px 17px, #157a4a 17px 20px); border-color: #e8b85a; text-shadow: 0 0 4px #000, 0 0 4px #000; }
+body[data-ui="festive"] .artist-banner-avatar { position: relative; border-color: #e8b85a; }
+body[data-ui="festive"] .artist-banner-avatar::after { content: "🎅"; position: absolute; top: -13px; right: -8px; font-size: 25px; transform: rotate(14deg); }
+body[data-ui="festive"] .np-art { position: relative; outline: 3px solid #e8b85a; outline-offset: 5px; }
+body[data-ui="festive"] .np-art::after { content: "🎁"; position: absolute; right: -10px; bottom: -14px; font-size: 44px; transform: rotate(-8deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45)); }
+body[data-ui="festive"] .np-source-val::after { content: " ✨"; }
+
+/* --- Экран настроек --- */
+.set-menu .drawer-item { padding: 11px 12px 11px 10px; font-size: 15px; }
+.set-menu .group-chevron { padding: 0 2px; }
+.set-page { display: none; }
+.set-page.active { display: block; animation: setIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes setIn { from { opacity: 0; translate: 16px 0; } }
+.set-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+[dir="rtl"] .set-head .circle-back-btn, [dir="rtl"] .set-menu .group-chevron { transform: scaleX(-1); }
+.set-card { margin-bottom: 12px; }
+.set-title { font-size: 15px; font-weight: 700; }
+.set-note { font-size: 12px; color: var(--text-muted); }
+.set-card .setting-row + .setting-row { padding-top: 12px; border-top: 1px solid var(--border-soft); }
+.set-group { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 14px 0 2px; }
+.set-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; font-size: 14px; font-weight: 600; }
+.switch { position: relative; width: 46px; height: 28px; flex-shrink: 0; border: 0; border-radius: 99px; background: rgba(128,128,134,0.4); cursor: pointer; transition: background 0.2s ease; }
+.switch::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: inset-inline-start 0.2s ease; }
+.switch.switch[aria-checked="true"] { background: var(--accent-bright); }
+body[data-cherry="off"] .switch.switch[aria-checked="true"] { background: #6b6064; }
+.switch[aria-checked="true"]::after { inset-inline-start: 21px; }
+.accent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; justify-items: center; }
+.accent-dot { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); background: var(--dot); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.accent-dot.active { transform: scale(1.08); box-shadow: 0 0 0 3px var(--dot), 0 6px 14px rgba(0,0,0,0.25); }
+.theme-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.theme-cards.two { grid-template-columns: repeat(2, 1fr); }
+.theme-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 5px 5px 8px; border-radius: 18px; border: 2px solid transparent; background: none; color: var(--text-dark); cursor: pointer; }
+.theme-card.active { border-color: var(--accent-bright); background: var(--cherry-soft); }
+.theme-card-name { font-size: 11px; font-weight: 700; line-height: 1.25; }
+.preview { position: relative; display: block; width: 100%; height: 116px; overflow: hidden; border-radius: 13px; border: 1px solid rgba(128,128,134,0.35); --pv-card: rgba(255,255,255,0.85); }
+.preview i, .preview u { position: absolute; left: 9%; right: 9%; display: block; border-radius: 99px; background: var(--pv-card); }
+.preview .pv-head { top: 9px; height: 13px; }
+.preview .pv-row { top: 32px; height: 18px; border-radius: 7px; }
+.preview .pv-row + .pv-row { top: 55px; }
+.preview .pv-player { bottom: 8px; height: 24px; border-radius: 10px; background: linear-gradient(135deg, var(--cherry-rich), var(--cherry-dark)); }
+.preview .pv-player b { position: absolute; right: 7px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.preview em { position: absolute; z-index: 2; font-style: normal; color: #fff; font-size: 11px; }
+.preview em:nth-of-type(1) { left: 12%; top: 22px; } .preview em:nth-of-type(2) { right: 14%; top: 68px; } .preview em:nth-of-type(3) { left: 14%; bottom: 25px; font-size: 18px; }
+.preview-light, .preview-standard { background: linear-gradient(165deg, #fbf4f2, #e5d3cc); }
+.preview-dark { background: linear-gradient(170deg, #26090f, #0b0304); --pv-card: rgba(255,255,255,0.13); }
+.preview-xmas { background: radial-gradient(circle at 15% 10%, rgba(200,30,55,0.7), transparent 50%), radial-gradient(circle at 90% 30%, rgba(20,130,90,0.7), transparent 55%), #0b1f2a; --pv-card: rgba(190,235,235,0.18); }
+.preview-festive { background: linear-gradient(165deg, #fbf4f2, #e5d3cc); }
+.preview-festive i { outline: 1px solid #d9a441; }
+.preview-festive u { top: 24px; height: 6px; background: radial-gradient(circle 3px, #c4122f 90%, transparent) 0 0 / 30px 6px, radial-gradient(circle 3px, #157a4a 90%, transparent) 15px 0 / 30px 6px; }
+.preview-festive em:nth-of-type(1) { left: auto; right: 6%; top: auto; bottom: 24px; font-size: 18px; }
+.about-app { align-items: center; text-align: center; gap: 2px; }
+.about-app img { width: 72px; height: 72px; border-radius: 20px; object-fit: cover; }
+button.drawer-version { border: 0; background: none; cursor: pointer; }
+.about-app + .section-header { margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) { .snow-layer { display: none; } .set-page.active, body[data-ui="festive"] *::before, body[data-ui="festive"] *::after { animation: none !important; } }

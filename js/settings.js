@@ -25,10 +25,11 @@ function applyLanguage(lang) {
         document.getElementById('player-title').textContent = tStr('pickTrack');
         document.getElementById('player-artist').textContent = `MMusic v${APP_VERSION}`;
     }
-    applyTheme(document.body.dataset.theme || 'light');
+    applyTheme(currentTheme());
     applyGlass(document.body.dataset.glass || 'on');
     applyCherryAccents(document.body.dataset.cherry || 'on');
     applyCelebrateUi();
+    renderCustomUi();
     syncNowPlayingUi();
     updateSleepUi();
     if (document.getElementById('view-home').classList.contains('active')) renderCharts();
