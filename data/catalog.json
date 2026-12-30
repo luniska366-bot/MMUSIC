@@ -2782,6 +2782,57 @@
       "streams": 789564123,
       "lyrics": "",
       "peakRank": 119
+    },
+    {
+      "id": 1798665665979,
+      "title": "Broken Glass",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 1123459786,
+      "lyrics": "",
+      "peakRank": 92
+    },
+    {
+      "id": 1798665689012,
+      "title": "New Life",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 704256983,
+      "lyrics": "",
+      "peakRank": 127
+    },
+    {
+      "id": 1798665719000,
+      "title": "End of school",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 1488563427,
+      "lyrics": "",
+      "peakRank": 72
     }
   ],
   "artists": [
@@ -3586,7 +3637,10 @@
             1798665565848,
             1798665591827,
             1798665615898,
-            1798665636064
+            1798665636064,
+            1798665665979,
+            1798665689012,
+            1798665719000
           ],
           "genres": [
             "Pop"
