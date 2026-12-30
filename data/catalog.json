@@ -2538,6 +2538,46 @@
         "heartbreak"
       ],
       "peakRank": 25
+    },
+    {
+      "id": 1798665332959,
+      "title": "The End of Love",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 8974125366,
+      "lyrics": "",
+      "genres": [
+        "Pop"
+      ],
+      "moods": [
+        "heartbreak"
+      ],
+      "peakRank": 29
+    },
+    {
+      "id": 1798665360713,
+      "title": "The Line",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 1235164789,
+      "lyrics": "",
+      "peakRank": 83
     }
   ],
   "artists": [
@@ -3328,7 +3368,9 @@
           "year": 2017,
           "cover": "assets/covers/1798665229823-119165.jpg",
           "order": [
-            1798665295515
+            1798665295515,
+            1798665332959,
+            1798665360713
           ],
           "genres": [
             "Pop"
