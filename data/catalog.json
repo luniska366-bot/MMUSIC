@@ -2867,6 +2867,57 @@
       "streams": 917456387,
       "lyrics": "",
       "peakRank": 113
+    },
+    {
+      "id": 1798665889251,
+      "title": "The Girl",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 4889562783,
+      "lyrics": "",
+      "peakRank": 41
+    },
+    {
+      "id": 1798665907639,
+      "title": "Need me?",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 1239456782,
+      "lyrics": "",
+      "peakRank": 82
+    },
+    {
+      "id": 1798665933401,
+      "title": "OMG",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 1789563452,
+      "lyrics": "",
+      "peakRank": 71
     }
   ],
   "artists": [
@@ -3692,7 +3743,11 @@
           "type": "Альбом",
           "year": 2019,
           "cover": "assets/covers/1798665860395-119142.jpg",
-          "order": [],
+          "order": [
+            1798665889251,
+            1798665907639,
+            1798665933401
+          ],
           "genres": [
             "Pop"
           ],
