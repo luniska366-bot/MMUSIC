@@ -2464,6 +2464,23 @@
         "fearless"
       ],
       "peakRank": 115
+    },
+    {
+      "id": 1798664780274,
+      "title": "Tell me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Amazing Girl",
+      "releaseKeys": [
+        "Noa Kri__Amazing Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2015,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798574542182-119141.jpg",
+      "streams": 485627436,
+      "lyrics": "",
+      "peakRank": 117
     }
   ],
   "artists": [
@@ -3242,7 +3259,8 @@
             1798574684678,
             1798650276239,
             1798650283593,
-            1798664686773
+            1798664686773,
+            1798664780274
           ]
         }
       ]
