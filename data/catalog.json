@@ -2731,6 +2731,57 @@
       "streams": 1219455361,
       "lyrics": "",
       "peakRank": 86
+    },
+    {
+      "id": 1798665591827,
+      "title": "Stupid boy",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 988122563,
+      "lyrics": "",
+      "peakRank": 99
+    },
+    {
+      "id": 1798665615898,
+      "title": "Mistake",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 1144568931,
+      "lyrics": "",
+      "peakRank": 89
+    },
+    {
+      "id": 1798665636064,
+      "title": "We are",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Break my heart",
+      "releaseKeys": [
+        "Noa Kri__Break my heart"
+      ],
+      "releaseType": "Альбом",
+      "year": 2017,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665229823-119165.jpg",
+      "streams": 789564123,
+      "lyrics": "",
+      "peakRank": 119
     }
   ],
   "artists": [
@@ -3532,7 +3583,10 @@
             1798665510329,
             1798665530922,
             1798665547528,
-            1798665565848
+            1798665565848,
+            1798665591827,
+            1798665615898,
+            1798665636064
           ],
           "genres": [
             "Pop"
