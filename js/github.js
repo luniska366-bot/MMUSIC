@@ -72,7 +72,7 @@ async function syncCatalogToGitHub() {
         const done = new Map();
         for (const part of [tracks, artists, customPlaylists, uiPrefs]) await moveInlineImagesToRepo(part, done);
         if (done.size) saveData();
-        const payload = JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, customPlaylists, ui: uiPrefs }, null, 2);
+        const payload = JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, customPlaylists, tagLibrary: loadTagLibrary(), ui: uiPrefs }, null, 2);
         await githubPutFile('data/catalog.json', bytesToBase64(new TextEncoder().encode(payload)), `MMusic v${APP_VERSION}: sync data/catalog.json`);
     } catch {}
 }

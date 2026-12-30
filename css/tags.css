@@ -6,7 +6,45 @@
 .media-hero-body .tag-chips { justify-content: center; }
 .artist-hero-scrim > .tag-chips { margin: -8px 0 16px; }
 
-.tag-options { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag-options .tag-opt { padding: 5px 11px; font-size: 12px; white-space: nowrap; }
-.tag-add-row { display: flex; align-items: center; gap: 8px; }
-.tag-add-row input { flex: 1; min-width: 0; }
+.tag-field .tag-chips { margin: 0 0 4px; }
+.tag-open-btn { align-self: flex-start; }
+.tag-build-btn { width: 100%; margin-bottom: 14px; }
+.tag-save-btn { width: 100%; margin: 0 0 12px; padding: 11px; }
+.tag-save-btn:disabled { cursor: default; opacity: 0.75; }
+#tag-feed .chips-row { margin-bottom: 16px; }
+.tag-feed-btn { white-space: nowrap; flex-shrink: 0; }
+.tag-feed-btn small { opacity: 0.65; margin-inline-start: 3px; }
+.note-card .tag-chips { margin-top: 5px; }
+
+/* Окно выбора: шапка и кнопка на месте, прокручивается только середина. */
+.tag-backdrop { z-index: 440; padding: 12px; }
+.modal-sheet.tag-sheet { display: flex; flex-direction: column; gap: 10px; height: min(680px, 90vh); height: min(680px, 90dvh); max-height: none; overflow: hidden; padding: 18px 16px 16px; }
+.tag-sheet > * { flex-shrink: 0; }
+.tag-sheet .sheet-head { margin: 0; }
+.tag-sheet input[type="text"], .tag-sheet input[type="search"], .tag-sheet input[type="file"] { width: 100%; min-width: 0; font: inherit; font-size: 14px; color: var(--text-dark); background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: 14px; padding: 11px 13px; }
+.tag-sheet > .tag-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: 2px 3px 6px; }
+.tag-scroll > * { flex-shrink: 0; }
+.tag-new { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 18px; border: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
+.tag-new-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tag-segment { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag-segment .chip-btn { padding: 7px 12px; }
+.tag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin-top: 8px; }
+.tag-row { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 14px; cursor: pointer; font-size: 14px; font-weight: 700; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); background: color-mix(in srgb, currentColor 5%, transparent); }
+.tag-row span { min-width: 0; overflow-wrap: anywhere; }
+.tag-row:has(input:checked) { border-color: var(--tag-accent); background: color-mix(in srgb, var(--tag-accent) 20%, transparent); }
+.tag-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 24px; height: 24px; margin: 0; display: grid; place-content: center; cursor: pointer; border-radius: 8px; border: 2px solid color-mix(in srgb, currentColor 45%, transparent); background: transparent; }
+.tag-row input[type="checkbox"]:checked { background: var(--tag-accent); border-color: var(--tag-accent); }
+.tag-row input[type="checkbox"]:checked::after { content: ""; width: 6px; height: 12px; margin-top: -3px; border: solid var(--tag-check); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.tag-foot { display: flex; flex-direction: column; gap: 8px; }
+.tag-foot .btn-cherry { width: 100%; }
+.tag-foot .btn-cherry:disabled { opacity: 0.45; cursor: default; }
+.tag-count { text-align: center; font-size: 13px; font-weight: 700; }
+
+/* Цвет галочки в каждой теме */
+.tag-sheet { --tag-accent: var(--cherry-rich); --tag-check: #fff; }
+body[data-theme="dark"] .tag-sheet { --tag-accent: var(--accent-bright); }
+body[data-cherry="off"][data-theme="dark"] .tag-sheet { --tag-accent: #e8e2e3; --tag-check: #1c1618; }
+body[data-season="xmas"][data-theme="dark"] .tag-sheet { --tag-accent: var(--xm-pine); --tag-check: #fff; }
+body[data-season="autumn"][data-theme="dark"] .tag-sheet { --tag-accent: var(--au-amber); --tag-check: #1c120b; }
+body[data-season="summer"][data-theme="dark"] .tag-sheet { --tag-accent: var(--br-yellow); --tag-check: var(--br-blue); }
+body[data-season="valentine"][data-theme="dark"] .tag-sheet { --tag-accent: var(--va-pink); --tag-check: #fff; }

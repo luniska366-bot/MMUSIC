@@ -10,15 +10,15 @@
     <title>MMusic v0.9.5</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
-    <link rel="stylesheet" href="css/main.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/player.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/artist.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/themes.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/xmas.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/autumn.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/summer.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/valentine.css?v=0.9.5-7">
-    <link rel="stylesheet" href="css/tags.css?v=0.9.5-7">
+    <link rel="stylesheet" href="css/main.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/player.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/artist.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/themes.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/xmas.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/autumn.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/summer.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/valentine.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/tags.css?v=0.9.5-8">
 </head>
 <body>
 
@@ -94,6 +94,7 @@
             <button class="search-clear-btn" id="search-clear-btn" style="display:none" onclick="clearSearch()" data-i18n="reset">Сброс</button>
         </div>
         <div id="search-results-wrap" style="display:none;margin-bottom:20px"></div>
+        <div id="tag-feed"></div>
         <div id="vinyl-section">
             <div class="section-header"><h2 class="editorial-heading" data-i18n="vinylShelf">Виниловая полка</h2><span class="section-sub" data-i18n="popular">Популярное</span></div>
             <div class="vinyl-shelf" id="vinyl-shelf"></div>
@@ -311,6 +312,11 @@
         <div id="track-page-content"></div>
     </div>
 
+    <div id="view-tagmix" class="page-view">
+        <div class="artist-top-bar"><button class="circle-back-btn" onclick="goHome()">‹</button></div>
+        <div id="tagmix-content"></div>
+    </div>
+
     <div id="view-add" class="page-view">
         <div class="section-header"><h2 class="editorial-heading" data-i18n="newRelease">Новый релиз</h2><span class="section-sub" data-i18n="publish">Публикация</span></div>
         <div class="form-card">
@@ -361,6 +367,10 @@
 
 <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-sheet" id="modal-sheet"></div>
+</div>
+
+<div class="modal-backdrop tag-backdrop" id="tag-backdrop" onclick="if(event.target===this) closeTagSheet()">
+    <div class="modal-sheet tag-sheet" id="tag-sheet" role="dialog" aria-modal="true"></div>
 </div>
 
 <audio id="real-audio"></audio>
@@ -467,56 +477,56 @@
     </nav>
 </div>
 
-<script src="js/config.js?v=0.9.5-7"></script>
-<script src="js/i18n/ru.js?v=0.9.5-7"></script>
-<script src="js/i18n/en.js?v=0.9.5-7"></script>
-<script src="js/i18n/languages.js?v=0.9.5-7"></script>
-<script src="js/i18n/zh.js?v=0.9.5-7"></script>
-<script src="js/i18n/fi.js?v=0.9.5-7"></script>
-<script src="js/i18n/es.js?v=0.9.5-7"></script>
-<script src="js/i18n/pt-BR.js?v=0.9.5-7"></script>
-<script src="js/i18n/pt-PT.js?v=0.9.5-7"></script>
-<script src="js/i18n/fr.js?v=0.9.5-7"></script>
-<script src="js/i18n/de.js?v=0.9.5-7"></script>
-<script src="js/i18n/it.js?v=0.9.5-7"></script>
-<script src="js/i18n/pl.js?v=0.9.5-7"></script>
-<script src="js/i18n/ro.js?v=0.9.5-7"></script>
-<script src="js/i18n/sv.js?v=0.9.5-7"></script>
-<script src="js/i18n/nb.js?v=0.9.5-7"></script>
-<script src="js/i18n/el.js?v=0.9.5-7"></script>
-<script src="js/i18n/uk.js?v=0.9.5-7"></script>
-<script src="js/i18n/ko.js?v=0.9.5-7"></script>
-<script src="js/i18n/ja.js?v=0.9.5-7"></script>
-<script src="js/i18n/nl.js?v=0.9.5-7"></script>
-<script src="js/i18n/tr.js?v=0.9.5-7"></script>
-<script src="js/i18n/kk.js?v=0.9.5-7"></script>
-<script src="js/i18n/fil.js?v=0.9.5-7"></script>
-<script src="js/i18n/th.js?v=0.9.5-7"></script>
-<script src="js/i18n/bg.js?v=0.9.5-7"></script>
-<script src="js/i18n/hu.js?v=0.9.5-7"></script>
-<script src="js/i18n/et.js?v=0.9.5-7"></script>
-<script src="js/i18n/lv.js?v=0.9.5-7"></script>
-<script src="js/i18n/da.js?v=0.9.5-7"></script>
-<script src="js/i18n/ga.js?v=0.9.5-7"></script>
-<script src="js/i18n/ar.js?v=0.9.5-7"></script>
-<script src="js/i18n/index.js?v=0.9.5-7"></script>
-<script src="js/i18n/v095.js?v=0.9.5-7"></script>
-<script src="js/settings.js?v=0.9.5-7"></script>
-<script src="js/github.js?v=0.9.5-7"></script>
-<script src="js/appearance.js?v=0.9.5-7"></script>
-<script src="js/state.js?v=0.9.5-7"></script>
-<script src="js/data.js?v=0.9.5-7"></script>
-<script src="js/plays.js?v=0.9.5-7"></script>
-<script src="js/catalog.js?v=0.9.5-7"></script>
-<script src="js/navigation.js?v=0.9.5-7"></script>
-<script src="js/tags.js?v=0.9.5-7"></script>
-<script src="js/releases.js?v=0.9.5-7"></script>
-<script src="js/library.js?v=0.9.5-7"></script>
-<script src="js/artists.js?v=0.9.5-7"></script>
-<script src="js/pages.js?v=0.9.5-7"></script>
-<script src="js/media.js?v=0.9.5-7"></script>
-<script src="js/player.js?v=0.9.5-7"></script>
-<script src="js/custom.js?v=0.9.5-7"></script>
-<script src="js/main.js?v=0.9.5-7"></script>
+<script src="js/config.js?v=0.9.5-8"></script>
+<script src="js/i18n/ru.js?v=0.9.5-8"></script>
+<script src="js/i18n/en.js?v=0.9.5-8"></script>
+<script src="js/i18n/languages.js?v=0.9.5-8"></script>
+<script src="js/i18n/zh.js?v=0.9.5-8"></script>
+<script src="js/i18n/fi.js?v=0.9.5-8"></script>
+<script src="js/i18n/es.js?v=0.9.5-8"></script>
+<script src="js/i18n/pt-BR.js?v=0.9.5-8"></script>
+<script src="js/i18n/pt-PT.js?v=0.9.5-8"></script>
+<script src="js/i18n/fr.js?v=0.9.5-8"></script>
+<script src="js/i18n/de.js?v=0.9.5-8"></script>
+<script src="js/i18n/it.js?v=0.9.5-8"></script>
+<script src="js/i18n/pl.js?v=0.9.5-8"></script>
+<script src="js/i18n/ro.js?v=0.9.5-8"></script>
+<script src="js/i18n/sv.js?v=0.9.5-8"></script>
+<script src="js/i18n/nb.js?v=0.9.5-8"></script>
+<script src="js/i18n/el.js?v=0.9.5-8"></script>
+<script src="js/i18n/uk.js?v=0.9.5-8"></script>
+<script src="js/i18n/ko.js?v=0.9.5-8"></script>
+<script src="js/i18n/ja.js?v=0.9.5-8"></script>
+<script src="js/i18n/nl.js?v=0.9.5-8"></script>
+<script src="js/i18n/tr.js?v=0.9.5-8"></script>
+<script src="js/i18n/kk.js?v=0.9.5-8"></script>
+<script src="js/i18n/fil.js?v=0.9.5-8"></script>
+<script src="js/i18n/th.js?v=0.9.5-8"></script>
+<script src="js/i18n/bg.js?v=0.9.5-8"></script>
+<script src="js/i18n/hu.js?v=0.9.5-8"></script>
+<script src="js/i18n/et.js?v=0.9.5-8"></script>
+<script src="js/i18n/lv.js?v=0.9.5-8"></script>
+<script src="js/i18n/da.js?v=0.9.5-8"></script>
+<script src="js/i18n/ga.js?v=0.9.5-8"></script>
+<script src="js/i18n/ar.js?v=0.9.5-8"></script>
+<script src="js/i18n/index.js?v=0.9.5-8"></script>
+<script src="js/i18n/v095.js?v=0.9.5-8"></script>
+<script src="js/settings.js?v=0.9.5-8"></script>
+<script src="js/github.js?v=0.9.5-8"></script>
+<script src="js/appearance.js?v=0.9.5-8"></script>
+<script src="js/state.js?v=0.9.5-8"></script>
+<script src="js/data.js?v=0.9.5-8"></script>
+<script src="js/plays.js?v=0.9.5-8"></script>
+<script src="js/catalog.js?v=0.9.5-8"></script>
+<script src="js/navigation.js?v=0.9.5-8"></script>
+<script src="js/tags.js?v=0.9.5-8"></script>
+<script src="js/releases.js?v=0.9.5-8"></script>
+<script src="js/library.js?v=0.9.5-8"></script>
+<script src="js/artists.js?v=0.9.5-8"></script>
+<script src="js/pages.js?v=0.9.5-8"></script>
+<script src="js/media.js?v=0.9.5-8"></script>
+<script src="js/player.js?v=0.9.5-8"></script>
+<script src="js/custom.js?v=0.9.5-8"></script>
+<script src="js/main.js?v=0.9.5-8"></script>
 </body>
 </html>

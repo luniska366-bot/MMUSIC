@@ -5,6 +5,7 @@ function applyImportedCatalog(data) {
     if (data.library) { library = { ...library, ...data.library }; library.likedTracks = (library.likedTracks || []).map(Number).filter(Boolean); }
     if (Array.isArray(data.history)) historyLog = data.history;
     if (Array.isArray(data.customPlaylists)) customPlaylists = data.customPlaylists;
+    mergeTagLibrary(data.tagLibrary);
     if (data.ui) uiPrefs = { ...uiPrefs, ...data.ui };
     if (data.glassMode === 'off' || data.glassMode === 'on') applyGlass(data.glassMode);
     if (data.cherryAccents === 'off' || data.cherryAccents === 'on') applyCherryAccents(data.cherryAccents);
@@ -35,6 +36,7 @@ async function hydrateFromRepoCatalog() {
         if (!tracks.length && !artists.length) applyImportedCatalog(data);
         else {
             const owner = Boolean(ghConfig.token);
+            mergeTagLibrary(data.tagLibrary);
             tracks = mergeList(tracks, data.tracks, x => String(x.id), base && base.tracks, owner).map(t => normalizeTrackReleases({ ...t, audioUrl: normalizeAudioPath(t.audioUrl) }));
             artists = sanitizeArtistsList(mergeList(artists, data.artists, x => x.name, base && base.artists, owner));
             customPlaylists = mergeList(customPlaylists, data.customPlaylists, x => String(x.id), base && base.playlists, owner);

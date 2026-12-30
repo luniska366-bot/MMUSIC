@@ -14,7 +14,7 @@ function renderVinylShelf() {
     shelf.innerHTML = list.map(item => `<div class="vinyl-card ${currentTrack && isPlaying && currentTrack.id === item.trackId ? 'spinning' : ''}" onclick="openReleasePage(${escapeAttr(jsStringLiteral(item.key))},'home')"><div class="vinyl-disc"><div class="vinyl-label" style="${item.cover ? `background-image:url('${escapeAttr(item.cover)}')` : ''}">${item.cover ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeHtml(item.title)}</div><div class="vinyl-artist">${escapeHtml(item.artist)}</div></div>`).join('');
 }
 function renderCharts() {
-    syncPeakRanks();
+    syncPeakRanks(); renderTagFeed();
     const sorted = rankByPeriod(tracks), ids = sorted.map(t => t.id), label = tStr('topChart');
     document.getElementById('home-periods').innerHTML = periodChipsHtml();
     document.getElementById('chart-list').innerHTML = !sorted.length && tracks.length ? periodEmptyHtml() : sorted.map((t, i) => {

@@ -18,14 +18,14 @@ function compressImageToDataUrl(file, maxSize = 720, quality = 0.78) {
 }
 function clearAllCache() {
     if (!confirm(tStr('clearCacheConfirm'))) return;
-    [KEY_TRACKS, KEY_ARTISTS, KEY_LIBRARY, KEY_HISTORY, KEY_CUSTOM_PLAYLISTS, KEY_UI, 'mmusic_promos_v1'].forEach(k => localStorage.removeItem(k));
+    [KEY_TRACKS, KEY_ARTISTS, KEY_LIBRARY, KEY_HISTORY, KEY_CUSTOM_PLAYLISTS, KEY_UI, KEY_TAGS, 'mmusic_promos_v1'].forEach(k => localStorage.removeItem(k));
     tracks = []; artists = []; library = { likedTracks: [], savedAlbums: [], savedPlaylists: [] }; historyLog = []; customPlaylists = []; uiPrefs = { headerLogoUrl: 'assets/logo-header.jpg', celebrateOnAdd: true };
     currentTrack = null; activeQueueIds = []; audioEl.pause(); applyHeaderLogo(); applyCelebrateUi(); updateHistoryBadge(); syncMediaSession(null); syncNowPlayingUi(); goHome();
 }
 function exportData() {
     syncPeakRanks();
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, ui: uiPrefs }, null, 2)], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, tagLibrary: loadTagLibrary(), ui: uiPrefs }, null, 2)], { type: 'application/json' }));
     a.download = 'catalog.json'; a.click();
 }
 function setDockActive(tab) { document.querySelectorAll('.dock-item').forEach(el => el.classList.remove('active')); document.getElementById('dock-' + tab)?.classList.add('active'); }
