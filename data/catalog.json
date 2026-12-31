@@ -3996,6 +3996,57 @@
       "streams": 1124536478,
       "lyrics": "",
       "peakRank": 103
+    },
+    {
+      "id": 1798730764575,
+      "title": "Gameboy",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1423564152,
+      "lyrics": "",
+      "peakRank": 82
+    },
+    {
+      "id": 1798730796364,
+      "title": "Dumb so dumb",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 894235786,
+      "lyrics": "",
+      "peakRank": 136
+    },
+    {
+      "id": 1798730816940,
+      "title": "I'm Star",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 2126451744,
+      "lyrics": "",
+      "peakRank": 67
     }
   ],
   "artists": [
@@ -4857,7 +4908,10 @@
             1798730596762,
             1798730618098,
             1798730661684,
-            1798730745615
+            1798730745615,
+            1798730764575,
+            1798730796364,
+            1798730816940
           ],
           "genres": [
             "Pop"
