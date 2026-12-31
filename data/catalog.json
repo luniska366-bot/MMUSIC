@@ -5587,6 +5587,24 @@
             "gaming",
             "steep"
           ]
+        },
+        {
+          "title": "Unicorn Magic",
+          "type": "Альбом",
+          "year": 2023,
+          "cover": "assets/covers/1798749669165-119197.jpg",
+          "order": [],
+          "genres": [
+            "Pop"
+          ],
+          "moods": [
+            "chill",
+            "cute",
+            "happy",
+            "party",
+            "magic",
+            "dreamy"
+          ]
         }
       ],
       "genres": [
@@ -5635,7 +5653,9 @@
       "fearless",
       "heartbreak",
       "gaming",
-      "steep"
+      "steep",
+      "magic",
+      "dreamy"
     ]
   },
   "ui": {
