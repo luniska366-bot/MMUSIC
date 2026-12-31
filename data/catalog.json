@@ -6150,6 +6150,44 @@
       "streams": 7588631245,
       "lyrics": "",
       "peakRank": 41
+    },
+    {
+      "id": 1798755255200,
+      "title": "Performance",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Krasotka Puka"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 14523647819,
+      "lyrics": "",
+      "peakRank": 18
+    },
+    {
+      "id": 1798755315361,
+      "title": "The group",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "DIAMONDS"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 5627413588,
+      "lyrics": "",
+      "peakRank": 50
     }
   ],
   "artists": [
@@ -7147,7 +7185,9 @@
             1798755075531,
             1798755099523,
             1798755139787,
-            1798755207227
+            1798755207227,
+            1798755255200,
+            1798755315361
           ],
           "genres": [
             "Pop"
@@ -7219,6 +7259,75 @@
       "playlists": [
         {
           "title": "Modern Bunny — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Krasotka Puka",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Krasotka Puka — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Sunny",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Sunny — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "DIAMONDS",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "DIAMONDS — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
