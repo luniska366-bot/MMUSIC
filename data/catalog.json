@@ -5196,6 +5196,23 @@
       "streams": 1234156722,
       "lyrics": "",
       "peakRank": 130
+    },
+    {
+      "id": 1798750682656,
+      "title": "Let's go",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 1765429813,
+      "lyrics": "",
+      "peakRank": 97
     }
   ],
   "artists": [
@@ -6134,7 +6151,8 @@
             1798750495014,
             1798750515864,
             1798750535150,
-            1798750557366
+            1798750557366,
+            1798750682656
           ],
           "genres": [
             "Pop"
