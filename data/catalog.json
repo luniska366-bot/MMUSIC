@@ -3965,9 +3965,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 6489523146,
+      "streams": 6526579385,
       "lyrics": "",
-      "peakRank": 33
+      "peakRank": 33,
+      "pace": {
+        "noa kri": {
+          "r": 37056239,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 37056239,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574137342,
@@ -3982,9 +3997,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 984562344,
+      "streams": 989309323,
       "lyrics": "",
-      "peakRank": 94
+      "peakRank": 94,
+      "pace": {
+        "noa kri": {
+          "r": 4746979,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4746979,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574163415,
@@ -3999,9 +4029,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 873459677,
+      "streams": 877876988,
       "lyrics": "",
-      "peakRank": 99
+      "peakRank": 99,
+      "pace": {
+        "noa kri": {
+          "r": 4417311,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4417311,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574181735,
@@ -4016,9 +4061,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 755644533,
+      "streams": 759627404,
       "lyrics": "",
-      "peakRank": 103
+      "peakRank": 103,
+      "pace": {
+        "noa kri": {
+          "r": 3982871,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3982871,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574199591,
@@ -4033,9 +4093,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 648522349,
+      "streams": 651654923,
       "lyrics": "",
-      "peakRank": 104
+      "peakRank": 104,
+      "pace": {
+        "noa kri": {
+          "r": 3132574,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3132574,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574226532,
@@ -4050,9 +4125,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 344256171,
+      "streams": 345967956,
       "lyrics": "",
-      "peakRank": 107
+      "peakRank": 107,
+      "pace": {
+        "noa kri": {
+          "r": 1711785,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 1711785,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574244452,
@@ -4067,9 +4157,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 236459764,
+      "streams": 237933481,
       "lyrics": "",
-      "peakRank": 108
+      "peakRank": 108,
+      "pace": {
+        "noa kri": {
+          "r": 1473717,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 1473717,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574307722,
@@ -4084,9 +4189,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 431255789,
+      "streams": 433226645,
       "lyrics": "",
-      "peakRank": 107
+      "peakRank": 107,
+      "pace": {
+        "noa kri": {
+          "r": 1970856,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 1970856,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574323717,
@@ -4101,9 +4221,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 235678459,
+      "streams": 237267913,
       "lyrics": "",
-      "peakRank": 110
+      "peakRank": 110,
+      "pace": {
+        "noa kri": {
+          "r": 1589454,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 1589454,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574350312,
@@ -4118,9 +4253,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 567894233,
+      "streams": 570816196,
       "lyrics": "",
-      "peakRank": 107
+      "peakRank": 107,
+      "pace": {
+        "noa kri": {
+          "r": 2921963,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 2921963,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574366209,
@@ -4135,9 +4285,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 788254123,
+      "streams": 792559761,
       "lyrics": "",
-      "peakRank": 102
+      "peakRank": 102,
+      "pace": {
+        "noa kri": {
+          "r": 4305638,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4305638,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574387827,
@@ -4152,9 +4317,24 @@
       "year": 2014,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574087898-119139.jpg",
-      "streams": 139765823,
+      "streams": 141365078,
       "lyrics": "",
-      "peakRank": 113
+      "peakRank": 113,
+      "pace": {
+        "noa kri": {
+          "r": 1599255,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 1599255,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574566976,
@@ -4169,9 +4349,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 12453236788,
+      "streams": 12522273751,
       "lyrics": "",
-      "peakRank": 14
+      "peakRank": 14,
+      "pace": {
+        "noa kri": {
+          "r": 69036963,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 69036963,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574591837,
@@ -4186,9 +4381,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 1239456719,
+      "streams": 1244827735,
       "lyrics": "",
-      "peakRank": 77
+      "peakRank": 77,
+      "pace": {
+        "noa kri": {
+          "r": 5371016,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5371016,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574611838,
@@ -4203,9 +4413,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 829364547,
+      "streams": 833100486,
       "lyrics": "",
-      "peakRank": 103
+      "peakRank": 103,
+      "pace": {
+        "noa kri": {
+          "r": 3735939,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3735939,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574649229,
@@ -4220,9 +4445,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 756123894,
+      "streams": 760169248,
       "lyrics": "",
-      "peakRank": 107
+      "peakRank": 107,
+      "pace": {
+        "noa kri": {
+          "r": 4045354,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4045354,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574666291,
@@ -4237,9 +4477,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 946523125,
+      "streams": 950923503,
       "lyrics": "",
-      "peakRank": 98
+      "peakRank": 98,
+      "pace": {
+        "noa kri": {
+          "r": 4400378,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4400378,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798574684678,
@@ -4254,9 +4509,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 816253465,
+      "streams": 820068452,
       "lyrics": "",
-      "peakRank": 105
+      "peakRank": 105,
+      "pace": {
+        "noa kri": {
+          "r": 3814987,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3814987,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798650276239,
@@ -4271,9 +4541,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 625364122,
+      "streams": 628192643,
       "lyrics": "",
-      "peakRank": 114
+      "peakRank": 114,
+      "pace": {
+        "noa kri": {
+          "r": 2828521,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 2828521,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798650283593,
@@ -4288,9 +4573,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 436589134,
+      "streams": 438845937,
       "lyrics": "",
-      "peakRank": 115
+      "peakRank": 115,
+      "pace": {
+        "noa kri": {
+          "r": 2256803,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 2256803,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798664686773,
@@ -4305,7 +4605,7 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 568789126,
+      "streams": 571587011,
       "lyrics": "",
       "genres": [
         "Pop"
@@ -4314,7 +4614,22 @@
         "party",
         "fearless"
       ],
-      "peakRank": 115
+      "peakRank": 115,
+      "pace": {
+        "noa kri": {
+          "r": 2797885,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 2797885,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798664780274,
@@ -4329,9 +4644,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 485627436,
+      "streams": 487910069,
       "lyrics": "",
-      "peakRank": 117
+      "peakRank": 117,
+      "pace": {
+        "noa kri": {
+          "r": 2282633,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 2282633,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798664801700,
@@ -4346,9 +4676,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 786599423,
+      "streams": 790174233,
       "lyrics": "",
-      "peakRank": 108
+      "peakRank": 108,
+      "pace": {
+        "noa kri": {
+          "r": 3574810,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3574810,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798664819115,
@@ -4363,9 +4708,24 @@
       "year": 2015,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798574542182-119141.jpg",
-      "streams": 231455796,
+      "streams": 232987885,
       "lyrics": "",
-      "peakRank": 124
+      "peakRank": 124,
+      "pace": {
+        "noa kri": {
+          "r": 1532089,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 1532089,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665295515,
@@ -4380,7 +4740,7 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 9286744568,
+      "streams": 9330371763,
       "lyrics": "",
       "genres": [
         "Pop"
@@ -4388,7 +4748,22 @@
       "moods": [
         "heartbreak"
       ],
-      "peakRank": 25
+      "peakRank": 25,
+      "pace": {
+        "noa kri": {
+          "r": 43627195,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 43627195,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665332959,
@@ -4403,7 +4778,7 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 8974125366,
+      "streams": 9013985932,
       "lyrics": "",
       "genres": [
         "Pop"
@@ -4411,7 +4786,22 @@
       "moods": [
         "heartbreak"
       ],
-      "peakRank": 29
+      "peakRank": 29,
+      "pace": {
+        "noa kri": {
+          "r": 39860566,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 39860566,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665360713,
@@ -4426,9 +4816,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 1235164789,
+      "streams": 1242092773,
       "lyrics": "",
-      "peakRank": 83
+      "peakRank": 83,
+      "pace": {
+        "noa kri": {
+          "r": 6927984,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6927984,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665395261,
@@ -4443,9 +4848,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 899567488,
+      "streams": 904204663,
       "lyrics": "",
-      "peakRank": 29
+      "peakRank": 29,
+      "pace": {
+        "noa kri": {
+          "r": 4637175,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4637175,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665422269,
@@ -4460,9 +4880,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 941255678,
+      "streams": 946672095,
       "lyrics": "",
-      "peakRank": 25
+      "peakRank": 25,
+      "pace": {
+        "noa kri": {
+          "r": 5416417,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5416417,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665461397,
@@ -4477,9 +4912,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 744567899,
+      "streams": 748222755,
       "lyrics": "",
-      "peakRank": 117
+      "peakRank": 117,
+      "pace": {
+        "noa kri": {
+          "r": 3654856,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3654856,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665477769,
@@ -4494,9 +4944,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 897456782,
+      "streams": 902404497,
       "lyrics": "",
-      "peakRank": 107
+      "peakRank": 107,
+      "pace": {
+        "noa kri": {
+          "r": 4947715,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4947715,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665494599,
@@ -4511,9 +4976,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 655323645,
+      "streams": 659145044,
       "lyrics": "",
-      "peakRank": 119
+      "peakRank": 119,
+      "pace": {
+        "noa kri": {
+          "r": 3821399,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3821399,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665510329,
@@ -4528,9 +5008,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 956122453,
+      "streams": 960342225,
       "lyrics": "",
-      "peakRank": 101
+      "peakRank": 101,
+      "pace": {
+        "noa kri": {
+          "r": 4219772,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4219772,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665530922,
@@ -4545,9 +5040,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 877569488,
+      "streams": 882095755,
       "lyrics": "",
-      "peakRank": 109
+      "peakRank": 109,
+      "pace": {
+        "noa kri": {
+          "r": 4526267,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4526267,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665547528,
@@ -4562,9 +5072,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 2386599452,
+      "streams": 2397120955,
       "lyrics": "",
-      "peakRank": 55
+      "peakRank": 55,
+      "pace": {
+        "noa kri": {
+          "r": 10521503,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10521503,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665565848,
@@ -4579,9 +5104,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 1219455361,
+      "streams": 1225211246,
       "lyrics": "",
-      "peakRank": 86
+      "peakRank": 86,
+      "pace": {
+        "noa kri": {
+          "r": 5755885,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5755885,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665591827,
@@ -4596,9 +5136,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 988122563,
+      "streams": 992638529,
       "lyrics": "",
-      "peakRank": 99
+      "peakRank": 99,
+      "pace": {
+        "noa kri": {
+          "r": 4515966,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4515966,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665615898,
@@ -4613,9 +5168,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 1144568931,
+      "streams": 1149715792,
       "lyrics": "",
-      "peakRank": 89
+      "peakRank": 89,
+      "pace": {
+        "noa kri": {
+          "r": 5146861,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5146861,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665636064,
@@ -4630,9 +5200,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 789564123,
+      "streams": 793911136,
       "lyrics": "",
-      "peakRank": 119
+      "peakRank": 119,
+      "pace": {
+        "noa kri": {
+          "r": 4347013,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4347013,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665665979,
@@ -4647,9 +5232,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 1123459786,
+      "streams": 1128373018,
       "lyrics": "",
-      "peakRank": 92
+      "peakRank": 92,
+      "pace": {
+        "noa kri": {
+          "r": 4913232,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4913232,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665689012,
@@ -4664,9 +5264,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 704256983,
+      "streams": 708259390,
       "lyrics": "",
-      "peakRank": 127
+      "peakRank": 127,
+      "pace": {
+        "noa kri": {
+          "r": 4002407,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4002407,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665719000,
@@ -4681,9 +5296,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 1488563427,
+      "streams": 1496262312,
       "lyrics": "",
-      "peakRank": 72
+      "peakRank": 72,
+      "pace": {
+        "noa kri": {
+          "r": 7698885,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7698885,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665741449,
@@ -4698,9 +5328,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 899568425,
+      "streams": 903701750,
       "lyrics": "",
-      "peakRank": 113
+      "peakRank": 113,
+      "pace": {
+        "noa kri": {
+          "r": 4133325,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4133325,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665763453,
@@ -4715,9 +5360,24 @@
       "year": 2017,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665229823-119165.jpg",
-      "streams": 917456387,
+      "streams": 921747547,
       "lyrics": "",
-      "peakRank": 113
+      "peakRank": 113,
+      "pace": {
+        "noa kri": {
+          "r": 4291160,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4291160,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665889251,
@@ -4732,9 +5392,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 4889562783,
+      "streams": 4911071212,
       "lyrics": "",
-      "peakRank": 41
+      "peakRank": 41,
+      "pace": {
+        "noa kri": {
+          "r": 21508429,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 21508429,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665907639,
@@ -4749,9 +5424,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 1239456782,
+      "streams": 1245862054,
       "lyrics": "",
-      "peakRank": 82
+      "peakRank": 82,
+      "pace": {
+        "noa kri": {
+          "r": 6405272,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6405272,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665933401,
@@ -4766,9 +5456,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 1789563452,
+      "streams": 1799544265,
       "lyrics": "",
-      "peakRank": 71
+      "peakRank": 71,
+      "pace": {
+        "noa kri": {
+          "r": 9980813,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9980813,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665951663,
@@ -4783,9 +5488,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 1018456398,
+      "streams": 1024253058,
       "lyrics": "",
-      "peakRank": 103
+      "peakRank": 103,
+      "pace": {
+        "noa kri": {
+          "r": 5796660,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5796660,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665966763,
@@ -4800,9 +5520,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 989563124,
+      "streams": 994425982,
       "lyrics": "",
-      "peakRank": 105
+      "peakRank": 105,
+      "pace": {
+        "noa kri": {
+          "r": 4862858,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4862858,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798665986866,
@@ -4817,9 +5552,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 786532146,
+      "streams": 790251175,
       "lyrics": "",
-      "peakRank": 131
+      "peakRank": 131,
+      "pace": {
+        "noa kri": {
+          "r": 3719029,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3719029,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666002044,
@@ -4834,9 +5584,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 1236459782,
+      "streams": 1242541655,
       "lyrics": "",
-      "peakRank": 86
+      "peakRank": 86,
+      "pace": {
+        "noa kri": {
+          "r": 6081873,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6081873,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666025894,
@@ -4851,9 +5616,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 814256345,
+      "streams": 818126488,
       "lyrics": "",
-      "peakRank": 128
+      "peakRank": 128,
+      "pace": {
+        "noa kri": {
+          "r": 3870143,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3870143,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666049781,
@@ -4868,9 +5648,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 756324155,
+      "streams": 760332376,
       "lyrics": "",
-      "peakRank": 135
+      "peakRank": 135,
+      "pace": {
+        "noa kri": {
+          "r": 4008221,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4008221,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666066387,
@@ -4885,9 +5680,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 954126534,
+      "streams": 959247958,
       "lyrics": "",
-      "peakRank": 114
+      "peakRank": 114,
+      "pace": {
+        "noa kri": {
+          "r": 5121424,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5121424,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666086994,
@@ -4902,9 +5712,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 895236477,
+      "streams": 899510681,
       "lyrics": "",
-      "peakRank": 124
+      "peakRank": 124,
+      "pace": {
+        "noa kri": {
+          "r": 4274204,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4274204,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666107378,
@@ -4919,9 +5744,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 1453269812,
+      "streams": 1461620488,
       "lyrics": "",
-      "peakRank": 76
+      "peakRank": 76,
+      "pace": {
+        "noa kri": {
+          "r": 8350676,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8350676,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666134996,
@@ -4936,9 +5776,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 876532674,
+      "streams": 881606680,
       "lyrics": "",
-      "peakRank": 33
+      "peakRank": 33,
+      "pace": {
+        "noa kri": {
+          "r": 5074006,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5074006,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666163870,
@@ -4953,9 +5808,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 655321459,
+      "streams": 659002690,
       "lyrics": "",
-      "peakRank": 145
+      "peakRank": 145,
+      "pace": {
+        "noa kri": {
+          "r": 3681231,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3681231,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666189732,
@@ -4970,9 +5840,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 1451239785,
+      "streams": 1458284189,
       "lyrics": "",
-      "peakRank": 77
+      "peakRank": 77,
+      "pace": {
+        "noa kri": {
+          "r": 7044404,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7044404,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666221653,
@@ -4987,9 +5872,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 1113456279,
+      "streams": 1118817748,
       "lyrics": "",
-      "peakRank": 101
+      "peakRank": 101,
+      "pace": {
+        "noa kri": {
+          "r": 5361469,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5361469,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666244868,
@@ -5004,9 +5904,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 975236894,
+      "streams": 980493141,
       "lyrics": "",
-      "peakRank": 116
+      "peakRank": 116,
+      "pace": {
+        "noa kri": {
+          "r": 5256247,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5256247,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798666265000,
@@ -5021,9 +5936,24 @@
       "year": 2019,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798665860395-119142.jpg",
-      "streams": 914563276,
+      "streams": 919616611,
       "lyrics": "",
-      "peakRank": 125
+      "peakRank": 125,
+      "pace": {
+        "noa kri": {
+          "r": 5053335,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5053335,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730537769,
@@ -5038,9 +5968,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 16785326489,
+      "streams": 16867382414,
       "lyrics": "",
-      "peakRank": 12
+      "peakRank": 12,
+      "pace": {
+        "noa kri": {
+          "r": 82055925,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 82055925,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730596762,
@@ -5055,9 +6000,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 2879456322,
+      "streams": 2892798256,
       "lyrics": "",
-      "peakRank": 54
+      "peakRank": 54,
+      "pace": {
+        "noa kri": {
+          "r": 13341934,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 13341934,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730618098,
@@ -5072,9 +6032,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 4567825453,
+      "streams": 4591021815,
       "lyrics": "",
-      "peakRank": 45
+      "peakRank": 45,
+      "pace": {
+        "noa kri": {
+          "r": 23196362,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 23196362,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730661684,
@@ -5089,9 +6064,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1245783426,
+      "streams": 1251450243,
       "lyrics": "",
-      "peakRank": 87
+      "peakRank": 87,
+      "pace": {
+        "noa kri": {
+          "r": 5666817,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5666817,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730745615,
@@ -5106,9 +6096,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1124536478,
+      "streams": 1130883600,
       "lyrics": "",
-      "peakRank": 103
+      "peakRank": 103,
+      "pace": {
+        "noa kri": {
+          "r": 6347122,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6347122,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730764575,
@@ -5123,9 +6128,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1423564152,
+      "streams": 1430448902,
       "lyrics": "",
-      "peakRank": 82
+      "peakRank": 82,
+      "pace": {
+        "noa kri": {
+          "r": 6884750,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6884750,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730796364,
@@ -5140,9 +6160,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 894235786,
+      "streams": 899094477,
       "lyrics": "",
-      "peakRank": 136
+      "peakRank": 136,
+      "pace": {
+        "noa kri": {
+          "r": 4858691,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4858691,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730816940,
@@ -5157,9 +6192,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 2126451744,
+      "streams": 2138459819,
       "lyrics": "",
-      "peakRank": 67
+      "peakRank": 67,
+      "pace": {
+        "noa kri": {
+          "r": 12008075,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 12008075,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798730838582,
@@ -5174,9 +6224,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1817463975,
+      "streams": 1826924512,
       "lyrics": "",
-      "peakRank": 75
+      "peakRank": 75,
+      "pace": {
+        "noa kri": {
+          "r": 9460537,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9460537,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749300573,
@@ -5191,9 +6256,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 744563144,
+      "streams": 748081507,
       "lyrics": "",
-      "peakRank": 156
+      "peakRank": 156,
+      "pace": {
+        "noa kri": {
+          "r": 3518363,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3518363,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749337820,
@@ -5208,9 +6288,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1234566781,
+      "streams": 1241385134,
       "lyrics": "",
-      "peakRank": 100
+      "peakRank": 100,
+      "pace": {
+        "noa kri": {
+          "r": 6818353,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6818353,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749360872,
@@ -5225,9 +6320,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1143256377,
+      "streams": 1149703407,
       "lyrics": "",
-      "peakRank": 108
+      "peakRank": 108,
+      "pace": {
+        "noa kri": {
+          "r": 6447030,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6447030,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749394176,
@@ -5242,9 +6352,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1444536752,
+      "streams": 1451418596,
       "lyrics": "",
-      "peakRank": 84
+      "peakRank": 84,
+      "pace": {
+        "noa kri": {
+          "r": 6881844,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6881844,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749417807,
@@ -5259,9 +6384,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 2833456988,
+      "streams": 2846937112,
       "lyrics": "",
-      "peakRank": 56
+      "peakRank": 56,
+      "pace": {
+        "noa kri": {
+          "r": 13480124,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 13480124,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749446427,
@@ -5276,9 +6416,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1289533444,
+      "streams": 1296715048,
       "lyrics": "",
-      "peakRank": 92
+      "peakRank": 92,
+      "pace": {
+        "noa kri": {
+          "r": 7181604,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7181604,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749486289,
@@ -5293,9 +6448,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1423555714,
+      "streams": 1430516982,
       "lyrics": "",
-      "peakRank": 87
+      "peakRank": 87,
+      "pace": {
+        "noa kri": {
+          "r": 6961268,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6961268,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749541783,
@@ -5310,9 +6480,24 @@
       "year": 2021,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798730442034-119180.jpg",
-      "streams": 1122456533,
+      "streams": 1127352424,
       "lyrics": "",
-      "peakRank": 116
+      "peakRank": 116,
+      "pace": {
+        "noa kri": {
+          "r": 4895891,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4895891,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749722295,
@@ -5327,9 +6512,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 26783452362,
+      "streams": 26902548456,
       "lyrics": "",
-      "peakRank": 4
+      "peakRank": 4,
+      "pace": {
+        "noa kri": {
+          "r": 119096094,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 119096094,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749745119,
@@ -5344,9 +6544,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 6744253861,
+      "streams": 6779956737,
       "lyrics": "",
-      "peakRank": 38
+      "peakRank": 38,
+      "pace": {
+        "noa kri": {
+          "r": 35702876,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 35702876,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749762704,
@@ -5361,9 +6576,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1877453126,
+      "streams": 1886670406,
       "lyrics": "",
-      "peakRank": 77
+      "peakRank": 77,
+      "pace": {
+        "noa kri": {
+          "r": 9217280,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9217280,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749787240,
@@ -5378,9 +6608,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 3488569633,
+      "streams": 3506380457,
       "lyrics": "",
-      "peakRank": 53
+      "peakRank": 53,
+      "pace": {
+        "noa kri": {
+          "r": 17810824,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 17810824,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749821543,
@@ -5395,9 +6640,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 2333455822,
+      "streams": 2344306133,
       "lyrics": "",
-      "peakRank": 68
+      "peakRank": 68,
+      "pace": {
+        "noa kri": {
+          "r": 10850311,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10850311,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749838183,
@@ -5412,9 +6672,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 3144522377,
+      "streams": 3160951118,
       "lyrics": "",
-      "peakRank": 57
+      "peakRank": 57,
+      "pace": {
+        "noa kri": {
+          "r": 16428741,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 16428741,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749864916,
@@ -5429,9 +6704,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 4555637815,
+      "streams": 4582232904,
       "lyrics": "",
-      "peakRank": 48
+      "peakRank": 48,
+      "pace": {
+        "noa kri": {
+          "r": 26595089,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 26595089,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749886960,
@@ -5446,9 +6736,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1944526735,
+      "streams": 1954924490,
       "lyrics": "",
-      "peakRank": 78
+      "peakRank": 78,
+      "pace": {
+        "noa kri": {
+          "r": 10397755,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10397755,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749912346,
@@ -5463,9 +6768,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1455231524,
+      "streams": 1462266804,
       "lyrics": "",
-      "peakRank": 91
+      "peakRank": 91,
+      "pace": {
+        "noa kri": {
+          "r": 7035280,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7035280,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749943089,
@@ -5480,9 +6800,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 2825136742,
+      "streams": 2839924483,
       "lyrics": "",
-      "peakRank": 62
+      "peakRank": 62,
+      "pace": {
+        "noa kri": {
+          "r": 14787741,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 14787741,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749969324,
@@ -5497,9 +6832,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 2022365411,
+      "streams": 2032708410,
       "lyrics": "",
-      "peakRank": 77
+      "peakRank": 77,
+      "pace": {
+        "noa kri": {
+          "r": 10342999,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10342999,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798749995292,
@@ -5514,9 +6864,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1439854732,
+      "streams": 1446711285,
       "lyrics": "",
-      "peakRank": 97
+      "peakRank": 97,
+      "pace": {
+        "noa kri": {
+          "r": 6856553,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6856553,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750017766,
@@ -5531,9 +6896,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1877453122,
+      "streams": 1887949431,
       "lyrics": "",
-      "peakRank": 85
+      "peakRank": 85,
+      "pace": {
+        "noa kri": {
+          "r": 10496309,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10496309,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750044824,
@@ -5548,9 +6928,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 2333452679,
+      "streams": 2344656829,
       "lyrics": "",
-      "peakRank": 72
+      "peakRank": 72,
+      "pace": {
+        "noa kri": {
+          "r": 11204150,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 11204150,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750066159,
@@ -5565,9 +6960,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1233411672,
+      "streams": 1239561804,
       "lyrics": "",
-      "peakRank": 119
+      "peakRank": 119,
+      "pace": {
+        "noa kri": {
+          "r": 6150132,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6150132,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750089245,
@@ -5582,9 +6992,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1744132655,
+      "streams": 1752746190,
       "lyrics": "",
-      "peakRank": 91
+      "peakRank": 91,
+      "pace": {
+        "noa kri": {
+          "r": 8613535,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8613535,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750112263,
@@ -5599,9 +7024,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1765489111,
+      "streams": 1774593669,
       "lyrics": "",
-      "peakRank": 91
+      "peakRank": 91,
+      "pace": {
+        "noa kri": {
+          "r": 9104558,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9104558,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750128514,
@@ -5616,9 +7056,24 @@
       "year": 2023,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798749669165-119197.jpg",
-      "streams": 1942145321,
+      "streams": 1951507678,
       "lyrics": "",
-      "peakRank": 82
+      "peakRank": 82,
+      "pace": {
+        "noa kri": {
+          "r": 9362357,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9362357,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750317467,
@@ -5633,9 +7088,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 3834256788,
+      "streams": 3853105117,
       "lyrics": "",
-      "peakRank": 52
+      "peakRank": 52,
+      "pace": {
+        "noa kri": {
+          "r": 18848329,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 18848329,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750345229,
@@ -5650,9 +7120,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1885453126,
+      "streams": 1893946873,
       "lyrics": "",
-      "peakRank": 87
+      "peakRank": 87,
+      "pace": {
+        "noa kri": {
+          "r": 8493747,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8493747,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750383106,
@@ -5667,9 +7152,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1533456722,
+      "streams": 1540645074,
       "lyrics": "",
-      "peakRank": 97
+      "peakRank": 97,
+      "pace": {
+        "noa kri": {
+          "r": 7188352,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7188352,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750404422,
@@ -5684,9 +7184,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1123452657,
+      "streams": 1129029725,
       "lyrics": "",
-      "peakRank": 137
+      "peakRank": 137,
+      "pace": {
+        "noa kri": {
+          "r": 5577068,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 5577068,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750428015,
@@ -5701,9 +7216,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1453564137,
+      "streams": 1461744429,
       "lyrics": "",
-      "peakRank": 102
+      "peakRank": 102,
+      "pace": {
+        "noa kri": {
+          "r": 8180292,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8180292,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750452390,
@@ -5718,9 +7248,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1744235189,
+      "streams": 1753035459,
       "lyrics": "",
-      "peakRank": 95
+      "peakRank": 95,
+      "pace": {
+        "noa kri": {
+          "r": 8800270,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8800270,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750474390,
@@ -5735,9 +7280,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 4856345257,
+      "streams": 4880576970,
       "lyrics": "",
-      "peakRank": 45
+      "peakRank": 45,
+      "pace": {
+        "noa kri": {
+          "r": 24231713,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 24231713,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750495014,
@@ -5752,9 +7312,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1233451627,
+      "streams": 1240177030,
       "lyrics": "",
-      "peakRank": 128
+      "peakRank": 128,
+      "pace": {
+        "noa kri": {
+          "r": 6725403,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6725403,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750515864,
@@ -5769,9 +7344,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1423751689,
+      "streams": 1431698988,
       "lyrics": "",
-      "peakRank": 109
+      "peakRank": 109,
+      "pace": {
+        "noa kri": {
+          "r": 7947299,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7947299,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750535150,
@@ -5786,9 +7376,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1889653421,
+      "streams": 1898786653,
       "lyrics": "",
-      "peakRank": 88
+      "peakRank": 88,
+      "pace": {
+        "noa kri": {
+          "r": 9133232,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9133232,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750557366,
@@ -5803,9 +7408,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1234156722,
+      "streams": 1240577623,
       "lyrics": "",
-      "peakRank": 130
+      "peakRank": 130,
+      "pace": {
+        "noa kri": {
+          "r": 6420901,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 6420901,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798750682656,
@@ -5820,9 +7440,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798750201382-119179.jpg",
-      "streams": 1765429813,
+      "streams": 1774874828,
       "lyrics": "",
-      "peakRank": 97
+      "peakRank": 97,
+      "pace": {
+        "noa kri": {
+          "r": 9445015,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9445015,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754168944,
@@ -5837,9 +7472,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 20819234562,
+      "streams": 20914060880,
       "lyrics": "",
-      "peakRank": 9
+      "peakRank": 9,
+      "pace": {
+        "noa kri": {
+          "r": 94826318,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 94826318,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754301563,
@@ -5854,9 +7504,24 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 21453146524,
+      "streams": 21569826063,
       "lyrics": "",
-      "peakRank": 8
+      "peakRank": 8,
+      "pace": {
+        "noa kri": {
+          "r": 116679539,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 116679539,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754362725,
@@ -5871,9 +7536,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 5486235489,
+      "streams": 5515130667,
       "lyrics": "",
-      "peakRank": 45
+      "peakRank": 45,
+      "pace": {
+        "noa kri": {
+          "r": 28895178,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 28895178,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754385083,
@@ -5888,9 +7568,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 4523146517,
+      "streams": 4547834650,
       "lyrics": "",
-      "peakRank": 53
+      "peakRank": 53,
+      "pace": {
+        "noa kri": {
+          "r": 24688133,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 24688133,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754410539,
@@ -5905,9 +7600,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 4516234579,
+      "streams": 4537556258,
       "lyrics": "",
-      "peakRank": 54
+      "peakRank": 54,
+      "pace": {
+        "noa kri": {
+          "r": 21321679,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 21321679,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754451486,
@@ -5922,9 +7632,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 3827145399,
+      "streams": 3847725471,
       "lyrics": "",
-      "peakRank": 59
+      "peakRank": 59,
+      "pace": {
+        "noa kri": {
+          "r": 20580072,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 20580072,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754471837,
@@ -5939,9 +7664,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 7824156348,
+      "streams": 7866217139,
       "lyrics": "",
-      "peakRank": 38
+      "peakRank": 38,
+      "pace": {
+        "noa kri": {
+          "r": 42060791,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 42060791,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754499960,
@@ -5956,9 +7696,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 3166422578,
+      "streams": 3182747701,
       "lyrics": "",
-      "peakRank": 67
+      "peakRank": 67,
+      "pace": {
+        "noa kri": {
+          "r": 16325123,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 16325123,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754516969,
@@ -5973,9 +7728,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 4111453728,
+      "streams": 4131079239,
       "lyrics": "",
-      "peakRank": 57
+      "peakRank": 57,
+      "pace": {
+        "noa kri": {
+          "r": 19625511,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 19625511,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754553291,
@@ -5990,9 +7760,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 3425614577,
+      "streams": 3442455161,
       "lyrics": "",
-      "peakRank": 68
+      "peakRank": 68,
+      "pace": {
+        "noa kri": {
+          "r": 16840584,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 16840584,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754580281,
@@ -6007,9 +7792,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 2115426743,
+      "streams": 2125570545,
       "lyrics": "",
-      "peakRank": 89
+      "peakRank": 89,
+      "pace": {
+        "noa kri": {
+          "r": 10143802,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10143802,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754607289,
@@ -6024,9 +7824,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 1815236744,
+      "streams": 1823327753,
       "lyrics": "",
-      "peakRank": 106
+      "peakRank": 106,
+      "pace": {
+        "noa kri": {
+          "r": 8091009,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8091009,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754670760,
@@ -6041,9 +7856,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 2321428755,
+      "streams": 2334879309,
       "lyrics": "",
-      "peakRank": 85
+      "peakRank": 85,
+      "pace": {
+        "noa kri": {
+          "r": 13450554,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 13450554,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798754704963,
@@ -6058,9 +7888,24 @@
       "year": 2025,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 3655489237,
+      "streams": 3671371555,
       "lyrics": "",
-      "peakRank": 64
+      "peakRank": 64,
+      "pace": {
+        "noa kri": {
+          "r": 15882318,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 15882318,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755044484,
@@ -6075,9 +7920,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 14569147233,
+      "streams": 14649337018,
       "lyrics": "",
-      "peakRank": 17
+      "peakRank": 17,
+      "pace": {
+        "noa kri": {
+          "r": 80189785,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 80189785,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755075531,
@@ -6092,9 +7952,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 4568321499,
+      "streams": 4590841282,
       "lyrics": "",
-      "peakRank": 53
+      "peakRank": 53,
+      "pace": {
+        "noa kri": {
+          "r": 22519783,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 22519783,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755099523,
@@ -6109,9 +7984,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 3261435781,
+      "streams": 3280391788,
       "lyrics": "",
-      "peakRank": 72
+      "peakRank": 72,
+      "pace": {
+        "noa kri": {
+          "r": 18956007,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 18956007,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755139787,
@@ -6128,9 +8018,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 11287453126,
+      "streams": 11336744392,
       "lyrics": "",
-      "peakRank": 26
+      "peakRank": 26,
+      "pace": {
+        "noa kri": {
+          "r": 49291266,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 49291266,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755207227,
@@ -6147,9 +8052,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 7588631245,
+      "streams": 7627606506,
       "lyrics": "",
-      "peakRank": 41
+      "peakRank": 41,
+      "pace": {
+        "noa kri": {
+          "r": 38975261,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 38975261,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755255200,
@@ -6166,9 +8086,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 14523647819,
+      "streams": 14600809162,
       "lyrics": "",
-      "peakRank": 18
+      "peakRank": 18,
+      "pace": {
+        "noa kri": {
+          "r": 77161343,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 77161343,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755315361,
@@ -6185,9 +8120,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 5627413588,
+      "streams": 5656340784,
       "lyrics": "",
-      "peakRank": 50
+      "peakRank": 50,
+      "pace": {
+        "noa kri": {
+          "r": 28927196,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 28927196,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755377507,
@@ -6204,9 +8154,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 7544236799,
+      "streams": 7585974061,
       "lyrics": "",
-      "peakRank": 43
+      "peakRank": 43,
+      "pace": {
+        "noa kri": {
+          "r": 41737262,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 41737262,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755420609,
@@ -6223,9 +8188,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 3255634147,
+      "streams": 3273892622,
       "lyrics": "",
-      "peakRank": 78
+      "peakRank": 78,
+      "pace": {
+        "noa kri": {
+          "r": 18258475,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 18258475,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755462542,
@@ -6242,9 +8222,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 3455234744,
+      "streams": 3471716002,
       "lyrics": "",
-      "peakRank": 76
+      "peakRank": 76,
+      "pace": {
+        "noa kri": {
+          "r": 16481258,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 16481258,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755505017,
@@ -6261,9 +8256,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 2331425617,
+      "streams": 2344939459,
       "lyrics": "",
-      "peakRank": 96
+      "peakRank": 96,
+      "pace": {
+        "noa kri": {
+          "r": 13513842,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 13513842,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755546585,
@@ -6280,9 +8290,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 9427156821,
+      "streams": 9481778481,
       "lyrics": "",
-      "peakRank": 34
+      "peakRank": 34,
+      "pace": {
+        "noa kri": {
+          "r": 54621660,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 54621660,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755624849,
@@ -6299,9 +8324,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 4255437168,
+      "streams": 4275188059,
       "lyrics": "",
-      "peakRank": 65
+      "peakRank": 65,
+      "pace": {
+        "noa kri": {
+          "r": 19750891,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 19750891,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755656058,
@@ -6318,9 +8358,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 8257423615,
+      "streams": 8298050699,
       "lyrics": "",
-      "peakRank": 41
+      "peakRank": 41,
+      "pace": {
+        "noa kri": {
+          "r": 40627084,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 40627084,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755708785,
@@ -6337,9 +8392,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 6524531476,
+      "streams": 6559362401,
       "lyrics": "",
-      "peakRank": 49
+      "peakRank": 49,
+      "pace": {
+        "noa kri": {
+          "r": 34830925,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 34830925,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755771610,
@@ -6356,9 +8426,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 4122567389,
+      "streams": 4142669018,
       "lyrics": "",
-      "peakRank": 68
+      "peakRank": 68,
+      "pace": {
+        "noa kri": {
+          "r": 20101629,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 20101629,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755812083,
@@ -6375,9 +8460,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 7588634129,
+      "streams": 7632243224,
       "lyrics": "",
-      "peakRank": 44
+      "peakRank": 44,
+      "pace": {
+        "noa kri": {
+          "r": 43609095,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 43609095,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755858210,
@@ -6394,9 +8494,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 7286324519,
+      "streams": 7327865939,
       "lyrics": "",
-      "peakRank": 47
+      "peakRank": 47,
+      "pace": {
+        "noa kri": {
+          "r": 41541420,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 41541420,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755924680,
@@ -6413,9 +8528,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 4526849752,
+      "streams": 4548635642,
       "lyrics": "",
-      "peakRank": 66
+      "peakRank": 66,
+      "pace": {
+        "noa kri": {
+          "r": 21785890,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 21785890,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798755959880,
@@ -6432,9 +8562,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754947110-119210.jpg",
-      "streams": 7869324165,
+      "streams": 7909660859,
       "lyrics": "",
-      "peakRank": 43
+      "peakRank": 43,
+      "pace": {
+        "noa kri": {
+          "r": 40336694,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 40336694,
+          "a": "noa kri"
+        }
+      ]
     },
     {
       "id": 1798756138964,
@@ -6449,9 +8594,56 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798756065075-119211.jpg",
-      "streams": 14253457623,
+      "streams": 14332486895,
       "lyrics": "",
-      "peakRank": 19
+      "peakRank": 19,
+      "pace": {
+        "noa kri": {
+          "r": 79029272,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 79029272,
+          "a": "noa kri"
+        }
+      ]
+    },
+    {
+      "id": 1798756302451,
+      "title": "Queen&Kings",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Queen&Kings",
+      "releaseKeys": [
+        "Noa Kri__Queen&Kings"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798756266137-119212.jpg",
+      "streams": 11289085395,
+      "lyrics": "",
+      "peakRank": 29,
+      "pace": {
+        "noa kri": {
+          "r": 55659748,
+          "up": 1,
+          "last": "2027-01-01"
+        }
+      },
+      "plays": [
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 55659748,
+          "a": "noa kri"
+        }
+      ]
     }
   ],
   "artists": [
@@ -7507,7 +9699,9 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798756266137-119212.jpg",
-          "order": [],
+          "order": [
+            1798756302451
+          ],
           "genres": [
             "Pop",
             "dance"
