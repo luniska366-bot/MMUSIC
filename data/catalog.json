@@ -6302,6 +6302,44 @@
       "streams": 4255437168,
       "lyrics": "",
       "peakRank": 65
+    },
+    {
+      "id": 1798755656058,
+      "title": "Legendary",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Lady Gaga"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 8257423615,
+      "lyrics": "",
+      "peakRank": 41
+    },
+    {
+      "id": 1798755708785,
+      "title": "Young",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Lilia Yo"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 6524531476,
+      "lyrics": "",
+      "peakRank": 49
     }
   ],
   "artists": [
@@ -7307,7 +7345,9 @@
             1798755462542,
             1798755505017,
             1798755546585,
-            1798755624849
+            1798755624849,
+            1798755656058,
+            1798755708785
           ],
           "genres": [
             "Pop"
@@ -7494,6 +7534,52 @@
       "playlists": [
         {
           "title": "Rarity — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Lady Gaga",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Lady Gaga — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Lilia Yo",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Lilia Yo — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
