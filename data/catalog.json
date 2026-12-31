@@ -118,7 +118,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 9278026570,
+      "streams": 9676302127,
       "lyrics": "",
       "peakRank": 4,
       "featuredArtists": [],
@@ -130,7 +130,7 @@
         "rana tana": {
           "r": 365681444,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -138,6 +138,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 365681444,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 398275557,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -478,7 +485,7 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 3593669978,
+      "streams": 3720737414,
       "lyrics": "",
       "peakRank": 10,
       "releaseKeys": [
@@ -488,7 +495,7 @@
         "rana tana": {
           "r": 137545389,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -496,6 +503,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 137545389,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 127067436,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -511,7 +525,7 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1856704893,
+      "streams": 1925202978,
       "lyrics": "",
       "peakRank": 14,
       "releaseKeys": [
@@ -521,7 +535,7 @@
         "rana tana": {
           "r": 71581437,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -529,6 +543,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 71581437,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 68498085,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -544,7 +565,7 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1399006668,
+      "streams": 1451445519,
       "lyrics": "",
       "peakRank": 16,
       "releaseKeys": [
@@ -554,7 +575,7 @@
         "rana tana": {
           "r": 53883212,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -562,6 +583,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 53883212,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 52438851,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -631,7 +659,7 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1278600965,
+      "streams": 1324883729,
       "lyrics": "",
       "peakRank": 18,
       "releaseKeys": [
@@ -641,7 +669,7 @@
         "rana tana": {
           "r": 45455403,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -649,6 +677,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 45455403,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 46282764,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -664,7 +699,7 @@
       "releaseOrder": 5,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1179465616,
+      "streams": 1229095847,
       "lyrics": "",
       "peakRank": 19,
       "releaseKeys": [
@@ -674,7 +709,7 @@
         "rana tana": {
           "r": 45209467,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -682,6 +717,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 45209467,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 49630231,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -697,7 +739,7 @@
       "releaseOrder": 6,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1146686533,
+      "streams": 1203706196,
       "lyrics": "",
       "peakRank": 14,
       "releaseKeys": [
@@ -707,7 +749,7 @@
         "rana tana": {
           "r": 57561055,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -715,6 +757,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 57561055,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 57019663,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -730,7 +779,7 @@
       "releaseOrder": 7,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1074695791,
+      "streams": 1121150169,
       "lyrics": "",
       "peakRank": 21,
       "releaseKeys": [
@@ -740,7 +789,7 @@
         "rana tana": {
           "r": 50562149,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -748,6 +797,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 50562149,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 46454378,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -763,7 +819,7 @@
       "releaseOrder": 8,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1301007227,
+      "streams": 1342727356,
       "lyrics": "",
       "peakRank": 17,
       "releaseKeys": [
@@ -773,7 +829,7 @@
         "rana tana": {
           "r": 44662049,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -781,6 +837,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 44662049,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 41720129,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -796,7 +859,7 @@
       "releaseOrder": 9,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1070160123,
+      "streams": 1118568399,
       "lyrics": "",
       "peakRank": 22,
       "releaseKeys": [
@@ -806,7 +869,7 @@
         "rana tana": {
           "r": 44035562,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -814,6 +877,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 44035562,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 48408276,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -829,7 +899,7 @@
       "releaseOrder": 10,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-e15e3ee2b9922ccb.jpg",
-      "streams": 1400142450,
+      "streams": 1461044721,
       "lyrics": "",
       "peakRank": 17,
       "releaseKeys": [
@@ -839,7 +909,7 @@
         "rana tana": {
           "r": 55968197,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -847,6 +917,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 55968197,
+          "a": "rana tana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 60902271,
+          "g": 1,
           "a": "rana tana"
         }
       ]
@@ -865,14 +942,14 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-f016605b74c48c2f.jpg",
-      "streams": 34548618287,
+      "streams": 34581628397,
       "lyrics": "",
       "peakRank": 1,
       "pace": {
         "newshoes": {
           "r": 36254157,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -880,6 +957,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 36254157,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 33010110,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -898,14 +982,14 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 11374877455,
+      "streams": 11406638663,
       "lyrics": "",
       "peakRank": 6,
       "pace": {
         "newshoes": {
           "r": 29750997,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -913,6 +997,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 29750997,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 31761208,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -931,14 +1022,14 @@
       "releaseOrder": 1,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 17885062333,
+      "streams": 17916365308,
       "lyrics": "",
       "peakRank": 5,
       "pace": {
         "newshoes": {
           "r": 30934520,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -946,6 +1037,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 30934520,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 31302975,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -964,14 +1062,14 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 2380289881,
+      "streams": 2408386553,
       "lyrics": "",
       "peakRank": 15,
       "pace": {
         "newshoes": {
           "r": 26163007,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -979,6 +1077,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 26163007,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 28096672,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -997,14 +1102,14 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 2168893797,
+      "streams": 2193463346,
       "lyrics": "",
       "peakRank": 17,
       "pace": {
         "newshoes": {
           "r": 23526613,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1012,6 +1117,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 23526613,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 24569549,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1030,14 +1142,14 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 9202139836,
+      "streams": 9223951441,
       "lyrics": "",
       "peakRank": 8,
       "pace": {
         "newshoes": {
           "r": 23683707,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1045,6 +1157,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 23683707,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 21811605,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1062,7 +1181,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 9844813894,
+      "streams": 9870506347,
       "lyrics": "",
       "peakRank": 11,
       "releaseOrder": 0,
@@ -1070,7 +1189,7 @@
         "newshoes": {
           "r": 27579738,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1078,6 +1197,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 27579738,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 25692453,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1096,14 +1222,14 @@
       "releaseOrder": 1,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 4590424012,
+      "streams": 4619054464,
       "lyrics": "",
       "peakRank": 17,
       "pace": {
         "newshoes": {
           "r": 29189887,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1111,6 +1237,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 29189887,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 28630452,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1129,14 +1262,14 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 3840965720,
+      "streams": 3865243783,
       "lyrics": "",
       "peakRank": 19,
       "pace": {
         "newshoes": {
           "r": 25731564,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1144,6 +1277,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 25731564,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 24278063,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1162,14 +1302,14 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 5153467403,
+      "streams": 5179973081,
       "lyrics": "",
       "peakRank": 17,
       "pace": {
         "newshoes": {
           "r": 27122214,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1177,6 +1317,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 27122214,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 26505678,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1195,14 +1342,14 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 7152974539,
+      "streams": 7178882833,
       "lyrics": "",
       "peakRank": 1,
       "pace": {
         "newshoes": {
           "r": 27628925,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1210,6 +1357,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 27628925,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 25908294,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1227,14 +1381,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-2368ade3a7a3380e.jpg",
-      "streams": 27883195029,
+      "streams": 27948405959,
       "lyrics": "",
       "peakRank": 2,
       "pace": {
         "newshoes": {
           "r": 63959903,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1242,6 +1396,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 63959903,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 65210930,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1259,7 +1420,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 26188982488,
+      "streams": 26242989094,
       "lyrics": "",
       "peakRank": 4,
       "releaseOrder": 1,
@@ -1267,7 +1428,7 @@
         "newshoes": {
           "r": 53531251,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1275,6 +1436,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 53531251,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 54006606,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1293,7 +1461,7 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 47471806971,
+      "streams": 48008405274,
       "lyrics": "",
       "peakRank": 1,
       "plays": [
@@ -1306,6 +1474,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 593557014,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 536598303,
+          "g": 1,
           "a": "newshoes"
         }
       ],
@@ -1323,7 +1498,7 @@
         "newshoes": {
           "r": 593557014,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       }
     },
@@ -1341,14 +1516,14 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 12464202055,
+      "streams": 12497148068,
       "lyrics": "",
       "peakRank": 12,
       "pace": {
         "newshoes": {
           "r": 30075577,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1356,6 +1531,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 30075577,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 32946013,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1374,14 +1556,14 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 11480906388,
+      "streams": 11506713481,
       "lyrics": "",
       "peakRank": 14,
       "pace": {
         "newshoes": {
           "r": 25643236,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1389,6 +1571,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 25643236,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 25807093,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1407,14 +1596,14 @@
       "releaseOrder": 5,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 11269397225,
+      "streams": 11294861584,
       "lyrics": "",
       "peakRank": 16,
       "pace": {
         "newshoes": {
           "r": 24035436,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1422,6 +1611,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 24035436,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 25464359,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1440,14 +1636,14 @@
       "releaseOrder": 6,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10809842494,
+      "streams": 10832385991,
       "lyrics": "",
       "peakRank": 17,
       "pace": {
         "newshoes": {
           "r": 24688365,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1455,6 +1651,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 24688365,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 22543497,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1473,14 +1676,14 @@
       "releaseOrder": 7,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10924637812,
+      "streams": 10955452973,
       "lyrics": "",
       "peakRank": 17,
       "pace": {
         "newshoes": {
           "r": 30512445,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1488,6 +1691,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 30512445,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 30815161,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1506,14 +1716,14 @@
       "releaseOrder": 8,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10321086800,
+      "streams": 10348403073,
       "lyrics": "",
       "peakRank": 19,
       "pace": {
         "newshoes": {
           "r": 27444646,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1521,6 +1731,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 27444646,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 27316273,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1539,14 +1756,14 @@
       "releaseOrder": 9,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10149360775,
+      "streams": 10175099718,
       "lyrics": "",
       "peakRank": 20,
       "pace": {
         "newshoes": {
           "r": 27015611,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1554,6 +1771,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 27015611,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 25738943,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1572,14 +1796,14 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 13518983231,
+      "streams": 13545309285,
       "lyrics": "",
       "peakRank": 12,
       "pace": {
         "newshoes": {
           "r": 29238069,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1587,6 +1811,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 29238069,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 26326054,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1604,14 +1835,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-caeeba9e03fff761.jpg",
-      "streams": 7994584414,
+      "streams": 8026132403,
       "lyrics": "",
       "peakRank": 27,
       "pace": {
         "newshoes": {
           "r": 31439175,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1619,6 +1850,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 31439175,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 31547989,
+          "g": 1,
           "a": "newshoes"
         }
       ]
@@ -1636,14 +1874,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-0af32fa6fe4086aa.jpg",
-      "streams": 11143442081,
+      "streams": 13146007635,
       "lyrics": "",
-      "peakRank": 21,
+      "peakRank": 16,
       "pace": {
         "newshoes": {
           "r": 29750732,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1658,13 +1896,26 @@
           "p": "d",
           "n": 2144567893,
           "r": 1
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 29563092,
+          "g": 1,
+          "a": "newshoes"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 1973002462,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 2144567893,
+        "rate": 1973002462,
         "step": 8,
         "unit": "pct",
-        "last": "2026-12-31"
+        "last": "2027-01-01"
       }
     },
     {
@@ -1681,14 +1932,14 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489642433-119110.jpg",
-      "streams": 927726270,
+      "streams": 931055067,
       "lyrics": "",
       "peakRank": 54,
       "pace": {
         "karolina g": {
           "r": 3573024,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1696,6 +1947,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 3573024,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3328797,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1714,14 +1972,14 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 1240562176,
+      "streams": 1245034821,
       "lyrics": "",
       "peakRank": 47,
       "pace": {
         "karolina g": {
           "r": 4416882,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1729,6 +1987,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 4416882,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 4472645,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1748,14 +2013,14 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 2371911162,
+      "streams": 2400063532,
       "lyrics": "",
       "peakRank": 38,
       "pace": {
         "karolina g": {
-          "r": 22389684,
-          "up": 1,
-          "last": "2026-12-31"
+          "r": 25673478.620686963,
+          "up": 1.1466655188472943,
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1771,6 +2036,13 @@
           "n": 14567842,
           "k": 14567842,
           "ka": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 28152370,
+          "g": 1,
+          "a": "karolina g"
         }
       ],
       "hit": {
@@ -1792,14 +2064,14 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 990453370,
+      "streams": 993578057,
       "lyrics": "",
       "peakRank": 56,
       "pace": {
         "karolina g": {
           "r": 3329215,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1807,6 +2079,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 3329215,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3124687,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1825,14 +2104,14 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 987051466,
+      "streams": 990973754,
       "lyrics": "",
       "peakRank": 57,
       "pace": {
         "karolina g": {
           "r": 3926899,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1840,6 +2119,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 3926899,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 3922288,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1858,14 +2144,14 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 766877818,
+      "streams": 769857236,
       "lyrics": "",
       "peakRank": 59,
       "pace": {
         "karolina g": {
           "r": 2754362,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1873,6 +2159,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 2754362,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 2979418,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1892,14 +2185,14 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 18899519751,
+      "streams": 18996559165,
       "lyrics": "",
       "peakRank": 9,
       "pace": {
         "karolina g": {
           "r": 105394298,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1907,6 +2200,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 105394298,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 97039414,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1926,14 +2226,14 @@
       "releaseOrder": 5,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 5980117727,
+      "streams": 6023372131,
       "lyrics": "",
       "peakRank": 32,
       "pace": {
         "karolina g": {
           "r": 43991939,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1941,6 +2241,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 43991939,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 43254404,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1959,14 +2266,14 @@
       "releaseOrder": 1,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 3972455077,
+      "streams": 3995627483,
       "lyrics": "",
       "peakRank": 36,
       "pace": {
         "karolina g": {
           "r": 24329713,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -1974,6 +2281,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 24329713,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 23172406,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -1992,14 +2306,14 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 3019334767,
+      "streams": 3038709745,
       "lyrics": "",
       "peakRank": 39,
       "pace": {
         "karolina g": {
           "r": 21209224,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2007,6 +2321,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 21209224,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 19374978,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -2025,14 +2346,14 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1215919900,
+      "streams": 1227634518,
       "lyrics": "",
       "peakRank": 54,
       "pace": {
         "karolina g": {
           "r": 11763111,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2040,6 +2361,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 11763111,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 11714618,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -2058,14 +2386,14 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1326991286,
+      "streams": 1338513261,
       "lyrics": "",
       "peakRank": 50,
       "pace": {
         "karolina g": {
           "r": 10745869,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2073,6 +2401,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 10745869,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 11521975,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -2091,14 +2426,14 @@
       "releaseOrder": 6,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1127800932,
+      "streams": 1138914695,
       "lyrics": "",
       "peakRank": 57,
       "pace": {
         "karolina g": {
           "r": 11343761,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2106,6 +2441,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 11343761,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 11113763,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -2124,14 +2466,14 @@
       "releaseOrder": 7,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 2358834036,
+      "streams": 2372825121,
       "lyrics": "",
       "peakRank": 44,
       "pace": {
         "karolina g": {
           "r": 14578715,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2139,6 +2481,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 14578715,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 13991085,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -2157,14 +2506,14 @@
       "releaseOrder": 8,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1249862698,
+      "streams": 1262336502,
       "lyrics": "",
       "peakRank": 55,
       "pace": {
         "karolina g": {
           "r": 13718020,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2172,6 +2521,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 13718020,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 12473804,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -2190,14 +2546,14 @@
       "releaseOrder": 9,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 997695553,
+      "streams": 1007518546,
       "lyrics": "",
       "peakRank": 65,
       "pace": {
         "karolina g": {
           "r": 10539309,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2205,6 +2561,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 10539309,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9822993,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -2223,14 +2586,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798557979996-119126.jpg",
-      "streams": 2247567659,
+      "streams": 2255741597,
       "lyrics": "",
       "peakRank": 45,
       "pace": {
         "sana": {
           "r": 8403117,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2238,6 +2601,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8403117,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8173938,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2256,14 +2626,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558112191-119127.jpg",
-      "streams": 949014914,
+      "streams": 957343632,
       "lyrics": "",
       "peakRank": 69,
       "pace": {
         "sana": {
           "r": 7758573,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2271,6 +2641,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 7758573,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8328718,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2289,14 +2666,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558202264-119128.jpg",
-      "streams": 1112467357,
+      "streams": 1121293325,
       "lyrics": "",
       "peakRank": 61,
       "pace": {
         "sana": {
           "r": 8211012,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2304,6 +2681,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8211012,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8825968,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2321,7 +2705,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 6857120486,
+      "streams": 6908566725,
       "lyrics": "",
       "peakRank": 31,
       "plays": [
@@ -2348,19 +2732,32 @@
           "p": "d",
           "n": 42774313,
           "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 41177059,
+          "g": 1,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10269180,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 10641637,
+        "rate": 10269180,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-31"
+        "last": "2027-01-01"
       },
       "pace": {
         "sana": {
           "r": 42774313,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       }
     },
@@ -2377,14 +2774,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 1302593116,
+      "streams": 1311791031,
       "lyrics": "",
       "peakRank": 54,
       "pace": {
         "sana": {
           "r": 9448371,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2392,6 +2789,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 9448371,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9197915,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2409,14 +2813,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 818977972,
+      "streams": 826276792,
       "lyrics": "",
       "peakRank": 74,
       "pace": {
         "sana": {
           "r": 7734403,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2424,6 +2828,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 7734403,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7298820,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2441,14 +2852,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 656285612,
+      "streams": 664491966,
       "lyrics": "",
       "peakRank": 76,
       "pace": {
         "sana": {
           "r": 8158153,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2456,6 +2867,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8158153,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8206354,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2474,14 +2892,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558731116-119131.jpg",
-      "streams": 1191948808,
+      "streams": 1200417536,
       "lyrics": "",
       "peakRank": 64,
       "pace": {
         "sana": {
           "r": 8824241,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2489,6 +2907,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8824241,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8468728,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2507,14 +2932,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558823756-119130.jpg",
-      "streams": 939480866,
+      "streams": 949081539,
       "lyrics": "",
       "peakRank": 74,
       "pace": {
         "sana": {
           "r": 10139391,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2522,6 +2947,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 10139391,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9600673,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2540,7 +2972,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558982428-119133.jpg",
-      "streams": 3484445842,
+      "streams": 3523362999,
       "lyrics": "",
       "peakRank": 40,
       "plays": [
@@ -2567,19 +2999,32 @@
           "p": "d",
           "n": 26808802,
           "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 27725902,
+          "g": 1,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 11191255,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 11597155,
+        "rate": 11191255,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-31"
+        "last": "2027-01-01"
       },
       "pace": {
         "sana": {
           "r": 26808802,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       }
     },
@@ -2596,14 +3041,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 2461992478,
+      "streams": 2471278291,
       "lyrics": "",
       "peakRank": 43,
       "pace": {
         "sana": {
           "r": 8836000,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2611,6 +3056,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8836000,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9285813,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2628,14 +3080,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 1154357498,
+      "streams": 1164850483,
       "lyrics": "",
       "peakRank": 63,
       "pace": {
         "sana": {
           "r": 9789607,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2643,6 +3095,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 9789607,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 10492985,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2660,14 +3119,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 2805134408,
+      "streams": 2817845012,
       "lyrics": "",
       "peakRank": 42,
       "pace": {
         "sana": {
           "r": 12007964,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2675,6 +3134,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 12007964,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 12710604,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2692,14 +3158,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 881225614,
+      "streams": 890754464,
       "lyrics": "",
       "peakRank": 43,
       "pace": {
         "sana": {
           "r": 9980446,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2707,6 +3173,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 9980446,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9528850,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2725,7 +3198,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559491111-119135.jpg",
-      "streams": 9107762060,
+      "streams": 9201732276,
       "lyrics": "",
       "peakRank": 26,
       "plays": [
@@ -2764,19 +3237,32 @@
           "p": "d",
           "n": 73476953,
           "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 71891021,
+          "g": 1,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 22079195,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 22879995,
+        "rate": 22079195,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-31"
+        "last": "2027-01-01"
       },
       "pace": {
         "sana": {
           "r": 73476953,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       }
     },
@@ -2794,14 +3280,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559606727-119134.jpg",
-      "streams": 1093786875,
+      "streams": 1103244541,
       "lyrics": "",
       "peakRank": 71,
       "pace": {
         "sana": {
           "r": 9650127,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2809,6 +3295,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 9650127,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9457666,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2827,14 +3320,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559840315-119125.jpg",
-      "streams": 1458898069,
+      "streams": 1465901449,
       "lyrics": "",
       "peakRank": 55,
       "pace": {
         "sana": {
           "r": 7661281,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2842,6 +3335,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 7661281,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7003380,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2859,7 +3359,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3579408637,
+      "streams": 3669079608,
       "lyrics": "",
       "peakRank": 41,
       "plays": [
@@ -2886,19 +3386,32 @@
           "p": "d",
           "n": 63509428,
           "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 60402719,
+          "g": 1,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 29268252,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 30329795,
+        "rate": 29268252,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-31"
+        "last": "2027-01-01"
       },
       "pace": {
         "sana": {
           "r": 63509428,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       }
     },
@@ -2915,14 +3428,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1934435049,
+      "streams": 1943188892,
       "lyrics": "",
       "peakRank": 53,
       "pace": {
         "sana": {
           "r": 8286480,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2930,6 +3443,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8286480,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8753843,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2947,14 +3467,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 2151557681,
+      "streams": 2159151961,
       "lyrics": "",
       "peakRank": 53,
       "pace": {
         "sana": {
           "r": 8287695,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2962,6 +3482,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8287695,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7594280,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -2979,14 +3506,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1901031914,
+      "streams": 1908970874,
       "lyrics": "",
       "peakRank": 56,
       "pace": {
         "sana": {
           "r": 7578158,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -2994,6 +3521,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 7578158,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 7938960,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -3011,14 +3545,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1984625245,
+      "streams": 1993035700,
       "lyrics": "",
       "peakRank": 54,
       "pace": {
         "sana": {
           "r": 7730120,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3026,6 +3560,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 7730120,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 8410455,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -3043,14 +3584,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1950877090,
+      "streams": 1959924095,
       "lyrics": "",
       "peakRank": 55,
       "pace": {
         "sana": {
           "r": 8337833,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3058,6 +3599,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 8337833,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9047005,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -3075,14 +3623,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 2023937184,
+      "streams": 2032948555,
       "lyrics": "",
       "peakRank": 54,
       "pace": {
         "sana": {
           "r": 9150615,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3090,6 +3638,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 9150615,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9011371,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -3107,7 +3662,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3404210684,
+      "streams": 3483706102,
       "lyrics": "",
       "peakRank": 43,
       "plays": [
@@ -3134,19 +3689,32 @@
           "p": "d",
           "n": 52363842,
           "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 52825435,
+          "g": 1,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 26669983,
+          "g": 1
         }
       ],
       "growth": {
-        "rate": 27637288,
+        "rate": 26669983,
         "step": 3.5,
         "unit": "pct",
-        "last": "2026-12-31"
+        "last": "2027-01-01"
       },
       "pace": {
         "sana": {
           "r": 52363842,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       }
     },
@@ -3163,14 +3731,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1466015617,
+      "streams": 1475903674,
       "lyrics": "",
       "peakRank": 63,
       "pace": {
         "sana": {
           "r": 9238205,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3178,6 +3746,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 9238205,
+          "a": "sana"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 9888057,
+          "g": 1,
           "a": "sana"
         }
       ]
@@ -3195,14 +3770,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 3483347045,
+      "streams": 3507844544,
       "lyrics": "",
       "peakRank": 40,
       "pace": {
         "karolina g": {
           "r": 24200290,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3210,6 +3785,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 24200290,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 24497499,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -3227,14 +3809,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 5649782702,
+      "streams": 5688460655,
       "lyrics": "",
       "peakRank": 35,
       "pace": {
         "karolina g": {
           "r": 40659246,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3242,6 +3824,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 40659246,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 38677953,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -3259,14 +3848,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1829978859,
+      "streams": 1841367362,
       "lyrics": "",
       "peakRank": 63,
       "pace": {
         "karolina g": {
           "r": 10556502,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3274,6 +3863,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 10556502,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 11388503,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -3291,14 +3887,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1257909347,
+      "streams": 1271329859,
       "lyrics": "",
       "peakRank": 73,
       "pace": {
         "karolina g": {
           "r": 12541488,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3306,6 +3902,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 12541488,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 13420512,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -3323,14 +3926,14 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 4712686536,
+      "streams": 4748582932,
       "lyrics": "",
       "peakRank": 37,
       "pace": {
         "karolina g": {
           "r": 32863080,
           "up": 1,
-          "last": "2026-12-31"
+          "last": "2027-01-01"
         }
       },
       "plays": [
@@ -3338,6 +3941,13 @@
           "d": "2026-12-31",
           "p": "d",
           "n": 32863080,
+          "a": "karolina g"
+        },
+        {
+          "d": "2027-01-01",
+          "p": "d",
+          "n": 35896396,
+          "g": 1,
           "a": "karolina g"
         }
       ]
@@ -6164,6 +6774,24 @@
             "party",
             "steep",
             "girling",
+            "beautiful"
+          ]
+        },
+        {
+          "title": "The Room",
+          "type": "Альбом",
+          "year": 2024,
+          "cover": "assets/covers/1798754129467-119208.jpg",
+          "order": [],
+          "genres": [
+            "Pop"
+          ],
+          "moods": [
+            "chill",
+            "night",
+            "sad",
+            "party",
+            "happy",
             "beautiful"
           ]
         }
