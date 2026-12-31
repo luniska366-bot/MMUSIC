@@ -6359,6 +6359,44 @@
       "streams": 4122567389,
       "lyrics": "",
       "peakRank": 68
+    },
+    {
+      "id": 1798755812083,
+      "title": "Chill",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "NewShoes"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 7588634129,
+      "lyrics": "",
+      "peakRank": 44
+    },
+    {
+      "id": 1798755858210,
+      "title": "Myself",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Sophia Shell"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 7286324519,
+      "lyrics": "",
+      "peakRank": 47
     }
   ],
   "artists": [
@@ -7367,7 +7405,9 @@
             1798755624849,
             1798755656058,
             1798755708785,
-            1798755771610
+            1798755771610,
+            1798755812083,
+            1798755858210
           ],
           "genres": [
             "Pop"
@@ -7623,6 +7663,29 @@
       "playlists": [
         {
           "title": "Sonã — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Sophia Shell",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Sophia Shell — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
