@@ -146,16 +146,17 @@ function openSmartBuilder(pid = null) {
 function showTagSheet(state) {
     tagSheet = state;
     const b = state.builder, title = b ? tagUi('build') : tagUi('choose');
-    const builderHtml = b ? `<div class="form-group"><label>${escapeHtml(tagUi('name'))}</label><input type="text" id="smart-title" value="${escapeAttr(b.title)}" oninput="tagSheet.builder.title=this.value"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input type="text" id="smart-cover" value="${escapeAttr(b.cover)}"><input type="file" id="smart-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('smart-cover-file','smart-cover','smart-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="smart-cover-status"></span></div></div><div class="tag-segment" id="smart-mode"></div>${homeSwitchHtml('smart-home', b.onHome)}` : '';
+    const builderHtml = b ? `<div class="form-group"><label>${escapeHtml(tagUi('name'))}</label><input type="text" id="smart-title" value="${escapeAttr(b.title)}" oninput="tagSheet.builder.title=this.value"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input type="text" id="smart-cover" value="${escapeAttr(b.cover)}"><input type="file" id="smart-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('smart-cover-file','smart-cover','smart-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="smart-cover-status"></span></div></div><div class="tag-segment" id="smart-mode"></div>${homeSwitchHtml('smart-home', b.onHome)}${chartFieldHtml(b.pid ? customChartKey(b.pid) : '', 'smart')}` : '';
     const foot = b ? `<div class="tag-count" id="smart-count" aria-live="polite"></div><button type="button" class="btn-cherry" id="smart-create" onclick="saveSmartPlaylist()">${escapeHtml(b.pid ? tStr('relSave') : tagUi('create'))}</button>`
         : `<button type="button" class="btn-cherry" onclick="closeTagSheet()">${escapeHtml(tagUi('done'))}</button>`;
-    document.getElementById('tag-sheet').innerHTML = `<div class="sheet-head"><strong>${escapeHtml(title)}</strong><button type="button" class="drawer-close" aria-label="Close" onclick="closeTagSheet()">✕</button></div><input type="search" class="tag-search" placeholder="🔍 ${escapeAttr(tagUi('search'))}" oninput="tagSheet.query=this.value;renderTagSheetList()"><div class="tag-scroll">${builderHtml}<div class="tag-new"><input type="text" id="tag-new-input" maxlength="80" autocapitalize="off" enterkeyhint="done" placeholder="${escapeAttr(tagUi('newPh'))}" onkeydown="if(event.key==='Enter'){event.preventDefault();createTag()}"><div class="tag-new-row"><span id="tag-new-kind" class="tag-segment"></span><button type="button" class="btn-pill-outline" onclick="createTag()">＋ ${escapeHtml(tagUi('add'))}</button></div></div><div id="tag-list"></div></div><div class="tag-foot">${foot}</div>`;
+    document.getElementById('tag-sheet').innerHTML = `<div class="sheet-head"><strong>${escapeHtml(title)}</strong><button type="button" class="drawer-close" aria-label="Close" onclick="closeTagSheet()">✕</button></div><input type="search" class="tag-search" placeholder="🔍 ${escapeAttr(tagUi('search'))}" oninput="tagSheet.query=this.value;renderTagSheetList()"><div class="tag-scroll">${builderHtml}<div class="tag-new" ${state.scope === 'search' ? 'hidden' : ''}><input type="text" id="tag-new-input" maxlength="80" autocapitalize="off" enterkeyhint="done" placeholder="${escapeAttr(tagUi('newPh'))}" onkeydown="if(event.key==='Enter'){event.preventDefault();createTag()}"><div class="tag-new-row"><span id="tag-new-kind" class="tag-segment"></span><button type="button" class="btn-pill-outline" onclick="createTag()">＋ ${escapeHtml(tagUi('add'))}</button></div></div><div id="tag-list"></div></div><div class="tag-foot">${foot}</div>`;
     renderTagNewKind(); renderTagSheetList(); renderSmartState();
     document.getElementById('tag-backdrop').classList.add('open');
 }
 function closeTagSheet() {
     document.getElementById('tag-backdrop').classList.remove('open');
     if (tagSheet && tagSheet.scope) refreshTagField(tagSheet.scope);
+    if (tagSheet && tagSheet.scope === 'search') renderSearchResults();
     tagSheet = null;
 }
 function segmentButton(active, label, onclick) { return `<button type="button" class="chip-btn ${active ? 'active' : ''}" aria-pressed="${active}" onclick="${onclick}">${escapeHtml(label)}</button>`; }
@@ -232,6 +233,7 @@ async function saveSmartPlaylist() {
     if (existing) Object.assign(existing, { title, coverUrl: cover, smart: { ...copySelection(b), mode: b.mode } });
     const saved = existing || makeSmartPlaylist(title, cover, b, b.mode);
     setPlaylistOnHome(saved, document.getElementById('smart-home').checked);
+    applyChartField(customChartKey(saved.id), 'smart');
     saveData(); renderEditorial(); closeTagSheet(); activeLibraryTab = 'playlists'; showView('library'); setLibraryTab('playlists');
     await syncCatalogToGitHub();
 }

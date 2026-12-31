@@ -51,7 +51,7 @@ function getReleaseTrackOrder(t) { return Number.isFinite(Number(t.releaseOrder)
 function syncPeakRanks() { [...tracks].sort((a, b) => b.streams - a.streams).forEach((t, i) => { const rank = i + 1; if (!t.peakRank || rank < t.peakRank) t.peakRank = rank; }); }
 function saveData() {
     try {
-        ensureReleaseRecords(); syncPeakRanks(); refreshSmartPlaylists();
+        ensureReleaseRecords(); syncPeakRanks(); refreshSmartPlaylists(); resetSearchIndex(); updateCharts();
         localStorage.setItem(KEY_TRACKS, JSON.stringify(tracks)); localStorage.setItem(KEY_ARTISTS, JSON.stringify(artists));
         localStorage.setItem(KEY_LIBRARY, JSON.stringify(library)); localStorage.setItem(KEY_HISTORY, JSON.stringify(historyLog.slice(0, 120)));
         localStorage.setItem(KEY_CUSTOM_PLAYLISTS, JSON.stringify(customPlaylists)); localStorage.setItem(KEY_UI, JSON.stringify(uiPrefs));

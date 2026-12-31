@@ -1,13 +1,14 @@
 let currentViewedTrackId = null;
 function openPlaylistPage(idx) {
     activePlaylistIdx = idx; const a = ensureArtist(activeArtistName), p = getArtistPlaylists(a)[idx]; if (!p) return;
-    const list = getPlaylistTracks(p), saved = library.savedPlaylists.includes(`${a.name}::${p.title}`);
+    const key = artistListKey(a.name, p), board = chartCfg(key).on ? key : '';
+    const list = orderedList(key, getPlaylistTracks(p)), saved = library.savedPlaylists.includes(`${a.name}::${p.title}`);
     const ids = JSON.stringify(list.map(t => t.id)), title = escapeAttr(jsStringLiteral(p.title));
     const cover = p.coverUrl || list.map(getCover).find(Boolean) || '';
     const hero = mediaHeroHtml(cover, '🎵', escapeHtml(tStr('playlist')), escapeHtml(p.title), renderArtistLink(a.name), `${list.length} ${escapeHtml(tStr('relTracks'))}${p.kind === 'radio' ? ` • ${escapeHtml(tStr('radioNote'))}` : ''}`);
     const playRow = list.length ? `<div class="media-play-row"><button class="media-play" onclick="playTrack(${list[0].id}, ${ids}, ${title})">${uiIcon('play')}<span>${escapeHtml(tStr('playLbl'))}</span></button><button class="media-shuffle" aria-label="Shuffle" onclick="playTrack(${list[Math.floor(Math.random() * list.length)].id}, ${ids}, ${title})">${SHUFFLE_SVG}</button><button class="media-shuffle ${saved ? 'active' : ''}" aria-label="${escapeAttr(tStr('relSave'))}" onclick="toggleSavePlaylist(${escapeAttr(jsStringLiteral(a.name))}, ${title});openPlaylistPage(${idx})">${uiIcon('heart')}</button></div>` : '';
-    const rows = list.map((t, i) => { const cov = getCover(t); return `<div class="group-row"><span class="group-num">${i + 1}</span><div class="group-thumb" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}">${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${ids}, ${title})"><div class="track-title">${escapeHtml(t.title)}${hitBadge(t)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="more-btn" aria-label="Menu" onclick="openTrackPage(${t.id})">⋯</button></div>`; }).join('');
-    document.getElementById('playlist-page-content').innerHTML = `${hero}${playRow}<div style="height:12px"></div>${list.length ? `<div class="group-card">${rows}</div>` : ''}`;
+    const rows = list.map((t, i) => { const cov = getCover(t); return `<div class="group-row">${rankCellHtml('group-num', i + 1, board, t.id)}<div class="group-thumb" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}">${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${ids}, ${title})"><div class="track-title">${escapeHtml(t.title)}${hitBadge(t)}${board ? peakHtml(board, t.id) : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${t.streams.toLocaleString()}</div></div><button class="more-btn" aria-label="Menu" onclick="openTrackPage(${t.id})">⋯</button></div>`; }).join('');
+    document.getElementById('playlist-page-content').innerHTML = `${hero}${playRow}${chartSwitchHtml(key)}${list.length ? `<div class="group-card">${rows}</div>` : ''}`;
     showView('playlist');
 }
 

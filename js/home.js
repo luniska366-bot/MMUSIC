@@ -37,18 +37,13 @@ function setPlaylistOnHome(pl, on) {
     pl.homeOrder = Math.max(0, ...homePlaylists().map(p => p.homeOrder || 0)) + 1; pl.onHome = true;
 }
 function homeSwitchHtml(id, checked) { return `<label class="home-check"><input type="checkbox" id="${id}" ${checked ? 'checked' : ''}><span>${escapeHtml(tStr('homeOnHome'))}</span></label>`; }
-// Top 50 Global: сначала по прослушиваниям за сутки, при равенстве — по всем прослушиваниям.
-function topDailyTracks() {
-    const day = chartDay();
-    return tracks.map(t => [t, periodPlays(t, 'd', day)]).sort((a, b) => b[1] - a[1] || b[0].streams - a[0].streams).slice(0, HOME_LIMITS.top);
-}
 function collectionData(id) {
     if (id === 'top50') {
-        const rows = topDailyTracks();
-        return { title: 'Top 50 Global', sub: `${tStr('homeDaily')} • ${showDay(chartDay())}`, cover: '', list: rows.map(x => x[0]), plays: new Map(rows.map(x => [x[0].id, x[1]])) };
+        const list = top50Tracks(), day = chartDay(), byDay = chartCfg('top50').by === 'day';
+        return { title: 'Top 50 Global', sub: `${tStr(byDay ? 'homeDaily' : 'periodAll')} • ${showDay(day)}`, cover: '', list, plays: new Map(list.map(t => [t.id, byDay ? periodPlays(t, 'd', day) : t.streams])) };
     }
     const pl = customPlaylists.find(p => p.id === id); if (!pl) return null;
-    const list = getPlaylistTracks(pl);
+    const list = orderedList(customChartKey(pl.id), getPlaylistTracks(pl));
     return { title: pl.title, sub: `${list.length} ${tStr('relTracks')}`, cover: pl.coverUrl || '', list, playlist: pl };
 }
 function homeCoverHtml(id, data) {
@@ -69,10 +64,11 @@ function openCollection(id) { activeCollection = id; renderCollection(); showVie
 function renderCollection() {
     const wrap = document.getElementById('collection-content'), d = wrap && collectionData(activeCollection); if (!d) return;
     const list = d.list, ids = JSON.stringify(list.map(t => t.id)), label = escapeAttr(jsStringLiteral(d.title));
-    const hero = mediaHeroHtml(d.cover || list.map(getCover).find(Boolean) || '', '🎵', escapeHtml(tStr('homeEdit')), escapeHtml(d.title), escapeHtml(d.sub), '', d.playlist ? renderTagChips(d.playlist.smart || d.playlist) : '');
+    const key = customChartKey(activeCollection), board = chartCfg(key).on ? key : '';
+    const hero = mediaHeroHtml(d.cover || list.map(getCover).find(Boolean) || '', '🎵', escapeHtml(tStr(d.playlist && !d.playlist.onHome ? 'playlist' : 'homeEdit')), escapeHtml(d.title), escapeHtml(d.sub), '', d.playlist ? renderTagChips(d.playlist.smart || d.playlist) : '');
     const playRow = list.length ? `<div class="media-play-row"><button class="media-play" onclick="playTrack(${list[0].id}, ${ids}, ${label})">${uiIcon('play')}<span>${escapeHtml(tStr('playLbl'))}</span></button><button class="media-shuffle" aria-label="Shuffle" onclick="playTrack(${list[Math.floor(Math.random() * list.length)].id}, ${ids}, ${label})">${SHUFFLE_SVG}</button></div>` : '';
-    const rows = list.map((t, i) => { const cov = getCover(t); return `<div class="group-row ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><span class="group-num">${i + 1}</span><div class="group-thumb" ${coverStyle(cov)}>${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${ids}, ${label})"><div class="track-title">${escapeHtml(t.title)}${hitBadge(t)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${(d.plays ? d.plays.get(t.id) : t.streams).toLocaleString()}</div></div><button class="more-btn" aria-label="Menu" onclick="openTrackPage(${t.id})">⋯</button></div>`; }).join('');
-    wrap.innerHTML = `${hero}${playRow}<div style="height:12px"></div>${list.length ? `<div class="group-card">${rows}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('queueEmpty'))}</div>`}`;
+    const rows = list.map((t, i) => { const cov = getCover(t); return `<div class="group-row ${currentTrack && currentTrack.id === t.id ? 'active' : ''}">${rankCellHtml('group-num', i + 1, board, t.id)}<div class="group-thumb" ${coverStyle(cov)}>${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${ids}, ${label})"><div class="track-title">${escapeHtml(t.title)}${hitBadge(t)}${board ? peakHtml(board, t.id) : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${(d.plays ? d.plays.get(t.id) : t.streams).toLocaleString()}</div></div><button class="more-btn" aria-label="Menu" onclick="openTrackPage(${t.id})">⋯</button></div>`; }).join('');
+    wrap.innerHTML = `${hero}${playRow}${chartSwitchHtml(key)}${list.length ? `<div class="group-card">${rows}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('queueEmpty'))}</div>`}`;
 }
 // Окно порядка: что показано на Главной (со стрелками) и что ещё можно добавить.
 function openHomeOrder() {

@@ -49,8 +49,8 @@ function applyGrowth() {
     return changed;
 }
 function runGrowth() {
-    if (!applyGrowth()) return;
-    saveData(); refreshChartViews(); renderVinylShelf(); renderArtistsGrid();
+    if (applyGrowth()) { saveData(); refreshChartViews(); renderVinylShelf(); renderArtistsGrid(); }
+    else if (updateCharts()) refreshChartViews(); // новые сутки без новых стримов
 }
 
 // «День» — последний день за неделю, для которого есть дневные цифры, иначе сегодня.
@@ -68,7 +68,7 @@ function periodPlays(t, period = chartPeriod, day = chartDay()) {
 }
 function rankByPeriod(list) {
     const day = chartDay();
-    return list.map(t => [t, periodPlays(t, chartPeriod, day)]).filter(x => chartPeriod === 'all' || x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    return rankFor(list, chartPeriod, day);
 }
 function periodChipsHtml() {
     const items = [['all', 'periodAll'], ['d', 'periodDay'], ['w', 'periodWeek'], ['m', 'periodMonth'], ['y', 'periodYear']];
