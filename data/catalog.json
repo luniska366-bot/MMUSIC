@@ -4754,6 +4754,57 @@
       "streams": 1877453126,
       "lyrics": "",
       "peakRank": 77
+    },
+    {
+      "id": 1798749787240,
+      "title": "Oh no!",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 3488569633,
+      "lyrics": "",
+      "peakRank": 53
+    },
+    {
+      "id": 1798749821543,
+      "title": "Feel like",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 2333455822,
+      "lyrics": "",
+      "peakRank": 68
+    },
+    {
+      "id": 1798749838183,
+      "title": "Clouds",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 3144522377,
+      "lyrics": "",
+      "peakRank": 57
     }
   ],
   "artists": [
@@ -5647,7 +5698,10 @@
           "order": [
             1798749722295,
             1798749745119,
-            1798749762704
+            1798749762704,
+            1798749787240,
+            1798749821543,
+            1798749838183
           ],
           "genres": [
             "Pop"
