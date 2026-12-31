@@ -1,5 +1,5 @@
 {
-  "version": "0.9.5",
+  "version": "0.9.7",
   "lang": "ru",
   "glassMode": "on",
   "cherryAccents": "on",
@@ -1437,9 +1437,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798557979996-119126.jpg",
-      "streams": 2239164542,
+      "streams": 2247567659,
       "lyrics": "",
-      "peakRank": 45
+      "peakRank": 45,
+      "pace": {
+        "sana": {
+          "r": 8403117,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8403117,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798558136209,
@@ -1455,9 +1470,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558112191-119127.jpg",
-      "streams": 941256341,
+      "streams": 949014914,
       "lyrics": "",
-      "peakRank": 69
+      "peakRank": 69,
+      "pace": {
+        "sana": {
+          "r": 7758573,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 7758573,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798558231084,
@@ -1473,9 +1503,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558202264-119128.jpg",
-      "streams": 1104256345,
+      "streams": 1112467357,
       "lyrics": "",
-      "peakRank": 61
+      "peakRank": 61,
+      "pace": {
+        "sana": {
+          "r": 8211012,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8211012,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798558318884,
@@ -1490,7 +1535,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 6814346173,
+      "streams": 6857120486,
       "lyrics": "",
       "peakRank": 31,
       "plays": [
@@ -1511,6 +1556,12 @@
           "p": "d",
           "n": 10641637,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 42774313,
+          "a": "sana"
         }
       ],
       "growth": {
@@ -1518,6 +1569,13 @@
         "step": 3.5,
         "unit": "pct",
         "last": "2026-12-31"
+      },
+      "pace": {
+        "sana": {
+          "r": 42774313,
+          "up": 1,
+          "last": "2026-12-31"
+        }
       }
     },
     {
@@ -1533,9 +1591,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 1293144745,
+      "streams": 1302593116,
       "lyrics": "",
-      "peakRank": 54
+      "peakRank": 54,
+      "pace": {
+        "sana": {
+          "r": 9448371,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 9448371,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798558471608,
@@ -1550,9 +1623,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 811243569,
+      "streams": 818977972,
       "lyrics": "",
-      "peakRank": 74
+      "peakRank": 74,
+      "pace": {
+        "sana": {
+          "r": 7734403,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 7734403,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798558557909,
@@ -1567,9 +1655,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558285351-119129.jpg",
-      "streams": 648127459,
+      "streams": 656285612,
       "lyrics": "",
-      "peakRank": 76
+      "peakRank": 76,
+      "pace": {
+        "sana": {
+          "r": 8158153,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8158153,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798558761992,
@@ -1585,9 +1688,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558731116-119131.jpg",
-      "streams": 1183124567,
+      "streams": 1191948808,
       "lyrics": "",
-      "peakRank": 64
+      "peakRank": 64,
+      "pace": {
+        "sana": {
+          "r": 8824241,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8824241,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798558849655,
@@ -1603,9 +1721,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558823756-119130.jpg",
-      "streams": 929341475,
+      "streams": 939480866,
       "lyrics": "",
-      "peakRank": 74
+      "peakRank": 74,
+      "pace": {
+        "sana": {
+          "r": 10139391,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 10139391,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798559010859,
@@ -1621,7 +1754,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798558982428-119133.jpg",
-      "streams": 3457637040,
+      "streams": 3484445842,
       "lyrics": "",
       "peakRank": 40,
       "plays": [
@@ -1642,6 +1775,12 @@
           "p": "d",
           "n": 11597155,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 26808802,
+          "a": "sana"
         }
       ],
       "growth": {
@@ -1649,6 +1788,13 @@
         "step": 3.5,
         "unit": "pct",
         "last": "2026-12-31"
+      },
+      "pace": {
+        "sana": {
+          "r": 26808802,
+          "up": 1,
+          "last": "2026-12-31"
+        }
       }
     },
     {
@@ -1664,9 +1810,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 2453156478,
+      "streams": 2461992478,
       "lyrics": "",
-      "peakRank": 43
+      "peakRank": 43,
+      "pace": {
+        "sana": {
+          "r": 8836000,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8836000,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798559173481,
@@ -1681,9 +1842,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 1144567891,
+      "streams": 1154357498,
       "lyrics": "",
-      "peakRank": 63
+      "peakRank": 63,
+      "pace": {
+        "sana": {
+          "r": 9789607,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 9789607,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798559238933,
@@ -1698,9 +1874,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 2793126444,
+      "streams": 2805134408,
       "lyrics": "",
-      "peakRank": 42
+      "peakRank": 42,
+      "pace": {
+        "sana": {
+          "r": 12007964,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 12007964,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798559259503,
@@ -1715,9 +1906,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559099234-119132.jpg",
-      "streams": 871245168,
+      "streams": 881225614,
       "lyrics": "",
-      "peakRank": 43
+      "peakRank": 43,
+      "pace": {
+        "sana": {
+          "r": 9980446,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 9980446,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798559529100,
@@ -1733,7 +1939,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559491111-119135.jpg",
-      "streams": 9034285107,
+      "streams": 9107762060,
       "lyrics": "",
       "peakRank": 26,
       "plays": [
@@ -1766,6 +1972,12 @@
           "p": "d",
           "n": 22879995,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 73476953,
+          "a": "sana"
         }
       ],
       "growth": {
@@ -1773,6 +1985,13 @@
         "step": 3.5,
         "unit": "pct",
         "last": "2026-12-31"
+      },
+      "pace": {
+        "sana": {
+          "r": 73476953,
+          "up": 1,
+          "last": "2026-12-31"
+        }
       }
     },
     {
@@ -1789,9 +2008,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559606727-119134.jpg",
-      "streams": 1084136748,
+      "streams": 1093786875,
       "lyrics": "",
-      "peakRank": 71
+      "peakRank": 71,
+      "pace": {
+        "sana": {
+          "r": 9650127,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 9650127,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798559866622,
@@ -1807,9 +2041,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559840315-119125.jpg",
-      "streams": 1451236788,
+      "streams": 1458898069,
       "lyrics": "",
-      "peakRank": 55
+      "peakRank": 55,
+      "pace": {
+        "sana": {
+          "r": 7661281,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 7661281,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798560028107,
@@ -1824,7 +2073,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3515899209,
+      "streams": 3579408637,
       "lyrics": "",
       "peakRank": 41,
       "plays": [
@@ -1845,6 +2094,12 @@
           "p": "d",
           "n": 30329795,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 63509428,
+          "a": "sana"
         }
       ],
       "growth": {
@@ -1852,6 +2107,13 @@
         "step": 3.5,
         "unit": "pct",
         "last": "2026-12-31"
+      },
+      "pace": {
+        "sana": {
+          "r": 63509428,
+          "up": 1,
+          "last": "2026-12-31"
+        }
       }
     },
     {
@@ -1867,9 +2129,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1926148569,
+      "streams": 1934435049,
       "lyrics": "",
-      "peakRank": 53
+      "peakRank": 53,
+      "pace": {
+        "sana": {
+          "r": 8286480,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8286480,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798560119049,
@@ -1884,9 +2161,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 2143269986,
+      "streams": 2151557681,
       "lyrics": "",
-      "peakRank": 53
+      "peakRank": 53,
+      "pace": {
+        "sana": {
+          "r": 8287695,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8287695,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798560233511,
@@ -1901,9 +2193,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1893453756,
+      "streams": 1901031914,
       "lyrics": "",
-      "peakRank": 56
+      "peakRank": 56,
+      "pace": {
+        "sana": {
+          "r": 7578158,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 7578158,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798560267215,
@@ -1918,9 +2225,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1976895125,
+      "streams": 1984625245,
       "lyrics": "",
-      "peakRank": 54
+      "peakRank": 54,
+      "pace": {
+        "sana": {
+          "r": 7730120,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 7730120,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798560304598,
@@ -1935,9 +2257,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1942539257,
+      "streams": 1950877090,
       "lyrics": "",
-      "peakRank": 55
+      "peakRank": 55,
+      "pace": {
+        "sana": {
+          "r": 8337833,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 8337833,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798560350965,
@@ -1952,9 +2289,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 2014786569,
+      "streams": 2023937184,
       "lyrics": "",
-      "peakRank": 54
+      "peakRank": 54,
+      "pace": {
+        "sana": {
+          "r": 9150615,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 9150615,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798560391523,
@@ -1969,7 +2321,7 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 3351846842,
+      "streams": 3404210684,
       "lyrics": "",
       "peakRank": 43,
       "plays": [
@@ -1990,6 +2342,12 @@
           "p": "d",
           "n": 27637288,
           "g": 1
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 52363842,
+          "a": "sana"
         }
       ],
       "growth": {
@@ -1997,6 +2355,13 @@
         "step": 3.5,
         "unit": "pct",
         "last": "2026-12-31"
+      },
+      "pace": {
+        "sana": {
+          "r": 52363842,
+          "up": 1,
+          "last": "2026-12-31"
+        }
       }
     },
     {
@@ -2012,9 +2377,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798559969853-119122.jpg",
-      "streams": 1456777412,
+      "streams": 1466015617,
       "lyrics": "",
-      "peakRank": 63
+      "peakRank": 63,
+      "pace": {
+        "sana": {
+          "r": 9238205,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 9238205,
+          "a": "sana"
+        }
+      ]
     },
     {
       "id": 1798573644749,
@@ -3139,6 +3519,40 @@
       "streams": 1113456279,
       "lyrics": "",
       "peakRank": 101
+    },
+    {
+      "id": 1798666244868,
+      "title": "Mouth",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 975236894,
+      "lyrics": "",
+      "peakRank": 116
+    },
+    {
+      "id": 1798666265000,
+      "title": "Listen me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Girl",
+      "releaseKeys": [
+        "Noa Kri__The Girl"
+      ],
+      "releaseType": "Альбом",
+      "year": 2019,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798665860395-119142.jpg",
+      "streams": 914563276,
+      "lyrics": "",
+      "peakRank": 125
     }
   ],
   "artists": [
