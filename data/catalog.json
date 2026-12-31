@@ -6131,6 +6131,25 @@
       "streams": 11287453126,
       "lyrics": "",
       "peakRank": 26
+    },
+    {
+      "id": 1798755207227,
+      "title": "Magic Computer",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Modern Bunny"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 7588631245,
+      "lyrics": "",
+      "peakRank": 41
     }
   ],
   "artists": [
@@ -7127,7 +7146,8 @@
             1798755044484,
             1798755075531,
             1798755099523,
-            1798755139787
+            1798755139787,
+            1798755207227
           ],
           "genres": [
             "Pop"
@@ -7176,6 +7196,29 @@
       "playlists": [
         {
           "title": "Flattershay — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Modern Bunny",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Modern Bunny — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
