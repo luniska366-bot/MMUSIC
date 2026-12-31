@@ -104,6 +104,9 @@ async function saveArtistEditor() {
     applyTags('artistEdit', a); applyHit('artistEdit', a);
     if (oldName !== newName) {
         tracks.forEach(t => {
+            const from = paceKey(oldName), to = paceKey(newName);
+            if (from !== to && t.pace && t.pace[from]) { t.pace[to] = t.pace[from]; delete t.pace[from]; }
+            (t.plays || []).forEach(e => { if (e.a === from) e.a = to; if (e.ka === from) e.ka = to; });
             if (t.artist === oldName) t.artist = newName;
             if (Array.isArray(t.featuredArtists)) t.featuredArtists = t.featuredArtists.map(f => f === oldName ? newName : f);
             t.releaseKeys = getTrackReleaseKeys(t).map(k => k.startsWith(`${oldName}__`) ? `${newName}__${k.slice(oldName.length + 2)}` : k);

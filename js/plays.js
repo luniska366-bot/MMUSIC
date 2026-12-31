@@ -1,5 +1,6 @@
 // Прослушивания по периодам. Запись: { d: дата, p: 'd' | 'w' | 'm' | 'y', n: число,
-// auto: настоящий запуск трека, g: автоматическая дневная прибавка, r: вошла в дневную норму }.
+// auto: настоящий запуск трека, g: автоматическая дневная прибавка, r: вошла в дневную норму,
+// a: из суточного темпа этого артиста, k и ka: на сколько и чей темп подняла ручная запись }.
 // Авто-прибавка: track.growth = { rate: сколько в день, step: убывание, unit: 'pct' | 'abs', last: дата }.
 const PERIOD_DAYS = { w: 7, m: 30, y: 365 };
 let chartPeriod = 'all', playsModalPeriod = 'd';
@@ -22,21 +23,27 @@ function compactPlays(list) {
 }
 function addPlays(t, period, n, flags = {}, date = dayKey()) {
     const list = Array.isArray(t.plays) ? t.plays : [];
-    const same = list.find(e => e.d === date && e.p === period && Boolean(e.auto) === Boolean(flags.auto) && Boolean(e.g) === Boolean(flags.g) && Boolean(e.r) === Boolean(flags.r));
-    if (same) same.n += n; else list.push({ d: date, p: period, n, ...flags });
+    const same = list.find(e => e.d === date && e.p === period && Boolean(e.auto) === Boolean(flags.auto) && Boolean(e.g) === Boolean(flags.g) && Boolean(e.r) === Boolean(flags.r) && e.a === flags.a);
+    const entry = same || { d: date, p: period, n: 0, ...flags };
+    entry.n += n; if (!same) list.push(entry);
     t.plays = compactPlays(list); t.streams = (Number(t.streams) || 0) + n;
+    return entry;
 }
 
 // Начисляет дневные прибавки за все пропущенные дни. Считается одинаково на всех устройствах.
 function applyGrowth() {
-    const today = dayKey(); let changed = false;
+    const today = dayKey(), records = releaseRecords(); let changed = applyPace();
     tracks.forEach(t => {
         const g = t.growth; if (!g) return;
+        const boost = trackBoost(t, t.artist, records);
         for (let i = 0; i < 400 && g.last < today; i++) {
             g.last = nextDayKey(g.last); changed = true;
-            g.rate = Math.max(0, Math.round(g.unit === 'pct' ? g.rate * (1 - g.step / 100) : g.rate - g.step));
+            // В тренде повтор растёт вместо убывания.
+            if (boost.trend) [g.rate, g.up] = trendDay(g.rate, g.up, `g|${t.id}|${g.last}`);
+            else { delete g.up; g.rate = g.unit === 'pct' ? g.rate * (1 - g.step / 100) : g.rate - g.step; }
+            g.rate = Math.max(0, Math.round(g.rate));
             if (!g.rate) { delete t.growth; break; }
-            addPlays(t, 'd', g.rate, { g: 1 }, g.last);
+            addPlays(t, 'd', Math.round(g.rate * boost.viral), { g: 1 }, g.last);
         }
     });
     return changed;
@@ -115,8 +122,12 @@ async function savePlays() {
         // Новое убывание можно задать и без новых прослушиваний.
         if (repeat && t.growth && stepText) { t.growth.step = step; t.growth.unit = unit; changed = true; }
         if (!n) return;
-        addPlays(t, playsModalPeriod, n, repeat ? { r: 1 } : {}); changed = true;
-        if (!repeat) return;
+        const entry = addPlays(t, playsModalPeriod, n, repeat ? { r: 1 } : {}); changed = true;
+        if (!repeat) {
+            const raised = raisePace(t, n, playsModalPeriod);
+            if (raised) { entry.k = (entry.k || 0) + raised.k; entry.ka = raised.key; }
+            return;
+        }
         if (t.growth) t.growth.rate += n; else t.growth = { rate: n, step, unit, last: dayKey() };
     });
     closeModal(); if (changed) await afterPlaysChange();
@@ -129,6 +140,7 @@ async function removePlays(trackId, index) {
     const t = tracks.find(x => x.id === trackId), e = t && (t.plays || [])[index]; if (!e) return;
     t.plays.splice(index, 1); t.streams = Math.max(0, (Number(t.streams) || 0) - e.n);
     if (e.r && t.growth) { t.growth.rate -= e.n; if (t.growth.rate <= 0) delete t.growth; }
+    const p = e.k && t.pace && t.pace[e.ka]; if (p) p.r = Math.max(0, p.r - e.k);
     openPlaysModal(trackId); await afterPlaysChange();
 }
 
