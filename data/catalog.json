@@ -4856,6 +4856,57 @@
       "streams": 1455231524,
       "lyrics": "",
       "peakRank": 91
+    },
+    {
+      "id": 1798749943089,
+      "title": "Cotton candy",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 2825136742,
+      "lyrics": "",
+      "peakRank": 62
+    },
+    {
+      "id": 1798749969324,
+      "title": "Dream",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 2022365411,
+      "lyrics": "",
+      "peakRank": 77
+    },
+    {
+      "id": 1798749995292,
+      "title": "Lullaby",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1439854732,
+      "lyrics": "",
+      "peakRank": 97
     }
   ],
   "artists": [
@@ -5755,7 +5806,10 @@
             1798749838183,
             1798749864916,
             1798749886960,
-            1798749912346
+            1798749912346,
+            1798749943089,
+            1798749969324,
+            1798749995292
           ],
           "genres": [
             "Pop"
