@@ -5874,6 +5874,57 @@
       "streams": 5486235489,
       "lyrics": "",
       "peakRank": 45
+    },
+    {
+      "id": 1798754385083,
+      "title": "Siren",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 4523146517,
+      "lyrics": "",
+      "peakRank": 53
+    },
+    {
+      "id": 1798754410539,
+      "title": "Firework",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 4516234579,
+      "lyrics": "",
+      "peakRank": 54
+    },
+    {
+      "id": 1798754451486,
+      "title": "Boy",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 3827145399,
+      "lyrics": "",
+      "peakRank": 59
     }
   ],
   "artists": [
@@ -6836,7 +6887,10 @@
           "order": [
             1798754168944,
             1798754301563,
-            1798754362725
+            1798754362725,
+            1798754385083,
+            1798754410539,
+            1798754451486
           ],
           "genres": [
             "Pop"
