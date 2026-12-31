@@ -5925,6 +5925,57 @@
       "streams": 3827145399,
       "lyrics": "",
       "peakRank": 59
+    },
+    {
+      "id": 1798754471837,
+      "title": "IDK",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 7824156348,
+      "lyrics": "",
+      "peakRank": 38
+    },
+    {
+      "id": 1798754499960,
+      "title": "The start",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 3166422578,
+      "lyrics": "",
+      "peakRank": 67
+    },
+    {
+      "id": 1798754516969,
+      "title": "Poster",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 4111453728,
+      "lyrics": "",
+      "peakRank": 57
     }
   ],
   "artists": [
@@ -6890,7 +6941,10 @@
             1798754362725,
             1798754385083,
             1798754410539,
-            1798754451486
+            1798754451486,
+            1798754471837,
+            1798754499960,
+            1798754516969
           ],
           "genres": [
             "Pop"
