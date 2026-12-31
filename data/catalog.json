@@ -6095,6 +6095,42 @@
       "streams": 4568321499,
       "lyrics": "",
       "peakRank": 53
+    },
+    {
+      "id": 1798755099523,
+      "title": "Be me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 3261435781,
+      "lyrics": "",
+      "peakRank": 72
+    },
+    {
+      "id": 1798755139787,
+      "title": "Superstars",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Flattershay"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 11287453126,
+      "lyrics": "",
+      "peakRank": 26
     }
   ],
   "artists": [
@@ -7089,7 +7125,9 @@
           "cover": "assets/covers/1798754947110-119210.jpg",
           "order": [
             1798755044484,
-            1798755075531
+            1798755075531,
+            1798755099523,
+            1798755139787
           ],
           "genres": [
             "Pop"
@@ -7119,6 +7157,29 @@
         "heartbreak",
         "gaming",
         "drive"
+      ]
+    },
+    {
+      "name": "Flattershay",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Flattershay — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
       ]
     }
   ],
