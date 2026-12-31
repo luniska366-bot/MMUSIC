@@ -4958,6 +4958,57 @@
       "streams": 1233411672,
       "lyrics": "",
       "peakRank": 119
+    },
+    {
+      "id": 1798750089245,
+      "title": "Little sister",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1744132655,
+      "lyrics": "",
+      "peakRank": 91
+    },
+    {
+      "id": 1798750112263,
+      "title": "Story",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1765489111,
+      "lyrics": "",
+      "peakRank": 91
+    },
+    {
+      "id": 1798750128514,
+      "title": "Book",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1942145321,
+      "lyrics": "",
+      "peakRank": 82
     }
   ],
   "artists": [
@@ -5863,7 +5914,10 @@
             1798749995292,
             1798750017766,
             1798750044824,
-            1798750066159
+            1798750066159,
+            1798750089245,
+            1798750112263,
+            1798750128514
           ],
           "genres": [
             "Pop"
