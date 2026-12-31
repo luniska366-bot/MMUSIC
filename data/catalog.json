@@ -6267,7 +6267,7 @@
     },
     {
       "id": 1798755546585,
-      "title": "Fashion",
+      "title": "Modern Fashion",
       "artist": "Noa Kri",
       "featuredArtists": [
         "Rarity"
@@ -6283,6 +6283,25 @@
       "streams": 9427156821,
       "lyrics": "",
       "peakRank": 34
+    },
+    {
+      "id": 1798755624849,
+      "title": "Illusion",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Queenteer"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 4255437168,
+      "lyrics": "",
+      "peakRank": 65
     }
   ],
   "artists": [
@@ -7287,7 +7306,8 @@
             1798755420609,
             1798755462542,
             1798755505017,
-            1798755546585
+            1798755546585,
+            1798755624849
           ],
           "genres": [
             "Pop"
