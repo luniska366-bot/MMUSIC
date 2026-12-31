@@ -6416,6 +6416,25 @@
       "streams": 4526849752,
       "lyrics": "",
       "peakRank": 66
+    },
+    {
+      "id": 1798755959880,
+      "title": "Love forever",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "ISKORKA"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 7869324165,
+      "lyrics": "",
+      "peakRank": 43
     }
   ],
   "artists": [
@@ -7427,7 +7446,8 @@
             1798755771610,
             1798755812083,
             1798755858210,
-            1798755924680
+            1798755924680,
+            1798755959880
           ],
           "genres": [
             "Pop"
@@ -7445,6 +7465,22 @@
             "girling",
             "star",
             "legendary"
+          ]
+        },
+        {
+          "title": "Espresso Machine",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798756065075-119211.jpg",
+          "order": [],
+          "genres": [
+            "Pop",
+            "dance"
+          ],
+          "moods": [
+            "party",
+            "drive",
+            "rookie"
           ]
         }
       ],
@@ -7734,6 +7770,29 @@
           "trackIds": []
         }
       ]
+    },
+    {
+      "name": "ISKORKA",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "ISKORKA — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
     }
   ],
   "library": {
@@ -7762,7 +7821,9 @@
     }
   ],
   "tagLibrary": {
-    "genres": [],
+    "genres": [
+      "dance"
+    ],
     "moods": [
       "cute",
       "happy",
