@@ -5009,6 +5009,40 @@
       "streams": 1942145321,
       "lyrics": "",
       "peakRank": 82
+    },
+    {
+      "id": 1798750317467,
+      "title": "Know all",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 3834256788,
+      "lyrics": "",
+      "peakRank": 52
+    },
+    {
+      "id": 1798750345229,
+      "title": "Last minute",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 1885453126,
+      "lyrics": "",
+      "peakRank": 87
     }
   ],
   "artists": [
@@ -5936,7 +5970,10 @@
           "type": "Альбом",
           "year": 2024,
           "cover": "assets/covers/1798750201382-119179.jpg",
-          "order": [],
+          "order": [
+            1798750317467,
+            1798750345229
+          ],
           "genres": [
             "Pop"
           ],
