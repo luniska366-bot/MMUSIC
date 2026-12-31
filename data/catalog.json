@@ -3945,6 +3945,40 @@
       "streams": 2879456322,
       "lyrics": "",
       "peakRank": 54
+    },
+    {
+      "id": 1798730618098,
+      "title": "Crazy",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 4567825453,
+      "lyrics": "",
+      "peakRank": 45
+    },
+    {
+      "id": 1798730661684,
+      "title": "Classic",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1245783426,
+      "lyrics": "",
+      "peakRank": 87
     }
   ],
   "artists": [
@@ -4803,7 +4837,9 @@
           "cover": "assets/covers/1798730442034-119180.jpg",
           "order": [
             1798730537769,
-            1798730596762
+            1798730596762,
+            1798730618098,
+            1798730661684
           ],
           "genres": [
             "Pop"
