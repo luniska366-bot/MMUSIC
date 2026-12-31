@@ -11,6 +11,8 @@ async function addNewTrack() {
     const streams = Math.max(0, parseInt(document.getElementById('new-streams').value, 10) || 1), lyrics = document.getElementById('new-lyrics').value.trim(), featuredArtists = [...collabState.newTrack];
     tracks.push(applyTags('newTrack', { id, title, artist, featuredArtists, album, releaseKeys, releaseType, year, audioUrl, coverUrl, streams, lyrics }));
     ensureArtist(artist, coverUrl); featuredArtists.forEach(f => ensureArtist(f, ''));
+    const newBox = document.getElementById('new-is-new');
+    if (newBox.checked) { ensureReleaseRecords(); markNewRelease(findReleaseRecord(`${artist}__${album}`), true); newBox.checked = false; }
     collabState.newTrack = []; collabOpenPicker.newTrack = false;
     saveData(); await syncCatalogToGitHub(); triggerPublishCelebration(); goHome();
 }

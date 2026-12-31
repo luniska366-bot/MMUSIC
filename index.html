@@ -7,18 +7,19 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>MMusic v0.9.5</title>
+    <title>MMusic v0.9.7</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
-    <link rel="stylesheet" href="css/main.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/player.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/artist.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/themes.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/xmas.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/autumn.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/summer.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/valentine.css?v=0.9.5-8">
-    <link rel="stylesheet" href="css/tags.css?v=0.9.5-8">
+    <link rel="stylesheet" href="css/main.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/player.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/artist.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/themes.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/xmas.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/autumn.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/summer.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/valentine.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/tags.css?v=0.9.7-1">
+    <link rel="stylesheet" href="css/home.css?v=0.9.7-1">
 </head>
 <body>
 
@@ -28,7 +29,7 @@
         <img id="splash-logo-img" src="assets/logo-header.jpg" alt="" class="mmusic-splash-img" onerror="this.style.display='none'">
         <div class="mmusic-splash-title" id="mmusic-splash-title"></div>
     </div>
-    <div class="mmusic-splash-sub">🍒 v0.9.5 • 30 langs</div>
+    <div class="mmusic-splash-sub">🍒 v0.9.7 • 30 langs</div>
     <div class="mmusic-splash-bar"><span></span></div>
 </div>
 
@@ -68,7 +69,7 @@
     <div class="drawer-scroll">
         <div class="drawer-section-label" data-i18n="sections">Разделы</div>
         <div class="drawer-nav">
-            <button class="drawer-item" onclick="openAbout()"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></span><span class="drawer-item-text" data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.9.5</span></button>
+            <button class="drawer-item" onclick="openAbout()"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></span><span class="drawer-item-text" data-i18n="inbox">Входящие</span><span class="drawer-pill">v0.9.7</span></button>
             <button class="drawer-item" onclick="openDrawerView('notifications')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><span class="drawer-item-text" data-i18n="notifications">Уведомления</span><span class="drawer-pill">4</span></button>
             <button class="drawer-item" onclick="openDrawerView('history')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="drawer-item-text" data-i18n="history">История прослушиваний</span><span class="drawer-pill" id="drawer-history-count">0</span></button>
             <button class="drawer-item" onclick="openDrawerView('charts')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></span><span class="drawer-item-text" data-i18n="charts">Чарты и тренды</span></button>
@@ -81,7 +82,7 @@
             <button class="drawer-item danger" onclick="closeDrawer();clearAllCache()"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3"/></svg></span><span class="drawer-item-text" data-i18n="clearCache">Очистить кэш</span></button>
         </div>
         <div class="drawer-footer">
-            <button type="button" class="drawer-version" onclick="openAbout()">MMusic v0.9.5</button>
+            <button type="button" class="drawer-version" onclick="openAbout()">MMusic v0.9.7</button>
         </div>
     </div>
 </aside>
@@ -94,15 +95,15 @@
             <button class="search-clear-btn" id="search-clear-btn" style="display:none" onclick="clearSearch()" data-i18n="reset">Сброс</button>
         </div>
         <div id="search-results-wrap" style="display:none;margin-bottom:20px"></div>
-        <div id="tag-feed"></div>
         <div id="vinyl-section">
-            <div class="section-header"><h2 class="editorial-heading" data-i18n="vinylShelf">Виниловая полка</h2><span class="section-sub" data-i18n="popular">Популярное</span></div>
+            <div class="section-header"><h2 class="editorial-heading" data-i18n="vinylShelf">Виниловая полка</h2><div class="home-actions"><button class="btn-pill-outline" onclick="reshuffleHome()" aria-label="Shuffle">↻</button></div></div>
             <div class="vinyl-shelf" id="vinyl-shelf"></div>
         </div>
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="topChart">Топ-чарт</h2><span class="section-sub" data-i18n="byStreams">По прослушиваниям</span></div>
-        <div class="chips-row period-row" id="home-periods"></div>
-        <div class="track-list" id="chart-list"></div>
-        <div class="section-header"><h2 class="editorial-heading" data-i18n="artists">Артисты</h2><button class="btn-pill-outline" onclick="openNewArtistModal()" data-i18n="newArtist">Новый артист</button></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="homeNew">Новые релизы</h2></div>
+        <div id="new-shelf"></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="homeEdit">Выбор редакции</h2><button class="btn-pill-outline" onclick="openHomeOrder()" data-i18n="homeOrder">Порядок</button></div>
+        <div class="home-shelf" id="editorial-shelf"></div>
+        <div class="section-header"><h2 class="editorial-heading" data-i18n="homeRec">Рекомендуемые артисты</h2><div class="home-actions"><button class="chip-btn" id="all-artists-btn" onclick="toggleAllArtists()"></button><button class="btn-pill-outline" onclick="openNewArtistModal()" data-i18n="newArtist">Новый артист</button></div></div>
         <div class="artists-shelf" id="artists-grid"></div>
     </div>
 
@@ -138,7 +139,7 @@
             <button class="drawer-item" onclick="openSettingsSection('custom')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="9.500" cy="17" r="2.500"/></svg></span><span class="drawer-item-text" data-i18n="secCustom">Кастомизация</span><span class="group-chevron">›</span></button>
             <button class="drawer-item" onclick="openSettingsSection('general')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg></span><span class="drawer-item-text" data-i18n="secGeneral">Основные</span><span class="group-chevron">›</span></button>
             <button class="drawer-item" onclick="openSettingsSection('publish')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></span><span class="drawer-item-text" data-i18n="secPublish">Каталог и GitHub</span><span class="group-chevron">›</span></button>
-            <button class="drawer-item" onclick="openSettingsSection('about')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></span><span class="drawer-item-text" data-i18n="secAbout">О приложении</span><span class="drawer-pill">v0.9.5</span><span class="group-chevron">›</span></button>
+            <button class="drawer-item" onclick="openSettingsSection('about')"><span class="drawer-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></span><span class="drawer-item-text" data-i18n="secAbout">О приложении</span><span class="drawer-pill">v0.9.7</span><span class="group-chevron">›</span></button>
             </div>
         </div>
         <section class="set-page" data-sec="appearance">
@@ -254,9 +255,10 @@
             <div class="form-card set-card about-app">
                 <img src="assets/logo-header.jpg" alt="" onerror="this.style.display='none'">
                 <div class="media-title">MMusic</div>
-                <div class="set-note">v0.9.5</div>
+                <div class="set-note">v0.9.7</div>
             </div>
             <div class="section-header"><h3 class="editorial-heading" data-i18n="changelogTitle">Что нового</h3></div>
+            <div class="note-card"><div class="note-title">MMusic v0.9.7</div><ul class="note-list"><li data-i18n="homeEdit"></li><li data-i18n="homeNew"></li><li data-i18n="homeRec"></li></ul></div>
             <div class="note-card"><div class="note-title">MMusic v0.9.5</div><ul class="note-list"><li data-i18n="new1"></li><li data-i18n="new2"></li><li data-i18n="new3"></li></ul></div>
             <div class="note-card">
             <div class="note-title">MMusic v0.9.4</div>
@@ -312,8 +314,13 @@
         <div id="track-page-content"></div>
     </div>
 
-    <div id="view-tagmix" class="page-view">
+    <div id="view-collection" class="page-view">
         <div class="artist-top-bar"><button class="circle-back-btn" onclick="goHome()">‹</button></div>
+        <div id="collection-content"></div>
+    </div>
+
+    <div id="view-tagmix" class="page-view">
+        <div class="artist-top-bar"><button class="circle-back-btn" onclick="showView('library')">‹</button></div>
         <div id="tagmix-content"></div>
     </div>
 
@@ -358,6 +365,7 @@
                 </div>
             </div>
             <div id="tags-newTrack"></div>
+            <label class="home-check"><input type="checkbox" id="new-is-new"><span data-i18n="homeIsNew">Новинка / NEW</span></label>
             <div class="form-group"><label data-i18n="startStreamsLbl">Стартовые прослушивания</label><input type="number" id="new-streams" value="1"></div>
             <div class="form-group"><label data-i18n="lyricsLbl">Текст или заметка</label><textarea id="new-lyrics" rows="3" placeholder="Lyrics or notes..."></textarea></div>
             <button class="btn-cherry" onclick="addNewTrack()" data-i18n="publishRelease">Опубликовать релиз</button>
@@ -383,7 +391,7 @@
             <div class="player-cover-mini" id="player-cover">♪</div>
             <div class="track-info">
                 <div class="track-title" id="player-title">Выберите композицию</div>
-                <div class="track-sub" id="player-artist">MMusic v0.9.5</div>
+                <div class="track-sub" id="player-artist">MMusic v0.9.7</div>
             </div>
         </div>
         <div class="player-btns">
@@ -433,7 +441,7 @@
             <div class="np-meta-row">
                 <div style="min-width:0;flex:1">
                     <div class="np-title" id="np-title">Выберите композицию</div>
-                    <div class="np-artist" id="np-artist">MMusic v0.9.5</div>
+                    <div class="np-artist" id="np-artist">MMusic v0.9.7</div>
                 </div>
                 <button class="np-ctrl-btn" id="np-like-btn" onclick="toggleLikeCurrentTrack()" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.7-7.5-10.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.7C19.500 15.300 12 20 12 20z"/></svg></button>
             </div>
@@ -477,56 +485,58 @@
     </nav>
 </div>
 
-<script src="js/config.js?v=0.9.5-8"></script>
-<script src="js/i18n/ru.js?v=0.9.5-8"></script>
-<script src="js/i18n/en.js?v=0.9.5-8"></script>
-<script src="js/i18n/languages.js?v=0.9.5-8"></script>
-<script src="js/i18n/zh.js?v=0.9.5-8"></script>
-<script src="js/i18n/fi.js?v=0.9.5-8"></script>
-<script src="js/i18n/es.js?v=0.9.5-8"></script>
-<script src="js/i18n/pt-BR.js?v=0.9.5-8"></script>
-<script src="js/i18n/pt-PT.js?v=0.9.5-8"></script>
-<script src="js/i18n/fr.js?v=0.9.5-8"></script>
-<script src="js/i18n/de.js?v=0.9.5-8"></script>
-<script src="js/i18n/it.js?v=0.9.5-8"></script>
-<script src="js/i18n/pl.js?v=0.9.5-8"></script>
-<script src="js/i18n/ro.js?v=0.9.5-8"></script>
-<script src="js/i18n/sv.js?v=0.9.5-8"></script>
-<script src="js/i18n/nb.js?v=0.9.5-8"></script>
-<script src="js/i18n/el.js?v=0.9.5-8"></script>
-<script src="js/i18n/uk.js?v=0.9.5-8"></script>
-<script src="js/i18n/ko.js?v=0.9.5-8"></script>
-<script src="js/i18n/ja.js?v=0.9.5-8"></script>
-<script src="js/i18n/nl.js?v=0.9.5-8"></script>
-<script src="js/i18n/tr.js?v=0.9.5-8"></script>
-<script src="js/i18n/kk.js?v=0.9.5-8"></script>
-<script src="js/i18n/fil.js?v=0.9.5-8"></script>
-<script src="js/i18n/th.js?v=0.9.5-8"></script>
-<script src="js/i18n/bg.js?v=0.9.5-8"></script>
-<script src="js/i18n/hu.js?v=0.9.5-8"></script>
-<script src="js/i18n/et.js?v=0.9.5-8"></script>
-<script src="js/i18n/lv.js?v=0.9.5-8"></script>
-<script src="js/i18n/da.js?v=0.9.5-8"></script>
-<script src="js/i18n/ga.js?v=0.9.5-8"></script>
-<script src="js/i18n/ar.js?v=0.9.5-8"></script>
-<script src="js/i18n/index.js?v=0.9.5-8"></script>
-<script src="js/i18n/v095.js?v=0.9.5-8"></script>
-<script src="js/settings.js?v=0.9.5-8"></script>
-<script src="js/github.js?v=0.9.5-8"></script>
-<script src="js/appearance.js?v=0.9.5-8"></script>
-<script src="js/state.js?v=0.9.5-8"></script>
-<script src="js/data.js?v=0.9.5-8"></script>
-<script src="js/plays.js?v=0.9.5-8"></script>
-<script src="js/catalog.js?v=0.9.5-8"></script>
-<script src="js/navigation.js?v=0.9.5-8"></script>
-<script src="js/tags.js?v=0.9.5-8"></script>
-<script src="js/releases.js?v=0.9.5-8"></script>
-<script src="js/library.js?v=0.9.5-8"></script>
-<script src="js/artists.js?v=0.9.5-8"></script>
-<script src="js/pages.js?v=0.9.5-8"></script>
-<script src="js/media.js?v=0.9.5-8"></script>
-<script src="js/player.js?v=0.9.5-8"></script>
-<script src="js/custom.js?v=0.9.5-8"></script>
-<script src="js/main.js?v=0.9.5-8"></script>
+<script src="js/config.js?v=0.9.7-1"></script>
+<script src="js/i18n/ru.js?v=0.9.7-1"></script>
+<script src="js/i18n/en.js?v=0.9.7-1"></script>
+<script src="js/i18n/languages.js?v=0.9.7-1"></script>
+<script src="js/i18n/zh.js?v=0.9.7-1"></script>
+<script src="js/i18n/fi.js?v=0.9.7-1"></script>
+<script src="js/i18n/es.js?v=0.9.7-1"></script>
+<script src="js/i18n/pt-BR.js?v=0.9.7-1"></script>
+<script src="js/i18n/pt-PT.js?v=0.9.7-1"></script>
+<script src="js/i18n/fr.js?v=0.9.7-1"></script>
+<script src="js/i18n/de.js?v=0.9.7-1"></script>
+<script src="js/i18n/it.js?v=0.9.7-1"></script>
+<script src="js/i18n/pl.js?v=0.9.7-1"></script>
+<script src="js/i18n/ro.js?v=0.9.7-1"></script>
+<script src="js/i18n/sv.js?v=0.9.7-1"></script>
+<script src="js/i18n/nb.js?v=0.9.7-1"></script>
+<script src="js/i18n/el.js?v=0.9.7-1"></script>
+<script src="js/i18n/uk.js?v=0.9.7-1"></script>
+<script src="js/i18n/ko.js?v=0.9.7-1"></script>
+<script src="js/i18n/ja.js?v=0.9.7-1"></script>
+<script src="js/i18n/nl.js?v=0.9.7-1"></script>
+<script src="js/i18n/tr.js?v=0.9.7-1"></script>
+<script src="js/i18n/kk.js?v=0.9.7-1"></script>
+<script src="js/i18n/fil.js?v=0.9.7-1"></script>
+<script src="js/i18n/th.js?v=0.9.7-1"></script>
+<script src="js/i18n/bg.js?v=0.9.7-1"></script>
+<script src="js/i18n/hu.js?v=0.9.7-1"></script>
+<script src="js/i18n/et.js?v=0.9.7-1"></script>
+<script src="js/i18n/lv.js?v=0.9.7-1"></script>
+<script src="js/i18n/da.js?v=0.9.7-1"></script>
+<script src="js/i18n/ga.js?v=0.9.7-1"></script>
+<script src="js/i18n/ar.js?v=0.9.7-1"></script>
+<script src="js/i18n/index.js?v=0.9.7-1"></script>
+<script src="js/i18n/v095.js?v=0.9.7-1"></script>
+<script src="js/i18n/v097.js?v=0.9.7-1"></script>
+<script src="js/settings.js?v=0.9.7-1"></script>
+<script src="js/github.js?v=0.9.7-1"></script>
+<script src="js/appearance.js?v=0.9.7-1"></script>
+<script src="js/state.js?v=0.9.7-1"></script>
+<script src="js/data.js?v=0.9.7-1"></script>
+<script src="js/plays.js?v=0.9.7-1"></script>
+<script src="js/catalog.js?v=0.9.7-1"></script>
+<script src="js/navigation.js?v=0.9.7-1"></script>
+<script src="js/tags.js?v=0.9.7-1"></script>
+<script src="js/releases.js?v=0.9.7-1"></script>
+<script src="js/library.js?v=0.9.7-1"></script>
+<script src="js/artists.js?v=0.9.7-1"></script>
+<script src="js/home.js?v=0.9.7-1"></script>
+<script src="js/pages.js?v=0.9.7-1"></script>
+<script src="js/media.js?v=0.9.7-1"></script>
+<script src="js/player.js?v=0.9.7-1"></script>
+<script src="js/custom.js?v=0.9.7-1"></script>
+<script src="js/main.js?v=0.9.7-1"></script>
 </body>
 </html>

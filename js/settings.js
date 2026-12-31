@@ -32,11 +32,10 @@ function applyLanguage(lang) {
     renderCustomUi();
     syncNowPlayingUi();
     updateSleepUi();
-    if (document.getElementById('view-home').classList.contains('active')) renderCharts();
+    renderCharts(); renderVinylShelf(); renderArtistsGrid();
     if (document.getElementById('view-artist').classList.contains('active') && activeArtistName) renderArtistPage();
     if (document.getElementById('view-release').classList.contains('active') && activeReleaseKey) renderReleasePage();
     if (document.getElementById('view-track').classList.contains('active') && currentTrack) openTrackPage(currentTrack.id);
-    if (document.getElementById('view-charts').classList.contains('active')) renderChartsTab();
     if (document.getElementById('view-library').classList.contains('active')) renderLibrary();
     if (document.getElementById('view-history').classList.contains('active')) renderHistory();
     if (document.getElementById('view-profile').classList.contains('active')) renderProfileStats();

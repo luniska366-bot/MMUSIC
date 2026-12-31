@@ -140,13 +140,13 @@ function sheetSelection() { return tagSheet.builder ? tagSheet.builder : tagStat
 function openTagSheet(scope) { showTagSheet({ scope, builder: null, query: '', newKind: 'moods' }); }
 function openSmartBuilder(pid = null) {
     const pl = pid ? customPlaylists.find(p => p.id === pid) : null;
-    const builder = { ...copySelection(pl && pl.smart), pid: pl ? pl.id : null, title: pl ? pl.title : '', cover: pl ? pl.coverUrl || '' : '', mode: (pl && pl.smart.mode) || 'any' };
+    const builder = { ...copySelection(pl && pl.smart), pid: pl ? pl.id : null, title: pl ? pl.title : '', onHome: Boolean(pl && pl.onHome), cover: pl ? pl.coverUrl || '' : '', mode: (pl && pl.smart.mode) || 'any' };
     showTagSheet({ scope: null, builder, query: '', newKind: 'moods' });
 }
 function showTagSheet(state) {
     tagSheet = state;
     const b = state.builder, title = b ? tagUi('build') : tagUi('choose');
-    const builderHtml = b ? `<div class="form-group"><label>${escapeHtml(tagUi('name'))}</label><input type="text" id="smart-title" value="${escapeAttr(b.title)}" oninput="tagSheet.builder.title=this.value"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input type="text" id="smart-cover" value="${escapeAttr(b.cover)}"><input type="file" id="smart-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('smart-cover-file','smart-cover','smart-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="smart-cover-status"></span></div></div><div class="tag-segment" id="smart-mode"></div>` : '';
+    const builderHtml = b ? `<div class="form-group"><label>${escapeHtml(tagUi('name'))}</label><input type="text" id="smart-title" value="${escapeAttr(b.title)}" oninput="tagSheet.builder.title=this.value"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input type="text" id="smart-cover" value="${escapeAttr(b.cover)}"><input type="file" id="smart-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('smart-cover-file','smart-cover','smart-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="smart-cover-status"></span></div></div><div class="tag-segment" id="smart-mode"></div>${homeSwitchHtml('smart-home', b.onHome)}` : '';
     const foot = b ? `<div class="tag-count" id="smart-count" aria-live="polite"></div><button type="button" class="btn-cherry" id="smart-create" onclick="saveSmartPlaylist()">${escapeHtml(b.pid ? tStr('relSave') : tagUi('create'))}</button>`
         : `<button type="button" class="btn-cherry" onclick="closeTagSheet()">${escapeHtml(tagUi('done'))}</button>`;
     document.getElementById('tag-sheet').innerHTML = `<div class="sheet-head"><strong>${escapeHtml(title)}</strong><button type="button" class="drawer-close" aria-label="Close" onclick="closeTagSheet()">✕</button></div><input type="search" class="tag-search" placeholder="🔍 ${escapeAttr(tagUi('search'))}" oninput="tagSheet.query=this.value;renderTagSheetList()"><div class="tag-scroll">${builderHtml}<div class="tag-new"><input type="text" id="tag-new-input" maxlength="80" autocapitalize="off" enterkeyhint="done" placeholder="${escapeAttr(tagUi('newPh'))}" onkeydown="if(event.key==='Enter'){event.preventDefault();createTag()}"><div class="tag-new-row"><span id="tag-new-kind" class="tag-segment"></span><button type="button" class="btn-pill-outline" onclick="createTag()">＋ ${escapeHtml(tagUi('add'))}</button></div></div><div id="tag-list"></div></div><div class="tag-foot">${foot}</div>`;
@@ -230,8 +230,9 @@ async function saveSmartPlaylist() {
     if (file) { try { cover = await compressImageToDataUrl(file, 480, 0.8); } catch {} }
     const title = b.title.trim() || selectionLabel(b).slice(0, 60), existing = b.pid && customPlaylists.find(p => p.id === b.pid);
     if (existing) Object.assign(existing, { title, coverUrl: cover, smart: { ...copySelection(b), mode: b.mode } });
-    else makeSmartPlaylist(title, cover, b, b.mode);
-    saveData(); closeTagSheet(); activeLibraryTab = 'playlists'; showView('library'); setLibraryTab('playlists');
+    const saved = existing || makeSmartPlaylist(title, cover, b, b.mode);
+    setPlaylistOnHome(saved, document.getElementById('smart-home').checked);
+    saveData(); renderEditorial(); closeTagSheet(); activeLibraryTab = 'playlists'; showView('library'); setLibraryTab('playlists');
     await syncCatalogToGitHub();
 }
 

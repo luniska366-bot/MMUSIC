@@ -1,30 +1,8 @@
-function renderVinylShelf() {
-    const shelf = document.getElementById('vinyl-shelf'), sec = document.getElementById('vinyl-section'); if (!shelf || !sec) return;
-    const map = new Map();
-    [...tracks].sort((a, b) => b.streams - a.streams).forEach(t => {
-        getTrackReleaseKeys(t).forEach(key => {
-            if (!map.has(key)) {
-                const parts = key.split('__');
-                map.set(key, { key, artist: parts[0] || t.artist, title: parts.slice(1).join('__') || (t.album || 'Single').trim(), cover: getCover(t), trackId: t.id, streams: t.streams });
-            }
-        });
-    });
-    const list = [...map.values()].slice(0, 12); if (!list.length) { sec.style.display = 'none'; return; }
-    sec.style.display = 'block';
-    shelf.innerHTML = list.map(item => `<div class="vinyl-card ${currentTrack && isPlaying && currentTrack.id === item.trackId ? 'spinning' : ''}" onclick="openReleasePage(${escapeAttr(jsStringLiteral(item.key))},'home')"><div class="vinyl-disc"><div class="vinyl-label" style="${item.cover ? `background-image:url('${escapeAttr(item.cover)}')` : ''}">${item.cover ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeHtml(item.title)}</div><div class="vinyl-artist">${escapeHtml(item.artist)}</div></div>`).join('');
-}
+// Списка треков на Главной больше нет: чарт живёт во вкладке «Чарты».
 function renderCharts() {
-    syncPeakRanks(); renderTagFeed();
-    const sorted = rankByPeriod(tracks), ids = sorted.map(t => t.id), label = tStr('topChart');
-    document.getElementById('home-periods').innerHTML = periodChipsHtml();
-    document.getElementById('chart-list').innerHTML = !sorted.length && tracks.length ? periodEmptyHtml() : sorted.map((t, i) => {
-        const cov = getCover(t), liked = library.likedTracks.includes(Number(t.id)), active = currentTrack && currentTrack.id === t.id;
-        return `<div class="track-item ${active ? 'active' : ''}"><div class="track-rank">${i + 1}</div><div class="track-cover" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})">${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${JSON.stringify(ids)}, ${escapeAttr(jsStringLiteral(label))})"><div class="track-title">${escapeHtml(t.title)}${chartPeriod === 'all' ? `<span class="peak-pill">${escapeHtml(tStr('peakTag'))} #${t.peakRank || (i + 1)}</span>` : ''}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${escapeHtml(t.album)}</div></div><div class="track-right"><div class="streams-count">${periodPlays(t).toLocaleString()}<br><span style="font-size:10px;opacity:.75">${escapeHtml(tStr('playsWord'))}</span></div><button class="icon-btn ${liked ? 'liked' : ''}" onclick="toggleLikeTrack(${t.id})">♥</button><button class="icon-btn" onclick="openTrackPage(${t.id})">⋮</button></div></div>`;
-    }).join('');
-}
-function renderArtistsGrid() {
-    const g = document.getElementById('artists-grid'); if (!g) return;
-    g.innerHTML = artists.map(a => { const av = getArtistAvatarFallback(a); return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeHtml(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">${formatCompactCount(getArtistFollowers(a))} ${escapeHtml(tStr('followersLbl'))}</div></div>`; }).join('');
+    syncPeakRanks(); renderNewShelf(); renderEditorial();
+    if (document.getElementById('view-charts').classList.contains('active')) renderChartsTab();
+    if (document.getElementById('view-collection').classList.contains('active')) renderCollection();
 }
 
 function openStoryModal() {
@@ -84,7 +62,6 @@ function renderArtistPage() {
     const shownReleases = activeArtistShowAllReleases ? filteredReleases : filteredReleases.slice(0, 4);
     const artistPlaylists = getArtistPlaylists(a), concerts = a.concerts || [], stories = a.stories || [], upcoming = concerts.filter(c => c.status !== 'Прошёл'), past = concerts.filter(c => c.status === 'Прошёл');
     const filteredConcerts = activeConcertFilter === 'Предстоящие' ? upcoming : activeConcertFilter === 'Прошедшие' ? past : concerts;
-    const similarArtists = getSimilarArtists(a);
 
     const quickStatsHtml = `<div class="artist-quick-strip"><div class="stat-box"><div class="stat-num">${formatCompactCount(followers)}</div><div class="stat-lbl">${escapeHtml(tStr('followersLbl'))}</div></div><div class="stat-box"><div class="stat-num">${formatCompactCount(effectiveListeners)}</div><div class="stat-lbl">${escapeHtml(tStr('listenersLbl'))}</div></div><div class="stat-box"><div class="stat-num">${concerts.length}</div><div class="stat-lbl">${escapeHtml(tStr('concertsLbl'))}</div></div></div>`;
     const storiesHtml = `<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('storiesLbl'))}</h3><button class="btn-pill-outline" onclick="openStoryModal()">+ ${escapeHtml(tStr('storiesLbl'))}</button></div>` + (stories.length ? `<div class="stories-shelf">${stories.map((st, i) => {
@@ -101,7 +78,7 @@ function renderArtistPage() {
     } else if (activeArtistTab === 'concerts') {
         tabContent = `<div class="concerts-summary"><div class="stat-box"><div class="stat-num">${concerts.length}</div><div class="stat-lbl">${escapeHtml(tStr('concertsLbl'))}</div></div><div class="stat-box"><div class="stat-num">${upcoming.length}</div><div class="stat-lbl">${escapeHtml(tStr('upcomingLbl'))}</div></div><div class="stat-box"><div class="stat-num">${past.length}</div><div class="stat-lbl">${escapeHtml(tStr('pastLbl'))}</div></div></div><div class="chips-row">${[['Все', tStr('filterAll')], ['Предстоящие', tStr('upcomingLbl')], ['Прошедшие', tStr('pastLbl')]].map(([k, l]) => `<button class="chip-btn ${activeConcertFilter === k ? 'active' : ''}" onclick="activeConcertFilter='${k}';renderArtistPage()">${escapeHtml(l)}</button>`).join('')}</div>${filteredConcerts.map(c => `<div class="gig-card"><div><div class="gig-badge">${escapeHtml(c.date || '')}</div><div style="font-weight:700">${escapeHtml(c.city || '')}</div><div class="track-sub">${escapeHtml(c.venue || '')}</div></div><button class="gig-status" onclick="toggleConcertStatus('${escapeAttr(c.id)}')">${escapeHtml(c.status === 'Прошёл' ? tStr('pastLbl') : tStr('upcomingLbl'))}</button></div>`).join('')}`;
     } else {
-        tabContent = `<div class="similar-shelf">${similarArtists.map(s => { const av = getArtistAvatarFallback(s); return `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(s.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(s.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-size:13px;font-weight:700">${escapeHtml(s.name)} ${renderVerifiedBadge(s, { mini: true })}</div></div>`; }).join('')}</div>`;
+        tabContent = similarArtistsHtml(a);
     }
     wrap.innerHTML = `<div class="artist-hero"><div class="artist-hero-banner" style="${banner ? `background-image:url('${escapeAttr(banner)}');--banner-pos:${escapeAttr(a.bannerPosition || 'center 22%')}` : ''}"></div><div class="artist-hero-scrim"><div class="artist-hero-row"><div class="artist-banner-avatar" style="${avatar ? `background-image:url('${escapeAttr(avatar)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${avatar ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div style="min-width:0"><div class="artist-banner-name">${escapeHtml(a.name)} ${renderVerifiedBadge(a, { onBanner: true })}</div></div></div>${renderTagChips(a)}<div class="artist-controls"><div class="artist-controls-left">${playIds.length ? `<button class="shuffle-btn" onclick="playTrack(${playIds[Math.floor(Math.random() * playIds.length)]}, ${JSON.stringify(playIds)}, ${escapeAttr(jsStringLiteral(queueLabel))})">${SHUFFLE_SVG}</button>` : ''}<button class="follow-btn ${a.followed ? 'active' : ''}" onclick="toggleFollowArtist()">${a.followed ? '✓ ' + escapeHtml(tStr('followingLbl')) : '+ ' + escapeHtml(tStr('followLbl'))}</button></div>${playIds.length ? `<button class="play-circle-lg" onclick="playTrack(${playIds[0]}, ${JSON.stringify(playIds)}, ${escapeAttr(jsStringLiteral(queueLabel))})">${uiIcon('play')}</button>` : ''}</div></div></div>${quickStatsHtml}${storiesHtml}<div class="artist-tabs"><button class="artist-tab ${activeArtistTab === 'music' ? 'active' : ''}" onclick="setArtistTab('music')">${escapeHtml(tStr('tracks'))}</button><button class="artist-tab ${activeArtistTab === 'about' ? 'active' : ''}" onclick="setArtistTab('about')">${escapeHtml(tStr('moreDetailsLbl'))}</button><button class="artist-tab ${activeArtistTab === 'concerts' ? 'active' : ''}" onclick="setArtistTab('concerts')">${escapeHtml(tStr('concertsLbl'))} (${concerts.length})</button><button class="artist-tab ${activeArtistTab === 'related' ? 'active' : ''}" onclick="setArtistTab('related')">${escapeHtml(tStr('artists'))}</button></div>${tabContent}`;
 }
@@ -136,7 +113,7 @@ async function saveArtistEditor() {
     saveData(); await syncCatalogToGitHub(); closeModal(); renderArtistPage(); renderArtistsGrid(); renderCharts();
 }
 
-// Похожие артисты: сначала общие треки (фиты), затем близкие годы выхода и популярность.
+// Близкие артисты для «… Radio»: сначала общие треки (фиты), затем годы выхода и популярность.
 function getSimilarArtists(a) {
     const info = x => { const list = tracks.filter(t => trackInvolvesArtist(t, x.name)); return { list, year: list.reduce((s, t) => s + (Number(t.year) || 2026), 0) / (list.length || 1), size: Math.log10(1 + list.reduce((s, t) => s + (Number(t.streams) || 0), 0)) }; };
     const base = info(a);
