@@ -6061,6 +6061,40 @@
       "streams": 3655489237,
       "lyrics": "",
       "peakRank": 64
+    },
+    {
+      "id": 1798755044484,
+      "title": "30 years",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 14569147233,
+      "lyrics": "",
+      "peakRank": 17
+    },
+    {
+      "id": 1798755075531,
+      "title": "My stage",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 4568321499,
+      "lyrics": "",
+      "peakRank": 53
     }
   ],
   "artists": [
@@ -7053,7 +7087,10 @@
           "type": "Альбом",
           "year": 2026,
           "cover": "assets/covers/1798754947110-119210.jpg",
-          "order": [],
+          "order": [
+            1798755044484,
+            1798755075531
+          ],
           "genres": [
             "Pop"
           ],
