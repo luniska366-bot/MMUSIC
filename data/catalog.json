@@ -3911,6 +3911,40 @@
       "streams": 914563276,
       "lyrics": "",
       "peakRank": 125
+    },
+    {
+      "id": 1798730537769,
+      "title": "Game",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 16785326489,
+      "lyrics": "",
+      "peakRank": 12
+    },
+    {
+      "id": 1798730596762,
+      "title": "Play",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 2879456322,
+      "lyrics": "",
+      "peakRank": 54
     }
   ],
   "artists": [
@@ -4767,7 +4801,10 @@
           "type": "Альбом",
           "year": 2021,
           "cover": "assets/covers/1798730442034-119180.jpg",
-          "order": [],
+          "order": [
+            1798730537769,
+            1798730596762
+          ],
           "genres": [
             "Pop"
           ],
