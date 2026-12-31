@@ -6435,6 +6435,23 @@
       "streams": 7869324165,
       "lyrics": "",
       "peakRank": 43
+    },
+    {
+      "id": 1798756138964,
+      "title": "Espresso Machine",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Espresso Machine",
+      "releaseKeys": [
+        "Noa Kri__Espresso Machine"
+      ],
+      "releaseType": "Сингл",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798756065075-119211.jpg",
+      "streams": 14253457623,
+      "lyrics": "",
+      "peakRank": 19
     }
   ],
   "artists": [
@@ -7472,7 +7489,9 @@
           "type": "Сингл",
           "year": 2026,
           "cover": "assets/covers/1798756065075-119211.jpg",
-          "order": [],
+          "order": [
+            1798756138964
+          ],
           "genres": [
             "Pop",
             "dance"
@@ -7482,6 +7501,25 @@
             "drive",
             "rookie"
           ]
+        },
+        {
+          "title": "Queen&Kings",
+          "type": "Сингл",
+          "year": 2026,
+          "cover": "assets/covers/1798756266137-119212.jpg",
+          "order": [],
+          "genres": [
+            "Pop",
+            "dance"
+          ],
+          "moods": [
+            "happy",
+            "drive",
+            "party",
+            "legendary"
+          ],
+          "isNew": true,
+          "newAt": 1798756282884
         }
       ],
       "genres": [
