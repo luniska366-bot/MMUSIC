@@ -1516,9 +1516,24 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489642433-119110.jpg",
-      "streams": 924153246,
+      "streams": 927726270,
       "lyrics": "",
-      "peakRank": 54
+      "peakRank": 54,
+      "pace": {
+        "karolina g": {
+          "r": 3573024,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 3573024,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798489951874,
@@ -1534,9 +1549,24 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 1236145294,
+      "streams": 1240562176,
       "lyrics": "",
-      "peakRank": 47
+      "peakRank": 47,
+      "pace": {
+        "karolina g": {
+          "r": 4416882,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 4416882,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798489981303,
@@ -1553,9 +1583,24 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 2349521478,
+      "streams": 2357343320,
       "lyrics": "",
-      "peakRank": 38
+      "peakRank": 38,
+      "pace": {
+        "karolina g": {
+          "r": 7821842,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 7821842,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798490005175,
@@ -1571,9 +1616,24 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 987124155,
+      "streams": 990453370,
       "lyrics": "",
-      "peakRank": 56
+      "peakRank": 56,
+      "pace": {
+        "karolina g": {
+          "r": 3329215,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 3329215,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798490046768,
@@ -1589,9 +1649,24 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 983124567,
+      "streams": 987051466,
       "lyrics": "",
-      "peakRank": 57
+      "peakRank": 57,
+      "pace": {
+        "karolina g": {
+          "r": 3926899,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 3926899,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798490085761,
@@ -1607,9 +1682,24 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 764123456,
+      "streams": 766877818,
       "lyrics": "",
-      "peakRank": 59
+      "peakRank": 59,
+      "pace": {
+        "karolina g": {
+          "r": 2754362,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 2754362,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798490327050,
@@ -1626,9 +1716,24 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 18794125453,
+      "streams": 18899519751,
       "lyrics": "",
-      "peakRank": 9
+      "peakRank": 9,
+      "pace": {
+        "karolina g": {
+          "r": 105394298,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 105394298,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798490470025,
@@ -1645,9 +1750,24 @@
       "releaseOrder": 5,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 5936125788,
+      "streams": 5980117727,
       "lyrics": "",
-      "peakRank": 32
+      "peakRank": 32,
+      "pace": {
+        "karolina g": {
+          "r": 43991939,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 43991939,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798490645730,
@@ -1663,9 +1783,24 @@
       "releaseOrder": 1,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 3948125364,
+      "streams": 3972455077,
       "lyrics": "",
-      "peakRank": 36
+      "peakRank": 36,
+      "pace": {
+        "karolina g": {
+          "r": 24329713,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 24329713,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798490698437,
@@ -1681,9 +1816,24 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 2998125543,
+      "streams": 3019334767,
       "lyrics": "",
-      "peakRank": 39
+      "peakRank": 39,
+      "pace": {
+        "karolina g": {
+          "r": 21209224,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 21209224,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798491487042,
@@ -1699,9 +1849,24 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1204156789,
+      "streams": 1215919900,
       "lyrics": "",
-      "peakRank": 54
+      "peakRank": 54,
+      "pace": {
+        "karolina g": {
+          "r": 11763111,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 11763111,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798491508689,
@@ -1717,9 +1882,24 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1316245417,
+      "streams": 1326991286,
       "lyrics": "",
-      "peakRank": 50
+      "peakRank": 50,
+      "pace": {
+        "karolina g": {
+          "r": 10745869,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 10745869,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798491566150,
@@ -1735,9 +1915,24 @@
       "releaseOrder": 6,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1116457171,
+      "streams": 1127800932,
       "lyrics": "",
-      "peakRank": 57
+      "peakRank": 57,
+      "pace": {
+        "karolina g": {
+          "r": 11343761,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 11343761,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798491587750,
@@ -1753,9 +1948,24 @@
       "releaseOrder": 7,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 2344255321,
+      "streams": 2358834036,
       "lyrics": "",
-      "peakRank": 44
+      "peakRank": 44,
+      "pace": {
+        "karolina g": {
+          "r": 14578715,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 14578715,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798491666439,
@@ -1771,9 +1981,24 @@
       "releaseOrder": 8,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1236144678,
+      "streams": 1249862698,
       "lyrics": "",
-      "peakRank": 55
+      "peakRank": 55,
+      "pace": {
+        "karolina g": {
+          "r": 13718020,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 13718020,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798491729339,
@@ -1789,9 +2014,24 @@
       "releaseOrder": 9,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 987156244,
+      "streams": 997695553,
       "lyrics": "",
-      "peakRank": 65
+      "peakRank": 65,
+      "pace": {
+        "karolina g": {
+          "r": 10539309,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 10539309,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798558023001,
@@ -2779,9 +3019,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 3459146755,
+      "streams": 3483347045,
       "lyrics": "",
-      "peakRank": 40
+      "peakRank": 40,
+      "pace": {
+        "karolina g": {
+          "r": 24200290,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 24200290,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798573678140,
@@ -2796,9 +3051,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 5609123456,
+      "streams": 5649782702,
       "lyrics": "",
-      "peakRank": 35
+      "peakRank": 35,
+      "pace": {
+        "karolina g": {
+          "r": 40659246,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 40659246,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798573711707,
@@ -2813,9 +3083,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1819422357,
+      "streams": 1829978859,
       "lyrics": "",
-      "peakRank": 63
+      "peakRank": 63,
+      "pace": {
+        "karolina g": {
+          "r": 10556502,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 10556502,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798573741054,
@@ -2830,9 +3115,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 1245367859,
+      "streams": 1257909347,
       "lyrics": "",
-      "peakRank": 73
+      "peakRank": 73,
+      "pace": {
+        "karolina g": {
+          "r": 12541488,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 12541488,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798573778799,
@@ -2847,9 +3147,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798491532937-119116.jpg",
-      "streams": 4679823456,
+      "streams": 4712686536,
       "lyrics": "",
-      "peakRank": 37
+      "peakRank": 37,
+      "pace": {
+        "karolina g": {
+          "r": 32863080,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 32863080,
+          "a": "karolina g"
+        }
+      ]
     },
     {
       "id": 1798574111465,
