@@ -5976,6 +5976,40 @@
       "streams": 4111453728,
       "lyrics": "",
       "peakRank": 57
+    },
+    {
+      "id": 1798754553291,
+      "title": "123",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 3425614577,
+      "lyrics": "",
+      "peakRank": 68
+    },
+    {
+      "id": 1798754580281,
+      "title": "Boom",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 2115426743,
+      "lyrics": "",
+      "peakRank": 89
     }
   ],
   "artists": [
@@ -6944,7 +6978,9 @@
             1798754451486,
             1798754471837,
             1798754499960,
-            1798754516969
+            1798754516969,
+            1798754553291,
+            1798754580281
           ],
           "genres": [
             "Pop"
