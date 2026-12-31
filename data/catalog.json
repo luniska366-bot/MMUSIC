@@ -5930,6 +5930,25 @@
             "magic",
             "dreamy"
           ]
+        },
+        {
+          "title": "Know all about me right now",
+          "type": "Альбом",
+          "year": 2024,
+          "cover": "assets/covers/1798750201382-119179.jpg",
+          "order": [],
+          "genres": [
+            "Pop"
+          ],
+          "moods": [
+            "chill",
+            "fearless",
+            "happy",
+            "party",
+            "steep",
+            "girling",
+            "beautiful"
+          ]
         }
       ],
       "genres": [
@@ -5980,7 +5999,9 @@
       "gaming",
       "steep",
       "magic",
-      "dreamy"
+      "dreamy",
+      "girling",
+      "beautiful"
     ]
   },
   "ui": {
