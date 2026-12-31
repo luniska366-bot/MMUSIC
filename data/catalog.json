@@ -5823,6 +5823,40 @@
       "streams": 1765429813,
       "lyrics": "",
       "peakRank": 97
+    },
+    {
+      "id": 1798754168944,
+      "title": "Room",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 17819234562,
+      "lyrics": "",
+      "peakRank": 13
+    },
+    {
+      "id": 1798754301563,
+      "title": "Ghost",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 2145314652,
+      "lyrics": "",
+      "peakRank": 79
     }
   ],
   "artists": [
@@ -6782,7 +6816,10 @@
           "type": "Альбом",
           "year": 2024,
           "cover": "assets/covers/1798754129467-119208.jpg",
-          "order": [],
+          "order": [
+            1798754168944,
+            1798754301563
+          ],
           "genres": [
             "Pop"
           ],
