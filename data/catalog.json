@@ -4047,6 +4047,23 @@
       "streams": 2126451744,
       "lyrics": "",
       "peakRank": 67
+    },
+    {
+      "id": 1798730838582,
+      "title": "2020",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1817463975,
+      "lyrics": "",
+      "peakRank": 75
     }
   ],
   "artists": [
@@ -4923,6 +4940,16 @@
             "steep"
           ]
         }
+      ],
+      "genres": [
+        "Pop"
+      ],
+      "moods": [
+        "party",
+        "fearless",
+        "heartbreak",
+        "gaming",
+        "drive"
       ]
     }
   ],
