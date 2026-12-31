@@ -5094,6 +5094,57 @@
       "streams": 1453564137,
       "lyrics": "",
       "peakRank": 102
+    },
+    {
+      "id": 1798750452390,
+      "title": "Hihi",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 1744235189,
+      "lyrics": "",
+      "peakRank": 95
+    },
+    {
+      "id": 1798750474390,
+      "title": "Right now",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 4856345257,
+      "lyrics": "",
+      "peakRank": 45
+    },
+    {
+      "id": 1798750495014,
+      "title": "Small",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 1233451627,
+      "lyrics": "",
+      "peakRank": 128
     }
   ],
   "artists": [
@@ -6026,7 +6077,10 @@
             1798750345229,
             1798750383106,
             1798750404422,
-            1798750428015
+            1798750428015,
+            1798750452390,
+            1798750474390,
+            1798750495014
           ],
           "genres": [
             "Pop"
