@@ -4805,6 +4805,57 @@
       "streams": 3144522377,
       "lyrics": "",
       "peakRank": 57
+    },
+    {
+      "id": 1798749864916,
+      "title": "Moon",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 4555637815,
+      "lyrics": "",
+      "peakRank": 48
+    },
+    {
+      "id": 1798749886960,
+      "title": "Lights",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1944526735,
+      "lyrics": "",
+      "peakRank": 78
+    },
+    {
+      "id": 1798749912346,
+      "title": "100%",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1455231524,
+      "lyrics": "",
+      "peakRank": 91
     }
   ],
   "artists": [
@@ -5701,7 +5752,10 @@
             1798749762704,
             1798749787240,
             1798749821543,
-            1798749838183
+            1798749838183,
+            1798749864916,
+            1798749886960,
+            1798749912346
           ],
           "genres": [
             "Pop"
