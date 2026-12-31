@@ -6397,6 +6397,25 @@
       "streams": 7286324519,
       "lyrics": "",
       "peakRank": 47
+    },
+    {
+      "id": 1798755924680,
+      "title": "Gaz",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Caramel Girl"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 4526849752,
+      "lyrics": "",
+      "peakRank": 66
     }
   ],
   "artists": [
@@ -7407,7 +7426,8 @@
             1798755708785,
             1798755771610,
             1798755812083,
-            1798755858210
+            1798755858210,
+            1798755924680
           ],
           "genres": [
             "Pop"
@@ -7686,6 +7706,29 @@
       "playlists": [
         {
           "title": "Sophia Shell — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Caramel Girl",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Caramel Girl — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
