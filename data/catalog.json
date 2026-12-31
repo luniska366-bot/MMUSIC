@@ -4584,6 +4584,40 @@
       "streams": 744563144,
       "lyrics": "",
       "peakRank": 156
+    },
+    {
+      "id": 1798749337820,
+      "title": "Jacket",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1234566781,
+      "lyrics": "",
+      "peakRank": 100
+    },
+    {
+      "id": 1798749360872,
+      "title": "High School",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1143256377,
+      "lyrics": "",
+      "peakRank": 108
     }
   ],
   "artists": [
@@ -5450,7 +5484,9 @@
             1798730796364,
             1798730816940,
             1798730838582,
-            1798749300573
+            1798749300573,
+            1798749337820,
+            1798749360872
           ],
           "genres": [
             "Pop"
