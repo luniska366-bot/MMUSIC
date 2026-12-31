@@ -1471,9 +1471,9 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-0af32fa6fe4086aa.jpg",
-      "streams": 8998874188,
+      "streams": 11143442081,
       "lyrics": "",
-      "peakRank": 25,
+      "peakRank": 21,
       "pace": {
         "newshoes": {
           "r": 29750732,
@@ -1487,8 +1487,20 @@
           "p": "d",
           "n": 29750732,
           "a": "newshoes"
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 2144567893,
+          "r": 1
         }
-      ]
+      ],
+      "growth": {
+        "rate": 2144567893,
+        "step": 8,
+        "unit": "pct",
+        "last": "2026-12-31"
+      }
     },
     {
       "id": 1798489699429,
