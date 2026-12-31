@@ -6188,6 +6188,25 @@
       "streams": 5627413588,
       "lyrics": "",
       "peakRank": 50
+    },
+    {
+      "id": 1798755377507,
+      "title": "Shine",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Strani"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 7544236799,
+      "lyrics": "",
+      "peakRank": 43
     }
   ],
   "artists": [
@@ -7187,7 +7206,8 @@
             1798755139787,
             1798755207227,
             1798755255200,
-            1798755315361
+            1798755315361,
+            1798755377507
           ],
           "genres": [
             "Pop"
@@ -7328,6 +7348,29 @@
       "playlists": [
         {
           "title": "DIAMONDS — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Strani",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Strani — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
