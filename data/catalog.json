@@ -6010,6 +6010,40 @@
       "streams": 2115426743,
       "lyrics": "",
       "peakRank": 89
+    },
+    {
+      "id": 1798754607289,
+      "title": "Lover",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 1815236744,
+      "lyrics": "",
+      "peakRank": 106
+    },
+    {
+      "id": 1798754670760,
+      "title": "Twenties",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 2321428755,
+      "lyrics": "",
+      "peakRank": 85
     }
   ],
   "artists": [
@@ -6980,7 +7014,9 @@
             1798754499960,
             1798754516969,
             1798754553291,
-            1798754580281
+            1798754580281,
+            1798754607289,
+            1798754670760
           ],
           "genres": [
             "Pop"
