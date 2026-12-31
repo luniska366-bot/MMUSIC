@@ -6207,6 +6207,44 @@
       "streams": 7544236799,
       "lyrics": "",
       "peakRank": 43
+    },
+    {
+      "id": 1798755420609,
+      "title": "In the middle",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Sara Yah"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 3255634147,
+      "lyrics": "",
+      "peakRank": 78
+    },
+    {
+      "id": 1798755462542,
+      "title": "New York",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Sabrina Carpenter"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 3455234744,
+      "lyrics": "",
+      "peakRank": 76
     }
   ],
   "artists": [
@@ -7207,7 +7245,9 @@
             1798755207227,
             1798755255200,
             1798755315361,
-            1798755377507
+            1798755377507,
+            1798755420609,
+            1798755462542
           ],
           "genres": [
             "Pop"
