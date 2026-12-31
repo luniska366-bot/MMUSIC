@@ -6044,6 +6044,23 @@
       "streams": 2321428755,
       "lyrics": "",
       "peakRank": 85
+    },
+    {
+      "id": 1798754704963,
+      "title": "College",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 3655489237,
+      "lyrics": "",
+      "peakRank": 64
     }
   ],
   "artists": [
@@ -7016,7 +7033,8 @@
             1798754553291,
             1798754580281,
             1798754607289,
-            1798754670760
+            1798754670760,
+            1798754704963
           ],
           "genres": [
             "Pop"
@@ -7028,6 +7046,30 @@
             "party",
             "happy",
             "beautiful"
+          ]
+        },
+        {
+          "title": "30 years",
+          "type": "Альбом",
+          "year": 2026,
+          "cover": "assets/covers/1798754947110-119210.jpg",
+          "order": [],
+          "genres": [
+            "Pop"
+          ],
+          "moods": [
+            "chill",
+            "party",
+            "sad",
+            "night",
+            "happy",
+            "fearless",
+            "heartbreak",
+            "steep",
+            "dreamy",
+            "girling",
+            "star",
+            "legendary"
           ]
         }
       ],
@@ -7081,7 +7123,9 @@
       "magic",
       "dreamy",
       "girling",
-      "beautiful"
+      "beautiful",
+      "star",
+      "legendary"
     ]
   },
   "ui": {
