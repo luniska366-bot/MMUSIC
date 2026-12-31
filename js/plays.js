@@ -33,7 +33,7 @@ function addPlays(t, period, n, flags = {}, date = dayKey()) {
 // Начисляет дневные прибавки за все пропущенные дни. Считается одинаково на всех устройствах.
 function applyGrowth() {
     const today = dayKey(), records = releaseRecords(); let changed = applyPace();
-    tracks.forEach(t => {
+    released(tracks).forEach(t => {
         const g = t.growth; if (!g) return;
         const boost = trackBoost(t, t.artist, records);
         for (let i = 0; i < 400 && g.last < today; i++) {
@@ -49,6 +49,7 @@ function applyGrowth() {
     return changed;
 }
 function runGrowth() {
+    releaseDue();
     if (applyGrowth()) { saveData(); refreshChartViews(); renderVinylShelf(); renderArtistsGrid(); }
     else if (updateCharts()) refreshChartViews(); // новые сутки без новых стримов
 }
@@ -166,17 +167,22 @@ function openNewReleaseModal(trackId = null) {
     const types = source ? ['Сингл', 'Альбом', 'Мини-альбом', 'OST / Саундтрек', 'Сборник'] : ['Альбом', 'Сингл', 'Мини-альбом', 'OST / Саундтрек', 'Сборник'];
     const mine = tracks.filter(t => trackInvolvesArtist(t, artist)).sort((a, b) => (b.id === trackId) - (a.id === trackId) || b.streams - a.streams);
     const picks = mine.map(t => { const cov = getCover(t); return `<label class="pick-row"><span class="group-thumb" style="${cov ? `background-image:url('${escapeAttr(cov)}')` : ''}"></span><span class="pick-text"><b>${escapeHtml(t.title)}</b><small>${escapeHtml(t.album)}</small></span><input type="checkbox" class="nr-track" value="${t.id}" ${t.id === trackId ? 'checked' : ''}></label>`; }).join('');
-    openSheet(tStr('newRelease'), `<div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="nr-title" value="${escapeAttr(source ? source.title : '')}"></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="nr-type">${types.map(v => `<option value="${v}">${escapeHtml(localizeReleaseType(v))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="nr-year" value="${new Date().getFullYear()}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="nr-cover"><input type="file" id="nr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('nr-cover-file','nr-cover','nr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="nr-cover-status"></span></div></div>${mine.length ? `<div class="form-group"><label>${escapeHtml(tStr('tracks'))}</label><div class="drawer-nav pick-list">${picks}</div></div>` : ''}<div id="tags-releaseCreate"></div><label class="home-check"><input type="checkbox" id="nr-is-new"><span>${escapeHtml(tStr('homeIsNew'))}</span></label><button class="btn-cherry" onclick="saveNewRelease(${escapeAttr(jsStringLiteral(artist))})">${escapeHtml(tStr('createBtn'))}</button></div>`);
+    openSheet(tStr('newRelease'), `<div class="form-card" style="padding:0;border:none;background:transparent"><div class="form-group"><label>${escapeHtml(tStr('releaseNameLbl'))}</label><input id="nr-title" value="${escapeAttr(source ? source.title : '')}"></div><div class="form-group"><label>${escapeHtml(tStr('releaseTypeLbl'))}</label><select id="nr-type">${types.map(v => `<option value="${v}">${escapeHtml(localizeReleaseType(v))}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('releaseYearLbl'))}</label><input type="number" id="nr-year" value="${new Date().getFullYear()}"></div><div class="form-group"><label>${escapeHtml(tStr('coverLbl'))}</label><input id="nr-cover"><input type="file" id="nr-cover-file" accept="image/*"><div class="upload-row"><button type="button" class="btn-pill-outline" onclick="uploadInputToGitHub('nr-cover-file','nr-cover','nr-cover-status','cover')">⬆ GitHub</button><span class="upload-status" id="nr-cover-status"></span></div></div>${mine.length ? `<div class="form-group"><label>${escapeHtml(tStr('tracks'))}</label><div class="drawer-nav pick-list">${picks}</div></div>` : ''}${releaseExtraHtml('nr', null, artist)}<div id="tags-releaseCreate"></div><label class="home-check"><input type="checkbox" id="nr-is-new"><span>${escapeHtml(tStr('homeIsNew'))}</span></label><button class="btn-cherry" onclick="saveNewRelease(${escapeAttr(jsStringLiteral(artist))})">${escapeHtml(tStr('createBtn'))}</button></div>`);
     initTagPicker('releaseCreate');
 }
 async function saveNewRelease(artistName) {
-    const a = ensureArtist(artistName), title = document.getElementById('nr-title').value.trim(); if (!title) return;
+    const a = ensureArtist(artistName); let title = document.getElementById('nr-title').value.trim(); if (!title) return;
+    const extra = readReleaseExtra('nr'); if (!extra) return;
+    if (extra.deluxeOf === `${a.name}__${title}`) title += ' (Deluxe)';
     const key = `${a.name}__${title}`;
     if (getAllReleasesMap().has(key)) return alert(tStr('releaseExists'));
     let cover = document.getElementById('nr-cover').value.trim(); const file = document.getElementById('nr-cover-file').files[0];
     if (file) { try { cover = await compressImageToDataUrl(file, 720, 0.78); } catch {} }
     const order = [...document.querySelectorAll('.nr-track:checked')].map(c => Number(c.value));
-    a.releases = [...(a.releases || []), markNewRelease(applyTags('releaseCreate', { title, type: document.getElementById('nr-type').value, year: parseInt(document.getElementById('nr-year').value, 10) || new Date().getFullYear(), cover, order }), document.getElementById('nr-is-new').checked)];
+    const rec = markNewRelease(applyTags('releaseCreate', { title, type: document.getElementById('nr-type').value, year: parseInt(document.getElementById('nr-year').value, 10) || new Date().getFullYear(), cover, order }), document.getElementById('nr-is-new').checked);
+    applyReleaseExtra(rec, extra);
+    if (extra.deluxeOf) linkDeluxe(rec, key, extra.deluxeOf);
+    a.releases = [...(a.releases || []), rec];
     tracks.forEach(t => { if (order.includes(t.id)) t.releaseKeys = [...new Set([...getTrackReleaseKeys(t), key])]; });
     saveData(); closeModal(); activeArtistName = a.name; openReleasePage(key, 'artist');
     await syncCatalogToGitHub();

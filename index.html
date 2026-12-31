@@ -10,17 +10,18 @@
     <title>MMusic v0.9.8</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.png">
-    <link rel="stylesheet" href="css/main.css?v=0.9.8">
-    <link rel="stylesheet" href="css/player.css?v=0.9.8">
-    <link rel="stylesheet" href="css/artist.css?v=0.9.8">
-    <link rel="stylesheet" href="css/themes.css?v=0.9.8">
-    <link rel="stylesheet" href="css/xmas.css?v=0.9.8">
-    <link rel="stylesheet" href="css/autumn.css?v=0.9.8">
-    <link rel="stylesheet" href="css/summer.css?v=0.9.8">
-    <link rel="stylesheet" href="css/valentine.css?v=0.9.8">
-    <link rel="stylesheet" href="css/tags.css?v=0.9.8">
-    <link rel="stylesheet" href="css/home.css?v=0.9.8">
-    <link rel="stylesheet" href="css/charts.css?v=0.9.8">
+    <link rel="stylesheet" href="css/main.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/player.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/artist.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/themes.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/xmas.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/autumn.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/summer.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/valentine.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/tags.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/home.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/charts.css?v=0.9.8-2">
+    <link rel="stylesheet" href="css/presave.css?v=0.9.8-2">
 </head>
 <body>
 
@@ -97,6 +98,7 @@
         </div>
         <div id="search-tabs"></div>
         <div id="search-results-wrap" style="display:none;margin-bottom:20px"></div>
+        <div id="presave-shelf"></div>
         <div id="vinyl-section">
             <div class="section-header"><h2 class="editorial-heading" data-i18n="vinylShelf">Виниловая полка</h2><div class="home-actions"><button class="btn-pill-outline" onclick="reshuffleHome()" aria-label="Shuffle">↻</button></div></div>
             <div class="vinyl-shelf" id="vinyl-shelf"></div>
@@ -260,7 +262,7 @@
                 <div class="set-note">v0.9.8</div>
             </div>
             <div class="section-header"><h3 class="editorial-heading" data-i18n="changelogTitle">Что нового</h3></div>
-            <div class="note-card"><div class="note-title">MMusic v0.9.8</div><ul class="note-list"><li data-i18n="chartMode"></li><li data-i18n="chartMoves"></li><li data-i18n="byTags"></li></ul></div>
+            <div class="note-card"><div class="note-title">MMusic v0.9.8</div><ul class="note-list"><li data-i18n="chartMode"></li><li data-i18n="chartMoves"></li><li data-i18n="byTags"></li><li data-i18n="relDate"></li><li data-i18n="presaveSoon"></li><li data-i18n="deluxeCreate"></li></ul></div>
             <div class="note-card"><div class="note-title">MMusic v0.9.7</div><ul class="note-list"><li data-i18n="homeEdit"></li><li data-i18n="homeNew"></li><li data-i18n="homeRec"></li><li data-i18n="dsButton"></li><li data-i18n="hitTitle"></li></ul></div>
             <div class="note-card"><div class="note-title">MMusic v0.9.5</div><ul class="note-list"><li data-i18n="new1"></li><li data-i18n="new2"></li><li data-i18n="new3"></li></ul></div>
             <div class="note-card">
@@ -367,6 +369,7 @@
                     <span class="upload-status" id="cover-upload-status"></span>
                 </div>
             </div>
+            <div id="new-release-extra"></div>
             <div id="tags-newTrack"></div>
             <label class="home-check"><input type="checkbox" id="new-is-new"><span data-i18n="homeIsNew">Новинка / NEW</span></label>
             <div class="form-group"><label data-i18n="startStreamsLbl">Стартовые прослушивания</label><input type="number" id="new-streams" value="1"></div>
@@ -488,62 +491,64 @@
     </nav>
 </div>
 
-<script src="js/config.js?v=0.9.8"></script>
-<script src="js/i18n/ru.js?v=0.9.8"></script>
-<script src="js/i18n/en.js?v=0.9.8"></script>
-<script src="js/i18n/languages.js?v=0.9.8"></script>
-<script src="js/i18n/zh.js?v=0.9.8"></script>
-<script src="js/i18n/fi.js?v=0.9.8"></script>
-<script src="js/i18n/es.js?v=0.9.8"></script>
-<script src="js/i18n/pt-BR.js?v=0.9.8"></script>
-<script src="js/i18n/pt-PT.js?v=0.9.8"></script>
-<script src="js/i18n/fr.js?v=0.9.8"></script>
-<script src="js/i18n/de.js?v=0.9.8"></script>
-<script src="js/i18n/it.js?v=0.9.8"></script>
-<script src="js/i18n/pl.js?v=0.9.8"></script>
-<script src="js/i18n/ro.js?v=0.9.8"></script>
-<script src="js/i18n/sv.js?v=0.9.8"></script>
-<script src="js/i18n/nb.js?v=0.9.8"></script>
-<script src="js/i18n/el.js?v=0.9.8"></script>
-<script src="js/i18n/uk.js?v=0.9.8"></script>
-<script src="js/i18n/ko.js?v=0.9.8"></script>
-<script src="js/i18n/ja.js?v=0.9.8"></script>
-<script src="js/i18n/nl.js?v=0.9.8"></script>
-<script src="js/i18n/tr.js?v=0.9.8"></script>
-<script src="js/i18n/kk.js?v=0.9.8"></script>
-<script src="js/i18n/fil.js?v=0.9.8"></script>
-<script src="js/i18n/th.js?v=0.9.8"></script>
-<script src="js/i18n/bg.js?v=0.9.8"></script>
-<script src="js/i18n/hu.js?v=0.9.8"></script>
-<script src="js/i18n/et.js?v=0.9.8"></script>
-<script src="js/i18n/lv.js?v=0.9.8"></script>
-<script src="js/i18n/da.js?v=0.9.8"></script>
-<script src="js/i18n/ga.js?v=0.9.8"></script>
-<script src="js/i18n/ar.js?v=0.9.8"></script>
-<script src="js/i18n/index.js?v=0.9.8"></script>
-<script src="js/i18n/v095.js?v=0.9.8"></script>
-<script src="js/i18n/v097.js?v=0.9.8"></script>
-<script src="js/i18n/v098.js?v=0.9.8"></script>
-<script src="js/settings.js?v=0.9.8"></script>
-<script src="js/github.js?v=0.9.8"></script>
-<script src="js/appearance.js?v=0.9.8"></script>
-<script src="js/state.js?v=0.9.8"></script>
-<script src="js/data.js?v=0.9.8"></script>
-<script src="js/plays.js?v=0.9.8"></script>
-<script src="js/catalog.js?v=0.9.8"></script>
-<script src="js/navigation.js?v=0.9.8"></script>
-<script src="js/tags.js?v=0.9.8"></script>
-<script src="js/releases.js?v=0.9.8"></script>
-<script src="js/library.js?v=0.9.8"></script>
-<script src="js/artists.js?v=0.9.8"></script>
-<script src="js/home.js?v=0.9.8"></script>
-<script src="js/hits.js?v=0.9.8"></script>
-<script src="js/pages.js?v=0.9.8"></script>
-<script src="js/charts.js?v=0.9.8"></script>
-<script src="js/search.js?v=0.9.8"></script>
-<script src="js/media.js?v=0.9.8"></script>
-<script src="js/player.js?v=0.9.8"></script>
-<script src="js/custom.js?v=0.9.8"></script>
-<script src="js/main.js?v=0.9.8"></script>
+<script src="js/config.js?v=0.9.8-2"></script>
+<script src="js/i18n/ru.js?v=0.9.8-2"></script>
+<script src="js/i18n/en.js?v=0.9.8-2"></script>
+<script src="js/i18n/languages.js?v=0.9.8-2"></script>
+<script src="js/i18n/zh.js?v=0.9.8-2"></script>
+<script src="js/i18n/fi.js?v=0.9.8-2"></script>
+<script src="js/i18n/es.js?v=0.9.8-2"></script>
+<script src="js/i18n/pt-BR.js?v=0.9.8-2"></script>
+<script src="js/i18n/pt-PT.js?v=0.9.8-2"></script>
+<script src="js/i18n/fr.js?v=0.9.8-2"></script>
+<script src="js/i18n/de.js?v=0.9.8-2"></script>
+<script src="js/i18n/it.js?v=0.9.8-2"></script>
+<script src="js/i18n/pl.js?v=0.9.8-2"></script>
+<script src="js/i18n/ro.js?v=0.9.8-2"></script>
+<script src="js/i18n/sv.js?v=0.9.8-2"></script>
+<script src="js/i18n/nb.js?v=0.9.8-2"></script>
+<script src="js/i18n/el.js?v=0.9.8-2"></script>
+<script src="js/i18n/uk.js?v=0.9.8-2"></script>
+<script src="js/i18n/ko.js?v=0.9.8-2"></script>
+<script src="js/i18n/ja.js?v=0.9.8-2"></script>
+<script src="js/i18n/nl.js?v=0.9.8-2"></script>
+<script src="js/i18n/tr.js?v=0.9.8-2"></script>
+<script src="js/i18n/kk.js?v=0.9.8-2"></script>
+<script src="js/i18n/fil.js?v=0.9.8-2"></script>
+<script src="js/i18n/th.js?v=0.9.8-2"></script>
+<script src="js/i18n/bg.js?v=0.9.8-2"></script>
+<script src="js/i18n/hu.js?v=0.9.8-2"></script>
+<script src="js/i18n/et.js?v=0.9.8-2"></script>
+<script src="js/i18n/lv.js?v=0.9.8-2"></script>
+<script src="js/i18n/da.js?v=0.9.8-2"></script>
+<script src="js/i18n/ga.js?v=0.9.8-2"></script>
+<script src="js/i18n/ar.js?v=0.9.8-2"></script>
+<script src="js/i18n/index.js?v=0.9.8-2"></script>
+<script src="js/i18n/v095.js?v=0.9.8-2"></script>
+<script src="js/i18n/v097.js?v=0.9.8-2"></script>
+<script src="js/i18n/v098.js?v=0.9.8-2"></script>
+<script src="js/i18n/v098b.js?v=0.9.8-2"></script>
+<script src="js/settings.js?v=0.9.8-2"></script>
+<script src="js/github.js?v=0.9.8-2"></script>
+<script src="js/appearance.js?v=0.9.8-2"></script>
+<script src="js/state.js?v=0.9.8-2"></script>
+<script src="js/data.js?v=0.9.8-2"></script>
+<script src="js/plays.js?v=0.9.8-2"></script>
+<script src="js/catalog.js?v=0.9.8-2"></script>
+<script src="js/navigation.js?v=0.9.8-2"></script>
+<script src="js/tags.js?v=0.9.8-2"></script>
+<script src="js/releases.js?v=0.9.8-2"></script>
+<script src="js/library.js?v=0.9.8-2"></script>
+<script src="js/artists.js?v=0.9.8-2"></script>
+<script src="js/home.js?v=0.9.8-2"></script>
+<script src="js/hits.js?v=0.9.8-2"></script>
+<script src="js/pages.js?v=0.9.8-2"></script>
+<script src="js/charts.js?v=0.9.8-2"></script>
+<script src="js/search.js?v=0.9.8-2"></script>
+<script src="js/presave.js?v=0.9.8-2"></script>
+<script src="js/media.js?v=0.9.8-2"></script>
+<script src="js/player.js?v=0.9.8-2"></script>
+<script src="js/custom.js?v=0.9.8-2"></script>
+<script src="js/main.js?v=0.9.8-2"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ function showView(view) {
     document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + view).classList.add('active');
     if (['home', 'charts', 'library', 'profile', 'add'].includes(view)) setDockActive(view);
-    if (view === 'add') { collabState.newTrack = []; collabOpenPicker.newTrack = false; refreshCollabHost('newTrack'); initTagPicker('newTrack'); }
+    if (view === 'add') { collabState.newTrack = []; collabOpenPicker.newTrack = false; refreshCollabHost('newTrack'); initTagPicker('newTrack'); document.getElementById('new-release-extra').innerHTML = releaseExtraHtml('new', null, true); }
     if (view === 'library') renderLibrary();
     if (view === 'history') renderHistory();
     if (view === 'charts') renderChartsTab();

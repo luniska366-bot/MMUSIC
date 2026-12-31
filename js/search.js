@@ -16,7 +16,7 @@ function buildSearchIndex() {
     refreshSmartPlaylists();
     const records = releaseRecords(), byName = new Map(artists.map(a => [a.name.toLowerCase(), a]));
     const sum = list => list.reduce((s, t) => s + (Number(t.streams) || 0), 0);
-    const trackDocs = tracks.map(t => {
+    const trackDocs = released(tracks).map(t => {
         const tags = tagWords(t, byName.get(String(t.artist || '').toLowerCase()), ...getTrackReleaseKeys(t).map(k => records.get(k)));
         const d = searchDoc(t, t.title, [t.artist, ...getTrackFeats(t), t.album, t.releaseType, localizeReleaseType(t.releaseType)], tags, Number(t.streams) || 0);
         d.ost = t.releaseType === 'OST / Саундтрек';
@@ -67,7 +67,7 @@ function searchReleaseRow(cover, title, sub, open) {
 }
 const searchSections = {
     artists: searchArtistCards,
-    albums: docs => `<div style="margin-bottom:10px">${docs.map(({ item: r }) => searchReleaseRow(r.cover, escapeHtml(r.title) + hitBadge(r), `${escapeHtml(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))} • ${r.year}`, `openReleasePage(${jsStringLiteral(r.key)},'home')`)).join('')}</div>`,
+    albums: docs => `<div style="margin-bottom:10px">${docs.map(({ item: r }) => searchReleaseRow(r.cover, releaseTitleHtml(r) + hitBadge(r), `${r.pre ? `${escapeHtml(tStr('soon'))} • ` : ''}${escapeHtml(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))} • ${r.year}`, `openReleasePage(${jsStringLiteral(r.key)},'home')`)).join('')}</div>`,
     playlists: docs => `<div style="margin-bottom:10px">${docs.map(({ item: p }) => searchReleaseRow(p.cover || p.list.map(getCover).find(Boolean), escapeHtml(p.title), `${p.sub ? `${escapeHtml(p.sub)} • ` : ''}${p.list.length} ${escapeHtml(tStr('relTracks'))}`, p.open)).join('')}</div>`,
     tracks: searchTrackRows
 };

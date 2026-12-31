@@ -1,4 +1,4 @@
-const CACHE = 'mmusic-v0.9.8';
+const CACHE = 'mmusic-v0.9.8-2';
 const SHELL = [
     './',
     'index.html',
@@ -17,6 +17,7 @@ const SHELL = [
     'css/tags.css',
     'css/home.css',
     'css/charts.css',
+    'css/presave.css',
     'assets/valentine/bow.svg',
     'assets/valentine/envelope.svg',
     'assets/valentine/heart-soft.svg',
@@ -78,6 +79,7 @@ const SHELL = [
     'js/i18n/v095.js',
     'js/i18n/v097.js',
     'js/i18n/v098.js',
+    'js/i18n/v098b.js',
     'js/settings.js',
     'js/github.js',
     'js/appearance.js',
@@ -95,6 +97,7 @@ const SHELL = [
     'js/pages.js',
     'js/charts.js',
     'js/search.js',
+    'js/presave.js',
     'js/media.js',
     'js/player.js',
     'js/custom.js',

@@ -1,0 +1,47 @@
+/* Пресейвы, отсчёт и Deluxe. Фон и текст берутся из темы, сезоны меняют только акценты (--rs-*). */
+body { --rs-a: var(--cherry-deep); --rs-b: var(--accent-bright); --rs-ink: #fff; --rs-foil: linear-gradient(135deg, #f7e7b4, #d4a84f 55%, #f3dc93); --rs-foil-ink: #3a2704; }
+body[data-season="xmas"] { --rs-a: #2D6A4F; --rs-b: #A82828; --rs-foil: linear-gradient(135deg, #fbe6b4, #D4A359 55%, #f4d99c); }
+body[data-season="autumn"] { --rs-a: #8C5327; --rs-b: #D97724; --rs-foil: linear-gradient(135deg, #f6c887, #E08E35 55%, #f2bd77); }
+body[data-season="summer"] { --rs-a: #002776; --rs-b: #009C3B; --rs-foil: linear-gradient(180deg, #FFF06A, #FFDF00 55%, #F5B800); --rs-foil-ink: #002776; }
+body[data-season="valentine"] { --rs-a: #8d1740; --rs-b: #E63566; --rs-foil: linear-gradient(135deg, #ffd9e1, #E58C9E 55%, #F2B5C4); --rs-foil-ink: #4a0a20; }
+
+.presave-shelf { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 14px; scrollbar-width: none; }
+.presave-shelf::-webkit-scrollbar { display: none; }
+.presave-shelf .presave-card { flex: 0 0 min(300px, 86%); }
+.presave-shelf .presave-card:only-child { flex-basis: 100%; }
+.presave-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; color: var(--text-dark); background: var(--bg-card); border: 1.5px solid color-mix(in srgb, var(--rs-b) 55%, transparent); box-shadow: 0 8px 22px color-mix(in srgb, var(--rs-b) 20%, transparent); }
+.presave-head { display: flex; gap: 12px; align-items: center; cursor: pointer; min-width: 0; }
+.presave-cover { width: 72px; height: 72px; flex-shrink: 0; border-radius: 14px; background: var(--rs-a) center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.presave-text { min-width: 0; }
+.presave-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.presave-title { font-family: var(--serif); font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; direction: ltr; }
+.cd-cell { display: flex; flex-direction: column; align-items: center; padding: 7px 2px; border-radius: 12px; color: var(--rs-ink); background: linear-gradient(160deg, var(--rs-b), var(--rs-a)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.cd-cell b { font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cd-cell small { font-size: 9px; font-weight: 700; opacity: 0.85; }
+.presave-btn { width: 100%; padding: 12px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 800; cursor: pointer; color: var(--rs-foil-ink); background: var(--rs-foil); box-shadow: 0 4px 16px color-mix(in srgb, var(--rs-b) 45%, transparent); }
+.presave-btn.done { color: var(--text-dark); background: var(--cherry-soft); border: 1.5px solid var(--rs-b); box-shadow: none; }
+.presave-count { text-align: center; font-size: 12px; color: var(--text-muted); }
+.presave-count b { color: var(--text-dark); font-size: 14px; }
+.presave-page { margin: 12px 0; }
+.presave-page .round-actions { margin: 0; }
+.presave-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.presave-tools button { flex: 1 1 130px; }
+
+.deluxe-badge { display: inline-block; vertical-align: 2px; padding: 2px 7px; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 9px; font-weight: 900; letter-spacing: 0.14em; line-height: 1.4; color: var(--rs-foil-ink); background: var(--rs-foil); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18); }
+.bonus-badge { display: inline-block; margin-inline-start: 6px; padding: 1px 6px; border-radius: 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; border: 1px solid var(--rs-b); color: var(--text-dark); }
+.deluxe-link { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 10px; padding: 12px 14px; text-align: start; border-radius: 16px; cursor: pointer; font-size: 13px; color: var(--text-dark); background: var(--bg-card); border: 1.5px solid color-mix(in srgb, var(--rs-b) 50%, transparent); }
+.deluxe-link > span:nth-child(2) { flex: 1; min-width: 0; }
+.group-row.locked .group-num, .group-row.locked .group-thumb, .group-row.locked .track-info { opacity: 0.45; }
+.group-row.locked .track-info { cursor: default; }
+.soon-pill { display: inline-block; margin-inline-start: 6px; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--cherry-soft); color: var(--text-dark); }
+.media-play:disabled { opacity: 0.55; cursor: default; }
+input[type="date"] { min-height: 42px; color-scheme: light; }
+body[data-theme="dark"] input[type="date"] { color-scheme: dark; }
+
+/* Стрелки чартов: смысл цветов общий, а ободок подстраивается под сезон. */
+body[data-season] .mv { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55); }
+body[data-season="xmas"] .mv { box-shadow: 0 0 0 1.5px #D4A359; }
+body[data-season="autumn"] .mv { box-shadow: 0 0 0 1.5px #E08E35; }
+body[data-season="summer"] .mv { box-shadow: 0 0 0 1.5px #FFDF00; }
+body[data-season="valentine"] .mv { box-shadow: 0 0 0 1.5px #F2B5C4; }

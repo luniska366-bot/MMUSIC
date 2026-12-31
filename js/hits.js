@@ -57,7 +57,7 @@ function refreshHitViews() {
 }
 
 // ---------- Суточные стримы артиста ----------
-function artistTracks(name) { return tracks.filter(t => trackInvolvesArtist(t, name)); }
+function artistTracks(name) { return released(tracks).filter(t => trackInvolvesArtist(t, name)); }
 // Вес трека: популярность (всего и за месяц) × свежесть. Фит получает половину.
 function baseWeights(name, list) {
     const total = list.reduce((s, t) => s + (Number(t.streams) || 0), 0), month = list.map(t => periodPlays(t, 'm')), monthTotal = month.reduce((s, n) => s + n, 0);
@@ -118,7 +118,7 @@ function sharePace(name) {
 function applyPace() {
     const today = dayKey(), records = releaseRecords(); let changed = false;
     artists.forEach(a => { if (sharePace(a.name)) changed = true; });
-    tracks.forEach(t => Object.entries(t.pace || {}).forEach(([key, p]) => {
+    released(tracks).forEach(t => Object.entries(t.pace || {}).forEach(([key, p]) => {
         if (p.last >= today) return;
         const boost = trackBoost(t, key, records);
         for (let i = 0; i < 400 && p.last < today; i++) {

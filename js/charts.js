@@ -14,13 +14,13 @@ function chartCfg(key) {
 function setChartCfg(key, patch) { uiPrefs.chartLists = { ...uiPrefs.chartLists, [key]: { ...chartCfg(key), ...patch } }; }
 
 function rankFor(list, period, day = chartDay()) {
-    return list.map(t => [t, periodPlays(t, period, day)]).filter(x => period === 'all' || x[1] > 0)
+    return released(list).map(t => [t, periodPlays(t, period, day)]).filter(x => period === 'all' || x[1] > 0)
         .sort((a, b) => b[1] - a[1] || b[0].streams - a[0].streams || a[0].id - b[0].id).map(x => x[0]);
 }
 // Сортировка рейтингового плейлиста: по стримам за сутки или за всё время. Треки без суточных стримов не выпадают.
 function chartSort(list, by, day = chartDay()) {
     const value = t => by === 'day' ? periodPlays(t, 'd', day) : Number(t.streams) || 0;
-    return [...list].sort((a, b) => value(b) - value(a) || b.streams - a.streams || a.id - b.id);
+    return released(list).sort((a, b) => value(b) - value(a) || b.streams - a.streams || a.id - b.id);
 }
 
 // ---------- Плейлисты ----------

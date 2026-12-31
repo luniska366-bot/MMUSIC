@@ -48,7 +48,7 @@ function selectCollabArtist(scopeKey, name, createIfMissing = false) {
 }
 function removeCollabArtist(scopeKey, idx) { collabState[scopeKey].splice(idx, 1); refreshCollabHost(scopeKey); }
 function getReleaseTrackOrder(t) { return Number.isFinite(Number(t.releaseOrder)) ? Number(t.releaseOrder) : 999999; }
-function syncPeakRanks() { [...tracks].sort((a, b) => b.streams - a.streams).forEach((t, i) => { const rank = i + 1; if (!t.peakRank || rank < t.peakRank) t.peakRank = rank; }); }
+function syncPeakRanks() { [...released(tracks)].sort((a, b) => b.streams - a.streams).forEach((t, i) => { const rank = i + 1; if (!t.peakRank || rank < t.peakRank) t.peakRank = rank; }); }
 function saveData() {
     try {
         ensureReleaseRecords(); syncPeakRanks(); refreshSmartPlaylists(); resetSearchIndex(); updateCharts();

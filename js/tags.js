@@ -205,7 +205,7 @@ function matchTracks(sel, mode = 'any') {
     const wanted = TAG_KINDS.flatMap(([kind]) => (sel[kind] || []).map(v => [kind, v.toLowerCase()]));
     if (!wanted.length) return [];
     const releases = releaseRecords();
-    return tracks.filter(t => { const sets = trackTagSets(t, releases), has = ([kind, v]) => sets[kind].has(v); return mode === 'all' ? wanted.every(has) : wanted.some(has); })
+    return released(tracks).filter(t => { const sets = trackTagSets(t, releases), has = ([kind, v]) => sets[kind].has(v); return mode === 'all' ? wanted.every(has) : wanted.some(has); })
         .sort((a, b) => b.streams - a.streams);
 }
 // Умные плейлисты пересобираются при каждом сохранении и показе медиатеки.

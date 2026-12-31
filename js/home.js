@@ -11,7 +11,7 @@ function coverStyle(url) { return url ? `style="background-image:url('${escapeAt
 // ---------- Полки релизов ----------
 function renderVinylShelf() {
     const shelf = document.getElementById('vinyl-shelf'), sec = document.getElementById('vinyl-section'); if (!shelf || !sec) return;
-    const all = [...getAllReleasesMap().values()].filter(r => r.tracks.length), albums = all.filter(r => r.type !== 'Сингл');
+    const all = [...getAllReleasesMap().values()].filter(r => r.tracks.length && !r.pre), albums = all.filter(r => r.type !== 'Сингл');
     const list = (albums.length >= 4 ? albums : all).sort((a, b) => randomRank(a.key) - randomRank(b.key)).slice(0, HOME_LIMITS.vinyl);
     sec.style.display = list.length ? 'block' : 'none';
     shelf.innerHTML = list.map(r => `<div class="vinyl-card ${currentTrack && isPlaying && r.tracks.some(t => t.id === currentTrack.id) ? 'spinning' : ''}" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="vinyl-disc"><div class="vinyl-label" ${coverStyle(r.cover)}>${r.cover ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeHtml(r.title)}${hitBadge(r)}</div><div class="vinyl-artist">${escapeHtml(r.artist)}</div></div>`).join('');
@@ -25,8 +25,8 @@ function markNewRelease(rec, on, since) {
 }
 function renderNewShelf() {
     const box = document.getElementById('new-shelf'); if (!box) return;
-    const list = [...getAllReleasesMap().values()].filter(r => r.isNew).sort((a, b) => b.newAt - a.newAt);
-    box.innerHTML = list.length ? `<div class="home-shelf">${list.map(r => `<div class="playlist-card home-card" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="home-cover" ${coverStyle(r.cover)}>${r.cover ? '' : '💿'}<span class="new-badge">NEW</span></div><div class="home-card-title">${escapeHtml(r.title)}${hitBadge(r)}</div><div class="home-card-sub">${escapeHtml(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))}</div></div>`).join('')}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('homeNoNew'))}</div>`;
+    const list = [...getAllReleasesMap().values()].filter(r => r.isNew && !r.pre).sort((a, b) => b.newAt - a.newAt);
+    box.innerHTML = list.length ? `<div class="home-shelf">${list.map(r => `<div class="playlist-card home-card" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="home-cover" ${coverStyle(r.cover)}>${r.cover ? '' : '💿'}<span class="new-badge">NEW</span></div><div class="home-card-title">${releaseTitleHtml(r)}${hitBadge(r)}</div><div class="home-card-sub">${escapeHtml(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))}</div></div>`).join('')}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('homeNoNew'))}</div>`;
 }
 
 // ---------- Выбор редакции ----------

@@ -121,6 +121,7 @@ npSheetEl.addEventListener('touchcancel', () => endNpDrag(false), { passive: tru
 
 function playTrack(id, queueIds = null, queueLabel = null) {
     const t = tracks.find(x => x.id === Number(id)); if (!t) return;
+    const wanted = tracks.find(x => x.id === Number(id)); if (wanted && isLocked(wanted)) return alert(`${tStr('soon')}: ${wanted.title}`);
     if (Array.isArray(queueIds) && queueIds.length) activeQueueIds = queueIds.map(Number);
     else if (!activeQueueIds.length) activeQueueIds = tracks.map(x => x.id);
     if (queueLabel) activeQueueLabel = queueLabel;
@@ -143,7 +144,7 @@ function togglePlay() {
     if (audioEl.paused) audioEl.play().catch(() => {}); else audioEl.pause();
 }
 function pickNextTrackId(step) {
-    const pool = activeQueueIds.length ? activeQueueIds.filter(id => tracks.some(t => t.id === id)) : tracks.map(t => t.id);
+    const open_ = new Set(released(tracks).map(t => t.id)), pool = (activeQueueIds.length ? activeQueueIds : [...open_]).filter(id => open_.has(id));
     if (!pool.length) return null;
     if (shuffleMode && pool.length > 1) { const others = pool.filter(id => !currentTrack || id !== currentTrack.id); return others[Math.floor(Math.random() * others.length)]; }
     const idx = currentTrack ? pool.indexOf(currentTrack.id) : -1;
@@ -168,7 +169,7 @@ setInterval(checkSleepTimer, 1000);
 audioEl.addEventListener('ended', () => {
     if (sleepAtTrackEnd) { sleepAtTrackEnd = false; updateSleepUi(); return; }
     if (repeatMode === 'one' && currentTrack) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); return; }
-    const pool = activeQueueIds.length ? activeQueueIds : tracks.map(t => t.id), idx = currentTrack ? pool.indexOf(currentTrack.id) : -1;
+    const open_ = new Set(released(tracks).map(t => t.id)), pool = (activeQueueIds.length ? activeQueueIds : [...open_]).filter(id => open_.has(id)), idx = currentTrack ? pool.indexOf(currentTrack.id) : -1;
     if (repeatMode === 'all' || idx < pool.length - 1) nextTrack();
     else { isPlaying = false; setPlayUi(); renderVinylShelf(); syncNowPlayingUi(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; }
 });
