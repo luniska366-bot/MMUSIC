@@ -6245,6 +6245,44 @@
       "streams": 3455234744,
       "lyrics": "",
       "peakRank": 76
+    },
+    {
+      "id": 1798755505017,
+      "title": "Loop",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Sunny"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 2331425617,
+      "lyrics": "",
+      "peakRank": 96
+    },
+    {
+      "id": 1798755546585,
+      "title": "Fashion",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Rarity"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 9427156821,
+      "lyrics": "",
+      "peakRank": 34
     }
   ],
   "artists": [
@@ -7247,7 +7285,9 @@
             1798755315361,
             1798755377507,
             1798755420609,
-            1798755462542
+            1798755462542,
+            1798755505017,
+            1798755546585
           ],
           "genres": [
             "Pop"
@@ -7411,6 +7451,29 @@
       "playlists": [
         {
           "title": "Strani — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Rarity",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Rarity — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
