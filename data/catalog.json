@@ -700,9 +700,24 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-f016605b74c48c2f.jpg",
-      "streams": 34512364130,
+      "streams": 34548618287,
       "lyrics": "",
-      "peakRank": 1
+      "peakRank": 1,
+      "pace": {
+        "newshoes": {
+          "r": 36254157,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 36254157,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1797959389150,
@@ -718,9 +733,24 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 11345126458,
+      "streams": 11374877455,
       "lyrics": "",
-      "peakRank": 6
+      "peakRank": 6,
+      "pace": {
+        "newshoes": {
+          "r": 29750997,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 29750997,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1797959621811,
@@ -736,9 +766,24 @@
       "releaseOrder": 1,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 17854127813,
+      "streams": 17885062333,
       "lyrics": "",
-      "peakRank": 5
+      "peakRank": 5,
+      "pace": {
+        "newshoes": {
+          "r": 30934520,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 30934520,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1797959662288,
@@ -754,9 +799,24 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 2354126874,
+      "streams": 2380289881,
       "lyrics": "",
-      "peakRank": 15
+      "peakRank": 15,
+      "pace": {
+        "newshoes": {
+          "r": 26163007,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 26163007,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1797959721978,
@@ -772,9 +832,24 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 2145367184,
+      "streams": 2168893797,
       "lyrics": "",
-      "peakRank": 17
+      "peakRank": 17,
+      "pace": {
+        "newshoes": {
+          "r": 23526613,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 23526613,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1797959754628,
@@ -790,9 +865,24 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-c65a04c04a4c2987.jpg",
-      "streams": 9178456129,
+      "streams": 9202139836,
       "lyrics": "",
-      "peakRank": 8
+      "peakRank": 8,
+      "pace": {
+        "newshoes": {
+          "r": 23683707,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 23683707,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798053730668,
@@ -807,10 +897,25 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 9817234156,
+      "streams": 9844813894,
       "lyrics": "",
       "peakRank": 11,
-      "releaseOrder": 0
+      "releaseOrder": 0,
+      "pace": {
+        "newshoes": {
+          "r": 27579738,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 27579738,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798053850102,
@@ -826,9 +931,24 @@
       "releaseOrder": 1,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 4561234125,
+      "streams": 4590424012,
       "lyrics": "",
-      "peakRank": 17
+      "peakRank": 17,
+      "pace": {
+        "newshoes": {
+          "r": 29189887,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 29189887,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798053882655,
@@ -844,9 +964,24 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 3815234156,
+      "streams": 3840965720,
       "lyrics": "",
-      "peakRank": 19
+      "peakRank": 19,
+      "pace": {
+        "newshoes": {
+          "r": 25731564,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 25731564,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798053915623,
@@ -862,9 +997,24 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 5126345189,
+      "streams": 5153467403,
       "lyrics": "",
-      "peakRank": 17
+      "peakRank": 17,
+      "pace": {
+        "newshoes": {
+          "r": 27122214,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 27122214,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798053943867,
@@ -880,9 +1030,24 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-1d0cbfe875bd90aa.jpg",
-      "streams": 7125345614,
+      "streams": 7152974539,
       "lyrics": "",
-      "peakRank": 1
+      "peakRank": 1,
+      "pace": {
+        "newshoes": {
+          "r": 27628925,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 27628925,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798054098103,
@@ -897,9 +1062,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-2368ade3a7a3380e.jpg",
-      "streams": 27819235126,
+      "streams": 27883195029,
       "lyrics": "",
-      "peakRank": 2
+      "peakRank": 2,
+      "pace": {
+        "newshoes": {
+          "r": 63959903,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 63959903,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798054293243,
@@ -914,10 +1094,25 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 26135451237,
+      "streams": 26188982488,
       "lyrics": "",
       "peakRank": 4,
-      "releaseOrder": 1
+      "releaseOrder": 1,
+      "pace": {
+        "newshoes": {
+          "r": 53531251,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 53531251,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798054380766,
@@ -933,7 +1128,7 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 46878249957,
+      "streams": 47471806971,
       "lyrics": "",
       "peakRank": 1,
       "plays": [
@@ -941,6 +1136,12 @@
           "d": "2026-12-28",
           "p": "d",
           "n": 89124536
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 593557014,
+          "a": "newshoes"
         }
       ],
       "genres": [
@@ -952,7 +1153,14 @@
         "cute",
         "happy",
         "rookie"
-      ]
+      ],
+      "pace": {
+        "newshoes": {
+          "r": 593557014,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      }
     },
     {
       "id": 1798054534654,
@@ -968,9 +1176,24 @@
       "releaseOrder": 3,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 12434126478,
+      "streams": 12464202055,
       "lyrics": "",
-      "peakRank": 12
+      "peakRank": 12,
+      "pace": {
+        "newshoes": {
+          "r": 30075577,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 30075577,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798054561230,
@@ -986,9 +1209,24 @@
       "releaseOrder": 4,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 11455263152,
+      "streams": 11480906388,
       "lyrics": "",
-      "peakRank": 14
+      "peakRank": 14,
+      "pace": {
+        "newshoes": {
+          "r": 25643236,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 25643236,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798054594315,
@@ -1004,9 +1242,24 @@
       "releaseOrder": 5,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 11245361789,
+      "streams": 11269397225,
       "lyrics": "",
-      "peakRank": 16
+      "peakRank": 16,
+      "pace": {
+        "newshoes": {
+          "r": 24035436,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 24035436,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798054621997,
@@ -1022,9 +1275,24 @@
       "releaseOrder": 6,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10785154129,
+      "streams": 10809842494,
       "lyrics": "",
-      "peakRank": 17
+      "peakRank": 17,
+      "pace": {
+        "newshoes": {
+          "r": 24688365,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 24688365,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798114544064,
@@ -1040,9 +1308,24 @@
       "releaseOrder": 7,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10894125367,
+      "streams": 10924637812,
       "lyrics": "",
-      "peakRank": 17
+      "peakRank": 17,
+      "pace": {
+        "newshoes": {
+          "r": 30512445,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 30512445,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798114581607,
@@ -1058,9 +1341,24 @@
       "releaseOrder": 8,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10293642154,
+      "streams": 10321086800,
       "lyrics": "",
-      "peakRank": 19
+      "peakRank": 19,
+      "pace": {
+        "newshoes": {
+          "r": 27444646,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 27444646,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798114613336,
@@ -1076,9 +1374,24 @@
       "releaseOrder": 9,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 10122345164,
+      "streams": 10149360775,
       "lyrics": "",
-      "peakRank": 20
+      "peakRank": 20,
+      "pace": {
+        "newshoes": {
+          "r": 27015611,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 27015611,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798114671229,
@@ -1094,9 +1407,24 @@
       "releaseOrder": 2,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-ba0159797cb2f160.jpg",
-      "streams": 13489745162,
+      "streams": 13518983231,
       "lyrics": "",
-      "peakRank": 12
+      "peakRank": 12,
+      "pace": {
+        "newshoes": {
+          "r": 29238069,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 29238069,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798115081444,
@@ -1111,9 +1439,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-caeeba9e03fff761.jpg",
-      "streams": 7963145239,
+      "streams": 7994584414,
       "lyrics": "",
-      "peakRank": 27
+      "peakRank": 27,
+      "pace": {
+        "newshoes": {
+          "r": 31439175,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 31439175,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798117817032,
@@ -1128,9 +1471,24 @@
       "year": 2026,
       "audioUrl": "",
       "coverUrl": "assets/covers/img-0af32fa6fe4086aa.jpg",
-      "streams": 8969123456,
+      "streams": 8998874188,
       "lyrics": "",
-      "peakRank": 25
+      "peakRank": 25,
+      "pace": {
+        "newshoes": {
+          "r": 29750732,
+          "up": 1,
+          "last": "2026-12-31"
+        }
+      },
+      "plays": [
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 29750732,
+          "a": "newshoes"
+        }
+      ]
     },
     {
       "id": 1798489699429,
