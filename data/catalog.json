@@ -5837,9 +5837,9 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 17819234562,
+      "streams": 20819234562,
       "lyrics": "",
-      "peakRank": 13
+      "peakRank": 9
     },
     {
       "id": 1798754301563,
@@ -5854,9 +5854,26 @@
       "year": 2024,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798754129467-119208.jpg",
-      "streams": 2145314652,
+      "streams": 21453146524,
       "lyrics": "",
-      "peakRank": 79
+      "peakRank": 8
+    },
+    {
+      "id": 1798754362725,
+      "title": "With me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Room",
+      "releaseKeys": [
+        "Noa Kri__The Room"
+      ],
+      "releaseType": "Альбом",
+      "year": 2025,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754129467-119208.jpg",
+      "streams": 5486235489,
+      "lyrics": "",
+      "peakRank": 45
     }
   ],
   "artists": [
@@ -6814,11 +6831,12 @@
         {
           "title": "The Room",
           "type": "Альбом",
-          "year": 2024,
+          "year": 2025,
           "cover": "assets/covers/1798754129467-119208.jpg",
           "order": [
             1798754168944,
-            1798754301563
+            1798754301563,
+            1798754362725
           ],
           "genres": [
             "Pop"
