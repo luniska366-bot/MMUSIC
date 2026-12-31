@@ -3979,6 +3979,23 @@
       "streams": 1245783426,
       "lyrics": "",
       "peakRank": 87
+    },
+    {
+      "id": 1798730745615,
+      "title": "Lover, gamer",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1124536478,
+      "lyrics": "",
+      "peakRank": 103
     }
   ],
   "artists": [
@@ -4839,7 +4856,8 @@
             1798730537769,
             1798730596762,
             1798730618098,
-            1798730661684
+            1798730661684,
+            1798730745615
           ],
           "genres": [
             "Pop"
