@@ -1583,12 +1583,12 @@
       "releaseOrder": 0,
       "audioUrl": "",
       "coverUrl": "assets/covers/1798489926590-119115.jpg",
-      "streams": 2357343320,
+      "streams": 2371911162,
       "lyrics": "",
       "peakRank": 38,
       "pace": {
         "karolina g": {
-          "r": 7821842,
+          "r": 22389684,
           "up": 1,
           "last": "2026-12-31"
         }
@@ -1599,8 +1599,19 @@
           "p": "d",
           "n": 7821842,
           "a": "karolina g"
+        },
+        {
+          "d": "2026-12-31",
+          "p": "d",
+          "n": 14567842,
+          "k": 14567842,
+          "ka": "karolina g"
         }
-      ]
+      ],
+      "hit": {
+        "mode": "trend",
+        "badge": true
+      }
     },
     {
       "id": 1798490005175,
