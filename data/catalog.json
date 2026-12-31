@@ -4703,6 +4703,57 @@
       "streams": 1122456533,
       "lyrics": "",
       "peakRank": 116
+    },
+    {
+      "id": 1798749722295,
+      "title": "Unicorn",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 26783452362,
+      "lyrics": "",
+      "peakRank": 4
+    },
+    {
+      "id": 1798749745119,
+      "title": "The Magic",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 6744253861,
+      "lyrics": "",
+      "peakRank": 38
+    },
+    {
+      "id": 1798749762704,
+      "title": "Doll",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1877453126,
+      "lyrics": "",
+      "peakRank": 77
     }
   ],
   "artists": [
@@ -5593,7 +5644,11 @@
           "type": "Альбом",
           "year": 2023,
           "cover": "assets/covers/1798749669165-119197.jpg",
-          "order": [],
+          "order": [
+            1798749722295,
+            1798749745119,
+            1798749762704
+          ],
           "genres": [
             "Pop"
           ],
