@@ -5043,6 +5043,57 @@
       "streams": 1885453126,
       "lyrics": "",
       "peakRank": 87
+    },
+    {
+      "id": 1798750383106,
+      "title": "Together",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 1533456722,
+      "lyrics": "",
+      "peakRank": 97
+    },
+    {
+      "id": 1798750404422,
+      "title": "Baby",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 1123452657,
+      "lyrics": "",
+      "peakRank": 137
+    },
+    {
+      "id": 1798750428015,
+      "title": "Girling",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Know all about me right now",
+      "releaseKeys": [
+        "Noa Kri__Know all about me right now"
+      ],
+      "releaseType": "Альбом",
+      "year": 2024,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798750201382-119179.jpg",
+      "streams": 1453564137,
+      "lyrics": "",
+      "peakRank": 102
     }
   ],
   "artists": [
@@ -5972,7 +6023,10 @@
           "cover": "assets/covers/1798750201382-119179.jpg",
           "order": [
             1798750317467,
-            1798750345229
+            1798750345229,
+            1798750383106,
+            1798750404422,
+            1798750428015
           ],
           "genres": [
             "Pop"
