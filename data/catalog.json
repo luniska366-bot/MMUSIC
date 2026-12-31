@@ -6340,6 +6340,25 @@
       "streams": 6524531476,
       "lyrics": "",
       "peakRank": 49
+    },
+    {
+      "id": 1798755771610,
+      "title": "Crush",
+      "artist": "Noa Kri",
+      "featuredArtists": [
+        "Sonã"
+      ],
+      "album": "30 years",
+      "releaseKeys": [
+        "Noa Kri__30 years"
+      ],
+      "releaseType": "Альбом",
+      "year": 2026,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798754947110-119210.jpg",
+      "streams": 4122567389,
+      "lyrics": "",
+      "peakRank": 68
     }
   ],
   "artists": [
@@ -7347,7 +7366,8 @@
             1798755546585,
             1798755624849,
             1798755656058,
-            1798755708785
+            1798755708785,
+            1798755771610
           ],
           "genres": [
             "Pop"
@@ -7580,6 +7600,29 @@
       "playlists": [
         {
           "title": "Lilia Yo — Best",
+          "isAuto": true,
+          "coverUrl": "",
+          "trackIds": []
+        }
+      ]
+    },
+    {
+      "name": "Sonã",
+      "avatarUrl": "",
+      "bannerUrl": "",
+      "avatarPosition": "center 20%",
+      "bannerPosition": "center 22%",
+      "badgeIconUrl": "",
+      "bio": "",
+      "verified": true,
+      "monthlyListeners": 0,
+      "followersCount": 100,
+      "followed": false,
+      "concerts": [],
+      "stories": [],
+      "playlists": [
+        {
+          "title": "Sonã — Best",
           "isAuto": true,
           "coverUrl": "",
           "trackIds": []
