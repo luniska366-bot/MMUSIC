@@ -4618,6 +4618,57 @@
       "streams": 1143256377,
       "lyrics": "",
       "peakRank": 108
+    },
+    {
+      "id": 1798749394176,
+      "title": "Daughter",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1444536752,
+      "lyrics": "",
+      "peakRank": 84
+    },
+    {
+      "id": 1798749417807,
+      "title": "Kri",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 2833456988,
+      "lyrics": "",
+      "peakRank": 56
+    },
+    {
+      "id": 1798749446427,
+      "title": "My home",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "The Game",
+      "releaseKeys": [
+        "Noa Kri__The Game"
+      ],
+      "releaseType": "Альбом",
+      "year": 2021,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798730442034-119180.jpg",
+      "streams": 1289533444,
+      "lyrics": "",
+      "peakRank": 92
     }
   ],
   "artists": [
@@ -5486,7 +5537,10 @@
             1798730838582,
             1798749300573,
             1798749337820,
-            1798749360872
+            1798749360872,
+            1798749394176,
+            1798749417807,
+            1798749446427
           ],
           "genres": [
             "Pop"
