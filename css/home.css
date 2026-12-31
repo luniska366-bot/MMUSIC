@@ -19,3 +19,18 @@
 .home-order-row .icon-btn:disabled { opacity: 0.3; }
 #view-library #tag-feed .section-header { margin-top: 4px; }
 #vinyl-section .home-actions .btn-pill-outline { line-height: 1; }
+
+/* «Стал хитом» и суточные стримы: цвета берутся из темы, свой цвет только у огонька. */
+.hit-badge { display: inline-flex; vertical-align: -2px; margin-inline-start: 4px; filter: drop-shadow(0 0 4px rgba(255, 110, 30, 0.75)); }
+.hit-badge svg { width: 15px; height: 15px; }
+.artist-banner-name .hit-badge svg, .media-title .hit-badge svg { width: 22px; height: 22px; }
+.hit-label { display: flex; align-items: center; gap: 6px; }
+.hit-label svg, .artist-manage svg { width: 18px; height: 18px; flex-shrink: 0; }
+.hit-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.hit-modes .chip-btn { flex: 1 1 auto; }
+.artist-manage { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.artist-manage button { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 150px; }
+.artist-manage .is-hit { border-color: #ff7a2f; box-shadow: 0 0 10px rgba(255, 110, 30, 0.45); }
+.modal-sheet .ds-input { width: 100%; margin-bottom: 8px; font-size: 20px; font-weight: 700; }
+.ds-row { margin-bottom: 6px; font-size: 13px; }
+.ds-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

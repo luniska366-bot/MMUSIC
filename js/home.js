@@ -14,7 +14,7 @@ function renderVinylShelf() {
     const all = [...getAllReleasesMap().values()].filter(r => r.tracks.length), albums = all.filter(r => r.type !== 'Сингл');
     const list = (albums.length >= 4 ? albums : all).sort((a, b) => randomRank(a.key) - randomRank(b.key)).slice(0, HOME_LIMITS.vinyl);
     sec.style.display = list.length ? 'block' : 'none';
-    shelf.innerHTML = list.map(r => `<div class="vinyl-card ${currentTrack && isPlaying && r.tracks.some(t => t.id === currentTrack.id) ? 'spinning' : ''}" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="vinyl-disc"><div class="vinyl-label" ${coverStyle(r.cover)}>${r.cover ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeHtml(r.title)}</div><div class="vinyl-artist">${escapeHtml(r.artist)}</div></div>`).join('');
+    shelf.innerHTML = list.map(r => `<div class="vinyl-card ${currentTrack && isPlaying && r.tracks.some(t => t.id === currentTrack.id) ? 'spinning' : ''}" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="vinyl-disc"><div class="vinyl-label" ${coverStyle(r.cover)}>${r.cover ? '' : '🍒'}</div></div><div class="vinyl-title">${escapeHtml(r.title)}${hitBadge(r)}</div><div class="vinyl-artist">${escapeHtml(r.artist)}</div></div>`).join('');
 }
 // Ставит или снимает отметку «Новинка»; дата отметки задаёт порядок на полке.
 function markNewRelease(rec, on, since) {
@@ -26,7 +26,7 @@ function markNewRelease(rec, on, since) {
 function renderNewShelf() {
     const box = document.getElementById('new-shelf'); if (!box) return;
     const list = [...getAllReleasesMap().values()].filter(r => r.isNew).sort((a, b) => b.newAt - a.newAt);
-    box.innerHTML = list.length ? `<div class="home-shelf">${list.map(r => `<div class="playlist-card home-card" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="home-cover" ${coverStyle(r.cover)}>${r.cover ? '' : '💿'}<span class="new-badge">NEW</span></div><div class="home-card-title">${escapeHtml(r.title)}</div><div class="home-card-sub">${escapeHtml(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))}</div></div>`).join('')}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('homeNoNew'))}</div>`;
+    box.innerHTML = list.length ? `<div class="home-shelf">${list.map(r => `<div class="playlist-card home-card" onclick="openReleasePage(${escapeAttr(jsStringLiteral(r.key))},'home')"><div class="home-cover" ${coverStyle(r.cover)}>${r.cover ? '' : '💿'}<span class="new-badge">NEW</span></div><div class="home-card-title">${escapeHtml(r.title)}${hitBadge(r)}</div><div class="home-card-sub">${escapeHtml(r.artist)} • ${escapeHtml(localizeReleaseType(r.type))}</div></div>`).join('')}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('homeNoNew'))}</div>`;
 }
 
 // ---------- Выбор редакции ----------
@@ -71,7 +71,7 @@ function renderCollection() {
     const list = d.list, ids = JSON.stringify(list.map(t => t.id)), label = escapeAttr(jsStringLiteral(d.title));
     const hero = mediaHeroHtml(d.cover || list.map(getCover).find(Boolean) || '', '🎵', escapeHtml(tStr('homeEdit')), escapeHtml(d.title), escapeHtml(d.sub), '', d.playlist ? renderTagChips(d.playlist.smart || d.playlist) : '');
     const playRow = list.length ? `<div class="media-play-row"><button class="media-play" onclick="playTrack(${list[0].id}, ${ids}, ${label})">${uiIcon('play')}<span>${escapeHtml(tStr('playLbl'))}</span></button><button class="media-shuffle" aria-label="Shuffle" onclick="playTrack(${list[Math.floor(Math.random() * list.length)].id}, ${ids}, ${label})">${SHUFFLE_SVG}</button></div>` : '';
-    const rows = list.map((t, i) => { const cov = getCover(t); return `<div class="group-row ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><span class="group-num">${i + 1}</span><div class="group-thumb" ${coverStyle(cov)}>${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${ids}, ${label})"><div class="track-title">${escapeHtml(t.title)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${(d.plays ? d.plays.get(t.id) : t.streams).toLocaleString()}</div></div><button class="more-btn" aria-label="Menu" onclick="openTrackPage(${t.id})">⋯</button></div>`; }).join('');
+    const rows = list.map((t, i) => { const cov = getCover(t); return `<div class="group-row ${currentTrack && currentTrack.id === t.id ? 'active' : ''}"><span class="group-num">${i + 1}</span><div class="group-thumb" ${coverStyle(cov)}>${cov ? '' : '🍷'}</div><div class="track-info" onclick="playTrack(${t.id}, ${ids}, ${label})"><div class="track-title">${escapeHtml(t.title)}${hitBadge(t)}</div><div class="track-sub">${renderTrackArtistsHtml(t)} • ${(d.plays ? d.plays.get(t.id) : t.streams).toLocaleString()}</div></div><button class="more-btn" aria-label="Menu" onclick="openTrackPage(${t.id})">⋯</button></div>`; }).join('');
     wrap.innerHTML = `${hero}${playRow}<div style="height:12px"></div>${list.length ? `<div class="group-card">${rows}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('queueEmpty'))}</div>`}`;
 }
 // Окно порядка: что показано на Главной (со стрелками) и что ещё можно добавить.
@@ -93,7 +93,7 @@ function moveHomePlaylist(id, delta) {
 // ---------- Артисты ----------
 function artistCardHtml(a, subline) {
     const av = getArtistAvatarFallback(a);
-    return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeHtml(a.name)} ${renderVerifiedBadge(a, { mini: true })}</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">${escapeHtml(subline)}</div></div>`;
+    return `<div class="artist-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(a.name))})"><div class="artist-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(a.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(a.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-weight:700">${escapeHtml(a.name)} ${renderVerifiedBadge(a, { mini: true })}${hitBadge(a)}</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px">${escapeHtml(subline)}</div></div>`;
 }
 // Рекомендуемые артисты: случайная подборка; кнопка «Все» раскрывает полный список.
 function renderArtistsGrid() {
@@ -121,6 +121,6 @@ function getGenreSimilarArtists(a) {
 }
 function similarArtistsHtml(a) {
     const list = getGenreSimilarArtists(a);
-    const body = list.length ? `<div class="similar-shelf">${list.map(({ artist: s, shared }) => { const av = getArtistAvatarFallback(s); return `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(s.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(s.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-size:13px;font-weight:700">${escapeHtml(s.name)} ${renderVerifiedBadge(s, { mini: true })}</div><div class="home-card-sub">${escapeHtml(shared.join(' · '))}</div></div>`; }).join('')}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('homeNoSimilar'))}</div>`;
+    const body = list.length ? `<div class="similar-shelf">${list.map(({ artist: s, shared }) => { const av = getArtistAvatarFallback(s); return `<div class="similar-card" onclick="openArtistPage(${escapeAttr(jsStringLiteral(s.name))})"><div class="similar-avatar" style="${av ? `background-image:url('${escapeAttr(av)}');--avatar-pos:${escapeAttr(s.avatarPosition || 'center 20%')}` : ''}">${av ? '' : escapeHtml(s.name[0].toUpperCase())}</div><div style="font-family:var(--serif);font-size:13px;font-weight:700">${escapeHtml(s.name)} ${renderVerifiedBadge(s, { mini: true })}${hitBadge(s)}</div><div class="home-card-sub">${escapeHtml(shared.join(' · '))}</div></div>`; }).join('')}</div>` : `<div class="note-card home-empty">${escapeHtml(tStr('homeNoSimilar'))}</div>`;
     return `<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('homeSimilar'))}</h3><span class="section-sub">${list.length}</span></div>${body}`;
 }
