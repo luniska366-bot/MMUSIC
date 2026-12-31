@@ -4907,6 +4907,57 @@
       "streams": 1439854732,
       "lyrics": "",
       "peakRank": 97
+    },
+    {
+      "id": 1798750017766,
+      "title": "Blue",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1877453122,
+      "lyrics": "",
+      "peakRank": 85
+    },
+    {
+      "id": 1798750044824,
+      "title": "Mom tells me",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 2333452679,
+      "lyrics": "",
+      "peakRank": 72
+    },
+    {
+      "id": 1798750066159,
+      "title": "Kids",
+      "artist": "Noa Kri",
+      "featuredArtists": [],
+      "album": "Unicorn Magic",
+      "releaseKeys": [
+        "Noa Kri__Unicorn Magic"
+      ],
+      "releaseType": "Альбом",
+      "year": 2023,
+      "audioUrl": "",
+      "coverUrl": "assets/covers/1798749669165-119197.jpg",
+      "streams": 1233411672,
+      "lyrics": "",
+      "peakRank": 119
     }
   ],
   "artists": [
@@ -5809,7 +5860,10 @@
             1798749912346,
             1798749943089,
             1798749969324,
-            1798749995292
+            1798749995292,
+            1798750017766,
+            1798750044824,
+            1798750066159
           ],
           "genres": [
             "Pop"
