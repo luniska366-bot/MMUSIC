@@ -10195,15 +10195,15 @@
     },
     {
       "name": "Sonã",
-      "avatarUrl": "",
-      "bannerUrl": "",
+      "avatarUrl": "assets/artists/1798815545645-119231.jpg",
+      "bannerUrl": "assets/artists/1798815592940-119232.jpg",
       "avatarPosition": "center 20%",
       "bannerPosition": "center 22%",
       "badgeIconUrl": "",
       "bio": "",
       "verified": true,
-      "monthlyListeners": 0,
-      "followersCount": 100,
+      "monthlyListeners": 321456782,
+      "followersCount": 172346569,
       "followed": false,
       "concerts": [],
       "stories": [],
@@ -10318,7 +10318,15 @@
       "title": "MMusic Music Awards 2026",
       "style": "velvet",
       "statuette": "note",
-      "nominations": []
+      "nominations": [
+        {
+          "id": 179881539515201,
+          "name": "Artists of the year",
+          "type": "artist",
+          "nominees": []
+        }
+      ],
+      "showDate": "2026-11-28"
     }
   ],
   "tagLibrary": {
