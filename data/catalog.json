@@ -10476,6 +10476,24 @@
             "fearless",
             "girling"
           ]
+        },
+        {
+          "title": "The Scary Doll",
+          "type": "Мини-альбом",
+          "year": 2026,
+          "cover": "assets/covers/1798830286007-119242.jpg",
+          "order": [],
+          "genres": [
+            "Pop",
+            "Electronic"
+          ],
+          "moods": [
+            "night",
+            "chill",
+            "sad",
+            "party",
+            "scary"
+          ]
         }
       ]
     },
@@ -10610,7 +10628,8 @@
       "beautiful",
       "star",
       "legendary",
-      "sexy"
+      "sexy",
+      "scary"
     ]
   },
   "ui": {
