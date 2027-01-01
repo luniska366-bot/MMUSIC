@@ -10297,7 +10297,7 @@
         {
           "title": "Sonã — Best",
           "isAuto": true,
-          "coverUrl": "",
+          "coverUrl": "assets/artists/1798815545645-119231.jpg",
           "trackIds": []
         }
       ],
@@ -10349,6 +10349,22 @@
           "moods": [
             "party",
             "drive"
+          ]
+        },
+        {
+          "title": "Green Ice",
+          "type": "Сингл",
+          "year": 2025,
+          "cover": "assets/covers/1798829897292-119240.jpg",
+          "order": [],
+          "genres": [
+            "Pop",
+            "dance"
+          ],
+          "moods": [
+            "party",
+            "night",
+            "sexy"
           ]
         }
       ]
@@ -10483,7 +10499,8 @@
       "girling",
       "beautiful",
       "star",
-      "legendary"
+      "legendary",
+      "sexy"
     ]
   },
   "ui": {
