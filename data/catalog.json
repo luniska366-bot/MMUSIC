@@ -10214,6 +10214,34 @@
           "coverUrl": "",
           "trackIds": []
         }
+      ],
+      "genres": [
+        "Pop",
+        "R&B"
+      ],
+      "moods": [
+        "party",
+        "chill",
+        "girling",
+        "star",
+        "sad",
+        "happy"
+      ],
+      "releases": [
+        {
+          "title": "GREEN",
+          "type": "Сингл",
+          "year": 2024,
+          "cover": "assets/covers/1798815743972-119235.jpg",
+          "order": [],
+          "genres": [
+            "Pop",
+            "dance"
+          ],
+          "moods": [
+            "party"
+          ]
+        }
       ]
     },
     {
