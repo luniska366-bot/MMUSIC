@@ -48,3 +48,32 @@
 .tag-row.aw-pick-row { flex-shrink: 0; }
 .aw-pick-row .pick-text b, .aw-pick-row .pick-text small { white-space: normal; }
 .aw-pick-row.disabled { opacity: 0.45; cursor: default; }
+
+/* Победители и итоги */
+.aw-row .track-info { cursor: default; }
+.aw-row.aw-winner { border: 2px solid #e8b52f; background: color-mix(in srgb, #ffd45e 22%, transparent); box-shadow: 0 0 16px rgba(232, 181, 47, 0.45); animation: awGlow 1.6s ease-in-out 3; }
+@keyframes awGlow { 50% { box-shadow: 0 0 28px rgba(255, 212, 94, 0.95); } }
+.aw-winner-tag { display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #ffe58a, #c9920e); color: #2b1d00; font-size: 11px; font-weight: 800; }
+.aw-row-cup { width: 40px; height: 40px; flex-shrink: 0; }
+.aw-make { display: block; margin-top: 5px; padding: 5px 11px; font-size: 11px; }
+.aw-nom-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.aw-nom-actions button { flex: 1 1 140px; }
+.aw-spoiler { width: 100%; margin: 2px 0 6px; padding: 12px; border: 1.5px dashed #e8b52f; border-radius: 16px; background: repeating-linear-gradient(45deg, rgba(232, 181, 47, 0.2) 0 10px, transparent 10px 20px); color: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.aw-spoiler.open { padding: 6px; font-size: 12px; }
+.form-card.aw-control { margin-top: 12px; gap: 10px; }
+.aw-results { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-weight: 700; }
+
+.aw-cup { display: inline-flex; align-items: center; gap: 1px; margin-inline-start: 5px; padding: 1px 3px; border-radius: 7px; background: #2a1e05; vertical-align: middle; }
+.aw-cup .statuette { width: 14px; height: 14px; }
+.aw-cup b { color: #ffe58a; font-size: 10px; }
+.aw-honor { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 8px; padding: 10px 14px; border: 1.5px solid var(--aw-line); border-radius: 18px; background: var(--aw-bg); color: var(--aw-text); text-align: start; cursor: pointer; }
+.aw-honor > .statuette { width: 38px; height: 38px; flex-shrink: 0; }
+.aw-honor .aw-card-text b { font-size: 14px; }
+.aw-honors { margin-bottom: 14px; }
+.aw-honors summary { display: inline-block; margin-bottom: 8px; list-style: none; }
+.aw-honors summary::-webkit-details-marker { display: none; }
+
+.aw-confetti { position: fixed; inset: 0; z-index: 9800; overflow: hidden; pointer-events: none; }
+.aw-confetti i { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; animation: awFall ease-in forwards; }
+@keyframes awFall { to { transform: translate(var(--dx), 108vh) rotate(var(--rot)); opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .aw-confetti { display: none; } .aw-row.aw-winner { animation: none; } }

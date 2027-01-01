@@ -2,11 +2,14 @@
 // Церемония: { id, year, title, style, statuette, nominations: [...] }.
 // Номинация: { id, preset | name, type: 'artist' | 'track' | 'album', nominees: [] }.
 // Номинант: имя артиста, id трека или ключ релиза «артист__название».
+// Победитель: nomination.winner. После публикации (ceremony.published) итоги заморожены в nomination.snapshot,
+// поэтому архив не меняется, даже если стримы выросли или трек удалён.
 const AWARD_STYLES = { gold: 'awStyleGold', neon: 'awStyleNeon', crystal: 'awStyleCrystal', rock: 'awStyleRock' };
 const AWARD_STATUETTES = { mic: 'awStMic', star: 'awStStar', cup: 'awStCup', disc: 'awStDisc' };
 const AWARD_PRESETS = { artist: ['awCatArtist', 'artist'], song: ['awCatSong', 'track'], album: ['awCatAlbum', 'album'], newcomer: ['awCatNew', 'artist'], pop: ['awCatPop', 'artist'] };
 const AWARD_TYPES = { artist: 'artists', track: 'tracks', album: 'albums' };
 const NOMINEES_MIN = 2, NOMINEES_MAX = 10;
+const peekedWinners = new Set(); // номинации, где интригу уже подсмотрели
 let activeCeremonyId = null, awardForm = null, nomForm = null, nomineePick = null, statuetteSeq = 0, awardIdSeq = 0;
 
 function awardId() { return Date.now() * 100 + (awardIdSeq++ % 100); }
@@ -63,9 +66,140 @@ function resolveNominees(n) {
 function nomineeStats(x) { return `${x.streams.toLocaleString()} ${tStr('playsWord')}${x.peak ? ` • ${tStr('peakTag')} #${x.peak}` : ''}`; }
 function nomineeThumb(x, type) { return `<span class="group-thumb ${type === 'artist' ? 'aw-round' : ''}" ${coverStyle(x.cover)}>${x.cover ? '' : '🍒'}</span>`; }
 
-// Переименование артиста и релиза не должно терять номинантов.
+// Переименование артиста и релиза не должно терять номинантов и награды.
 function renameAwardRefs(type, rename) {
-    awards.forEach(c => c.nominations.forEach(n => { if (n.type === type) n.nominees = [...new Set(n.nominees.map(rename))]; }));
+    awards.forEach(c => c.nominations.forEach(n => {
+        if (n.type === type) {
+            n.nominees = [...new Set(n.nominees.map(rename))];
+            if (n.winner !== undefined) n.winner = rename(n.winner);
+            (n.snapshot || []).forEach(x => { x.ref = rename(x.ref); if (type === 'artist') x.title = rename(x.title); });
+        }
+        if (type === 'artist') (n.snapshot || []).forEach(x => { x.artists = (x.artists || []).map(rename); if (x.sub) x.sub = rename(x.sub); });
+    }));
+}
+
+// ---------- Итоги ----------
+// Кто из артистов стоит за номинантом (фиты трека тоже получают награду).
+function nomineeArtists(type, ref) {
+    if (type === 'artist') return [ref];
+    if (type === 'album') return [splitReleaseKey(ref)[0]];
+    const t = tracks.find(x => String(x.id) === String(ref));
+    return t ? [t.artist, ...getTrackFeats(t)] : [];
+}
+function ceremonyNominees(c, n) {
+    const live = resolveNominees(n);
+    if (!c.published || !n.snapshot) return live;
+    const byRef = new Map(live.map(x => [String(x.ref), x]));
+    return n.snapshot.map(x => ({ ...x, cover: byRef.get(String(x.ref))?.cover || '' }));
+}
+function findWinner(n, list) { return n.winner === undefined ? undefined : list.find(x => String(x.ref) === String(n.winner)); }
+function publishedWins() {
+    return sortedCeremonies().filter(c => c.published).flatMap(c => c.nominations.filter(n => n.winner !== undefined).map(n => ({ c, n, x: (n.snapshot || []).find(x => String(x.ref) === String(n.winner)) })));
+}
+// Честная симуляция без случайности: 70% — стримы, 30% — пик в чарте.
+function pickByCharts(list) {
+    const maxStreams = Math.max(1, ...list.map(x => x.streams));
+    const peakValue = x => x.peak ? 1 / x.peak : 0, maxPeak = Math.max(...list.map(peakValue)) || 1;
+    const score = x => 0.7 * x.streams / maxStreams + 0.3 * peakValue(x) / maxPeak;
+    return [...list].sort((a, b) => score(b) - score(a) || b.streams - a.streams)[0];
+}
+function celebrateAward() {
+    const layer = document.createElement('div'); layer.className = 'aw-confetti'; layer.setAttribute('aria-hidden', 'true');
+    const colors = ['#ffd45e', '#ff4fd8', '#5fe3ff', '#ff6a1f', '#ffffff', '#b8860b'];
+    layer.innerHTML = Array.from({ length: 90 }, (_, i) => `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${colors[i % colors.length]};--dx:${Math.round(Math.random() * 120 - 60)}px;--rot:${Math.round(Math.random() * 900 - 450)}deg;animation-delay:${(Math.random() * 0.5).toFixed(2)}s;animation-duration:${(1.8 + Math.random() * 1.2).toFixed(2)}s"></i>`).join('');
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 3800);
+}
+async function setWinner(nomId, ref) {
+    const c = findCeremony(), n = findNomination(nomId); if (!n || c.published) return;
+    const x = resolveNominees(n).find(v => String(v.ref) === ref); if (!x) return;
+    n.winner = x.ref; peekedWinners.add(n.id);
+    renderCeremony(); celebrateAward();
+    await saveAwards();
+}
+// Без nomId — все номинации, где победителя ещё нет.
+async function autoWinners(nomId = null) {
+    const c = findCeremony(); if (!c || c.published) return;
+    let done = 0;
+    c.nominations.filter(n => !nomId || n.id === nomId).forEach(n => {
+        const list = resolveNominees(n);
+        if (list.length < NOMINEES_MIN || (!nomId && findWinner(n, list))) return;
+        n.winner = pickByCharts(list).ref; peekedWinners.delete(n.id); done++;
+    });
+    if (!done) return;
+    renderCeremony(); if (!c.intrigue) celebrateAward();
+    await saveAwards();
+}
+function peekWinner(nomId) {
+    if (peekedWinners.has(nomId)) peekedWinners.delete(nomId);
+    else { peekedWinners.add(nomId); celebrateAward(); }
+    renderCeremony();
+}
+async function setIntrigue(on) {
+    const c = findCeremony(); if (!c) return;
+    c.intrigue = on; c.nominations.forEach(n => peekedWinners.delete(n.id));
+    renderCeremony(); await saveAwards();
+}
+async function publishCeremony() {
+    const c = findCeremony(); if (!c || c.published) return;
+    const results = c.nominations.map(n => { const list = resolveNominees(n); return { n, list, winner: list.length >= NOMINEES_MIN && findWinner(n, list) }; });
+    const missing = results.filter(r => !r.winner).length;
+    if (missing === results.length) return alert(tStr('awNeedWinner'));
+    if (!confirm(`${tStr('awPublishAsk')}${missing ? ` ${tStr('awNoWinner')}: ${missing}.` : ''}`)) return;
+    results.forEach(({ n, list, winner }) => {
+        if (!winner) delete n.winner;
+        n.snapshot = list.map(x => ({ ref: x.ref, title: x.title, sub: x.sub, streams: x.streams, peak: x.peak, artists: nomineeArtists(n.type, x.ref) }));
+    });
+    c.published = dayKey();
+    renderCeremony(); celebrateAward(); refreshHitViews();
+    await saveAwards();
+}
+async function unpublishCeremony() {
+    const c = findCeremony(); if (!c || !confirm(tStr('awUnpublishAsk'))) return;
+    delete c.published; c.nominations.forEach(n => { delete n.snapshot; peekedWinners.delete(n.id); });
+    renderCeremony(); refreshHitViews();
+    await saveAwards();
+}
+
+// ---------- Награды в каталоге и профиле ----------
+function awardLine(w) { return `${tStr('awWinner')}: ${nominationName(w.n)} — ${w.c.title}`; }
+function winsOf(obj) {
+    if (!obj) return [];
+    const type = obj.key ? 'album' : obj.id !== undefined && obj.artist ? 'track' : '';
+    const ref = String(type === 'album' ? obj.key : obj.id);
+    return type ? publishedWins().filter(w => w.n.type === type && String(w.n.winner) === ref) : [];
+}
+// Значок статуэтки на карточке трека или альбома.
+function cupBadge(obj) {
+    const wins = winsOf(obj); if (!wins.length) return '';
+    const label = escapeAttr(wins.map(awardLine).join('\n'));
+    return `<span class="aw-cup" role="img" aria-label="${label}" title="${label}">${statuetteSvg(wins[0].c.statuette, 'gold')}${wins.length > 1 ? `<b>${wins.length}</b>` : ''}</span>`;
+}
+function awardRowHtml(c, title, sub) {
+    return `<button type="button" class="aw-honor aw-${awardStyle(c)}" onclick="openCeremony(${c.id})">${statuetteSvg(c.statuette, awardStyle(c))}<span class="aw-card-text"><b>${escapeHtml(title)}</b>${sub ? `<span>${escapeHtml(sub)}</span>` : ''}</span></button>`;
+}
+// Блок на странице трека или релиза.
+function winsBlockHtml(obj) { return winsOf(obj).map(w => awardRowHtml(w.c, awardLine(w), '')).join(''); }
+// Номинации артиста видны сразу, победы — только после публикации итогов.
+function artistAwardsHtml(a) {
+    const name = a.name.toLowerCase(), wins = [], noms = [];
+    sortedCeremonies().forEach(c => c.nominations.forEach(n => {
+        const mine = (c.published && n.snapshot ? n.snapshot : n.nominees.map(ref => ({ ref }))).filter(x => {
+            const live = nomineeArtists(n.type, x.ref);
+            return (live.length ? live : x.artists || []).some(v => String(v).toLowerCase() === name);
+        });
+        mine.forEach(x => {
+            const t = n.type === 'track' ? tracks.find(v => String(v.id) === String(x.ref)) : null;
+            const work = n.type === 'artist' ? '' : x.title || (t ? t.title : splitReleaseKey(String(x.ref))[1] || '');
+            const entry = { c, n, work };
+            noms.push(entry);
+            if (c.published && String(n.winner) === String(x.ref)) wins.push(entry);
+        });
+    }));
+    if (!noms.length) return '';
+    const winRows = wins.map(w => awardRowHtml(w.c, awardLine(w), `${w.work ? `${w.work} • ` : ''}${w.c.year}`)).join('');
+    const nomRows = noms.map(w => awardRowHtml(w.c, `${nominationName(w.n)} — ${w.c.title}`, w.work)).join('');
+    return `<div class="aw-honors"><div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('awHonors'))}</h3><span class="section-sub">${escapeHtml(tStr('awWins'))}: ${wins.length} • ${escapeHtml(tStr('awNomCount'))}: ${noms.length}</span></div>${winRows}<details><summary class="btn-pill-outline">${escapeHtml(tStr('awAllNoms'))} (${noms.length})</summary>${nomRows}</details></div>`;
 }
 
 async function saveAwards() { saveData(); await syncCatalogToGitHub(); }
@@ -74,8 +208,10 @@ async function saveAwards() { saveData(); await syncCatalogToGitHub(); }
 function openAwards() { renderAwards(); showView('awards'); }
 function renderAwards() {
     const box = document.getElementById('awards-content'); if (!box) return;
-    const cards = sortedCeremonies().map(c => `<button type="button" class="aw-card aw-${awardStyle(c)}" onclick="openCeremony(${c.id})">${statuetteSvg(c.statuette, awardStyle(c))}<span class="aw-card-text"><small>${c.year}</small><b>${escapeHtml(c.title)}</b><span>${escapeHtml(tStr('awNomCount'))}: ${c.nominations.length}</span></span></button>`).join('');
-    box.innerHTML = `<button type="button" class="btn-cherry sheet-wide" onclick="openCeremonyForm()">＋ ${escapeHtml(tStr('awNew'))}</button>${cards || `<div class="note-card home-empty">${escapeHtml(tStr('awEmpty'))}</div>`}`;
+    const card = c => `<button type="button" class="aw-card aw-${awardStyle(c)}" onclick="openCeremony(${c.id})">${statuetteSvg(c.statuette, awardStyle(c))}<span class="aw-card-text"><small>${c.year}${c.published ? ` • ✓ ${escapeHtml(tStr('awPublished'))}` : ''}</small><b>${escapeHtml(c.title)}</b><span>${escapeHtml(tStr('awNomCount'))}: ${c.nominations.length}</span></span></button>`;
+    const open = sortedCeremonies().filter(c => !c.published), done = sortedCeremonies().filter(c => c.published);
+    const archive = done.length ? `<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('awArchive'))}</h3><span class="section-sub">${done.length}</span></div>${done.map(card).join('')}` : '';
+    box.innerHTML = `<button type="button" class="btn-cherry sheet-wide" onclick="openCeremonyForm()">＋ ${escapeHtml(tStr('awNew'))}</button>${open.map(card).join('')}${archive}${awards.length ? '' : `<div class="note-card home-empty">${escapeHtml(tStr('awEmpty'))}</div>`}`;
 }
 
 // ---------- Страница церемонии ----------
@@ -83,13 +219,24 @@ function openCeremony(id) { activeCeremonyId = id; renderCeremony(); showView('c
 function renderCeremony() {
     const box = document.getElementById('ceremony-content'), c = findCeremony(); if (!box) return;
     if (!c) { box.innerHTML = ''; return; }
-    const style = awardStyle(c);
+    const style = awardStyle(c), locked = Boolean(c.published);
     const blocks = c.nominations.map(n => {
-        const list = resolveNominees(n), ready = list.length >= NOMINEES_MIN;
-        const rows = list.map(x => `<div class="group-row aw-row">${nomineeThumb(x, n.type)}<div class="track-info"><div class="track-title">${escapeHtml(x.title)}</div><div class="track-sub">${x.sub ? `${escapeHtml(x.sub)} • ` : ''}${escapeHtml(nomineeStats(x))}</div></div></div>`).join('');
-        return `<div class="group-card aw-nom aw-${style}-line"><div class="aw-nom-head"><div class="track-info"><div class="aw-nom-title">${escapeHtml(nominationName(n))}</div><div class="track-sub ${ready ? '' : 'aw-need'}">${escapeHtml(tStr(AWARD_TYPES[n.type]))} • ${list.length}/${NOMINEES_MAX}${ready ? '' : ` • ${escapeHtml(tStr('awRange'))}`}</div></div><button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awEditNom'))}" onclick="openNominationForm(${n.id})">${uiIcon('edit')}</button><button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awRemoveNom'))}" onclick="removeNomination(${n.id})">${uiIcon('trash')}</button></div>${rows}<button type="button" class="btn-pill-outline aw-pick-btn" onclick="openNomineePicker(${n.id})">＋ ${escapeHtml(tStr('awPick'))}</button></div>`;
+        const list = ceremonyNominees(c, n), ready = locked || list.length >= NOMINEES_MIN, winner = findWinner(n, list);
+        const hidden = Boolean(winner) && !locked && c.intrigue && !peekedWinners.has(n.id);
+        const rows = list.map(x => {
+            const won = winner === x && !hidden;
+            const make = !locked && ready && !won ? `<button type="button" class="btn-pill-outline aw-make" data-ref="${escapeAttr(String(x.ref))}" onclick="setWinner(${n.id}, this.dataset.ref)">${escapeHtml(tStr('awMakeWinner'))}</button>` : '';
+            return `<div class="group-row aw-row ${won ? 'aw-winner' : ''}">${nomineeThumb(x, n.type)}<div class="track-info"><div class="track-title">${escapeHtml(x.title)}</div><div class="track-sub">${x.sub ? `${escapeHtml(x.sub)} • ` : ''}${escapeHtml(nomineeStats(x))}</div>${won ? `<div class="aw-winner-tag">${escapeHtml(tStr('awWinner'))}</div>` : ''}${make}</div>${won ? `<span class="aw-row-cup">${statuetteSvg(c.statuette, 'gold')}</span>` : ''}</div>`;
+        }).join('');
+        const tools = locked ? '' : `<button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awEditNom'))}" onclick="openNominationForm(${n.id})">${uiIcon('edit')}</button><button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awRemoveNom'))}" onclick="removeNomination(${n.id})">${uiIcon('trash')}</button>`;
+        const spoiler = winner && !locked && c.intrigue ? `<button type="button" class="aw-spoiler ${hidden ? '' : 'open'}" onclick="peekWinner(${n.id})">${hidden ? '🤫' : '🙈'} ${escapeHtml(tStr(hidden ? 'awPeek' : 'awHide'))}</button>` : '';
+        const actions = locked ? '' : `<div class="aw-nom-actions"><button type="button" class="btn-pill-outline" onclick="openNomineePicker(${n.id})">＋ ${escapeHtml(tStr('awPick'))}</button>${ready ? `<button type="button" class="btn-pill-outline" onclick="autoWinners(${n.id})">📈 ${escapeHtml(tStr('awAuto'))}</button>` : ''}</div>`;
+        return `<div class="group-card aw-nom aw-${style}-line"><div class="aw-nom-head"><div class="track-info"><div class="aw-nom-title">${escapeHtml(nominationName(n))}</div><div class="track-sub ${ready ? '' : 'aw-need'}">${escapeHtml(tStr(AWARD_TYPES[n.type]))} • ${list.length}/${NOMINEES_MAX}${ready ? '' : ` • ${escapeHtml(tStr('awRange'))}`}</div></div>${tools}</div>${spoiler}${rows}${actions}</div>`;
     }).join('');
-    box.innerHTML = `<div class="aw-hero aw-${style}">${statuetteSvg(c.statuette, style)}<small>${c.year} • ${escapeHtml(tStr(AWARD_STYLES[style]))}</small><h2>${escapeHtml(c.title)}</h2><div class="aw-hero-actions"><button type="button" onclick="openCeremonyForm(${c.id})">${uiIcon('edit')}<span>${escapeHtml(tStr('awEdit'))}</span></button><button type="button" onclick="removeCeremony(${c.id})">${uiIcon('trash')}<span>${escapeHtml(tStr('awDelete'))}</span></button></div></div><div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('awNoms'))}</h3><span class="section-sub">${c.nominations.length}</span></div>${blocks || `<div class="note-card home-empty">${escapeHtml(tStr('awNoNoms'))}</div>`}<button type="button" class="btn-cherry sheet-wide" onclick="openNominationForm()">＋ ${escapeHtml(tStr('awAddNom'))}</button>`;
+    const results = locked
+        ? `<div class="note-card aw-results">✓ ${escapeHtml(tStr('awPublished'))} • ${escapeHtml(showDay(c.published))}<button type="button" class="btn-pill-outline" onclick="unpublishCeremony()">${escapeHtml(tStr('awUnpublish'))}</button></div>`
+        : c.nominations.length ? `<div class="form-card aw-control"><label class="home-check"><input type="checkbox" ${c.intrigue ? 'checked' : ''} onchange="setIntrigue(this.checked)"><span>🤫 ${escapeHtml(tStr('awIntrigue'))}</span></label><button type="button" class="btn-pill-outline" onclick="autoWinners()">📈 ${escapeHtml(tStr('awAutoAll'))}</button><div class="form-hint">${escapeHtml(tStr('awAutoHint'))}</div><button type="button" class="btn-cherry" onclick="publishCeremony()">🏆 ${escapeHtml(tStr('awPublish'))}</button></div>` : '';
+    box.innerHTML = `<div class="aw-hero aw-${style}">${statuetteSvg(c.statuette, style)}<small>${c.year} • ${escapeHtml(tStr(AWARD_STYLES[style]))}</small><h2>${escapeHtml(c.title)}</h2><div class="aw-hero-actions"><button type="button" onclick="openCeremonyForm(${c.id})">${uiIcon('edit')}<span>${escapeHtml(tStr('awEdit'))}</span></button><button type="button" onclick="removeCeremony(${c.id})">${uiIcon('trash')}<span>${escapeHtml(tStr('awDelete'))}</span></button></div></div>${results}<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('awNoms'))}</h3><span class="section-sub">${c.nominations.length}</span></div>${blocks || `<div class="note-card home-empty">${escapeHtml(tStr('awNoNoms'))}</div>`}${locked ? '' : `<button type="button" class="btn-cherry sheet-wide" onclick="openNominationForm()">＋ ${escapeHtml(tStr('awAddNom'))}</button>`}`;
 }
 
 // ---------- Создание и редактирование церемонии ----------
@@ -141,7 +288,7 @@ async function saveCeremony() {
 async function removeCeremony(id) {
     const c = findCeremony(id); if (!c || !confirm(`${tStr('awDeleteAsk')} «${c.title}»`)) return;
     awards = awards.filter(x => x.id !== id);
-    openAwards();
+    openAwards(); refreshHitViews();
     await saveAwards();
 }
 
@@ -170,7 +317,7 @@ async function saveNomination() {
     if (!n) findCeremony().nominations.push(makeNomination({ name, type: nomForm.type }));
     else {
         if (n.type !== nomForm.type && n.nominees.length && !confirm(tStr('awTypeAsk'))) return;
-        if (n.type !== nomForm.type) { n.type = nomForm.type; n.nominees = []; }
+        if (n.type !== nomForm.type) { n.type = nomForm.type; n.nominees = []; delete n.winner; }
         if (name !== nominationName(n)) { delete n.preset; n.name = name; }
     }
     closeModal(); renderCeremony();
@@ -217,6 +364,7 @@ async function saveNominees() {
     // Порядок: сначала прежние номинанты, затем новые по убыванию стримов.
     const kept = n.nominees.filter(ref => p.selected.has(String(ref))), have = new Set(kept.map(String));
     n.nominees = [...kept, ...p.candidates.filter(x => p.selected.has(String(x.ref)) && !have.has(String(x.ref))).map(x => x.ref)];
+    if (n.winner !== undefined && !p.selected.has(String(n.winner))) delete n.winner;
     closeTagSheet(); renderCeremony();
     await saveAwards();
 }

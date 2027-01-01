@@ -41,3 +41,48 @@ Object.keys(I18N).forEach(lang => {
     (STRINGS_100_OTHER[lang] || '').split('|').filter(Boolean).forEach((text, i) => { I18N[lang][STRINGS_100_SHORT[i]] = text; });
 });
 Object.assign(EN_BASE, Object.fromEntries(STRINGS_100.en.split('|').map((text, i) => [STRINGS_100_KEYS[i], text])));
+
+// Шаг 2: победители и итоги.
+(() => {
+    const keys = ['awWinner', 'awMakeWinner', 'awAuto', 'awAutoAll', 'awAutoHint', 'awIntrigue', 'awPeek', 'awHide', 'awPublish', 'awPublishAsk', 'awNoWinner', 'awNeedWinner', 'awPublished', 'awUnpublish', 'awUnpublishAsk', 'awArchive', 'awHonors', 'awWins', 'awAllNoms'], short = ['awWinner', 'awMakeWinner', 'awPublish', 'awHonors'];
+    const full = {
+        ru: 'Победитель|Сделать победителем|Определить по стримам и чартам|Определить всех без победителя|Расчёт без случайности: 70% — стримы за всё время, 30% — пик в чарте.|Интрига: прятать победителей под спойлер|Интрига — нажмите, чтобы подсмотреть|Снова спрятать|Опубликовать итоги премии|Опубликовать итоги? Победители и номинанты будут зафиксированы в архиве.|Номинаций без победителя|Сначала выберите хотя бы одного победителя.|Итоги опубликованы|Вернуть в черновик|Убрать итоги из архива и профилей артистов, чтобы изменить их?|Архив итогов|Награды и премии|Победы|Все номинации',
+        en: 'Winner|Make winner|Pick by streams and charts|Pick all remaining winners|No randomness: 70% all-time streams, 30% chart peak.|Suspense: hide winners behind a spoiler|Suspense — tap to peek|Hide again|Publish results|Publish the results? Winners and nominees will be locked in the archive.|Categories without a winner|Pick at least one winner first.|Results published|Back to draft|Remove these results from the archive and artist profiles to edit them?|Results archive|Awards & honors|Wins|All nominations'
+    };
+    const other = {
+        'es': 'Ganador|Elegir ganador|Publicar resultados|Premios y honores',
+        'pt-BR': 'Vencedor|Definir vencedor|Publicar resultados|Prêmios e honrarias',
+        'pt-PT': 'Vencedor|Definir vencedor|Publicar resultados|Prémios e distinções',
+        'fr': 'Lauréat|Désigner lauréat|Publier les résultats|Prix et récompenses',
+        'de': 'Gewinner|Zum Gewinner küren|Ergebnisse veröffentlichen|Auszeichnungen',
+        'it': 'Vincitore|Scegli vincitore|Pubblica i risultati|Premi e riconoscimenti',
+        'pl': 'Zwycięzca|Wybierz zwycięzcę|Opublikuj wyniki|Nagrody i wyróżnienia',
+        'ro': 'Câștigător|Alege câștigător|Publică rezultatele|Premii și distincții',
+        'sv': 'Vinnare|Utse vinnare|Publicera resultat|Priser och utmärkelser',
+        'nb': 'Vinner|Kår vinner|Publiser resultater|Priser og utmerkelser',
+        'el': 'Νικητής|Ανάδειξη νικητή|Δημοσίευση αποτελεσμάτων|Βραβεία και διακρίσεις',
+        'uk': 'Переможець|Зробити переможцем|Опублікувати підсумки|Нагороди та премії',
+        'ko': '수상|수상자로 선정|결과 발표|수상 내역',
+        'ja': '受賞|受賞者にする|結果を発表|受賞歴',
+        'nl': 'Winnaar|Winnaar maken|Uitslag publiceren|Prijzen en onderscheidingen',
+        'tr': 'Kazanan|Kazanan yap|Sonuçları yayınla|Ödüller',
+        'kk': 'Жеңімпаз|Жеңімпаз ету|Қорытындыны жариялау|Марапаттар мен сыйлықтар',
+        'fil': 'Nagwagi|Gawing nagwagi|I-publish ang resulta|Mga parangal',
+        'th': 'ผู้ชนะ|ตั้งเป็นผู้ชนะ|ประกาศผลรางวัล|รางวัลและเกียรติยศ',
+        'bg': 'Победител|Направи победител|Публикувай резултатите|Награди и отличия',
+        'hu': 'Győztes|Legyen győztes|Eredmények közzététele|Díjak és elismerések',
+        'et': 'Võitja|Määra võitjaks|Avalda tulemused|Auhinnad ja tunnustused',
+        'zh': '获奖者|设为获奖者|公布结果|奖项与荣誉',
+        'fi': 'Voittaja|Valitse voittajaksi|Julkaise tulokset|Palkinnot ja kunniamaininnat',
+        'lv': 'Uzvarētājs|Noteikt uzvarētāju|Publicēt rezultātus|Balvas un apbalvojumi',
+        'da': 'Vinder|Kår vinder|Offentliggør resultater|Priser og hædersbevisninger',
+        'ga': 'Buaiteoir|Déan buaiteoir|Foilsigh na torthaí|Gradaim agus onóracha',
+        'ar': 'الفائز|اختياره فائزًا|نشر النتائج|الجوائز والتكريمات'
+    };
+    const put = (target, names, text) => text.split('|').forEach((v, i) => { target[names[i]] = v; });
+    put(EN_BASE, keys, full.en);
+    Object.keys(I18N).forEach(lang => {
+        put(I18N[lang], keys, lang === 'ru' ? full.ru : full.en);
+        if (other[lang]) put(I18N[lang], short, other[lang]);
+    });
+})();

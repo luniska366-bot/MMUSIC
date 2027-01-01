@@ -4,7 +4,8 @@
 // Вирусный хит: темп умножается на x (2–4), пока отметку не снимут.
 const HIT_TREND_MAX = 10, PACE_SPREAD = 0.1;
 function flameSvg() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff5a1f" d="M12.6 2c.5 3.3-1 4.9-2.700 6.700C8 10.700 5.500 12.600 5.500 15.800A6.400 6.400 0 0 0 12 22a6.400 6.400 0 0 0 6.500-6.400c0-2.700-1.300-4.800-2.700-6.300-.2 1.500-.9 2.500-2 3 .7-3.900-.2-7.600-1.200-10.300z"/><path fill="#ffd23f" d="M12.100 12.500c-1.700 1.900-3 3-3 5a3 3 0 0 0 6 0c0-1.800-1.300-3.200-3-5z"/></svg>'; }
-function hitBadge(obj) { return obj && obj.hit && obj.hit.badge ? `<span class="hit-badge" title="${escapeAttr(tStr('hitTitle'))}">${flameSvg()}</span>` : ''; }
+// Рядом с огоньком хита — статуэтка за победу в премии.
+function hitBadge(obj) { return (obj && obj.hit && obj.hit.badge ? `<span class="hit-badge" title="${escapeAttr(tStr('hitTitle'))}">${flameSvg()}</span>` : '') + cupBadge(obj); }
 
 // ---------- Блок выбора режима (в окне и в редакторах) ----------
 const hitState = {};
