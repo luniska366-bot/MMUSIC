@@ -10,6 +10,7 @@ function setSessionLocalAudio(id, file) {
     if (sessionLocalAudio[id] && sessionLocalAudio[id].startsWith('blob:')) URL.revokeObjectURL(sessionLocalAudio[id]);
     sessionLocalAudio[id] = URL.createObjectURL(file);
 }
+let awards = safeJsonParse(localStorage.getItem(KEY_AWARDS), []);
 let currentTrack = null, isPlaying = false, shuffleMode = false, repeatMode = 'off', sessionPlays = 0;
 let activeQueueIds = [], activeQueueLabel = 'Top Chart';
 let activeArtistName = null, activePlaylistIdx = null, activeReleaseKey = null, activeReleaseBack = 'artist';

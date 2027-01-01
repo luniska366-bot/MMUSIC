@@ -18,14 +18,14 @@ function compressImageToDataUrl(file, maxSize = 720, quality = 0.78) {
 }
 function clearAllCache() {
     if (!confirm(tStr('clearCacheConfirm'))) return;
-    [KEY_TRACKS, KEY_ARTISTS, KEY_LIBRARY, KEY_HISTORY, KEY_CUSTOM_PLAYLISTS, KEY_UI, KEY_TAGS, 'mmusic_promos_v1'].forEach(k => localStorage.removeItem(k));
-    tracks = []; artists = []; library = { likedTracks: [], savedAlbums: [], savedPlaylists: [] }; historyLog = []; customPlaylists = []; uiPrefs = { headerLogoUrl: 'assets/logo-header.jpg', celebrateOnAdd: true };
+    [KEY_TRACKS, KEY_ARTISTS, KEY_LIBRARY, KEY_HISTORY, KEY_CUSTOM_PLAYLISTS, KEY_UI, KEY_TAGS, KEY_AWARDS, 'mmusic_promos_v1'].forEach(k => localStorage.removeItem(k));
+    tracks = []; artists = []; library = { likedTracks: [], savedAlbums: [], savedPlaylists: [] }; historyLog = []; customPlaylists = []; awards = []; uiPrefs = { headerLogoUrl: 'assets/logo-header.jpg', celebrateOnAdd: true };
     currentTrack = null; activeQueueIds = []; audioEl.pause(); applyHeaderLogo(); applyCelebrateUi(); updateHistoryBadge(); syncMediaSession(null); syncNowPlayingUi(); goHome();
 }
 function exportData() {
     syncPeakRanks();
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, tagLibrary: loadTagLibrary(), ui: uiPrefs, charts: JSON.stringify(chartBoards) }, null, 2)], { type: 'application/json' }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, lang: currentLang, glassMode: document.body.dataset.glass || 'on', cherryAccents: document.body.dataset.cherry || 'on', tracks, artists, library, history: historyLog, customPlaylists, awards, tagLibrary: loadTagLibrary(), ui: uiPrefs, charts: JSON.stringify(chartBoards) }, null, 2)], { type: 'application/json' }));
     a.download = 'catalog.json'; a.click();
 }
 function setDockActive(tab) { document.querySelectorAll('.dock-item').forEach(el => el.classList.remove('active')); document.getElementById('dock-' + tab)?.classList.add('active'); }
@@ -35,6 +35,7 @@ function showView(view) {
     if (['home', 'charts', 'library', 'profile', 'add'].includes(view)) setDockActive(view);
     if (view === 'add') { collabState.newTrack = []; collabOpenPicker.newTrack = false; refreshCollabHost('newTrack'); initTagPicker('newTrack'); document.getElementById('new-release-extra').innerHTML = releaseExtraHtml('new', null, true); }
     if (view === 'library') renderLibrary();
+    if (view === 'awards') renderAwards();
     if (view === 'history') renderHistory();
     if (view === 'charts') renderChartsTab();
     if (view === 'profile') renderProfileStats();

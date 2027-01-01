@@ -114,6 +114,7 @@ async function saveArtistEditor() {
         activeArtistName = newName;
     }
     renameChartArtist(oldName, newName);
+    renameAwardRefs('artist', name => name === oldName ? newName : name);
     if (oldName !== newName) renameReleaseKeys(k => k.startsWith(`${oldName}__`) ? `${newName}__${k.slice(oldName.length + 2)}` : k);
     saveData(); await syncCatalogToGitHub(); closeModal(); renderArtistPage(); renderArtistsGrid(); renderCharts();
 }

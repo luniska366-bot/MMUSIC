@@ -153,6 +153,7 @@ async function saveDeluxe(originalKey) {
 }
 // Ссылки между версиями и пресейвы следуют за переименованием релиза или артиста.
 function renameReleaseKeys(rename) {
+    renameAwardRefs('album', rename);
     artists.forEach(a => (a.releases || []).forEach(r => { if (r.deluxeOf) r.deluxeOf = rename(r.deluxeOf); }));
     library.presaved = (library.presaved || []).map(rename);
     tracks.forEach(t => { if (t.boost) t.boost = rename(t.boost); });

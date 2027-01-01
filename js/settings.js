@@ -34,6 +34,7 @@ function applyLanguage(lang) {
     syncNowPlayingUi();
     updateSleepUi();
     renderCharts(); renderVinylShelf(); renderArtistsGrid();
+    refreshAwardViews();
     if (document.getElementById('view-artist').classList.contains('active') && activeArtistName) renderArtistPage();
     if (document.getElementById('view-release').classList.contains('active') && activeReleaseKey) renderReleasePage();
     if (document.getElementById('view-track').classList.contains('active') && currentTrack) openTrackPage(currentTrack.id);

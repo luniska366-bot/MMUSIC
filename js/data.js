@@ -55,6 +55,7 @@ function saveData() {
         localStorage.setItem(KEY_TRACKS, JSON.stringify(tracks)); localStorage.setItem(KEY_ARTISTS, JSON.stringify(artists));
         localStorage.setItem(KEY_LIBRARY, JSON.stringify(library)); localStorage.setItem(KEY_HISTORY, JSON.stringify(historyLog.slice(0, 120)));
         localStorage.setItem(KEY_CUSTOM_PLAYLISTS, JSON.stringify(customPlaylists)); localStorage.setItem(KEY_UI, JSON.stringify(uiPrefs));
+        localStorage.setItem(KEY_AWARDS, JSON.stringify(awards));
     } catch {}
 }
 function updateHistoryBadge() { const el = document.getElementById('drawer-history-count'); if (el) el.textContent = String(historyLog.length); }
