@@ -2,14 +2,20 @@
 // Церемония: { id, year, title, style, statuette, nominations: [...] }.
 // Номинация: { id, preset | name, type: 'artist' | 'track' | 'album', nominees: [] }.
 // Номинант: имя артиста, id трека или ключ релиза «артист__название».
+// Шоу: ceremony.lineup [{ id, artist, trackIds, slot, done, gain }], hosts [имена], guests [{ name, status }], showDate.
 // Победитель: nomination.winner. После публикации (ceremony.published) итоги заморожены в nomination.snapshot,
 // поэтому архив не меняется, даже если стримы выросли или трек удалён.
-const AWARD_STYLES = { gold: 'awStyleGold', neon: 'awStyleNeon', crystal: 'awStyleCrystal', rock: 'awStyleRock' };
-const AWARD_STATUETTES = { mic: 'awStMic', star: 'awStStar', cup: 'awStCup', disc: 'awStDisc' };
+const AWARD_STYLES = { gold: 'awStyleGold', neon: 'awStyleNeon', crystal: 'awStyleCrystal', rock: 'awStyleRock', midnight: 'awStyleMidnight', emerald: 'awStyleEmerald', velvet: 'awStyleVelvet', cosmic: 'awStyleCosmic', rosegold: 'awStyleRose' };
+const AWARD_STATUETTES = { mic: 'awStMic', star: 'awStStar', cup: 'awStCup', disc: 'awStDisc', note: 'awStNote', clock: 'awStClock', hourglass: 'awStHourglass', gramophone: 'awStGramophone', wingsGold: 'awStWingsGold', wingsSilver: 'awStWingsSilver', diamond: 'awStDiamond', bolt: 'awStBolt', flame: 'awStFlame' };
+// Порядок выхода и прибавка к суточным стримам за выступление.
+const SHOW_SLOTS = { open: ['awSlotOpen', 0.12], main: ['awSlotMain', 0.1], head: ['awSlotHead', 0.15] };
+const GUEST_STATUSES = { vip: 'awGuestVip', presenter: 'awGuestPresenter', carpet: 'awGuestCarpet' };
+const MEDLEY_MAX = 5, STAGE_BOOST_DAYS = 7;
 const AWARD_PRESETS = { artist: ['awCatArtist', 'artist'], song: ['awCatSong', 'track'], album: ['awCatAlbum', 'album'], newcomer: ['awCatNew', 'artist'], pop: ['awCatPop', 'artist'] };
 const AWARD_TYPES = { artist: 'artists', track: 'tracks', album: 'albums' };
 const NOMINEES_MIN = 2, NOMINEES_MAX = 10;
 const peekedWinners = new Set(); // номинации, где интригу уже подсмотрели
+let ceremonyTab = 'noms', lineupForm = null, peoplePick = null;
 let activeCeremonyId = null, awardForm = null, nomForm = null, nomineePick = null, statuetteSeq = 0, awardIdSeq = 0;
 
 function awardId() { return Date.now() * 100 + (awardIdSeq++ % 100); }
@@ -25,15 +31,24 @@ function awardStyle(c) { return AWARD_STYLES[c.style] ? c.style : 'gold'; }
 // ---------- Статуэтки ----------
 function statuetteSvg(kind, style = 'gold') {
     const id = `aw-grad-${++statuetteSeq}`;
-    const [light, dark] = kind === 'disc' ? ['#ffffff', '#8d97a8'] : { gold: ['#fff3b0', '#b8860b'], neon: ['#7df9ff', '#ff2bd6'], crystal: ['#ffffff', '#7fb2d9'], rock: ['#ffd23f', '#d7261e'] }[style];
+    const metal = { disc: ['#ffffff', '#8d97a8'], wingsSilver: ['#ffffff', '#8d97a8'], wingsGold: ['#fff3b0', '#b8860b'], diamond: ['#ffffff', '#54b7e8'] }[kind];
+    const [light, dark] = metal || { gold: ['#fff3b0', '#b8860b'], neon: ['#7df9ff', '#ff2bd6'], crystal: ['#ffffff', '#7fb2d9'], rock: ['#ffd23f', '#d7261e'], midnight: ['#f6e3a8', '#9a7a34'], emerald: ['#f4ffd0', '#c9a227'], velvet: ['#ffe9c2', '#d08a4a'], cosmic: ['#b9f6ff', '#8b5cf6'], rosegold: ['#b86252', '#5c231a'] }[style] || ['#fff3b0', '#b8860b'];
     const fill = `url(#${id})`;
     const shapes = {
         mic: `<rect x="22" y="5" width="20" height="30" rx="10"/><path d="M15 25v2a17 17 0 0 0 34 0v-2h-5v2a12 12 0 0 1-24 0v-2z"/><path d="M29.5 43h5v9h-5z"/>`,
         star: `<path d="M32 3l6.5 13.5 14.5 2-10.500 10 2.5 14.500-13-7-13 7 2.500-14.500-10.500-10 14.500-2z"/><path d="M28 40h8l3 13H25z"/>`,
         cup: `<path d="M19 6h26v13c0 9-6 15-13 15s-13-6-13-15z"/><path d="M19 10H9c0 10 5 15 12 15v-5c-4 0-7-3-7-6h5zM45 10h10c0 10-5 15-12 15v-5c4 0 7-3 7-6h-5z"/><path d="M29 33h6v11l5 8H24l5-8z"/>`,
+        note: `<path d="M26 10l24-6v31a8 7 0 1 1-5-6.500V15l-14 3.500V42a8 7 0 1 1-5-6.500z"/>`,
+        clock: `<path fill-rule="evenodd" d="M32 5a23 23 0 1 1 0 46a23 23 0 0 1 0-46zm0 5a18 18 0 1 0 0 36a18 18 0 0 0 0-36z"/><path d="M30 14h4v13l9 6-2.500 3.500L30 29z"/><circle cx="32" cy="28" r="3"/><path d="M27 1h10v5H27z"/>`,
+        hourglass: `<path d="M16 3h32v5H16zM16 47h32v5H16z"/><path d="M19 8h26c0 11-6 15-9 19.500 3 4.500 9 8.500 9 19.500H19c0-11 6-15 9-19.500C25 23 19 19 19 8zm6 5c1 5 4 7 7 11 3-4 6-6 7-11zm7 20c-3 4-6 6-7 10h14c-1-4-4-6-7-10z" fill-rule="evenodd"/>`,
+        gramophone: `<path d="M8 4c12 2 24 6 34 3l4 20c-12 2-18 10-22 14z"/><path d="M24 40c-2 4 0 7 4 7h4v-4h-4c-1 0-1-1 0-2z"/><path d="M14 43h36v9H14z"/><circle cx="46" cy="40" r="3"/>`,
+        wingsGold: `<path d="M30 30C24 12 12 8 2 6c1 8 3 11 8 13-3 0-5 0-6-1 1 7 5 10 10 11-2 1-4 1-6 0 3 7 10 9 16 8-1 2-3 3-5 3 5 3 10 1 11-3z"/><path d="M34 30C40 12 52 8 62 6c-1 8-3 11-8 13 3 0 5 0 6-1-1 7-5 10-10 11 2 1 4 1 6 0-3 7-10 9-16 8 1 2 3 3 5 3-5 3-10 1-11-3z"/><circle cx="32" cy="22" r="5"/><path d="M29 30h6l2 22H27z"/>`,
+        diamond: `<path d="M18 6h28l13 15-27 31L5 21z"/><path fill="none" stroke="#2c6f99" stroke-width="1.4" d="M5 21h54M18 6l6 15 8 31 8-31 6-15M24 21l8-15 8 15"/>`,
+        bolt: `<path d="M36 1L12 31h15l-5 22 30-33H36l8-19z"/>`,
+        flame: `<path d="M34 1c3 11-6 14-9 22-2-3-2-6-1-9-7 6-11 13-11 21 0 10 8 17 19 17s19-7 19-18c0-8-4-13-8-18 0 5-2 7-4 8 3-9-1-17-5-23z"/><path fill="#fff3b0" opacity=".85" d="M32 27c-5 7-9 10-9 16a9 8 0 0 0 18 0c0-6-5-9-9-16z"/>`,
         disc: `<path fill-rule="evenodd" d="M32 3a25 25 0 1 1 0 50a25 25 0 0 1 0-50zm0 19a6 6 0 1 0 0 12a6 6 0 0 0 0-12z"/><path fill="none" stroke="#5d6678" stroke-width="1" d="M32 10a18 18 0 1 1 0 36a18 18 0 0 1 0-36zM32 15a13 13 0 1 1 0 26a13 13 0 0 1 0-26z"/>`
     };
-    return `<svg class="statuette" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="12" y1="4" x2="52" y2="60"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><g fill="${fill}">${shapes[kind] || shapes.mic}<rect x="19" y="52" width="26" height="9" rx="2.5"/></g></svg>`;
+    return `<svg class="statuette" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="12" y1="4" x2="52" y2="60"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><g fill="${fill}">${shapes[kind === 'wingsSilver' ? 'wingsGold' : kind] || shapes.mic}<rect x="19" y="52" width="26" height="9" rx="2.5"/></g></svg>`;
 }
 
 // ---------- Номинанты ----------
@@ -76,6 +91,11 @@ function renameAwardRefs(type, rename) {
         }
         if (type === 'artist') (n.snapshot || []).forEach(x => { x.artists = (x.artists || []).map(rename); if (x.sub) x.sub = rename(x.sub); });
     }));
+    if (type === 'artist') awards.forEach(c => {
+        (c.lineup || []).forEach(e => { e.artist = rename(e.artist); });
+        if (c.hosts) c.hosts = c.hosts.map(rename);
+        (c.guests || []).forEach(g => { g.name = rename(g.name); });
+    });
 }
 
 // ---------- Итоги ----------
@@ -215,7 +235,7 @@ function renderAwards() {
 }
 
 // ---------- Страница церемонии ----------
-function openCeremony(id) { activeCeremonyId = id; renderCeremony(); showView('ceremony'); }
+function openCeremony(id) { if (id !== activeCeremonyId) ceremonyTab = 'noms'; activeCeremonyId = id; renderCeremony(); showView('ceremony'); }
 function renderCeremony() {
     const box = document.getElementById('ceremony-content'), c = findCeremony(); if (!box) return;
     if (!c) { box.innerHTML = ''; return; }
@@ -236,7 +256,8 @@ function renderCeremony() {
     const results = locked
         ? `<div class="note-card aw-results">✓ ${escapeHtml(tStr('awPublished'))} • ${escapeHtml(showDay(c.published))}<button type="button" class="btn-pill-outline" onclick="unpublishCeremony()">${escapeHtml(tStr('awUnpublish'))}</button></div>`
         : c.nominations.length ? `<div class="form-card aw-control"><label class="home-check"><input type="checkbox" ${c.intrigue ? 'checked' : ''} onchange="setIntrigue(this.checked)"><span>🤫 ${escapeHtml(tStr('awIntrigue'))}</span></label><button type="button" class="btn-pill-outline" onclick="autoWinners()">📈 ${escapeHtml(tStr('awAutoAll'))}</button><div class="form-hint">${escapeHtml(tStr('awAutoHint'))}</div><button type="button" class="btn-cherry" onclick="publishCeremony()">🏆 ${escapeHtml(tStr('awPublish'))}</button></div>` : '';
-    box.innerHTML = `<div class="aw-hero aw-${style}">${statuetteSvg(c.statuette, style)}<small>${c.year} • ${escapeHtml(tStr(AWARD_STYLES[style]))}</small><h2>${escapeHtml(c.title)}</h2><div class="aw-hero-actions"><button type="button" onclick="openCeremonyForm(${c.id})">${uiIcon('edit')}<span>${escapeHtml(tStr('awEdit'))}</span></button><button type="button" onclick="removeCeremony(${c.id})">${uiIcon('trash')}<span>${escapeHtml(tStr('awDelete'))}</span></button></div></div>${results}<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('awNoms'))}</h3><span class="section-sub">${c.nominations.length}</span></div>${blocks || `<div class="note-card home-empty">${escapeHtml(tStr('awNoNoms'))}</div>`}${locked ? '' : `<button type="button" class="btn-cherry sheet-wide" onclick="openNominationForm()">＋ ${escapeHtml(tStr('awAddNom'))}</button>`}`;
+    const nomsHtml = `${results}<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('awNoms'))}</h3><span class="section-sub">${c.nominations.length}</span></div>${blocks || `<div class="note-card home-empty">${escapeHtml(tStr('awNoNoms'))}</div>`}${locked ? '' : `<button type="button" class="btn-cherry sheet-wide" onclick="openNominationForm()">＋ ${escapeHtml(tStr('awAddNom'))}</button>`}`;
+    box.innerHTML = `<div class="aw-hero aw-${style}">${statuetteSvg(c.statuette, style)}<small>${c.year} • ${escapeHtml(tStr(AWARD_STYLES[style]))}</small><h2>${escapeHtml(c.title)}</h2><div class="aw-hero-actions"><button type="button" onclick="openAwardLook(${c.id})">🎨<span>${escapeHtml(tStr('awLook'))}</span></button><button type="button" onclick="openCeremonyForm(${c.id})">${uiIcon('edit')}<span>${escapeHtml(tStr('awEdit'))}</span></button><button type="button" onclick="removeCeremony(${c.id})">${uiIcon('trash')}<span>${escapeHtml(tStr('awDelete'))}</span></button></div></div><div class="artist-tabs aw-tabs">${[['noms', 'awNoms'], ['show', 'awShow']].map(([k, key]) => `<button type="button" class="artist-tab ${ceremonyTab === k ? 'active' : ''}" onclick="ceremonyTab='${k}';renderCeremony()">${escapeHtml(tStr(key))}</button>`).join('')}</div>${ceremonyTab === 'show' ? showTabHtml(c) : nomsHtml}`;
 }
 
 // ---------- Создание и редактирование церемонии ----------
@@ -259,7 +280,24 @@ function renderCeremonyOptions() {
     document.getElementById('aw-styles').innerHTML = Object.entries(AWARD_STYLES).map(([k, key]) => `<button type="button" class="aw-option aw-${k} ${awardForm.style === k ? 'active' : ''}" aria-pressed="${awardForm.style === k}" onclick="setAwardOption('style','${k}')">${escapeHtml(tStr(key))}</button>`).join('');
     document.getElementById('aw-statuettes').innerHTML = Object.entries(AWARD_STATUETTES).map(([k, key]) => `<button type="button" class="aw-option aw-${awardForm.style} ${awardForm.statuette === k ? 'active' : ''}" aria-pressed="${awardForm.statuette === k}" onclick="setAwardOption('statuette','${k}')">${statuetteSvg(k, awardForm.style)}<span>${escapeHtml(tStr(key))}</span></button>`).join('');
 }
-function setAwardOption(field, value) { awardForm[field] = value; renderCeremonyOptions(); }
+function setAwardOption(field, value) { awardForm[field] = value; renderCeremonyOptions(); renderLookPreview(); }
+// Окно «Оформление»: стиль сцены и статуэтку можно менять в любой момент.
+function openAwardLook(id) {
+    const c = findCeremony(id); if (!c) return;
+    awardForm = { id, style: awardStyle(c), statuette: c.statuette, title: c.title };
+    openSheet(tStr('awLook'), `<div class="form-card aw-form"><div id="aw-preview"></div><div class="form-group"><label>${escapeHtml(tStr('awStyle'))}</label><div class="aw-options" id="aw-styles"></div></div><div class="form-group"><label>${escapeHtml(tStr('awStatuette'))}</label><div class="aw-options four" id="aw-statuettes"></div></div><button type="button" class="btn-cherry" onclick="saveAwardLook()">${escapeHtml(tStr('relSave'))}</button></div>`);
+    renderCeremonyOptions(); renderLookPreview();
+}
+function renderLookPreview() {
+    const box = document.getElementById('aw-preview'); if (!box) return;
+    box.innerHTML = `<div class="aw-hero aw-${awardForm.style}">${statuetteSvg(awardForm.statuette, awardForm.style)}<h2>${escapeHtml(awardForm.title)}</h2></div>`;
+}
+async function saveAwardLook() {
+    const c = findCeremony(awardForm.id); if (!c) return;
+    c.style = awardForm.style; c.statuette = awardForm.statuette;
+    closeModal(); renderCeremony(); refreshHitViews();
+    await saveAwards();
+}
 // Номинации новой церемонии: прошлогодние отмечены, остальные стандартные можно добавить.
 function renderCeremonySource() {
     const box = document.getElementById('aw-source-list'); if (!box || awardForm.id) return;
@@ -273,7 +311,7 @@ async function saveCeremony() {
     if (!year || year < 1900 || year > 2999) return document.getElementById('aw-year').focus();
     const data = { year, title: document.getElementById('aw-title').value.trim() || defaultCeremonyTitle(year), style: awardForm.style, statuette: awardForm.statuette };
     let c = awardForm.id ? findCeremony(awardForm.id) : null;
-    if (c) Object.assign(c, data);
+    if (c) { Object.assign(c, data); syncGigs(c); }
     else {
         const source = awards.find(x => x.id === awardForm.sourceId);
         const nominations = [...document.querySelectorAll('.aw-nom-choice:checked')].map(box => box.dataset.preset
@@ -287,6 +325,7 @@ async function saveCeremony() {
 }
 async function removeCeremony(id) {
     const c = findCeremony(id); if (!c || !confirm(`${tStr('awDeleteAsk')} «${c.title}»`)) return;
+    syncGigs({ ...c, lineup: [] }); dropStageBoost((c.lineup || []).map(e => e.id));
     awards = awards.filter(x => x.id !== id);
     openAwards(); refreshHitViews();
     await saveAwards();
@@ -373,4 +412,180 @@ function refreshAwardViews() {
     if (banner) banner.innerHTML = statuetteSvg('mic', 'gold');
     if (document.getElementById('view-awards').classList.contains('active')) renderAwards();
     if (document.getElementById('view-ceremony').classList.contains('active')) renderCeremony();
+}
+
+// ---------- Шоу и лайн-ап ----------
+function showPerson(name) { return artists.find(a => a.name.toLowerCase() === String(name).toLowerCase()); }
+function personThumb(name) {
+    const a = showPerson(name), av = a ? getArtistAvatarFallback(a) : '';
+    return `<span class="group-thumb aw-round" ${coverStyle(av)}>${av ? '' : escapeHtml(String(name).charAt(0).toUpperCase())}</span>`;
+}
+function entryTracks(e) { return e.trackIds.map(id => tracks.find(t => t.id === id)).filter(Boolean); }
+function entrySetlist(e) { const names = entryTracks(e).map(t => t.title); return names.length ? `${names.length > 1 ? `${tStr('awMedley')}: ` : ''}${names.join(' + ')}` : ''; }
+function sortedLineup(c) { const order = Object.keys(SHOW_SLOTS); return [...(c.lineup || [])].sort((a, b) => order.indexOf(a.slot) - order.indexOf(b.slot)); }
+
+// Каждое выступление в лайн-апе — запись в концертах артиста. Функция приводит концерты в соответствие с лайн-апом.
+function syncGigs(c) {
+    const wanted = new Map((c.lineup || []).map(e => [`aw-${e.id}`, e]));
+    artists.forEach(a => {
+        if (a.concerts) a.concerts = a.concerts.filter(g => g.award !== c.id || (wanted.get(g.id) && wanted.get(g.id).artist === a.name));
+    });
+    wanted.forEach((e, id) => {
+        const a = showPerson(e.artist); if (!a) return;
+        const gig = { id, award: c.id, city: c.title, venue: [tStr(SHOW_SLOTS[e.slot][0]), entrySetlist(e)].filter(Boolean).join(' • '), date: c.showDate || String(c.year), status: e.done ? 'Прошёл' : 'Предстоящий' };
+        const old = (a.concerts || []).find(g => g.id === id);
+        if (old) Object.assign(old, gig); else a.concerts = [gig, ...(a.concerts || [])];
+    });
+}
+
+// Буст после выступления: прибавка к суточным стримам, затухающая за неделю.
+function applyStageBoost() {
+    const today = dayKey(); let changed = false;
+    released(tracks).forEach(t => {
+        if (!t.stage) return;
+        t.stage.forEach(s => {
+            while (s.left > 0 && s.last < today) {
+                s.last = nextDayKey(s.last);
+                addPlays(t, 'd', Math.max(1, Math.round(s.rate * s.left / STAGE_BOOST_DAYS)), { g: 1 }, s.last);
+                s.left--; changed = true;
+            }
+        });
+        t.stage = t.stage.filter(s => s.left > 0);
+        if (!t.stage.length) delete t.stage;
+    });
+    return changed;
+}
+// Уже начисленные стримы остаются, прекращается только будущая прибавка.
+function dropStageBoost(entryIds) {
+    const ids = new Set(entryIds);
+    tracks.forEach(t => { if (!t.stage) return; t.stage = t.stage.filter(s => !ids.has(s.id)); if (!t.stage.length) delete t.stage; });
+}
+async function performEntry(ceremonyId, entryId) {
+    const c = findCeremony(ceremonyId), e = c && (c.lineup || []).find(x => x.id === entryId); if (!e || e.done) return;
+    if (!confirm(`${tStr('awPerformAsk')} (${e.artist})`)) return;
+    applyStageBoost();
+    let gain = 0;
+    released(entryTracks(e)).forEach(t => {
+        const daily = periodPlays(t, 'd', chartDay()) || Math.round((Number(t.streams) || 0) / 365);
+        const rate = Math.max(1, Math.round(daily * SHOW_SLOTS[e.slot][1]));
+        t.stage = [...(t.stage || []), { id: e.id, rate, left: STAGE_BOOST_DAYS, last: dayKey(1) }];
+        gain += rate;
+    });
+    e.done = dayKey(); e.gain = gain;
+    applyStageBoost(); syncGigs(c); celebrateAward();
+    saveData(); refreshHitViews();
+    if (document.getElementById('view-ceremony').classList.contains('active')) renderCeremony();
+    await syncCatalogToGitHub();
+}
+
+function showTabHtml(c) {
+    const style = awardStyle(c), lineup = sortedLineup(c), hosts = c.hosts || [], guests = c.guests || [];
+    const head = (key, count, onclick, label) => `<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr(key))}${count ? ` <small class="section-sub">${count}</small>` : ''}</h3><button type="button" class="btn-pill-outline" onclick="${onclick}">＋ ${escapeHtml(tStr(label))}</button></div>`;
+    const empty = key => `<div class="note-card home-empty">${escapeHtml(tStr(key))}</div>`;
+    const card = `<div class="aw-show aw-${style}">${statuetteSvg(c.statuette, style)}<small>${escapeHtml(tStr('awShow'))}</small><b>${escapeHtml(c.title)}</b><div class="aw-show-stats"><span><i>${lineup.length}</i>${escapeHtml(tStr('awPerformances'))}</span><span><i>${hosts.length}</i>${escapeHtml(tStr('awHosts'))}</span><span><i>${guests.length}</i>${escapeHtml(tStr('awGuests'))}</span></div><label>${escapeHtml(tStr('dateLbl'))}<input type="date" value="${escapeAttr(c.showDate || '')}" onchange="setShowDate(this.value)"></label></div>`;
+    const slots = Object.entries(SHOW_SLOTS).map(([slot, [key]]) => {
+        const list = lineup.filter(e => e.slot === slot); if (!list.length) return '';
+        const rows = list.map((e, i) => `<div class="aw-act"><div class="group-row aw-row">${personThumb(e.artist)}<div class="track-info" onclick="openLineupForm(${e.id})"><div class="track-title">${escapeHtml(e.artist)}</div><div class="track-sub aw-wrap">${escapeHtml(entrySetlist(e) || '—')}</div></div>${list.length > 1 ? `<button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('moveUp'))}" ${i === 0 ? 'disabled' : ''} onclick="moveAct(${e.id}, -1)">${uiIcon('up')}</button><button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('moveDown'))}" ${i === list.length - 1 ? 'disabled' : ''} onclick="moveAct(${e.id}, 1)">${uiIcon('down')}</button>` : ''}<button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awRemove'))}" onclick="removeAct(${e.id})">${uiIcon('trash')}</button></div>${e.done ? `<div class="aw-done">✓ ${escapeHtml(tStr('awPerformed'))}${e.gain ? ` • +${e.gain.toLocaleString()} ${escapeHtml(tStr('perDay'))}` : ''}</div>` : `<button type="button" class="btn-pill-outline aw-pick-btn" onclick="performEntry(${c.id}, ${e.id})">🎤 ${escapeHtml(tStr('awPerform'))}</button>`}</div>`).join('');
+        return `<div class="group-card aw-nom aw-${style}-line"><div class="aw-slot">${escapeHtml(tStr(key))}</div>${rows}</div>`;
+    }).join('');
+    const hostRows = hosts.map(name => `<div class="group-row aw-row">${personThumb(name)}<div class="track-info"><div class="track-title">${escapeHtml(name)}</div><div class="track-sub">🎙 ${escapeHtml(tStr(showPerson(name) ? 'awHost' : 'awHostInvited'))}</div></div></div>`).join('');
+    const guestRows = Object.entries(GUEST_STATUSES).map(([status, key]) => {
+        const list = guests.filter(g => g.status === status); if (!list.length) return '';
+        return `<div class="aw-slot">${escapeHtml(tStr(key))} • ${list.length}</div><div class="aw-guests">${list.map(g => `<div class="aw-guest">${personThumb(g.name)}<span>${escapeHtml(g.name)}</span></div>`).join('')}</div>`;
+    }).join('');
+    return `${card}${head('awLineup', lineup.length, 'openLineupForm()', 'awAddAct')}${slots || empty('awNoActs')}${lineup.length ? `<div class="form-hint aw-boost-hint">${escapeHtml(tStr('awBoostHint'))}</div>` : ''}${head('awHosts', hosts.length, "openPeoplePicker('hosts')", 'awChoose')}${hosts.length ? `<div class="group-card aw-nom aw-${style}-line">${hostRows}</div>` : empty('awNoHosts')}${head('awGuestList', guests.length, "openPeoplePicker('guests')", 'awChoose')}${guests.length ? `<div class="group-card aw-nom aw-${style}-line aw-carpet">${guestRows}</div>` : empty('awNoGuests')}`;
+}
+async function setShowDate(value) {
+    const c = findCeremony(); if (!c) return;
+    c.showDate = value; syncGigs(c); await saveAwards();
+}
+
+// ---------- Окно выступления ----------
+function openLineupForm(entryId = null) {
+    const c = findCeremony(), e = entryId ? c.lineup.find(x => x.id === entryId) : null;
+    if (!artists.length) return;
+    const names = artists.map(a => a.name).sort((a, b) => a.localeCompare(b));
+    lineupForm = { id: entryId, artist: e ? e.artist : names[0], slot: e ? e.slot : (c.lineup || []).length ? 'main' : 'open', selected: new Set(e ? e.trackIds : []) };
+    // Исполнителя прошедшего выступления менять нельзя: буст уже начислен.
+    const locked = Boolean(e && e.done);
+    openSheet(tStr(e ? 'awEditAct' : 'awAddAct'), `<div class="form-card aw-form"><div class="form-group"><label>${escapeHtml(tStr('artistWord'))}</label><select id="aw-act-artist" ${locked ? 'disabled' : ''} onchange="lineupForm.artist=this.value;lineupForm.selected.clear();renderActTracks()">${names.map(n => `<option value="${escapeAttr(n)}" ${n === lineupForm.artist ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}</select></div><div class="form-group"><label>${escapeHtml(tStr('awOrder'))}</label><div class="chips-row aw-chips" id="aw-slots"></div></div><div class="form-group"><label id="aw-act-count"></label><div class="drawer-nav pick-list" id="aw-act-tracks"></div></div><button type="button" class="btn-cherry" id="aw-act-save" onclick="saveAct()">${escapeHtml(tStr(e ? 'relSave' : 'createBtn'))}</button></div>`);
+    renderActSlots(); renderActTracks(locked);
+}
+function renderActSlots() { document.getElementById('aw-slots').innerHTML = Object.entries(SHOW_SLOTS).map(([k, [key]]) => segmentButton(lineupForm.slot === k, tStr(key), `lineupForm.slot='${k}';renderActSlots()`)).join(''); }
+function renderActTracks(locked = Boolean(document.getElementById('aw-act-artist').disabled)) {
+    const list = released(tracks).filter(t => trackInvolvesArtist(t, lineupForm.artist)).sort((a, b) => b.streams - a.streams);
+    document.getElementById('aw-act-tracks').innerHTML = list.map(t => { const on = lineupForm.selected.has(t.id), off = locked || (!on && lineupForm.selected.size >= MEDLEY_MAX); return `<label class="pick-row"><span class="group-thumb" ${coverStyle(getCover(t))}></span><span class="pick-text"><b>${escapeHtml(t.title)}</b><small>${t.streams.toLocaleString()} ${escapeHtml(tStr('playsWord'))}</small></span><input type="checkbox" value="${t.id}" ${on ? 'checked' : ''} ${off ? 'disabled' : ''} onchange="toggleActTrack(this)"></label>`; }).join('');
+    renderActCount(list.length);
+}
+function toggleActTrack(box) {
+    const id = Number(box.value), scroll = document.getElementById('aw-act-tracks'), top = scroll.scrollTop;
+    if (box.checked) lineupForm.selected.add(id); else lineupForm.selected.delete(id);
+    renderActTracks(); scroll.scrollTop = top;
+}
+// Если у артиста есть треки, нужно выбрать хотя бы один.
+function renderActCount(available) {
+    document.getElementById('aw-act-count').textContent = `${tStr('awSetlist')} • ${lineupForm.selected.size}/${MEDLEY_MAX}`;
+    document.getElementById('aw-act-save').disabled = available > 0 && !lineupForm.selected.size;
+}
+async function saveAct() {
+    const c = findCeremony(), f = lineupForm; if (!c) return;
+    const data = { artist: f.artist, slot: f.slot, trackIds: [...f.selected] };
+    const e = f.id && c.lineup.find(x => x.id === f.id);
+    if (e) Object.assign(e, data); else c.lineup = [...(c.lineup || []), { id: awardId(), ...data }];
+    syncGigs(c); closeModal(); renderCeremony();
+    await saveAwards();
+}
+async function moveAct(id, delta) {
+    const c = findCeremony(), list = sortedLineup(c), i = list.findIndex(e => e.id === id), j = i + delta;
+    if (i < 0 || !list[j] || list[j].slot !== list[i].slot) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    c.lineup = list; renderCeremony(); await saveAwards();
+}
+async function removeAct(id) {
+    const c = findCeremony(), e = c.lineup.find(x => x.id === id);
+    if (!e || !confirm(`${tStr('awRemoveAct')} (${e.artist})`)) return;
+    c.lineup = c.lineup.filter(x => x.id !== id);
+    dropStageBoost([id]); syncGigs(c); renderCeremony();
+    await saveAwards();
+}
+
+// ---------- Ведущие и гости ----------
+function openPeoplePicker(kind) {
+    const c = findCeremony(); if (!c) return;
+    const selected = new Map(kind === 'hosts' ? (c.hosts || []).map(n => [n, '']) : (c.guests || []).map(g => [g.name, g.status]));
+    const names = [...new Set([...selected.keys(), ...artists.map(a => a.name).sort((a, b) => a.localeCompare(b))])];
+    peoplePick = { kind, selected, names, query: '' };
+    const manual = kind === 'hosts' ? `<div class="aw-manual"><input type="text" id="aw-host-name" maxlength="60" placeholder="${escapeAttr(tStr('awHostName'))}" onkeydown="if(event.key==='Enter'){event.preventDefault();addManualHost()}"><button type="button" class="btn-pill-outline" onclick="addManualHost()">＋</button></div>` : '';
+    document.getElementById('tag-sheet').innerHTML = `<div class="sheet-head"><strong>${escapeHtml(tStr(kind === 'hosts' ? 'awHosts' : 'awGuestList'))}</strong><button type="button" class="drawer-close" aria-label="Close" onclick="closeTagSheet()">✕</button></div><input type="search" class="tag-search" placeholder="🔍 ${escapeAttr(tStr('awSearch'))}" oninput="peoplePick.query=this.value;renderPeopleList()">${manual}<div class="tag-scroll" id="aw-people"></div><div class="tag-foot"><div class="tag-count" id="aw-people-count" aria-live="polite"></div><button type="button" class="btn-cherry" onclick="savePeople()">${escapeHtml(tStr('relSave'))}</button></div>`;
+    renderPeopleList();
+    document.getElementById('tag-backdrop').classList.add('open');
+}
+function renderPeopleList() {
+    const p = peoplePick, q = p.query.trim().toLowerCase(), scroll = document.getElementById('aw-people'), top = scroll.scrollTop;
+    scroll.innerHTML = p.names.map((name, i) => {
+        if (!name.toLowerCase().includes(q)) return '';
+        const on = p.selected.has(name);
+        const status = on && p.kind === 'guests' ? `<select class="aw-status" aria-label="${escapeAttr(tStr('statusLbl'))}" onchange="peoplePick.selected.set(peoplePick.names[${i}], this.value)">${Object.entries(GUEST_STATUSES).map(([k, key]) => `<option value="${k}" ${p.selected.get(name) === k ? 'selected' : ''}>${escapeHtml(tStr(key))}</option>`).join('')}</select>` : '';
+        return `<div class="aw-person"><label class="tag-row aw-pick-row">${personThumb(name)}<span class="pick-text"><b>${escapeHtml(name)}</b></span><input type="checkbox" ${on ? 'checked' : ''} onchange="togglePerson(${i}, this.checked)"></label>${status}</div>`;
+    }).join('') || `<p class="form-hint">${escapeHtml(tagUi('nothing'))}</p>`;
+    scroll.scrollTop = top;
+    document.getElementById('aw-people-count').textContent = `${tStr('awSelected')}: ${p.selected.size}`;
+}
+function togglePerson(i, on) {
+    const p = peoplePick, name = p.names[i];
+    if (on) p.selected.set(name, p.kind === 'guests' ? 'carpet' : ''); else p.selected.delete(name);
+    renderPeopleList();
+}
+function addManualHost() {
+    const input = document.getElementById('aw-host-name'), value = input.value.trim(); if (!value) return input.focus();
+    const p = peoplePick, name = p.names.find(n => n.toLowerCase() === value.toLowerCase()) || value;
+    if (!p.names.includes(name)) p.names.unshift(name);
+    p.selected.set(name, ''); input.value = ''; renderPeopleList();
+}
+async function savePeople() {
+    const c = findCeremony(), p = peoplePick; if (!c || !p) return;
+    if (p.kind === 'hosts') c.hosts = [...p.selected.keys()];
+    else c.guests = [...p.selected].map(([name, status]) => ({ name, status }));
+    closeTagSheet(); renderCeremony();
+    await saveAwards();
 }

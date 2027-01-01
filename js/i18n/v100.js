@@ -86,3 +86,48 @@ Object.assign(EN_BASE, Object.fromEntries(STRINGS_100.en.split('|').map((text, i
         if (other[lang]) put(I18N[lang], short, other[lang]);
     });
 })();
+
+// Шаг 3: шоу-программа, новые статуэтки и стили.
+(() => {
+    const keys = ['awLook', 'awStyleMidnight', 'awStyleEmerald', 'awStyleVelvet', 'awStyleCosmic', 'awStyleRose', 'awStNote', 'awStClock', 'awStHourglass', 'awStGramophone', 'awStWingsGold', 'awStWingsSilver', 'awStDiamond', 'awStBolt', 'awStFlame', 'awShow', 'awLineup', 'awAddAct', 'awEditAct', 'awNoActs', 'awSlotOpen', 'awSlotMain', 'awSlotHead', 'awOrder', 'awSetlist', 'awMedley', 'awPerform', 'awPerformAsk', 'awPerformed', 'awBoostHint', 'awRemove', 'awRemoveAct', 'awPerformances', 'awHosts', 'awHost', 'awHostInvited', 'awHostName', 'awNoHosts', 'awGuests', 'awGuestList', 'awNoGuests', 'awChoose', 'awGuestVip', 'awGuestPresenter', 'awGuestCarpet'], short = ['awShow', 'awHosts', 'awGuests'];
+    const full = {
+        ru: 'Оформление|Midnight Clock / Вневременная классика|Изумрудный Голливуд|Рубиновый бархат|Космический неон|Розовое золото|Музыкальная нота|Классические часы|Песочные часы|Граммофон|Золотые крылья|Серебряные крылья|Бриллиант|Молния|Пламя|Шоу и Лайн-ап|Лайн-ап|Выступление|Изменить выступление|Пока никто не выступает.|Открытие шоу|Основной блок|Хедлайнер закрытия|Порядок выхода|Что исполняет|Попурри|Выступление состоялось|Отметить выступление как состоявшееся? Треки получат буст.|Выступление состоялось|После выступления треки неделю получают прибавку к суточным стримам, она постепенно затухает.|Убрать|Убрать из лайн-апа? Концерт тоже удалится из профиля.|Выступления|Ведущие премии|Ведущий|Приглашённый ведущий|Имя приглашённого ведущего|Ведущие пока не выбраны.|Гости|Список гостей (VIP / Красная дорожка)|Гостей пока нет.|Выбрать|VIP-ложа|Вручает награду|Гость дорожки',
+        en: 'Look|Midnight Clock / Timeless Classic|Emerald Hollywood|Ruby Velvet|Cosmic Neon|Rose Gold|Music Note|Classic Clock|Hourglass|Gramophone|Golden Wings|Silver Wings|Diamond|Lightning|Flame|Show & Line-up|Line-up|Performance|Edit performance|No performers yet.|Show opener|Main block|Closing headliner|Running order|Setlist|Medley|Mark as performed|Mark this performance as done? The tracks will get a boost.|Performed|After a performance the tracks gain extra daily streams for a week, fading out.|Remove|Remove from the line-up? The concert leaves the profile too.|Performances|Hosts|Host|Guest host|Guest host name|No hosts yet.|Guests|Guest list (VIP / Red carpet)|No guests yet.|Choose|VIP box|Award presenter|Red carpet guest'
+    };
+    const other = {
+        'es': 'Show y cartel|Presentadores|Invitados',
+        'pt-BR': 'Show e line-up|Apresentadores|Convidados',
+        'pt-PT': 'Espetáculo e cartaz|Apresentadores|Convidados',
+        'fr': 'Show et programmation|Présentateurs|Invités',
+        'de': 'Show & Line-up|Moderation|Gäste',
+        'it': 'Show e scaletta|Conduttori|Ospiti',
+        'pl': 'Show i line-up|Prowadzący|Goście',
+        'ro': 'Show și line-up|Prezentatori|Invitați',
+        'sv': 'Show och line-up|Programledare|Gäster',
+        'nb': 'Show og line-up|Programledere|Gjester',
+        'el': 'Σόου και πρόγραμμα|Παρουσιαστές|Καλεσμένοι',
+        'uk': 'Шоу та лайн-ап|Ведучі|Гості',
+        'ko': '쇼 & 라인업|진행자|게스트',
+        'ja': 'ショー＆出演者|司会|ゲスト',
+        'nl': 'Show & line-up|Presentatoren|Gasten',
+        'tr': 'Şov ve sahne sırası|Sunucular|Konuklar',
+        'kk': 'Шоу және лайн-ап|Жүргізушілер|Қонақтар',
+        'fil': 'Show at line-up|Mga host|Mga panauhin',
+        'th': 'โชว์และไลน์อัป|พิธีกร|แขกรับเชิญ',
+        'bg': 'Шоу и лайнъп|Водещи|Гости',
+        'hu': 'Műsor és fellépők|Műsorvezetők|Vendégek',
+        'et': 'Show ja esinejad|Õhtujuhid|Külalised',
+        'zh': '演出与阵容|主持人|嘉宾',
+        'fi': 'Show ja esiintyjät|Juontajat|Vieraat',
+        'lv': 'Šovs un izpildītāji|Vadītāji|Viesi',
+        'da': 'Show og line-up|Værter|Gæster',
+        'ga': 'Seó agus clár|Láithreoirí|Aíonna',
+        'ar': 'العرض والفقرات|المقدمون|الضيوف'
+    };
+    const put = (target, names, text) => text.split('|').forEach((v, i) => { target[names[i]] = v; });
+    put(EN_BASE, keys, full.en);
+    Object.keys(I18N).forEach(lang => {
+        put(I18N[lang], keys, lang === 'ru' ? full.ru : full.en);
+        if (other[lang]) put(I18N[lang], short, other[lang]);
+    });
+})();

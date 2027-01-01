@@ -33,6 +33,7 @@ function addPlays(t, period, n, flags = {}, date = dayKey()) {
 // Начисляет дневные прибавки за все пропущенные дни. Считается одинаково на всех устройствах.
 function applyGrowth() {
     const today = dayKey(), records = releaseRecords(); let changed = applyPace();
+    if (applyStageBoost()) changed = true;
     released(tracks).forEach(t => {
         const g = t.growth; if (!g) return;
         const boost = trackBoost(t, t.artist, records);
