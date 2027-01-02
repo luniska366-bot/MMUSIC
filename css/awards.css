@@ -1,9 +1,30 @@
-/* Музыкальные премии. Стили церемоний не зависят от темы приложения,
-   остальное собрано из общих карточек и кнопок и красится темой. */
-.aw-gold { --aw-bg: linear-gradient(145deg, #3a2a08, #14100a 55%, #4a3710); --aw-line: #e8c15a; --aw-text: #fff4cf; }
-.aw-neon { --aw-bg: linear-gradient(145deg, #3b0764, #12052b 55%, #064e63); --aw-line: #ff4fd8; --aw-text: #eafcff; }
-.aw-crystal { --aw-bg: linear-gradient(145deg, #f7fbff, #cfe2f2 55%, #ffffff); --aw-line: #7fb2d9; --aw-text: #14324a; }
-.aw-rock { --aw-bg: linear-gradient(145deg, #4a0505, #120202 55%, #7c2d12); --aw-line: #ff6a1f; --aw-text: #ffe9d6; }
+/* Музыкальные премии. Темы церемоний не зависят от темы приложения.
+   --aw-bg / --aw-line / --aw-text красят сцену и карточки списка,
+   --aw-card* — карточки внутри сцены, --aw-beam* — лучи прожекторов. */
+.aw-gold { --aw-bg: radial-gradient(circle at 50% 0, #3a2b0c 0, transparent 55%), #0d0b0e; --aw-line: #d4af37; --aw-text: #fff2c9;
+    --aw-card: linear-gradient(160deg, rgba(255,255,255,.055), transparent 45%), #151117; --aw-card-text: #fbefcb; --aw-card-border: #d4af37;
+    --aw-card-shadow: inset 0 0 0 3px #151117, inset 0 0 0 4px rgba(212,175,55,.75), 0 10px 24px rgba(0,0,0,.5); --aw-beam1: rgba(255,208,100,.55); --aw-beam2: rgba(212,175,55,.35); }
+.aw-midnight { --aw-bg: radial-gradient(circle at 50% -10%, #24407d 0, transparent 60%), #091126; --aw-line: #c9a66b; --aw-text: #eef0f6;
+    --aw-card: linear-gradient(150deg, rgba(190,200,225,.16), rgba(190,200,225,.03) 40%), #101b38; --aw-card-text: #eef0f6; --aw-card-border: rgba(201,166,107,.75);
+    --aw-card-shadow: inset 0 1px 0 rgba(230,236,250,.22), 0 10px 22px rgba(0,0,0,.4); --aw-beam1: rgba(203,214,240,.38); --aw-beam2: rgba(201,166,107,.35); }
+.aw-neon { --aw-bg: radial-gradient(circle at 12% 8%, rgba(255,0,127,.38), transparent 45%), radial-gradient(circle at 88% 30%, rgba(0,240,255,.26), transparent 45%), #080a3a; --aw-line: #00f0ff; --aw-text: #f3fbff;
+    --aw-card: linear-gradient(140deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); --aw-card-text: #f3fbff; --aw-card-border: rgba(0,240,255,.6);
+    --aw-card-shadow: 0 0 18px rgba(255,0,127,.28), inset 0 1px 0 rgba(255,255,255,.3); --aw-beam1: rgba(255,0,127,.6); --aw-beam2: rgba(0,240,255,.55); }
+.aw-velvet { --aw-bg: radial-gradient(ellipse at 50% -10%, #9a1432 0, transparent 60%), linear-gradient(180deg, #4a0816, #2b060e 55%); --aw-line: #e9c16c; --aw-text: #ffeedd;
+    --aw-card: linear-gradient(160deg, #fff6df, #f1dcae); --aw-card-text: #3a0a12; --aw-card-border: #b98a35;
+    --aw-card-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 12px 24px rgba(0,0,0,.45); --aw-beam1: rgba(255,196,128,.52); --aw-beam2: rgba(255,226,170,.36); }
+.aw-emerald { --aw-bg: repeating-radial-gradient(ellipse at 20% 15%, rgba(40,160,120,.16) 0 14px, transparent 14px 38px), linear-gradient(170deg, #0a3b2a, #062118 60%); --aw-line: #e8d6a0; --aw-text: #f2fbf3;
+    --aw-card: linear-gradient(140deg, rgba(232,214,160,.2), rgba(255,255,255,.05)); --aw-card-text: #f6f3df; --aw-card-border: rgba(232,214,160,.55);
+    --aw-card-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 22px rgba(0,0,0,.35); --aw-beam1: rgba(232,214,160,.42); --aw-beam2: rgba(80,220,170,.3); }
+.aw-crystal { --aw-bg: linear-gradient(115deg, transparent 30%, rgba(210,235,255,.14) 45%, transparent 55%, rgba(210,235,255,.1) 72%, transparent 82%), linear-gradient(180deg, #4a535f, #1d2229 60%); --aw-line: #bfe6ff; --aw-text: #f4fbff;
+    --aw-card: linear-gradient(125deg, #ffffff 0, #d7e2ec 30%, #f7fbff 48%, #b9c9d8 72%, #eef5fb 100%); --aw-card-text: #17222e; --aw-card-border: #ffffff;
+    --aw-card-shadow: 0 0 22px rgba(170,220,255,.38), inset 0 -2px 6px rgba(80,110,140,.25); --aw-beam1: rgba(190,232,255,.6); --aw-beam2: rgba(255,255,255,.38); }
+.aw-sunset { --aw-bg: radial-gradient(circle at 50% 210px, rgba(255,190,90,.55), transparent 210px), linear-gradient(180deg, #32105c 0, #8d1f78 190px, #e4515a 380px, #8c2a55 640px, #3a1250 100%); --aw-line: #ffb347; --aw-text: #fff6ec;
+    --aw-card: linear-gradient(140deg, rgba(62,14,80,.86), rgba(120,28,80,.8)); --aw-card-text: #fff3e6; --aw-card-border: #ff8a3d;
+    --aw-card-shadow: 0 0 16px rgba(255,110,40,.4), 0 8px 20px rgba(40,0,50,.35); --aw-beam1: rgba(255,122,26,.6); --aw-beam2: rgba(255,60,200,.46); }
+.aw-amethyst { --aw-bg: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 16px, transparent 16px 40px), radial-gradient(ellipse at 50% -10%, #5b2a86 0, transparent 60%), #1a0b2e; --aw-line: #dcd6ea; --aw-text: #f5f0ff;
+    --aw-card: linear-gradient(135deg, rgba(236,232,248,.17), rgba(150,90,190,.14) 45%, rgba(236,232,248,.08)), #2a1346; --aw-card-text: #f5f0ff; --aw-card-border: #bcb4d0;
+    --aw-card-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 22px rgba(190,160,230,.16), 0 10px 24px rgba(0,0,0,.4); --aw-beam1: rgba(215,190,255,.45); --aw-beam2: rgba(245,245,255,.28); }
 
 .statuette { display: block; width: 100%; height: 100%; }
 .aw-banner, .aw-card { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 12px; padding: 14px 16px; border: 1.5px solid var(--aw-line); border-radius: 22px; background: var(--aw-bg); color: var(--aw-text); text-align: start; cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24); }
@@ -15,26 +36,161 @@
 .aw-chevron { font-size: 24px; opacity: 0.7; }
 [dir="rtl"] .aw-chevron { transform: scaleX(-1); }
 
-.aw-hero { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 6px; padding: 24px 16px 18px; border: 1.5px solid var(--aw-line); border-radius: 28px; background: var(--aw-bg); color: var(--aw-text); text-align: center; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
-.aw-hero > .statuette { width: 112px; height: 112px; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--aw-line) 70%, transparent)); }
-.aw-hero small { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
-.aw-hero h2 { font-family: var(--serif); font-size: 25px; overflow-wrap: anywhere; }
-.aw-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
-.aw-hero-actions button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--aw-line); border-radius: 999px; background: color-mix(in srgb, var(--aw-text) 10%, transparent); color: var(--aw-text); font-size: 12px; font-weight: 700; cursor: pointer; }
-.aw-hero-actions svg { width: 15px; height: 15px; }
 
-.group-card.aw-nom { padding: 10px; }
-.aw-nom[class*="-line"] { border-top: 3px solid var(--aw-line); }
-.aw-gold-line { --aw-line: #e8c15a; } .aw-neon-line { --aw-line: #ff4fd8; } .aw-crystal-line { --aw-line: #7fb2d9; } .aw-rock-line { --aw-line: #ff6a1f; }
-.aw-nom-head { display: flex; align-items: center; gap: 6px; padding: 2px 4px 6px; }
-.aw-nom-head .track-info { flex: 1; min-width: 0; }
-.aw-nom-head svg { width: 16px; height: 16px; }
-.aw-nom-title { font-family: var(--serif); font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.aw-card { position: relative; overflow: hidden; }
+.aw-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: conic-gradient(from 150deg at 18% -30%, transparent 0 8deg, var(--aw-beam1) 22deg, transparent 36deg), conic-gradient(from 170deg at 82% -30%, transparent 0 8deg, var(--aw-beam2) 22deg, transparent 36deg); opacity: .7; }
+.aw-card > * { position: relative; }
+
+/* Сцена во всю ширину экрана */
+body:has(#view-ceremony.active) { overflow-x: clip; }
+.aw-stage { margin-inline: calc(50% - 50vw); min-height: 75vh; background: var(--aw-bg); color: var(--aw-text); overflow: hidden; border-radius: 30px; }
+.aw-body { max-width: 900px; margin: 0 auto; padding: 0 14px 28px; }
+.aw-stage button, .aw-stage input { font-family: var(--sans); }
+
+.aw-hero { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 16px 20px; text-align: center; isolation: isolate; }
+.aw-hero > * { position: relative; z-index: 1; }
+.aw-hero > .aw-beams, .aw-hero > .aw-dial { position: absolute; z-index: 0; }
+.aw-beams { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); }
+.aw-beams i { position: absolute; top: -12%; width: 46%; height: 118%; transform-origin: 50% 0; clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, var(--aw-beam1), transparent 88%); filter: blur(5px); mix-blend-mode: screen; }
+.aw-beams i:nth-child(1) { left: -12%; transform: rotate(-30deg); }
+.aw-beams i:nth-child(2) { left: 14%; transform: rotate(-11deg); background: linear-gradient(180deg, var(--aw-beam2), transparent 84%); }
+.aw-beams i:nth-child(3) { right: 14%; transform: rotate(11deg); background: linear-gradient(180deg, var(--aw-beam2), transparent 84%); }
+.aw-beams i:nth-child(4) { right: -12%; transform: rotate(30deg); }
+/* Лазеры MTV Neon */
+.aw-neon .aw-beams i { filter: none; clip-path: polygon(49.3% 0, 50.7% 0, 54% 100%, 46% 100%); width: 100%; opacity: .95; }
+.aw-neon .aw-beams i:nth-child(1) { left: -38%; transform: rotate(-38deg); }
+.aw-neon .aw-beams i:nth-child(2) { left: -18%; transform: rotate(24deg); }
+.aw-neon .aw-beams i:nth-child(3) { right: -18%; transform: rotate(-24deg); }
+.aw-neon .aw-beams i:nth-child(4) { right: -38%; transform: rotate(38deg); background: linear-gradient(180deg, var(--aw-beam2), transparent 90%); }
+/* Циферблат Midnight Clock */
+.aw-dial { display: none; position: absolute; left: 50%; top: 22px; width: 290px; aspect-ratio: 1; margin-left: -145px; border-radius: 50%; border: 2px solid rgba(201,166,107,.6); box-shadow: 0 0 0 7px rgba(201,166,107,.08), 0 0 0 8px rgba(201,166,107,.4); pointer-events: none; }
+.aw-dial::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: repeating-conic-gradient(from -1deg, #c9a66b 0 2deg, transparent 2deg 30deg); -webkit-mask: radial-gradient(circle closest-side, transparent 82%, #000 83%); mask: radial-gradient(circle closest-side, transparent 82%, #000 83%); }
+.aw-dial::after { content: ''; position: absolute; inset: 24px; border-radius: 50%; background: repeating-conic-gradient(from -.4deg, rgba(220,226,240,.7) 0 .8deg, transparent .8deg 6deg); -webkit-mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); mask: radial-gradient(circle closest-side, transparent 92%, #000 93%); }
+.aw-midnight .aw-dial { display: block; }
+
+.aw-hero-bar { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 860px; gap: 8px; }
+.aw-hero-tools { display: flex; gap: 6px; }
+.aw-theme-btn { padding: 8px 14px; border: 1px solid var(--aw-line); border-radius: 999px; background: rgba(0,0,0,.38); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
+.aw-hero .aw-icon { background: rgba(0,0,0,.38); color: #fff; }
+.aw-trophy { width: 168px; height: 168px; margin: 4px 0; filter: drop-shadow(0 0 22px var(--aw-beam1)) drop-shadow(0 10px 10px rgba(0,0,0,.45)); }
+.aw-year { font-family: var(--serif); font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: .08em; color: var(--aw-line); text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.aw-hero h2 { font-family: var(--serif); font-size: 24px; overflow-wrap: anywhere; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.aw-hero > small { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+.aw-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 480px; margin-top: 12px; }
+.aw-stats span { display: flex; flex-direction: column; min-width: 0; padding: 8px 4px; border: 1px solid color-mix(in srgb, var(--aw-line) 55%, transparent); border-radius: 16px; background: rgba(0,0,0,.34); color: #fff; font-size: 10px; font-weight: 700; overflow-wrap: anywhere; }
+.aw-stats b { font-family: var(--serif); font-size: 24px; color: var(--aw-line); }
+
+.aw-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 14px; padding: 4px; border: 1px solid color-mix(in srgb, var(--aw-line) 45%, transparent); border-radius: 22px; background: rgba(0,0,0,.4); }
+.aw-tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; padding: 8px 3px; border: 0; border-radius: 18px; background: transparent; color: #fff; font-size: 11px; font-weight: 800; line-height: 1.2; cursor: pointer; }
+.aw-tabs button i { font-style: normal; font-size: 17px; }
+.aw-tabs button.active { background: var(--aw-card); color: var(--aw-card-text); box-shadow: var(--aw-card-shadow); }
+
+.aw-box { border: 1.5px solid var(--aw-card-border); border-radius: 22px; background: var(--aw-card); color: var(--aw-card-text); box-shadow: var(--aw-card-shadow); }
+.aw-neon .aw-box, .aw-emerald .aw-box { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.aw-btn { padding: 9px 14px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 999px; background: color-mix(in srgb, currentColor 9%, transparent); color: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.aw-btn.primary { border-color: rgba(255,255,255,.55); background: linear-gradient(135deg, #fff, var(--aw-line)); color: #1c1206; box-shadow: 0 6px 18px var(--aw-beam2); }
+.aw-wide { width: 100%; margin-top: 14px; padding: 13px; font-size: 13px; }
+.aw-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex-shrink: 0; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 50%; background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; cursor: pointer; }
+.aw-icon svg { width: 16px; height: 16px; }
+.aw-icon:disabled { opacity: .35; cursor: default; }
+.aw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.aw-actions .aw-btn { flex: 1 1 130px; }
+.aw-cat-tools { display: flex; gap: 6px; margin-inline-start: auto; }
+.aw-info { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex: 1; min-width: 0; text-align: start; }
+.aw-info > b, .aw-info > small { max-width: 100%; overflow-wrap: anywhere; }
+.aw-info > small { font-size: 12px; opacity: .78; }
+.aw-hint { display: block; margin-top: 8px; font-size: 11px; opacity: .8; }
+.aw-empty { padding: 20px; text-align: center; font-size: 13px; font-weight: 700; }
+
+/* Номинации и итоги */
+.aw-control { padding: 14px; margin-bottom: 14px; }
+.aw-control .home-check { color: inherit; margin: 0; }
+.aw-results { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding: 12px 14px; font-weight: 700; }
+.aw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; gap: 12px; }
+.aw-cat-head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 15px 16px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.aw-cat-head .aw-info > b { font-family: var(--serif); font-size: 18px; }
 .aw-need { font-weight: 800; }
-.aw-row { cursor: default; }
-.aw-round { border-radius: 50% !important; }
-.aw-pick-btn { width: 100%; margin-top: 6px; }
+.aw-cat .aw-chevron { font-size: 20px; transition: transform .2s; }
+.aw-cat.open .aw-chevron { transform: rotate(180deg); }
+.aw-peek { display: flex; align-items: center; gap: 5px; max-width: 100%; margin-top: 4px; font-size: 13px; font-weight: 800; }
+.aw-peek em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aw-peek .aw-crown { width: 18px; height: 14px; flex-shrink: 0; color: #e8a81c; }
+.aw-cat-body { padding: 0 10px 12px; }
+.aw-nominees { display: flex; flex-direction: column; gap: 6px; }
+.aw-nominee { position: relative; display: flex; align-items: center; gap: 11px; padding: 9px; border: 2px solid transparent; border-radius: 18px; background: color-mix(in srgb, currentColor 7%, transparent); }
+.aw-nominee .group-thumb { width: 48px; height: 48px; }
+.aw-nominee .aw-info > b { font-size: 14px; }
+.aw-nominee.aw-winner { margin-top: 10px; border-color: #ffc93c; background: linear-gradient(135deg, rgba(255,205,70,.34), rgba(255,205,70,.1)); box-shadow: 0 0 18px rgba(255,196,50,.75), inset 0 0 14px rgba(255,214,100,.3); animation: awGlow 1.6s ease-in-out 3; }
+@keyframes awGlow { 50% { box-shadow: 0 0 32px rgba(255,212,94,1), inset 0 0 18px rgba(255,214,100,.45); } }
+.aw-nominee > .aw-crown { position: absolute; top: -12px; inset-inline-start: 20px; width: 28px; height: 21px; color: #ffc93c; filter: drop-shadow(0 2px 2px rgba(60,30,0,.7)); transform: rotate(-8deg); }
+.aw-winner-tag { display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #ffe58a, #c9920e); color: #2b1d00; font-size: 11px; font-weight: 800; }
+.aw-row-cup { width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.aw-make { margin-top: 5px; padding: 5px 11px; font-size: 11px; }
+.aw-spoiler { width: 100%; margin: 2px 0 8px; padding: 12px; border: 1.5px dashed #e8b52f; border-radius: 16px; background: repeating-linear-gradient(45deg, rgba(232,181,47,.2) 0 10px, transparent 10px 20px); color: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.aw-spoiler.open { padding: 6px; font-size: 12px; }
 
+/* Афиша */
+.aw-poster { max-width: 560px; margin: 0 auto; padding: 20px 12px 16px; border: 1.5px solid var(--aw-line); border-radius: 26px; background: rgba(0,0,0,.38); color: #fff; text-align: center; box-shadow: inset 0 0 0 5px rgba(0,0,0,.25), inset 0 0 0 6px color-mix(in srgb, var(--aw-line) 40%, transparent); }
+.aw-poster > small:first-child { font-size: 11px; font-weight: 800; letter-spacing: .3em; color: var(--aw-line); }
+.aw-poster h3 { margin: 4px 0 8px; font-family: var(--serif); font-size: 27px; line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere; }
+.aw-poster label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+.aw-poster input { padding: 6px 10px; border: 1px solid var(--aw-line); border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; color-scheme: dark; }
+.aw-slot { margin-top: 20px; }
+.aw-badge { display: inline-block; padding: 5px 16px; border-radius: 999px; border: 1px solid var(--aw-line); font-size: 12px; font-weight: 900; letter-spacing: .24em; color: var(--aw-line); }
+.aw-slot-head .aw-badge { background: linear-gradient(135deg, #fff, var(--aw-line)); color: #1c1206; font-size: 14px; box-shadow: 0 0 20px var(--aw-beam1); }
+.aw-slot > small { display: block; margin: 5px 0 8px; font-size: 11px; opacity: .75; }
+.aw-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; padding: 12px; }
+.aw-act .group-thumb { width: 56px; height: 56px; border: 2px solid var(--aw-line); }
+.aw-act-name { flex: 1 1 130px; min-width: 0; border: 0; background: transparent; color: inherit; text-align: start; cursor: pointer; }
+.aw-act-name b { display: block; font-family: var(--serif); font-size: 19px; text-transform: uppercase; overflow-wrap: anywhere; }
+.aw-act-name small { display: block; font-size: 12px; opacity: .8; }
+.aw-slot-head .aw-act { flex-direction: column; padding: 18px 12px; }
+.aw-slot-head .aw-act .group-thumb { width: 104px; height: 104px; }
+.aw-slot-head .aw-act-name { flex: none; width: 100%; text-align: center; }
+.aw-slot-head .aw-act-name b { font-size: 27px; }
+.aw-act-tools { display: flex; gap: 5px; }
+.aw-perform, .aw-done { flex: 1 0 100%; width: 100%; }
+.aw-done { font-size: 12px; font-weight: 800; }
+
+/* Ведущие и красная дорожка */
+.aw-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 10px; }
+.aw-head h3 { font-family: var(--serif); font-size: 21px; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.aw-head .aw-btn { background: rgba(0,0,0,.38); color: #fff; }
+.aw-hosts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.aw-hosts + .aw-head { margin-top: 20px; }
+.aw-host { padding: 14px 8px; }
+.aw-portrait { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; text-align: center; }
+.aw-portrait figcaption { max-width: 100%; overflow-wrap: anywhere; }
+.aw-portrait b { display: block; font-size: 13px; }
+.aw-portrait small { display: block; font-size: 11px; opacity: .8; }
+.aw-photo { display: flex; align-items: center; justify-content: center; width: 104px; height: 128px; border: 2px solid var(--aw-line); border-radius: 52px 52px 18px 18px; background: #24121a center / cover; color: #fff; font-family: var(--serif); font-size: 34px; box-shadow: 0 0 0 4px rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.4); }
+.aw-carpet { padding: 14px 10px 18px; border-radius: 22px; border-inline: 6px solid #e6c25a; background: radial-gradient(ellipse at 50% 0, rgba(255,120,130,.35), transparent 60%), repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 3px, transparent 3px 7px), linear-gradient(180deg, #a30f2a, #6d0619); color: #fff; box-shadow: 0 12px 26px rgba(0,0,0,.45); }
+.aw-guest-group { margin: 6px 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+.aw-guests { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 12px 8px; margin-bottom: 14px; }
+.aw-guests .aw-photo { width: 70px; height: 70px; border-radius: 50%; font-size: 24px; border-color: #f3d98a; }
+.aw-guests b { font-size: 11px; }
+
+/* Окно темы: превью сцен */
+.aw-options#aw-styles { grid-template-columns: repeat(2, 1fr); }
+.aw-swatch { min-width: 0; padding: 0 0 7px; border: 2px solid transparent; border-radius: 18px; background: rgba(127,127,127,.14); color: inherit; cursor: pointer; overflow: hidden; }
+.aw-swatch.active { border-color: var(--aw-line); box-shadow: 0 0 0 2px var(--aw-line), 0 0 16px var(--aw-beam1); }
+.aw-swatch > b { display: block; margin-top: 6px; font-size: 12px; }
+.aw-swatch-scene { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 104px; padding: 8px; overflow: hidden; background: var(--aw-bg); }
+.aw-swatch-scene .statuette { position: relative; width: 44px; height: 44px; }
+.aw-swatch-cards { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+.aw-swatch-cards u { height: 22px; border: 1px solid var(--aw-card-border); border-radius: 7px; background: var(--aw-card); box-shadow: var(--aw-card-shadow); }
+.aw-swatch .aw-dial { top: 4px; width: 78px; margin-left: -39px; box-shadow: none; }
+.aw-swatch .aw-dial::after { display: none; }
+.aw-swatch .aw-dial::before { inset: 3px; }
+.aw-stage.aw-mini { margin: 0; min-height: 0; border: 1.5px solid var(--aw-line); }
+.aw-mini .aw-hero { padding: 14px; }
+.aw-mini .aw-trophy { width: 80px; height: 80px; }
+.aw-mini .aw-hero h2 { font-size: 18px; }
+.aw-mini .aw-dial { top: 6px; width: 110px; margin-left: -55px; }
+.aw-mini .aw-dial::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .aw-confetti { display: none; } .aw-nominee.aw-winner { animation: none; } .aw-cat .aw-chevron { transition: none; } }
+
+/* Окна, значки и награды в профиле */
 .form-card.aw-form { padding: 0; margin: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .aw-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .aw-options.four { grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -49,20 +205,7 @@
 .aw-pick-row .pick-text b, .aw-pick-row .pick-text small { white-space: normal; }
 .aw-pick-row.disabled { opacity: 0.45; cursor: default; }
 
-/* Победители и итоги */
-.aw-row .track-info { cursor: default; }
-.aw-row.aw-winner { border: 2px solid #e8b52f; background: color-mix(in srgb, #ffd45e 22%, transparent); box-shadow: 0 0 16px rgba(232, 181, 47, 0.45); animation: awGlow 1.6s ease-in-out 3; }
-@keyframes awGlow { 50% { box-shadow: 0 0 28px rgba(255, 212, 94, 0.95); } }
-.aw-winner-tag { display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #ffe58a, #c9920e); color: #2b1d00; font-size: 11px; font-weight: 800; }
-.aw-row-cup { width: 40px; height: 40px; flex-shrink: 0; }
-.aw-make { display: block; margin-top: 5px; padding: 5px 11px; font-size: 11px; }
-.aw-nom-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.aw-nom-actions button { flex: 1 1 140px; }
-.aw-spoiler { width: 100%; margin: 2px 0 6px; padding: 12px; border: 1.5px dashed #e8b52f; border-radius: 16px; background: repeating-linear-gradient(45deg, rgba(232, 181, 47, 0.2) 0 10px, transparent 10px 20px); color: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
-.aw-spoiler.open { padding: 6px; font-size: 12px; }
-.form-card.aw-control { margin-top: 12px; gap: 10px; }
-.aw-results { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-weight: 700; }
-
+.aw-round { border-radius: 50% !important; }
 .aw-cup { display: inline-flex; align-items: center; gap: 1px; margin-inline-start: 5px; padding: 1px 3px; border-radius: 7px; background: #2a1e05; vertical-align: middle; }
 .aw-cup .statuette { width: 14px; height: 14px; }
 .aw-cup b { color: #ffe58a; font-size: 10px; }
@@ -76,45 +219,8 @@
 .aw-confetti { position: fixed; inset: 0; z-index: 9800; overflow: hidden; pointer-events: none; }
 .aw-confetti i { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; animation: awFall ease-in forwards; }
 @keyframes awFall { to { transform: translate(var(--dx), 108vh) rotate(var(--rot)); opacity: 0.7; } }
-@media (prefers-reduced-motion: reduce) { .aw-confetti { display: none; } .aw-row.aw-winner { animation: none; } }
 
-/* Стили сцены (шаг 3) */
-.aw-midnight { --aw-bg: radial-gradient(circle at 50% -10%, #2b3f7a 0%, transparent 60%), linear-gradient(160deg, #0b1230, #050817 60%, #131c3f); --aw-line: #c9a85c; --aw-text: #f3e6c0; }
-.aw-emerald { --aw-bg: radial-gradient(circle at 50% -10%, #17956a 0%, transparent 55%), linear-gradient(160deg, #053d2c, #011a13 60%, #0b4a35); --aw-line: #e2c46b; --aw-text: #eafff4; }
-.aw-velvet { --aw-bg: repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0 14px, transparent 14px 34px), linear-gradient(170deg, #8c0b2c, #3d0312 65%, #6d0822); --aw-line: #f0b7a0; --aw-text: #ffeef0; }
-.aw-cosmic { --aw-bg: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent 100%) 0 0 / 70px 70px, radial-gradient(1px 1px at 70% 65%, #9ff, transparent 100%) 0 0 / 50px 50px, radial-gradient(circle at 80% 10%, #7c3aed 0%, transparent 55%), linear-gradient(160deg, #0a0524, #020110 60%, #06263f); --aw-line: #38e8ff; --aw-text: #eaf7ff; }
-.aw-rosegold { --aw-bg: linear-gradient(145deg, #f8d9cf, #d99a8b 45%, #f6cfc2 70%, #b9705f); --aw-line: #a85a4a; --aw-text: #3d140d; }
-.aw-midnight-line { --aw-line: #c9a85c; } .aw-emerald-line { --aw-line: #1f9d6c; } .aw-velvet-line { --aw-line: #c0264a; } .aw-cosmic-line { --aw-line: #38e8ff; } .aw-rosegold-line { --aw-line: #d48a79; }
-/* Светлые статуэтки не теряются на светлых сценах. */
-.aw-crystal .statuette, .aw-rosegold .statuette { filter: drop-shadow(0 2px 3px rgba(40, 20, 20, 0.55)); }
-.aw-options.four .aw-option { min-height: 78px; justify-content: flex-start; }
-.aw-form .aw-hero { padding: 14px; margin: 0; }
-.aw-form .aw-hero > .statuette { width: 72px; height: 72px; }
-.aw-form .aw-hero h2 { font-size: 18px; }
 
-/* Шоу и лайн-ап */
-.aw-tabs { margin-top: 12px; }
-.aw-tabs .artist-tab { flex: 1; }
-.aw-show { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; padding: 18px 14px; border: 1.5px solid var(--aw-line); border-radius: 28px; background: var(--aw-bg); color: var(--aw-text); text-align: center; box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--aw-line) 22%, transparent), 0 14px 30px rgba(0, 0, 0, 0.28); }
-.aw-show > .statuette { width: 64px; height: 64px; }
-.aw-show > small { font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
-.aw-show > b { font-family: var(--serif); font-size: 19px; overflow-wrap: anywhere; }
-.aw-show-stats { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin-top: 6px; border-block: 1px solid color-mix(in srgb, var(--aw-line) 60%, transparent); padding: 8px 0; }
-.aw-show-stats span { display: flex; flex-direction: column; min-width: 0; font-size: 10px; font-weight: 700; overflow-wrap: anywhere; }
-.aw-show-stats i { font-family: var(--serif); font-size: 22px; font-style: normal; }
-.aw-show label { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; font-weight: 700; }
-.aw-show input { padding: 6px 10px; border: 1px solid var(--aw-line); border-radius: 12px; background: color-mix(in srgb, var(--aw-text) 12%, transparent); color: var(--aw-text); font: inherit; }
-.aw-slot { padding: 4px 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
-.aw-act { margin-bottom: 6px; }
-.aw-act .icon-btn svg { width: 15px; height: 15px; }
-.aw-act .icon-btn:disabled { opacity: 0.35; }
-.aw-wrap { white-space: normal !important; }
-.aw-done { padding: 2px 8px 4px; font-size: 12px; font-weight: 800; }
-.aw-boost-hint { margin: 0 4px 6px; }
-.aw-guests { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; padding: 6px 2px 10px; }
-.aw-guest { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; font-size: 11px; font-weight: 700; overflow-wrap: anywhere; }
-.aw-guest .group-thumb { width: 58px; height: 58px; border: 2px solid var(--aw-line); }
-.aw-carpet { border-bottom: 5px solid #b3132f; }
 .aw-person { flex-shrink: 0; }
 .tag-sheet .aw-status, .aw-form select:disabled { opacity: 0.9; }
 .tag-sheet .aw-status { width: 100%; margin-top: 4px; padding: 9px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: var(--bg-card-solid); color: var(--text-dark); font: inherit; font-size: 13px; }

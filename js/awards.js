@@ -5,7 +5,11 @@
 // Шоу: ceremony.lineup [{ id, artist, trackIds, slot, done, gain }], hosts [имена], guests [{ name, status }], showDate.
 // Победитель: nomination.winner. После публикации (ceremony.published) итоги заморожены в nomination.snapshot,
 // поэтому архив не меняется, даже если стримы выросли или трек удалён.
-const AWARD_STYLES = { gold: 'awStyleGold', neon: 'awStyleNeon', crystal: 'awStyleCrystal', rock: 'awStyleRock', midnight: 'awStyleMidnight', emerald: 'awStyleEmerald', velvet: 'awStyleVelvet', cosmic: 'awStyleCosmic', rosegold: 'awStyleRose' };
+// Темы сцены: названия одинаковы на всех языках.
+const AWARD_STYLES = { gold: 'Grammy Gold', midnight: 'Midnight Clock', neon: 'MTV Neon', velvet: 'Crimson Oscar', emerald: 'Emerald Gala', crystal: 'Crystal Diamond', sunset: 'Sunset Coachella', amethyst: 'Royal Amethyst' };
+// Стили прежних версий открываются в ближайшей из новых тем.
+const AWARD_STYLE_ALIASES = { rock: 'sunset', cosmic: 'amethyst', rosegold: 'velvet' };
+const SHOW_BADGES = { open: 'OPENING', main: 'MAIN SHOW', head: 'HEADLINER' };
 const AWARD_STATUETTES = { mic: 'awStMic', star: 'awStStar', cup: 'awStCup', disc: 'awStDisc', note: 'awStNote', clock: 'awStClock', hourglass: 'awStHourglass', gramophone: 'awStGramophone', wingsGold: 'awStWingsGold', wingsSilver: 'awStWingsSilver', diamond: 'awStDiamond', bolt: 'awStBolt', flame: 'awStFlame' };
 // Порядок выхода и прибавка к суточным стримам за выступление.
 const SHOW_SLOTS = { open: ['awSlotOpen', 0.12], main: ['awSlotMain', 0.1], head: ['awSlotHead', 0.15] };
@@ -15,7 +19,7 @@ const AWARD_PRESETS = { artist: ['awCatArtist', 'artist'], song: ['awCatSong', '
 const AWARD_TYPES = { artist: 'artists', track: 'tracks', album: 'albums' };
 const NOMINEES_MIN = 2, NOMINEES_MAX = 10;
 const peekedWinners = new Set(); // номинации, где интригу уже подсмотрели
-let ceremonyTab = 'noms', lineupForm = null, peoplePick = null;
+let ceremonyTab = 'noms', openNoms = new Set(), lineupForm = null, peoplePick = null;
 let activeCeremonyId = null, awardForm = null, nomForm = null, nomineePick = null, statuetteSeq = 0, awardIdSeq = 0;
 
 function awardId() { return Date.now() * 100 + (awardIdSeq++ % 100); }
@@ -26,13 +30,13 @@ function nominationName(n) { return n.preset && AWARD_PRESETS[n.preset] ? tStr(A
 function makeNomination(source) {
     return { id: awardId(), ...(source.preset ? { preset: source.preset } : { name: source.name }), type: source.type, nominees: [] };
 }
-function awardStyle(c) { return AWARD_STYLES[c.style] ? c.style : 'gold'; }
+function awardStyle(c) { const style = AWARD_STYLE_ALIASES[c.style] || c.style; return AWARD_STYLES[style] ? style : 'gold'; }
 
 // ---------- Статуэтки ----------
 function statuetteSvg(kind, style = 'gold') {
     const id = `aw-grad-${++statuetteSeq}`;
     const metal = { disc: ['#ffffff', '#8d97a8'], wingsSilver: ['#ffffff', '#8d97a8'], wingsGold: ['#fff3b0', '#b8860b'], diamond: ['#ffffff', '#54b7e8'] }[kind];
-    const [light, dark] = metal || { gold: ['#fff3b0', '#b8860b'], neon: ['#7df9ff', '#ff2bd6'], crystal: ['#ffffff', '#7fb2d9'], rock: ['#ffd23f', '#d7261e'], midnight: ['#f6e3a8', '#9a7a34'], emerald: ['#f4ffd0', '#c9a227'], velvet: ['#ffe9c2', '#d08a4a'], cosmic: ['#b9f6ff', '#8b5cf6'], rosegold: ['#b86252', '#5c231a'] }[style] || ['#fff3b0', '#b8860b'];
+    const [light, dark] = metal || { gold: ['#fff3b0', '#b8860b'], midnight: ['#f1dcb4', '#8f6f45'], neon: ['#7df9ff', '#ff007f'], velvet: ['#ffe7ad', '#b07a24'], emerald: ['#fbf0cd', '#b99a55'], crystal: ['#ffffff', '#8fb9d8'], sunset: ['#ffd36e', '#ff3d8b'], amethyst: ['#ffffff', '#a99ac4'] }[style] || ['#fff3b0', '#b8860b'];
     const fill = `url(#${id})`;
     const shapes = {
         mic: `<rect x="22" y="5" width="20" height="30" rx="10"/><path d="M15 25v2a17 17 0 0 0 34 0v-2h-5v2a12 12 0 0 1-24 0v-2z"/><path d="M29.5 43h5v9h-5z"/>`,
@@ -235,29 +239,48 @@ function renderAwards() {
 }
 
 // ---------- Страница церемонии ----------
-function openCeremony(id) { if (id !== activeCeremonyId) ceremonyTab = 'noms'; activeCeremonyId = id; renderCeremony(); showView('ceremony'); }
+const CROWN_SVG = '<svg class="aw-crown" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 5l5 4 5-8 5 8 5-4-2 11H4z" fill="currentColor"/></svg>';
+function openCeremony(id) {
+    if (id !== activeCeremonyId) { ceremonyTab = 'noms'; openNoms = new Set(findCeremony(id)?.nominations.slice(0, 1).map(n => n.id) || []); }
+    activeCeremonyId = id; renderCeremony(); showView('ceremony');
+}
+function setCeremonyTab(tab) { ceremonyTab = tab; renderCeremony(); }
+function toggleNomination(id) { if (!openNoms.delete(id)) openNoms.add(id); renderCeremony(); }
+function heroHtml(c) {
+    const style = awardStyle(c), performers = new Set((c.lineup || []).map(e => e.artist)).size;
+    const stats = [[c.nominations.length, 'awNoms'], [performers, 'awLineupArtists'], [(c.guests || []).length, 'awGuests']]
+        .map(([n, key]) => `<span><b>${n}</b>${escapeHtml(tStr(key))}</span>`).join('');
+    return `<div class="aw-hero"><div class="aw-beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="aw-dial" aria-hidden="true"></div><div class="aw-hero-bar"><button type="button" class="aw-theme-btn" onclick="openAwardLook(${c.id})">🎨 ${escapeHtml(tStr('awTheme'))}</button><span class="aw-hero-tools"><button type="button" class="aw-icon" aria-label="${escapeAttr(tStr('awEdit'))}" onclick="openCeremonyForm(${c.id})">${uiIcon('edit')}</button><button type="button" class="aw-icon" aria-label="${escapeAttr(tStr('awDelete'))}" onclick="removeCeremony(${c.id})">${uiIcon('trash')}</button></span></div><div class="aw-trophy">${statuetteSvg(c.statuette, style)}</div><div class="aw-year">${c.year}</div><h2>${escapeHtml(c.title)}</h2><small>${escapeHtml(AWARD_STYLES[style])}${c.published ? ` • ✓ ${escapeHtml(tStr('awPublished'))}` : ''}</small><div class="aw-stats">${stats}</div></div>`;
+}
+function nominationHtml(c, n) {
+    const locked = Boolean(c.published), list = ceremonyNominees(c, n), ready = locked || list.length >= NOMINEES_MIN, winner = findWinner(n, list);
+    const hidden = Boolean(winner) && !locked && c.intrigue && !peekedWinners.has(n.id), open = openNoms.has(n.id);
+    const rows = list.map(x => {
+        const won = winner === x && !hidden;
+        const make = !locked && ready && !won ? `<button type="button" class="aw-btn aw-make" data-ref="${escapeAttr(String(x.ref))}" onclick="setWinner(${n.id}, this.dataset.ref)">${escapeHtml(tStr('awMakeWinner'))}</button>` : '';
+        return `<div class="aw-nominee ${won ? 'aw-winner' : ''}">${won ? CROWN_SVG : ''}${nomineeThumb(x, n.type)}<div class="aw-info"><b>${escapeHtml(x.title)}</b><small>${x.sub ? `${escapeHtml(x.sub)} • ` : ''}${escapeHtml(nomineeStats(x))}</small>${won ? `<span class="aw-winner-tag">${escapeHtml(tStr('awWinner'))}</span>` : ''}${make}</div>${won ? `<span class="aw-row-cup">${statuetteSvg(c.statuette, awardStyle(c))}</span>` : ''}</div>`;
+    }).join('');
+    // В шапке свёрнутой категории победитель виден сразу, но интрига не раскрывается.
+    const peek = hidden ? '<span class="aw-peek">🤫</span>' : winner ? `<span class="aw-peek">${CROWN_SVG}<em>${escapeHtml(winner.title)}</em></span>` : '';
+    const tools = locked ? '' : `<span class="aw-cat-tools"><button type="button" class="aw-icon" aria-label="${escapeAttr(tStr('awEditNom'))}" onclick="openNominationForm(${n.id})">${uiIcon('edit')}</button><button type="button" class="aw-icon" aria-label="${escapeAttr(tStr('awRemoveNom'))}" onclick="removeNomination(${n.id})">${uiIcon('trash')}</button></span>`;
+    const spoiler = winner && !locked && c.intrigue ? `<button type="button" class="aw-spoiler ${hidden ? '' : 'open'}" onclick="peekWinner(${n.id})">${hidden ? '🤫' : '🙈'} ${escapeHtml(tStr(hidden ? 'awPeek' : 'awHide'))}</button>` : '';
+    const actions = locked ? '' : `<div class="aw-actions"><button type="button" class="aw-btn" onclick="openNomineePicker(${n.id})">＋ ${escapeHtml(tStr('awPick'))}</button>${ready ? `<button type="button" class="aw-btn" onclick="autoWinners(${n.id})">📈 ${escapeHtml(tStr('awAuto'))}</button>` : ''}${tools}</div>`;
+    return `<section class="aw-box aw-cat ${open ? 'open' : ''} ${winner && !hidden ? 'decided' : ''}"><button type="button" class="aw-cat-head" aria-expanded="${open}" onclick="toggleNomination(${n.id})"><span class="aw-info"><b>${escapeHtml(nominationName(n))}</b><small class="${ready ? '' : 'aw-need'}">${escapeHtml(tStr(AWARD_TYPES[n.type]))} • ${list.length}/${NOMINEES_MAX}${ready ? '' : ` • ${escapeHtml(tStr('awRange'))}`}</small>${peek}</span><span class="aw-chevron" aria-hidden="true">⌄</span></button>${open ? `<div class="aw-cat-body">${spoiler}<div class="aw-nominees">${rows}</div>${actions}</div>` : ''}</section>`;
+}
+function nomsTabHtml(c) {
+    const locked = Boolean(c.published);
+    const results = locked
+        ? `<div class="aw-box aw-results">✓ ${escapeHtml(tStr('awPublished'))} • ${escapeHtml(showDay(c.published))}<button type="button" class="aw-btn" onclick="unpublishCeremony()">${escapeHtml(tStr('awUnpublish'))}</button></div>`
+        : c.nominations.length ? `<div class="aw-box aw-control"><label class="home-check"><input type="checkbox" ${c.intrigue ? 'checked' : ''} onchange="setIntrigue(this.checked)"><span>🤫 ${escapeHtml(tStr('awIntrigue'))}</span></label><div class="aw-actions"><button type="button" class="aw-btn" onclick="autoWinners()">📈 ${escapeHtml(tStr('awAutoAll'))}</button><button type="button" class="aw-btn primary" onclick="publishCeremony()">🏆 ${escapeHtml(tStr('awPublish'))}</button></div><small class="aw-hint">${escapeHtml(tStr('awAutoHint'))}</small></div>` : '';
+    const blocks = c.nominations.map(n => nominationHtml(c, n)).join('');
+    return `${results}${blocks ? `<div class="aw-grid">${blocks}</div>` : `<div class="aw-box aw-empty">${escapeHtml(tStr('awNoNoms'))}</div>`}${locked ? '' : `<button type="button" class="aw-btn primary aw-wide" onclick="openNominationForm()">＋ ${escapeHtml(tStr('awAddNom'))}</button>`}`;
+}
 function renderCeremony() {
     const box = document.getElementById('ceremony-content'), c = findCeremony(); if (!box) return;
     if (!c) { box.innerHTML = ''; return; }
-    const style = awardStyle(c), locked = Boolean(c.published);
-    const blocks = c.nominations.map(n => {
-        const list = ceremonyNominees(c, n), ready = locked || list.length >= NOMINEES_MIN, winner = findWinner(n, list);
-        const hidden = Boolean(winner) && !locked && c.intrigue && !peekedWinners.has(n.id);
-        const rows = list.map(x => {
-            const won = winner === x && !hidden;
-            const make = !locked && ready && !won ? `<button type="button" class="btn-pill-outline aw-make" data-ref="${escapeAttr(String(x.ref))}" onclick="setWinner(${n.id}, this.dataset.ref)">${escapeHtml(tStr('awMakeWinner'))}</button>` : '';
-            return `<div class="group-row aw-row ${won ? 'aw-winner' : ''}">${nomineeThumb(x, n.type)}<div class="track-info"><div class="track-title">${escapeHtml(x.title)}</div><div class="track-sub">${x.sub ? `${escapeHtml(x.sub)} • ` : ''}${escapeHtml(nomineeStats(x))}</div>${won ? `<div class="aw-winner-tag">${escapeHtml(tStr('awWinner'))}</div>` : ''}${make}</div>${won ? `<span class="aw-row-cup">${statuetteSvg(c.statuette, 'gold')}</span>` : ''}</div>`;
-        }).join('');
-        const tools = locked ? '' : `<button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awEditNom'))}" onclick="openNominationForm(${n.id})">${uiIcon('edit')}</button><button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awRemoveNom'))}" onclick="removeNomination(${n.id})">${uiIcon('trash')}</button>`;
-        const spoiler = winner && !locked && c.intrigue ? `<button type="button" class="aw-spoiler ${hidden ? '' : 'open'}" onclick="peekWinner(${n.id})">${hidden ? '🤫' : '🙈'} ${escapeHtml(tStr(hidden ? 'awPeek' : 'awHide'))}</button>` : '';
-        const actions = locked ? '' : `<div class="aw-nom-actions"><button type="button" class="btn-pill-outline" onclick="openNomineePicker(${n.id})">＋ ${escapeHtml(tStr('awPick'))}</button>${ready ? `<button type="button" class="btn-pill-outline" onclick="autoWinners(${n.id})">📈 ${escapeHtml(tStr('awAuto'))}</button>` : ''}</div>`;
-        return `<div class="group-card aw-nom aw-${style}-line"><div class="aw-nom-head"><div class="track-info"><div class="aw-nom-title">${escapeHtml(nominationName(n))}</div><div class="track-sub ${ready ? '' : 'aw-need'}">${escapeHtml(tStr(AWARD_TYPES[n.type]))} • ${list.length}/${NOMINEES_MAX}${ready ? '' : ` • ${escapeHtml(tStr('awRange'))}`}</div></div>${tools}</div>${spoiler}${rows}${actions}</div>`;
-    }).join('');
-    const results = locked
-        ? `<div class="note-card aw-results">✓ ${escapeHtml(tStr('awPublished'))} • ${escapeHtml(showDay(c.published))}<button type="button" class="btn-pill-outline" onclick="unpublishCeremony()">${escapeHtml(tStr('awUnpublish'))}</button></div>`
-        : c.nominations.length ? `<div class="form-card aw-control"><label class="home-check"><input type="checkbox" ${c.intrigue ? 'checked' : ''} onchange="setIntrigue(this.checked)"><span>🤫 ${escapeHtml(tStr('awIntrigue'))}</span></label><button type="button" class="btn-pill-outline" onclick="autoWinners()">📈 ${escapeHtml(tStr('awAutoAll'))}</button><div class="form-hint">${escapeHtml(tStr('awAutoHint'))}</div><button type="button" class="btn-cherry" onclick="publishCeremony()">🏆 ${escapeHtml(tStr('awPublish'))}</button></div>` : '';
-    const nomsHtml = `${results}<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr('awNoms'))}</h3><span class="section-sub">${c.nominations.length}</span></div>${blocks || `<div class="note-card home-empty">${escapeHtml(tStr('awNoNoms'))}</div>`}${locked ? '' : `<button type="button" class="btn-cherry sheet-wide" onclick="openNominationForm()">＋ ${escapeHtml(tStr('awAddNom'))}</button>`}`;
-    box.innerHTML = `<div class="aw-hero aw-${style}">${statuetteSvg(c.statuette, style)}<small>${c.year} • ${escapeHtml(tStr(AWARD_STYLES[style]))}</small><h2>${escapeHtml(c.title)}</h2><div class="aw-hero-actions"><button type="button" onclick="openAwardLook(${c.id})">🎨<span>${escapeHtml(tStr('awLook'))}</span></button><button type="button" onclick="openCeremonyForm(${c.id})">${uiIcon('edit')}<span>${escapeHtml(tStr('awEdit'))}</span></button><button type="button" onclick="removeCeremony(${c.id})">${uiIcon('trash')}<span>${escapeHtml(tStr('awDelete'))}</span></button></div></div><div class="artist-tabs aw-tabs">${[['noms', 'awNoms'], ['show', 'awShow']].map(([k, key]) => `<button type="button" class="artist-tab ${ceremonyTab === k ? 'active' : ''}" onclick="ceremonyTab='${k}';renderCeremony()">${escapeHtml(tStr(key))}</button>`).join('')}</div>${ceremonyTab === 'show' ? showTabHtml(c) : nomsHtml}`;
+    const tabs = [['noms', '🏆', 'awTabNoms'], ['show', '🎤', 'awShow'], ['people', '🎙', 'awTabPeople']];
+    const panel = { noms: nomsTabHtml, show: showTabHtml, people: peopleTabHtml }[ceremonyTab] || nomsTabHtml;
+    box.innerHTML = `<div class="aw-stage aw-${awardStyle(c)}">${heroHtml(c)}<div class="aw-body"><div class="aw-tabs" role="tablist">${tabs.map(([k, icon, key]) => `<button type="button" role="tab" aria-selected="${ceremonyTab === k}" class="${ceremonyTab === k ? 'active' : ''}" onclick="setCeremonyTab('${k}')"><i aria-hidden="true">${icon}</i>${escapeHtml(tStr(key))}</button>`).join('')}</div><div class="aw-panel" role="tabpanel">${panel(c)}</div></div></div>`;
 }
 
 // ---------- Создание и редактирование церемонии ----------
@@ -277,7 +300,7 @@ function setAwardYear(value) {
     if (year) awardForm.year = year;
 }
 function renderCeremonyOptions() {
-    document.getElementById('aw-styles').innerHTML = Object.entries(AWARD_STYLES).map(([k, key]) => `<button type="button" class="aw-option aw-${k} ${awardForm.style === k ? 'active' : ''}" aria-pressed="${awardForm.style === k}" onclick="setAwardOption('style','${k}')">${escapeHtml(tStr(key))}</button>`).join('');
+    document.getElementById('aw-styles').innerHTML = Object.entries(AWARD_STYLES).map(([k, name]) => `<button type="button" class="aw-swatch aw-${k} ${awardForm.style === k ? 'active' : ''}" aria-pressed="${awardForm.style === k}" onclick="setAwardOption('style','${k}')"><span class="aw-swatch-scene" aria-hidden="true"><span class="aw-beams"><i></i><i></i><i></i><i></i></span><span class="aw-dial"></span>${statuetteSvg(awardForm.statuette, k)}<span class="aw-swatch-cards"><u></u><u></u></span></span><b>${escapeHtml(name)}</b></button>`).join('');
     document.getElementById('aw-statuettes').innerHTML = Object.entries(AWARD_STATUETTES).map(([k, key]) => `<button type="button" class="aw-option aw-${awardForm.style} ${awardForm.statuette === k ? 'active' : ''}" aria-pressed="${awardForm.statuette === k}" onclick="setAwardOption('statuette','${k}')">${statuetteSvg(k, awardForm.style)}<span>${escapeHtml(tStr(key))}</span></button>`).join('');
 }
 function setAwardOption(field, value) { awardForm[field] = value; renderCeremonyOptions(); renderLookPreview(); }
@@ -290,7 +313,7 @@ function openAwardLook(id) {
 }
 function renderLookPreview() {
     const box = document.getElementById('aw-preview'); if (!box) return;
-    box.innerHTML = `<div class="aw-hero aw-${awardForm.style}">${statuetteSvg(awardForm.statuette, awardForm.style)}<h2>${escapeHtml(awardForm.title)}</h2></div>`;
+    box.innerHTML = `<div class="aw-stage aw-mini aw-${awardForm.style}"><div class="aw-hero"><div class="aw-beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="aw-dial" aria-hidden="true"></div><div class="aw-trophy">${statuetteSvg(awardForm.statuette, awardForm.style)}</div><h2>${escapeHtml(awardForm.title)}</h2></div></div>`;
 }
 async function saveAwardLook() {
     const c = findCeremony(awardForm.id); if (!c) return;
@@ -346,14 +369,15 @@ function renderNominationTypes() {
 }
 function setNominationType(type) { nomForm.type = type; renderNominationTypes(); }
 async function addPresetNomination(preset) {
-    findCeremony().nominations.push(makeNomination({ preset, type: AWARD_PRESETS[preset][1] }));
+    const added = makeNomination({ preset, type: AWARD_PRESETS[preset][1] });
+    findCeremony().nominations.push(added); openNoms.add(added.id);
     closeModal(); renderCeremony();
     await saveAwards();
 }
 async function saveNomination() {
     const name = document.getElementById('aw-nom-name').value.trim(); if (!name) return document.getElementById('aw-nom-name').focus();
     const n = nomForm.id && findNomination(nomForm.id);
-    if (!n) findCeremony().nominations.push(makeNomination({ name, type: nomForm.type }));
+    if (!n) { const added = makeNomination({ name, type: nomForm.type }); findCeremony().nominations.push(added); openNoms.add(added.id); }
     else {
         if (n.type !== nomForm.type && n.nominees.length && !confirm(tStr('awTypeAsk'))) return;
         if (n.type !== nomForm.type) { n.type = nomForm.type; n.nominees = []; delete n.winner; }
@@ -404,7 +428,7 @@ async function saveNominees() {
     const kept = n.nominees.filter(ref => p.selected.has(String(ref))), have = new Set(kept.map(String));
     n.nominees = [...kept, ...p.candidates.filter(x => p.selected.has(String(x.ref)) && !have.has(String(x.ref))).map(x => x.ref)];
     if (n.winner !== undefined && !p.selected.has(String(n.winner))) delete n.winner;
-    closeTagSheet(); renderCeremony();
+    openNoms.add(n.id); closeTagSheet(); renderCeremony();
     await saveAwards();
 }
 function refreshAwardViews() {
@@ -479,21 +503,28 @@ async function performEntry(ceremonyId, entryId) {
 }
 
 function showTabHtml(c) {
-    const style = awardStyle(c), lineup = sortedLineup(c), hosts = c.hosts || [], guests = c.guests || [];
-    const head = (key, count, onclick, label) => `<div class="section-header"><h3 class="editorial-heading">${escapeHtml(tStr(key))}${count ? ` <small class="section-sub">${count}</small>` : ''}</h3><button type="button" class="btn-pill-outline" onclick="${onclick}">＋ ${escapeHtml(tStr(label))}</button></div>`;
-    const empty = key => `<div class="note-card home-empty">${escapeHtml(tStr(key))}</div>`;
-    const card = `<div class="aw-show aw-${style}">${statuetteSvg(c.statuette, style)}<small>${escapeHtml(tStr('awShow'))}</small><b>${escapeHtml(c.title)}</b><div class="aw-show-stats"><span><i>${lineup.length}</i>${escapeHtml(tStr('awPerformances'))}</span><span><i>${hosts.length}</i>${escapeHtml(tStr('awHosts'))}</span><span><i>${guests.length}</i>${escapeHtml(tStr('awGuests'))}</span></div><label>${escapeHtml(tStr('dateLbl'))}<input type="date" value="${escapeAttr(c.showDate || '')}" onchange="setShowDate(this.value)"></label></div>`;
-    const slots = Object.entries(SHOW_SLOTS).map(([slot, [key]]) => {
+    const lineup = sortedLineup(c);
+    const acts = Object.entries(SHOW_SLOTS).map(([slot, [key]]) => {
         const list = lineup.filter(e => e.slot === slot); if (!list.length) return '';
-        const rows = list.map((e, i) => `<div class="aw-act"><div class="group-row aw-row">${personThumb(e.artist)}<div class="track-info" onclick="openLineupForm(${e.id})"><div class="track-title">${escapeHtml(e.artist)}</div><div class="track-sub aw-wrap">${escapeHtml(entrySetlist(e) || '—')}</div></div>${list.length > 1 ? `<button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('moveUp'))}" ${i === 0 ? 'disabled' : ''} onclick="moveAct(${e.id}, -1)">${uiIcon('up')}</button><button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('moveDown'))}" ${i === list.length - 1 ? 'disabled' : ''} onclick="moveAct(${e.id}, 1)">${uiIcon('down')}</button>` : ''}<button type="button" class="icon-btn" aria-label="${escapeAttr(tStr('awRemove'))}" onclick="removeAct(${e.id})">${uiIcon('trash')}</button></div>${e.done ? `<div class="aw-done">✓ ${escapeHtml(tStr('awPerformed'))}${e.gain ? ` • +${e.gain.toLocaleString()} ${escapeHtml(tStr('perDay'))}` : ''}</div>` : `<button type="button" class="btn-pill-outline aw-pick-btn" onclick="performEntry(${c.id}, ${e.id})">🎤 ${escapeHtml(tStr('awPerform'))}</button>`}</div>`).join('');
-        return `<div class="group-card aw-nom aw-${style}-line"><div class="aw-slot">${escapeHtml(tStr(key))}</div>${rows}</div>`;
+        const rows = list.map((e, i) => `<div class="aw-box aw-act">${personThumb(e.artist)}<button type="button" class="aw-act-name" onclick="openLineupForm(${e.id})"><b>${escapeHtml(e.artist)}</b><small>${escapeHtml(entrySetlist(e) || '—')}</small></button><div class="aw-act-tools">${list.length > 1 ? `<button type="button" class="aw-icon" aria-label="${escapeAttr(tStr('moveUp'))}" ${i === 0 ? 'disabled' : ''} onclick="moveAct(${e.id}, -1)">${uiIcon('up')}</button><button type="button" class="aw-icon" aria-label="${escapeAttr(tStr('moveDown'))}" ${i === list.length - 1 ? 'disabled' : ''} onclick="moveAct(${e.id}, 1)">${uiIcon('down')}</button>` : ''}<button type="button" class="aw-icon" aria-label="${escapeAttr(tStr('awRemove'))}" onclick="removeAct(${e.id})">${uiIcon('trash')}</button></div>${e.done ? `<div class="aw-done">✓ ${escapeHtml(tStr('awPerformed'))}${e.gain ? ` • +${e.gain.toLocaleString()} ${escapeHtml(tStr('perDay'))}` : ''}</div>` : `<button type="button" class="aw-btn aw-perform" onclick="performEntry(${c.id}, ${e.id})">🎤 ${escapeHtml(tStr('awPerform'))}</button>`}</div>`).join('');
+        return `<div class="aw-slot aw-slot-${slot}"><div class="aw-badge">${SHOW_BADGES[slot]}</div><small>${escapeHtml(tStr(key))}</small>${rows}</div>`;
     }).join('');
-    const hostRows = hosts.map(name => `<div class="group-row aw-row">${personThumb(name)}<div class="track-info"><div class="track-title">${escapeHtml(name)}</div><div class="track-sub">🎙 ${escapeHtml(tStr(showPerson(name) ? 'awHost' : 'awHostInvited'))}</div></div></div>`).join('');
-    const guestRows = Object.entries(GUEST_STATUSES).map(([status, key]) => {
+    return `<div class="aw-poster"><small>MMUSIC LIVE • ${c.year}</small><h3>${escapeHtml(c.title)}</h3><label>${escapeHtml(tStr('dateLbl'))}<input type="date" value="${escapeAttr(c.showDate || '')}" onchange="setShowDate(this.value)"></label>${acts || `<div class="aw-box aw-empty">${escapeHtml(tStr('awNoActs'))}</div>`}<button type="button" class="aw-btn primary aw-wide" onclick="openLineupForm()">＋ ${escapeHtml(tStr('awAddAct'))}</button>${lineup.length ? `<small class="aw-hint">${escapeHtml(tStr('awBoostHint'))}</small>` : ''}</div>`;
+}
+function portraitHtml(name, caption) {
+    const a = showPerson(name), av = a ? getArtistAvatarFallback(a) : '';
+    return `<figure class="aw-portrait"><span class="aw-photo" ${coverStyle(av)}>${av ? '' : escapeHtml(String(name).charAt(0).toUpperCase())}</span><figcaption><b>${escapeHtml(name)}</b>${caption ? `<small>${escapeHtml(caption)}</small>` : ''}</figcaption></figure>`;
+}
+function peopleTabHtml(c) {
+    const hosts = c.hosts || [], guests = c.guests || [];
+    const head = (key, count, kind) => `<div class="aw-head"><h3>${escapeHtml(tStr(key))}${count ? ` <small>${count}</small>` : ''}</h3><button type="button" class="aw-btn" onclick="openPeoplePicker('${kind}')">＋ ${escapeHtml(tStr('awChoose'))}</button></div>`;
+    const empty = key => `<div class="aw-box aw-empty">${escapeHtml(tStr(key))}</div>`;
+    const hostCards = hosts.map(name => `<div class="aw-box aw-host">${portraitHtml(name, `🎙 ${tStr(showPerson(name) ? 'awHost' : 'awHostInvited')}`)}</div>`).join('');
+    const groups = Object.entries(GUEST_STATUSES).map(([status, key]) => {
         const list = guests.filter(g => g.status === status); if (!list.length) return '';
-        return `<div class="aw-slot">${escapeHtml(tStr(key))} • ${list.length}</div><div class="aw-guests">${list.map(g => `<div class="aw-guest">${personThumb(g.name)}<span>${escapeHtml(g.name)}</span></div>`).join('')}</div>`;
+        return `<div class="aw-guest-group">${escapeHtml(tStr(key))} • ${list.length}</div><div class="aw-guests">${list.map(g => portraitHtml(g.name, '')).join('')}</div>`;
     }).join('');
-    return `${card}${head('awLineup', lineup.length, 'openLineupForm()', 'awAddAct')}${slots || empty('awNoActs')}${lineup.length ? `<div class="form-hint aw-boost-hint">${escapeHtml(tStr('awBoostHint'))}</div>` : ''}${head('awHosts', hosts.length, "openPeoplePicker('hosts')", 'awChoose')}${hosts.length ? `<div class="group-card aw-nom aw-${style}-line">${hostRows}</div>` : empty('awNoHosts')}${head('awGuestList', guests.length, "openPeoplePicker('guests')", 'awChoose')}${guests.length ? `<div class="group-card aw-nom aw-${style}-line aw-carpet">${guestRows}</div>` : empty('awNoGuests')}`;
+    return `${head('awHosts', hosts.length, 'hosts')}${hosts.length ? `<div class="aw-hosts">${hostCards}</div>` : empty('awNoHosts')}${head('awRedCarpet', guests.length, 'guests')}${guests.length ? `<div class="aw-carpet">${groups}</div>` : empty('awNoGuests')}`;
 }
 async function setShowDate(value) {
     const c = findCeremony(); if (!c) return;

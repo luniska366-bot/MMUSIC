@@ -1,4 +1,4 @@
-const CACHE = 'mmusic-v1.0-3';
+const CACHE = 'mmusic-v1.0-4';
 const SHELL = [
     './',
     'index.html',

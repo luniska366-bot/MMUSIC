@@ -131,3 +131,12 @@ Object.assign(EN_BASE, Object.fromEntries(STRINGS_100.en.split('|').map((text, i
         if (other[lang]) put(I18N[lang], short, other[lang]);
     });
 })();
+
+// Новый экран премии: вкладки и шапка. Полный перевод — RU и EN.
+(() => {
+    const keys = ['awTabNoms', 'awTabPeople', 'awLineupArtists', 'awTheme', 'awRedCarpet'];
+    const full = { ru: 'Номинации и Итоги|Ведущие и Гости|Артисты лайн-апа|Тема|Красная дорожка', en: 'Nominations & Results|Hosts & Guests|Line-up artists|Theme|Red carpet' };
+    const put = (target, text) => text.split('|').forEach((v, i) => { target[keys[i]] = v; });
+    put(EN_BASE, full.en);
+    Object.keys(I18N).forEach(lang => put(I18N[lang], lang === 'ru' ? full.ru : full.en));
+})();
