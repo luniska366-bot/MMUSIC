@@ -12121,6 +12121,24 @@
           "coverUrl": "",
           "trackIds": []
         }
+      ],
+      "releases": [
+        {
+          "title": "Moduk",
+          "type": "Сингл",
+          "year": 2024,
+          "cover": "assets/covers/1798898420609-119264.jpg",
+          "order": [],
+          "genres": [
+            "Pop",
+            "dance"
+          ],
+          "moods": [
+            "party",
+            "girling",
+            "fashion"
+          ]
+        }
       ]
     },
     {
@@ -12483,7 +12501,8 @@
       "legendary",
       "sexy",
       "scary",
-      "comedy"
+      "comedy",
+      "fashion"
     ]
   },
   "ui": {
